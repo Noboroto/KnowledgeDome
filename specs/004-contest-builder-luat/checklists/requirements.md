@@ -32,4 +32,4 @@
 
 ## Notes
 
-Một mục còn mở — `OQ-001`: chủ đề hiển thị và các khe âm thanh chưa có mã `PRD-REQ` riêng trong `docs/PRD.md`. Không chặn implementation.
+Không còn mục mở — chủ đề hiển thị và các khe âm thanh truy nguyên về `PRD-REQ-078` *(Related epic gồm EPIC-004)*.

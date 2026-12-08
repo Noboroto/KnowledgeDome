@@ -13,7 +13,7 @@
 | **Đừng nhầm với** | Khái niệm lân cận dễ lẫn. Đây là trường **hay cứu bug nhất** — phần lớn là những chỗ một từ từng mang nhiều nghĩa |
 | **Nguồn** | Luật gốc, hoặc `QĐ-*` trong `decisions.md` |
 
-**Mọi mục ở đây đều đã chốt**, và cả dự án cũng không còn mục treo nào — thứ duy nhất ở `decisions.md` §N là một con số phi chức năng **đã hoãn có chủ đích**, không phải một thuật ngữ.
+**Mọi mục ở đây đều đã chốt**, và cả dự án cũng không còn mục treo nào — thứ duy nhất ở `decisions.md` §M là một con số phi chức năng **đã hoãn có chủ đích**, không phải một thuật ngữ.
 
 **Nhãn phạm vi**: `[v1.5]` · `[v2]` — khái niệm đã có tên và có chỗ trong schema, nhưng luật chưa ship.
 
@@ -511,7 +511,7 @@ Trong một **contest thật**, trận `practice` **chỉ được gán câu đ�
 **Định nghĩa.** Đơn vị đề thi. Người tạo contest **phải chọn danh sách câu hỏi trước khi start**; hệ thống **không tự lấy đề** — rút chỉ random **trong danh sách đã gán**.
 
 - **Giá trị**: `displayId` · `fieldId` · `wordCount` · `explanation` · `note` · `timeSeconds?` · `value?` · `clues[]?` · `everPublic` · `isPractical`
-- **Nguồn**: luật gốc §Khởi động, §Tăng tốc, §Về đích · `QĐ-066`
+- **Nguồn**: luật gốc §Khởi động, §Tăng tốc, §Về đích · `QĐ-162`
 
 **Một kiểu NHẬP đáp án.** Mọi câu hỏi có ô nhập dùng **một** ô nhập chữ duy nhất. **Câu hỏi lựa chọn** và **câu hỏi sắp xếp** của luật gốc soạn như câu hỏi thường, và **phần đề tự nêu format** thí sinh phải theo — ví dụ *"chọn A, B, C hay D"* hoặc *"viết thứ tự, cách nhau bởi dấu phẩy"*. Không có trường danh sách phương án (`QĐ-162`).
 
@@ -525,7 +525,7 @@ Trong một **contest thật**, trận `practice` **chỉ được gán câu đ�
 
 - **Đừng nhầm với**: nguồn ngoài **gắn chặt thời gian với mức điểm**; repo **cố ý** tổng quát hoá vượt nguồn. Per-question override **thắng** default của preset
 - **Ngoại lệ DUY NHẤT của quy tắc "per-question thắng preset"**: ở **Câu hỏi phụ**, `timeSeconds` của câu **bị bỏ qua** — vòng đó luôn **15 giây**, con số **cố định, không cấu hình** (`GR-023`). Ngoại lệ chỉ phát sinh vì vòng này **mượn câu từ ba kho khác** và câu mượn mang theo `timeSeconds` của kho gốc (`QĐ-081`)
-- **Nguồn**: `QĐ-055` *(giá trị mặc định)* · `QĐ-081` *(ngoại lệ)* · `CLAUDE.md` §Luật chơi & đề thi
+- **Nguồn**: `QĐ-055` *(giá trị mặc định)* · `QĐ-081` *(ngoại lệ)* · `AGENTS.md` §Luật chơi
 
 ### TERM-046 — Kho đề · Pool
 
@@ -574,7 +574,7 @@ Hàng rào gắn với **THAO TÁC, không gắn với mốc thời gian**: nó 
 **Định nghĩa.** Nơi khai **mọi** timer và điểm. **Không hard-code luật trong code hay UI.** Preset `O26_DEFAULT@1` là bộ giá trị mặc định theo luật O26, áp bằng nút *"Áp dụng luật 2026"*; mọi giá trị vẫn cấu hình được per-contest.
 
 - **Đừng nhầm với**: hai option **hợp lệ về mặt hệ thống nhưng KHÔNG dùng cho preset O26** — `stealMode: 'add'` và `exhaustedFallback: 'admin-decides'`
-- **Nguồn**: `CLAUDE.md` §Quy ước khác
+- **Nguồn**: `AGENTS.md` §Quy ước code
 
 ---
 

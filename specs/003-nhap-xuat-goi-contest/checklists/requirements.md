@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] **Không còn marker `[NEEDS CLARIFICATION]`** — ⚠️ **2 mục mở còn lại** (`OQ-006` cụm mật khẩu mới hay dùng lại khi xuất lại danh sách, `OQ-007` gói với kho đề rỗng — cả hai MISSING, không phải CONFLICT). Đã chạy `/speckit-clarify` **2026-07-30** (5 câu, xem `## Clarifications` của spec) và đóng **5/7** mục mở ban đầu.
+- [x] **Không còn marker `[NEEDS CLARIFICATION]`** — cụm mật khẩu không được lưu, mỗi lần xuất khai lại (`QĐ-156` — FR-030, AC-029) · gói contest chỉ bị chặn khi rỗng (`QĐ-157` — FR-031, AC-030).
 - [x] Requirement kiểm thử được và không mơ hồ
 - [x] Success criteria đo được
 - [x] Success criteria không phụ thuộc công nghệ
@@ -43,4 +43,4 @@
 
 ## Notes
 
-Hai mục còn mở, không mục nào chặn implementation — `OQ-006` *(xuất lại danh sách người tham gia: cụm mật khẩu mới hay dùng lại)* và `OQ-007` *(gói contest với kho đề rỗng)*.
+Không còn mục mở.

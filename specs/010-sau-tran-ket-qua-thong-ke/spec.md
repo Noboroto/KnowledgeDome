@@ -8,14 +8,14 @@
 
 **Input**: EPIC-010 — Sau trận: kết quả, thống kê, phát lại (`docs/PRD.md` §11 dòng 512-523, §12 mục EPIC-010)
 
-**Nguồn**: `docs/PRD.md` (EPIC-010 §11; PRD-REQ-079, PRD-REQ-080, PRD-REQ-081, PRD-REQ-096, PRD-REQ-097 §12 mục EPIC-010; PRD-REQ-115 và PRD-REQ-098 — hai requirement khai **Related epic** gồm EPIC-010; JOURNEY-007 §10; §14 FS-34, FS-34b; §15 NFR-12, NFR-14, NFR-16, NFR-17, NFR-35, NFR-35b; ma trận truy nguyên §22) · `docs/game-rules.md` (`GR-022`, `GR-028` — hai rule mà epic khai trực tiếp; và các rule mà PRD-REQ của epic này tham chiếu: `GR-030`, `GR-031`, `GR-037`; `GR-025` C5 ở đúng vế **quy tắc đồng hạng**; `GR-029` ở đúng vế **dòng chỉnh điểm tay trong biên bản**) · `docs/game-state-machine.md` (`STATE-008` FINISHED và §Trường đi kèm, §Khi `bỏ dở`; `EVENT-005`, `EVENT-006`, `EVENT-004`, `EVENT-007`, `EVENT-008`, `EVENT-028`, `EVENT-036`, `EVENT-048`; `T-012`, `T-013`, `T-014`, `T-016`, `T-016b`, `T-016c`, `T-020`, `T-021`, `T-022`; §Invalid transitions cho `STATE-008`; `INV-001`, `INV-022`) · `docs/decisions.md` (`QĐ-036`, `QĐ-037`, `QĐ-038`, `QĐ-039`, `QĐ-040`, `QĐ-077`, `QĐ-083`, `QĐ-084`, `QĐ-086`, `QĐ-091`, `QĐ-105`, `QĐ-107`, `QĐ-124` → `QĐ-130`) · `docs/permissions.md` (`PERM-015`, `PERM-020`, `PERM-021`, và các permission đọc kho đề ở §2.1) · `docs/glossary.md` (`TERM-011`, `TERM-021`, `TERM-022`, `TERM-023`, `TERM-024`, `TERM-031`, `TERM-038`, `TERM-039`, `TERM-040`, `TERM-041`, `TERM-047`, `TERM-048`) · `docs/traceability.md` · `.specify/memory/constitution.md` bản 1.4.0 · `CLAUDE.md` §Luật chơi, §Kiến trúc, §UX, §Quy ước code.
+**Nguồn**: `docs/PRD.md` (EPIC-010 §11; PRD-REQ-079, PRD-REQ-080, PRD-REQ-081, PRD-REQ-096, PRD-REQ-097 §12 mục EPIC-010; PRD-REQ-115 và PRD-REQ-098 — hai requirement khai **Related epic** gồm EPIC-010; JOURNEY-007 §10; §14 FS-34, FS-34b; §15 NFR-12, NFR-14, NFR-16, NFR-17, NFR-35, NFR-35b; ma trận truy nguyên §22) · `docs/game-rules.md` (`GR-022`, `GR-028` — hai rule mà epic khai trực tiếp; và các rule mà PRD-REQ của epic này tham chiếu: `GR-030`, `GR-031`, `GR-037`; `GR-025` C5 ở đúng vế **quy tắc đồng hạng**; `GR-029` ở đúng vế **dòng chỉnh điểm tay trong biên bản**) · `docs/game-state-machine.md` (`STATE-008` FINISHED và §Trường đi kèm, §Khi `bỏ dở`; `EVENT-005`, `EVENT-006`, `EVENT-004`, `EVENT-007`, `EVENT-008`, `EVENT-028`, `EVENT-036`, `EVENT-048`; `T-012`, `T-013`, `T-014`, `T-016`, `T-016b`, `T-016c`, `T-020`, `T-021`, `T-022`; §Invalid transitions cho `STATE-008`; `INV-001`, `INV-022`) · `docs/decisions.md` (`QĐ-036`, `QĐ-037`, `QĐ-038`, `QĐ-039`, `QĐ-040`, `QĐ-077`, `QĐ-083`, `QĐ-084`, `QĐ-086`, `QĐ-091`, `QĐ-105`, `QĐ-107`, `QĐ-124` → `QĐ-130`) · `docs/permissions.md` (`PERM-015`, `PERM-020`, `PERM-021`, và các permission đọc kho đề ở §2.1) · `docs/glossary.md` (`TERM-011`, `TERM-021`, `TERM-022`, `TERM-023`, `TERM-024`, `TERM-031`, `TERM-038`, `TERM-039`, `TERM-040`, `TERM-041`, `TERM-047`, `TERM-048`) · `docs/traceability.md` · `.specify/memory/constitution.md` bản 1.4.0 · `AGENTS.md` §Luật chơi, §Kiến trúc, §UX, §Quy ước code.
 
 **Quy ước truy nguyên của feature này** — năm điểm cần biết trước khi đọc bảng truy nguyên:
 
 1. **Epic này đứng SAU mốc niêm phong, không đứng trên nó.** Cú bấm **Chốt trận** (`EVENT-007`), phép phân định hoà, và mọi transition vào `STATE-008` thuộc `specs/005` *(vòng đời trận)* và `specs/006` *(engine)*. EPIC-010 nhận `STATE-008` như **đầu vào đã có** và đặc tả những gì đọc ra được từ đó. Ranh giới này là lý do §Out of Scope dài hơn thường lệ.
 2. **Bốn hiện vật, một nguồn.** `QĐ-084` khai **bốn loại gói xuất** — X1 *(gói contest)* · X2 *(toàn bộ kết quả + nhật ký sự kiện)* · X3 *(bản kê câu đã dùng)* · X4 *(kết quả rút gọn)* — cộng **biên bản trận** (`QĐ-077`), là hiện vật thứ năm và là hiện vật **cho người đọc**. EPIC-010 sở hữu **X2, X4 và biên bản**. X1 và X3 thuộc EPIC-003 *(`specs/003`)*. Ràng buộc **"X2, X3, X4 đều sinh từ nhật ký sự kiện, và biên bản sinh từ cùng nguồn đó"** là ràng buộc của epic này và được viết thành FR chuẩn tắc, vì nếu vỡ thì bốn hiện vật nói bốn con số khác nhau về cùng một trận.
 3. **Hai hạng người đọc, hai mức chi tiết.** Biên bản là **một trận, cho người đọc**, in theo **lần chạy** kèm nhãn. X2 và X4 là **cấp contest, cho máy đọc**, gộp mọi trận. Không cái nào thay cái nào (`QĐ-084` §Ranh giới với biên bản PDF).
-4. **`docs/decisions.md` là nguồn hợp lệ và được dùng.** `CLAUDE.md` §1 khai nó là *"nơi duy nhất ghi vì sao"* và nó nằm trong `docs/`, nên nó thoả Cổng 1 của constitution. Ba quyết định chi phối trực tiếp epic này: **`QĐ-077`** *(biên bản theo lần chạy; job dọn không đụng hiện vật đã xuất)*, **`QĐ-084`** *(bốn gói, một nguồn, ba biện pháp gác đáp án)*, **`QĐ-107`** *(trận ghi phiên bản câu đã dùng, đủ để in lại biên bản đúng nội dung đã lên sóng)*.
+4. **`docs/decisions.md` là nguồn hợp lệ và được dùng.** `AGENTS.md` §1 khai nó là *"nơi duy nhất ghi vì sao"* và nó nằm trong `docs/`, nên nó thoả Cổng 1 của constitution. Ba quyết định chi phối trực tiếp epic này: **`QĐ-077`** *(biên bản theo lần chạy; job dọn không đụng hiện vật đã xuất)*, **`QĐ-084`** *(bốn gói, một nguồn, ba biện pháp gác đáp án)*, **`QĐ-107`** *(trận ghi phiên bản câu đã dùng, đủ để in lại biên bản đúng nội dung đã lên sóng)*.
 5. **Chuẩn tắc từ ngữ.** *"Bốc thăm"* (`TERM-041`) là **phân định người thắng**; *"rút đề"* (`TERM-047`) là **chọn câu hỏi** — tiếng Anh cả hai đều là *draw*, spec này không bao giờ dùng chữ đó trần trụi. *"Hoàn nguyên"* (`TERM-023`) là **thêm event đảo ngược**, không phải quay về ảnh chụp và không phải *undo*. *"Đóng sổ"* phủ **cả hai** nhãn `hoàn thành` và `bỏ dở`; khi cần nói riêng thì gọi đích danh nhãn.
 
 ## Phạm vi
@@ -178,7 +178,7 @@ Actor chính: **ACTOR-001 admin**; ACTOR-002 người ra đề là người **nh
 - **FR-005**: Với trận nhãn **`bỏ dở`**, hệ thống MUST NOT hiển thị thứ hạng và MUST NOT hiển thị người thắng; điểm MUST hiển thị **tại mốc đóng**, không hoàn nguyên. *(US-001 · PRD-REQ-079 · `GR-022` C5, `STATE-008` §Khi `bỏ dở` · AC-005)*
 - **FR-006**: Hệ thống MUST hiển thị **nhãn đóng sổ** *(`hoàn thành` | `bỏ dở`)*, **người đóng sổ**, **thời điểm đóng sổ**, và **lý do** khi nhãn là `bỏ dở`. *(US-001 · PRD-REQ-079 · `STATE-008` §Trường đi kèm · AC-005, AC-006)*
 - **FR-007**: Một trận ở trạng thái đã đóng sổ MUST là **chỉ đọc**: hệ thống MUST từ chối **mọi** thao tác sinh hoặc đổi event điểm của trận đó — chỉnh điểm tay, bỏ vòng, chạy lại vòng, kết thúc sớm, vô hiệu hoá ghế — và MUST NOT có đường ép qua. *(US-001 · PRD-REQ-079 · `GR-029` C6, `GR-030`, §Invalid transitions, `INV-001` · AC-007, AC-008)*
-- **FR-008**: Việc từ chối ở FR-007 MUST được kiểm ở **server**, không chỉ ở giao diện, và MUST NOT làm đổi bất kỳ dữ liệu nào của trận. *(US-001 · PRD-REQ-079 · `CLAUDE.md` §Zero-trust, §Invalid transitions · AC-007, AC-008)*
+- **FR-008**: Việc từ chối ở FR-007 MUST được kiểm ở **server**, không chỉ ở giao diện, và MUST NOT làm đổi bất kỳ dữ liệu nào của trận. *(US-001 · PRD-REQ-079 · `AGENTS.md` §Zero-trust, §Invalid transitions · AC-007, AC-008)*
 - **FR-009**: Đọc lại kết quả MUST NOT sinh event nào trong nhật ký sự kiện của trận. *(US-001 · PRD-REQ-079 · `GR-028` C5 · AC-009)*
 - **FR-010**: Một `TIE_BREAK_RESOLVED` **mất đối tượng** MUST vẫn còn trong nhật ký và MUST NOT bị đánh dấu vô hiệu; nó MUST NOT tham gia phép sắp thứ hạng của kết quả cuối. *(US-001 · PRD-REQ-079 · `GR-022` §Còn hiệu lực, `GR-028` §Không phải mọi event, `QĐ-083`, `INV-001` · AC-010)*
 
@@ -199,7 +199,7 @@ Actor chính: **ACTOR-001 admin**; ACTOR-002 người ra đề là người **nh
 - **FR-021**: Biên bản MUST sinh từ **cùng một nguồn** với gói kết quả và nhật ký sự kiện — nhật ký sự kiện của trận. Hệ thống MUST NOT hiện thực biên bản như một đường tính điểm độc lập. *(US-002, US-003 · PRD-REQ-079, PRD-REQ-096 · `QĐ-084` §Một nguồn, §Ranh giới với biên bản PDF · AC-021)*
 - **FR-022**: In biên bản MUST NOT sinh event nào và MUST NOT đổi trạng thái trận; in lại nhiều lần trên cùng một trạng thái MUST cho **nội dung giống hệt**. *(US-002 · PRD-REQ-079 · `GR-028` §Bấm trùng, C5 · AC-022)*
 - **FR-023**: Mỗi lần xuất biên bản MUST ghi một dòng vào **nhật ký thao tác**, gồm người thực hiện, hành động, đối tượng, thời điểm và địa chỉ nguồn. *(US-002 · PRD-REQ-079 · `NFR-14`, `PERM-020` · AC-023)*
-- **FR-024**: Mọi mốc thời gian trong biên bản MUST hiển thị theo **UTC+7**, và toàn bộ chuỗi MUST là **tiếng Việt**. *(US-002 · PRD-REQ-079 · `NFR-38`, `CLAUDE.md` §Quy ước code · AC-024)*
+- **FR-024**: Mọi mốc thời gian trong biên bản MUST hiển thị theo **UTC+7**, và toàn bộ chuỗi MUST là **tiếng Việt**. *(US-002 · PRD-REQ-079 · `NFR-38`, `AGENTS.md` §Quy ước code · AC-024)*
 
 #### Nhóm C — Gói toàn bộ kết quả và nhật ký sự kiện (US-003)
 
@@ -216,8 +216,8 @@ Actor chính: **ACTOR-001 admin**; ACTOR-002 người ra đề là người **nh
 - **FR-035**: Xuất gói này hai lần trên cùng một trạng thái MUST cho **nội dung giống hệt**, và MUST ghi **hai** dòng nhật ký thao tác. *(US-003 · PRD-REQ-096 · `GR-028` §Bấm trùng, `NFR-14` · AC-036)*
 - **FR-036**: Nội dung gói MUST đủ để tính lại điểm của **bất kỳ mốc thời gian nào** trong trận từ chuỗi event của nó. *(US-003 · PRD-REQ-096 · `GR-028` §Điều kiện, C5, `NFR-12` · AC-037)*
 - **FR-037**: Việc xuất gói này MUST NOT phụ thuộc dịch vụ ngoài hay kết nối Internet, và MUST khả dụng ở **cả hai** hồ sơ triển khai. *(US-003 · PRD-REQ-098 · `QĐ-084` §Quyết định · AC-038)*
-- **FR-038**: Xuất gói này MUST đòi permission `results.export`. *(US-003 · PRD-REQ-096 · `PERM-020`, `CLAUDE.md` §Zero-trust · AC-039)*
-- **FR-038a**: Phép kiểm `results.export` MUST chạy **trước** phép kiểm trạng thái trận và **trước** phép kiểm quyền đọc kho đề. Yêu cầu không có permission này MUST bị từ chối bằng **một** thông điệp duy nhất, và thông điệp đó MUST NOT khác nhau theo trạng thái trận hay theo việc phiên gọi có quyền đọc kho đề hay không. **0** byte nội dung gói MUST rời server ở nhánh từ chối này. *(US-003 · PRD-REQ-096 · `PERM-020`, `GR-037` §Thứ tự đánh giá, `CLAUDE.md` §Zero-trust · AC-029a, AC-039)*
+- **FR-038**: Xuất gói này MUST đòi permission `results.export`. *(US-003 · PRD-REQ-096 · `PERM-020`, `AGENTS.md` §Zero-trust · AC-039)*
+- **FR-038a**: Phép kiểm `results.export` MUST chạy **trước** phép kiểm trạng thái trận và **trước** phép kiểm quyền đọc kho đề. Yêu cầu không có permission này MUST bị từ chối bằng **một** thông điệp duy nhất, và thông điệp đó MUST NOT khác nhau theo trạng thái trận hay theo việc phiên gọi có quyền đọc kho đề hay không. **0** byte nội dung gói MUST rời server ở nhánh từ chối này. *(US-003 · PRD-REQ-096 · `PERM-020`, `GR-037` §Thứ tự đánh giá, `AGENTS.md` §Zero-trust · AC-029a, AC-039)*
 - **FR-038b**: Gói kết quả và nhật ký sự kiện có **đúng MỘT** cửa từ chối — `results.export` ở FR-038a. Khi phiên gọi **có** permission đó, hệ thống MUST hoàn tất lần xuất: trạng thái trận **chỉ** quyết việc gói có mang dấu *"trận chưa đóng sổ"* hay không, và quyền đọc kho đề **chỉ** quyết gói có nhúng nội dung câu cùng đáp án hay không. Hệ thống MUST NOT từ chối một yêu cầu xuất **gói này** vì trận đang chạy, và MUST NOT từ chối vì phiên gọi thiếu quyền đọc kho đề. *(US-003 · PRD-REQ-096 · `QĐ-084` §Thời điểm xuất, §Ranh giới đáp án · AC-029, AC-029a, AC-032)*
 
 #### Nhóm D — Gói kết quả rút gọn (US-004)
@@ -231,7 +231,7 @@ Actor chính: **ACTOR-001 admin**; ACTOR-002 người ra đề là người **nh
   2. **Trạng thái trận** — trận chưa đóng sổ ⇒ từ chối **kèm lý do** nêu rõ trận chưa đóng sổ nên chưa có thứ hạng.
   3. Cả hai đạt ⇒ xuất gói theo FR-039, FR-040, FR-041a.
 
-  Một phiên **thiếu** `results.export` MUST NOT suy ra được trạng thái trận từ phản hồi. *(US-004 · PRD-REQ-097, PRD-REQ-096 · `PERM-020`, `QĐ-084` §Thời điểm xuất, `GR-037` §Thứ tự đánh giá, `CLAUDE.md` §Zero-trust · AC-042, AC-042b, AC-045)*
+  Một phiên **thiếu** `results.export` MUST NOT suy ra được trạng thái trận từ phản hồi. *(US-004 · PRD-REQ-097, PRD-REQ-096 · `PERM-020`, `QĐ-084` §Thời điểm xuất, `GR-037` §Thứ tự đánh giá, `AGENTS.md` §Zero-trust · AC-042, AC-042b, AC-045)*
 - **FR-042**: Gói này MUST **chỉ có chiều ra**. Hệ thống MUST NOT có đường nhập nó trở lại. *(US-004 · PRD-REQ-097 · `QĐ-084` §Chỉ X1 và X3 nhập lại được · AC-043)*
 - **FR-043**: Thứ hạng trong gói này MUST theo **cùng quy tắc đồng hạng** với FR-004 — đồng hạng ghi đủ, hạng kế nhảy qua. *(US-004 · PRD-REQ-097 · `GR-022` C4, `GR-025` C5 · AC-044)*
 - **FR-044**: Việc xuất gói này MUST NOT phụ thuộc dịch vụ ngoài hay kết nối Internet, và MUST khả dụng ở **cả hai** hồ sơ triển khai. *(US-004 · PRD-REQ-098 · `QĐ-084` §Quyết định · AC-038)*
@@ -243,13 +243,13 @@ Actor chính: **ACTOR-001 admin**; ACTOR-002 người ra đề là người **nh
 - **FR-046d**: Số liệu sử dụng MUST là **đại lượng dẫn xuất** — tính từ nhật ký sự kiện của mọi trận đã đóng sổ tại mốc đọc. Hệ thống MUST NOT giữ nó như một giá trị được cộng dồn, MUST NOT cần dấu chống trùng, và MUST NOT có thao tác nào làm số liệu lệch khỏi nguồn. Tính lại nhiều lần trên cùng một tập trận MUST cho **cùng một** kết quả. *(US-005 · PRD-REQ-081 · `GR-028` §Điều kiện, §Bấm trùng, `INV-001` · AC-046c)*
 - **FR-046a**: Số liệu sử dụng của một câu MUST gồm ba nhóm trường: **(1) số lần câu đã hiển thị**; **(2) lần dùng gần nhất** — thời điểm và trận; **(3) kết quả trả lời** — số lượt được chấm **Đúng**, **Sai** và **Huỷ kết quả**, trên **tổng số lượt**. Mọi trường MUST dẫn xuất từ nhật ký sự kiện đã có; hệ thống MUST NOT đòi thu thập dữ liệu mới trong trận để phục vụ yêu cầu này. *(US-005 · PRD-REQ-081 · `GR-026`, `GR-028` C1, C2, `GR-031` C1 · AC-046)*
 - **FR-046b**: Số liệu MUST **tách thành hai bộ theo `matchPurpose`** — một bộ cho trận `official`, một bộ cho trận `practice`. Hai bộ MUST NOT cộng vào nhau ở bất kỳ đâu, và bề mặt hiển thị ở kho đề MUST cho phân biệt được bộ nào là bộ nào. *(US-005 · PRD-REQ-081 · `GR-031` C9, `TERM-015` · AC-046b)*
-- **FR-046e**: Bề mặt hiển thị **cả hai** bộ số MUST có mặt ở **v1**. Ở v1 — nơi `matchPurpose: practice` chưa được bật — bộ `practice` MUST hiển thị **giá trị rỗng** *(số lần đã hiển thị `0`, không có lần dùng gần nhất, `0` lượt trên tổng `0`)*, và hệ thống MUST NOT ẩn bộ đó, MUST NOT gộp nó vào bộ `official`, và MUST NOT đòi một thay đổi bề mặt nào ở v1.5 để nó bắt đầu có số. *(US-005 · PRD-REQ-081 · `CLAUDE.md` §Phạm vi phiên bản, §Quy ước code · AC-046b)*
+- **FR-046e**: Bề mặt hiển thị **cả hai** bộ số MUST có mặt ở **v1**. Ở v1 — nơi `matchPurpose: practice` chưa được bật — bộ `practice` MUST hiển thị **giá trị rỗng** *(số lần đã hiển thị `0`, không có lần dùng gần nhất, `0` lượt trên tổng `0`)*, và hệ thống MUST NOT ẩn bộ đó, MUST NOT gộp nó vào bộ `official`, và MUST NOT đòi một thay đổi bề mặt nào ở v1.5 để nó bắt đầu có số. *(US-005 · PRD-REQ-081 · `AGENTS.md` §Phạm vi phiên bản, §Quy ước code · AC-046b)*
 - **FR-046c**: Số liệu sử dụng MUST KHÔNG chứa **thời gian trả lời** của thí sinh. *(US-005 · PRD-REQ-081 · `GR-033`, `TERM-028` · AC-046)*
 - **FR-047**: Câu **đã dùng** MUST hiện số liệu sử dụng khi người ra đề xem nó trong kho đề. *(US-005 · PRD-REQ-081 · `GR-031` §Ranh giới *"đã dùng"* · AC-046, AC-047)*
 - **FR-048**: Tập câu được ghi số liệu MUST là tập câu **đã hiển thị cho thí sinh** — cùng ranh giới với cờ `usedInContest`. Câu **đã rút nhưng chưa hiển thị** MUST NOT nhận số liệu. *(US-005 · PRD-REQ-081 · `GR-031` §Ranh giới *"đã dùng"*, C1, `TERM-048` · AC-047, AC-048)*
 - **FR-049**: Bước ghi ngược MUST NOT đổi cờ `usedInContest` và MUST NOT sinh event nào trong nhật ký sự kiện của trận đã niêm phong. *(US-005 · PRD-REQ-081 · `GR-031` §Không đổi gì, `INV-001` · AC-049)*
 - **FR-050**: Yêu cầu này MUST chỉ áp cho trận chạy **trên cùng bản cài** với kho đề. Hệ thống MUST NOT kỳ vọng số liệu thống kê từ trận chạy trên hồ sơ portable — **bất kể `matchPurpose`**; trận đó đóng góp đúng cờ *đã dùng* qua bản kê câu đã dùng. Giới hạn này **độc lập** với phép tách hai bộ số ở FR-046b. *(US-005 · PRD-REQ-081 · `QĐ-084` §Hệ quả · AC-050)*
-- **FR-051**: Số liệu sử dụng MUST NOT là một đường đọc đáp án — nó MUST NOT làm lộ nội dung câu hay đáp án cho phiên không có quyền đọc kho đề. *(US-005 · PRD-REQ-081 · `GR-037` §Cấm, `CLAUDE.md` §Phạm vi hiển thị đáp án · AC-051)*
+- **FR-051**: Số liệu sử dụng MUST NOT là một đường đọc đáp án — nó MUST NOT làm lộ nội dung câu hay đáp án cho phiên không có quyền đọc kho đề. *(US-005 · PRD-REQ-081 · `GR-037` §Cấm, `AGENTS.md` §Phạm vi hiển thị đáp án · AC-051)*
 
 #### Nhóm F — Hiện vật đã xuất và hạn lưu trữ (US-006)
 
@@ -262,11 +262,11 @@ Actor chính: **ACTOR-001 admin**; ACTOR-002 người ra đề là người **nh
 
 #### Nhóm G — Ràng buộc xuyên suốt (mọi US)
 
-- **FR-056**: Mọi thao tác bất đồng bộ của feature này — in biên bản, xuất gói, chạy thống kê ghi ngược — MUST hiển thị trạng thái đang xử lý rõ ràng: spinner, progress hoặc skeleton. *(mọi US · `NFR-36`, `CLAUDE.md` §UX · AC-055)*
-- **FR-057**: Mỗi thao tác xuất MUST có phản hồi **thành công hoặc thất bại** ngay sau khi kết thúc. *(mọi US · `NFR-36`, `CLAUDE.md` §UX · AC-055)*
-- **FR-058**: Nội dung chính của mỗi màn thuộc feature này MUST nằm gọn trong **một** khung nhìn tham chiếu, không nhồi nhét, không ép cuộn để thấy phần quan trọng. Danh sách dài MUST ưu tiên phân trang. *(mọi US · `NFR-37`, `CLAUDE.md` §UX · AC-056)*
-- **FR-059**: Mọi chuỗi giao diện MUST là **tiếng Việt** và MUST đến từ file hằng số, không hard-code trong markup; mọi mốc thời gian hiển thị MUST theo **UTC+7**, không có thiết lập múi giờ theo người dùng. *(mọi US · `NFR-38`, `CLAUDE.md` §Quy ước code · AC-057)*
-- **FR-060**: Mỗi màn thuộc feature này MUST có nút quay lại rõ ràng về màn trước hoặc menu. *(mọi US · `NFR-39`, `CLAUDE.md` §Điều hướng · AC-058)*
+- **FR-056**: Mọi thao tác bất đồng bộ của feature này — in biên bản, xuất gói, chạy thống kê ghi ngược — MUST hiển thị trạng thái đang xử lý rõ ràng: spinner, progress hoặc skeleton. *(mọi US · `NFR-36`, `AGENTS.md` §UX · AC-055)*
+- **FR-057**: Mỗi thao tác xuất MUST có phản hồi **thành công hoặc thất bại** ngay sau khi kết thúc. *(mọi US · `NFR-36`, `AGENTS.md` §UX · AC-055)*
+- **FR-058**: Nội dung chính của mỗi màn thuộc feature này MUST nằm gọn trong **một** khung nhìn tham chiếu, không nhồi nhét, không ép cuộn để thấy phần quan trọng. Danh sách dài MUST ưu tiên phân trang. *(mọi US · `NFR-37`, `AGENTS.md` §UX · AC-056)*
+- **FR-059**: Mọi chuỗi giao diện MUST là **tiếng Việt** và MUST đến từ file hằng số, không hard-code trong markup; mọi mốc thời gian hiển thị MUST theo **UTC+7**, không có thiết lập múi giờ theo người dùng. *(mọi US · `NFR-38`, `AGENTS.md` §Quy ước code · AC-057)*
+- **FR-060**: Mỗi màn thuộc feature này MUST có nút quay lại rõ ràng về màn trước hoặc menu. *(mọi US · `NFR-39`, `AGENTS.md` §Điều hướng · AC-058)*
 
 ### Key Entities
 
@@ -338,7 +338,7 @@ Danh sách này ghi rõ những gì **không** thuộc feature này, và spec n�
 | US-004 | PRD-REQ-097, PRD-REQ-098 | `GR-022` C3, C4, C5, C7 · `GR-025` C5 · `GR-028` §Biên · `GR-037` §Thứ tự đánh giá · `STATE-008` §Mô tả, §Trường đi kèm, §Khi `bỏ dở` · `PERM-020` | FR-039 → FR-045 **+ FR-041a, FR-041b, FR-034** | AC-040 → AC-045 **+ AC-042a, AC-042b, AC-035, AC-038** |
 | US-005 | PRD-REQ-081 | `GR-031` C1, C9, §Ranh giới *"đã dùng"*, §Không đổi gì · `GR-022` C5 · `GR-026` · `GR-033` · `GR-037` §Cấm · `STATE-008` §Khi `bỏ dở` · `TERM-015`, `TERM-048` | FR-046 → FR-051 **+ FR-046a, FR-046b, FR-046c, FR-046d, FR-046e** | AC-046 → AC-051 **+ AC-046a, AC-046b, AC-046c** |
 | US-006 | PRD-REQ-080 | — *(requirement khai **Related game rules: —**)* · `NFR-14`, `NFR-35`, `NFR-35b` · `QĐ-077`, `QĐ-040`, `QĐ-091` | FR-052 → FR-055 **+ FR-055a, FR-055b** | AC-052 → AC-054 **+ AC-054a** |
-| *(xuyên suốt)* | `NFR-36` → `NFR-39` · `CLAUDE.md` §UX, §Quy ước code | — | FR-056 → FR-060 | AC-055 → AC-058 |
+| *(xuyên suốt)* | `NFR-36` → `NFR-39` · `AGENTS.md` §UX, §Quy ước code | — | FR-056 → FR-060 | AC-055 → AC-058 |
 
 ### Bản đồ phủ bảng quyết định
 
@@ -672,7 +672,7 @@ Danh sách này ghi rõ những gì **không** thuộc feature này, và spec n�
 **When** bước ghi ngược thống kê chạy cho trận đó,
 **Then** cả `18` câu đã hiển thị đều nhận số liệu sử dụng với đủ ba nhóm trường; số liệu vào **bộ số `official`**; các câu đó vẫn mang cờ `usedInContest = true` và **không** trả lại kho; và trận vẫn **không** có thứ hạng, **không** có người thắng — bước ghi ngược **không** đụng tới kết quả trận.
 
-**AC-046b** — *US*: US-005 · *FR*: FR-046b, FR-046e · *GR*: `GR-031` C9 · `TERM-015` · `CLAUDE.md` §Phạm vi phiên bản
+**AC-046b** — *US*: US-005 · *FR*: FR-046b, FR-046e · *GR*: `GR-031` C9 · `TERM-015` · `AGENTS.md` §Phạm vi phiên bản
 **Given** một contest thật đã chạy một trận `official` trong đó câu `Q-401` được hỏi một lượt và bị chấm **Sai**; sau đó cùng contest chạy một trận `practice`, và `Q-401` — vốn đã lộ nên nằm trong kho của trận practice — được hỏi lại **hai** lượt, cả hai đều chấm **Đúng**; cả hai trận đã đóng sổ,
 **When** người ra đề mở `Q-401` trong kho đề,
 **Then** kho đề hiện **hai bộ số riêng**: bộ `official` ghi `0/1/0` trên tổng `1`, bộ `practice` ghi `2/0/0` trên tổng `2`; hai bộ **không** cộng vào nhau ở bất kỳ đâu — **không** tồn tại một con số `2/1/0` trên tổng `3`; bề mặt hiển thị cho phân biệt được bộ nào là bộ nào; và trận practice **không** tiêu thêm câu nào khỏi kho.
@@ -754,7 +754,7 @@ Danh sách này ghi rõ những gì **không** thuộc feature này, và spec n�
 
 ## Assumptions
 
-- **Trận mặc định là trận official, bốn ghế đều hoạt động, mode sân khấu**, trừ khi kịch bản nói khác. Đây là mặc định của nguồn (`QĐ-062`, `QĐ-105`, `CLAUDE.md` §Hai mode trả lời), không phải một lựa chọn của spec này.
+- **Trận mặc định là trận official, bốn ghế đều hoạt động, mode sân khấu**, trừ khi kịch bản nói khác. Đây là mặc định của nguồn (`QĐ-062`, `QĐ-105`, `AGENTS.md` §Hai mode trả lời), không phải một lựa chọn của spec này.
 - **Trận mặc định chạy trên CÙNG bản cài với kho đề.** Ca hồ sơ portable được gọi tên tường minh ở AC-038 và AC-050; ngoài hai chỗ đó, mọi kịch bản đứng trên giả định cùng bản cài — đây là điều kiện mà `PRD-REQ-081` đặt ra cho chính nó.
 - **Một phiên admin giữ quyền điều khiển cho mỗi contest** tại một thời điểm (`NFR-07`, `GR-026` §Đồng thời). Không kịch bản nào của feature này dựng ca hai phiên cùng xuất, vì mọi thao tác ở đây là **đọc** và `GR-028` §Đồng thời khai *"không xảy ra"*.
 - **`v1` khoá cứng `tieBreakPositions = [1]`** (`PRD-REQ-105`, `GR-022`). Mọi kịch bản đồng hạng trong spec này đứng ở vị trí **ngoài** vị trí nhất, vì đó là hình dạng duy nhất dựng được ở v1.

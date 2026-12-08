@@ -39,6 +39,4 @@
 
 ## Notes
 
-**Ghi chú về đầu vào.** Lệnh gọi ban đầu yêu cầu đọc `docs/rule-traceability.md` và `docs/reviews/prd-review.md`; **cả hai đường dẫn không tồn tại**. Đã dùng `docs/traceability.md` thay cho cái thứ nhất; không có tài liệu nào thay thế cái thứ hai, và theo constitution thì `docs/reviews/**` không thoả cổng truy nguyên nên dù có cũng không dùng làm nguồn requirement.
-
 **Ghi chú về phạm vi.** **Job dọn dữ liệu tự động** ngoài phạm vi v1; spec này đặc tả **ràng buộc đặt lên bước dọn**, không đặc tả bộ hẹn giờ. **Tuỳ chọn hiển thị biệt danh** (NON-GOAL-018) và **disclaimer bản quyền âm thanh** (NON-GOAL-020) là **non-goal của sản phẩm**; FR-055 phát biểu ràng buộc nghịch cho cái thứ hai.

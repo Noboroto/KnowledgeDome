@@ -8,7 +8,7 @@
 
 **Input**: EPIC-007 — Điều khiển và can thiệp của admin (`docs/PRD.md` §11 dòng 470-481, §12)
 
-**Nguồn**: `docs/PRD.md` (EPIC-007 §11; PRD-REQ-051→063 §12 mục EPIC-007; PRD-REQ-030, PRD-REQ-031, PRD-REQ-036, PRD-REQ-038, PRD-REQ-043, PRD-REQ-072, PRD-REQ-093, PRD-REQ-113 — các requirement khai **Related epic** gồm EPIC-007; §9.3, §9.4 ba hạng phản hồi; §9.5 bất biến; JOURNEY-005, JOURNEY-006 §10; ma trận truy nguyên §18) · `docs/game-rules.md` (`GR-026` → `GR-034` — dải EPIC-007 khai; và các rule được PRD-REQ của epic này tham chiếu: `GR-006`, `GR-009`, `GR-011`, `GR-012`, `GR-013`, `GR-015`, `GR-019`, `GR-035`, `GR-036`, `GR-037`; bốn bảng dùng chung) · `docs/game-state-machine.md` (`STATE-033` → `STATE-043`, `STATE-021`, `STATE-025`, `STATE-029` → `STATE-032`; `EVENT-004` → `EVENT-023`, `EVENT-028` → `EVENT-035`, `EVENT-052`; `T-084` → `T-090`, `T-097` → `T-100`; §Invalid transitions; `INV-001` → `INV-022`) · `docs/permissions.md` (`PERM-031` → `PERM-048` — chỉ dùng làm **cổng** của thao tác, catalog thuộc EPIC-001) · `docs/glossary.md` · `docs/traceability.md` · `.specify/memory/constitution.md` bản 1.4.0 · `CLAUDE.md` §UX, §Quy ước code.
+**Nguồn**: `docs/PRD.md` (EPIC-007 §11; PRD-REQ-051→063 §12 mục EPIC-007; PRD-REQ-030, PRD-REQ-031, PRD-REQ-036, PRD-REQ-038, PRD-REQ-043, PRD-REQ-072, PRD-REQ-093, PRD-REQ-113 — các requirement khai **Related epic** gồm EPIC-007; §9.3, §9.4 ba hạng phản hồi; §9.5 bất biến; JOURNEY-005, JOURNEY-006 §10; ma trận truy nguyên §18) · `docs/game-rules.md` (`GR-026` → `GR-034` — dải EPIC-007 khai; và các rule được PRD-REQ của epic này tham chiếu: `GR-006`, `GR-009`, `GR-011`, `GR-012`, `GR-013`, `GR-015`, `GR-019`, `GR-035`, `GR-036`, `GR-037`; bốn bảng dùng chung) · `docs/game-state-machine.md` (`STATE-033` → `STATE-043`, `STATE-021`, `STATE-025`, `STATE-029` → `STATE-032`; `EVENT-004` → `EVENT-023`, `EVENT-028` → `EVENT-035`, `EVENT-052`; `T-084` → `T-090`, `T-097` → `T-100`; §Invalid transitions; `INV-001` → `INV-022`) · `docs/permissions.md` (`PERM-031` → `PERM-048` — chỉ dùng làm **cổng** của thao tác, catalog thuộc EPIC-001) · `docs/glossary.md` · `docs/traceability.md` · `.specify/memory/constitution.md` bản 1.4.0 · `AGENTS.md` §UX, §Quy ước code.
 
 **Quy ước truy nguyên của feature này** — ba điểm cần biết trước khi đọc bảng truy nguyên:
 
@@ -293,7 +293,7 @@ Actor chính: **ACTOR-001 admin**. Journey: **JOURNEY-005 — Thi đấu** và *
 - **Priority rationale**: Đây là ghi chú ranh giới để lần rà quy tắc giao diện sau không ai gỡ nhầm khoá theo luật chơi. Nó là quy ước dùng chung, kiểm thử được bằng chính thành phần dùng chung đó.
 - **Independent test**: Bấm một nút hành động hai lần liên tiếp trong lúc mạng chậm; xác nhận nút chỉ hiện trạng thái đang xử lý chứ **không** bị vô hiệu hoá, và server nhận bản cuối. Đối chiếu với một nút bị khoá theo luật chơi và xác nhận nó vô hiệu hoá thật và mang nhãn phân loại rõ.
 - **Related PRD requirements**: PRD-REQ-072
-- **Related game rules**: `GR-034` C5, `GR-006`, `GR-029` §Bấm trùng, `GR-033` C2 · `CLAUDE.md` §UX
+- **Related game rules**: `GR-034` C5, `GR-006`, `GR-029` §Bấm trùng, `GR-033` C2 · `AGENTS.md` §UX
 - **Related journey**: JOURNEY-005
 
 ---
@@ -440,7 +440,7 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 #### Nhóm D — Điều chỉnh điểm thủ công (US-007)
 
 - **FR-038**: Admin MUST cộng hoặc trừ một lượng bất kỳ cho một ghế kèm **lý do**, ở **mọi lúc trận chưa đóng sổ** — cả ở trạng thái nghỉ lẫn giữa một vòng đang chạy. *(US-007 · PRD-REQ-055 · GR-029 §Điều kiện, C1 · AC-043, AC-051)*
-- **FR-039**: **Lý do là bắt buộc**: khi ô lý do trống, hệ thống MUST NOT sinh sự kiện và server MUST từ chối yêu cầu kể cả khi nó lọt tới. Lý do MUST được cắt khoảng trắng hai đầu ở cả hai đầu hệ thống, nên một lý do chỉ gồm khoảng trắng MUST bị coi là trống. *(US-007 · PRD-REQ-055 · GR-029 §Điều kiện · CLAUDE.md §Quy ước code · AC-049)*
+- **FR-039**: **Lý do là bắt buộc**: khi ô lý do trống, hệ thống MUST NOT sinh sự kiện và server MUST từ chối yêu cầu kể cả khi nó lọt tới. Lý do MUST được cắt khoảng trắng hai đầu ở cả hai đầu hệ thống, nên một lý do chỉ gồm khoảng trắng MUST bị coi là trống. *(US-007 · PRD-REQ-055 · GR-029 §Điều kiện · AGENTS.md §Quy ước code · AC-049)*
 - **FR-040**: Lượng điều chỉnh **bằng 0** MUST vẫn sinh sự kiện — đó là một ghi chú chính thức vào biên bản trận. *(US-007 · PRD-REQ-055 · GR-029 C3 · AC-045)*
 - **FR-041**: Lượng điều chỉnh **âm** MUST hợp lệ và MUST NOT bị kẹp về 0; điểm sau điều chỉnh MUST được phép âm. *(US-007 · PRD-REQ-055 · GR-029 C2, INV-018 · AC-044)*
 - **FR-042**: Sự kiện điều chỉnh điểm MUST NOT bị hoàn nguyên khi một vòng bị bỏ hay chạy lại — nó là phán quyết **của người** và không thuộc vòng nào. Thứ tự giữa điều chỉnh và cửa ra của vòng MUST NOT đổi kết quả này. *(US-007, US-008 · PRD-REQ-055 · GR-029 C4, C5, §ghi chú, GR-030 §Không đổi gì · AC-046, AC-047)*
@@ -550,10 +550,10 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 
 #### Nhóm M — Nút một chiều và khoá theo luật chơi (US-018)
 
-- **FR-120**: Nút hành động MUST chỉ hiện trạng thái **đang xử lý** và MUST NOT bị vô hiệu hoá để chống gửi trùng; người dùng MUST gửi lại được, và server MUST nhận bản cuối cùng trước hạn. Chống trùng MUST là việc của server. *(US-018 · PRD-REQ-072 · CLAUDE.md §UX · AC-127)*
+- **FR-120**: Nút hành động MUST chỉ hiện trạng thái **đang xử lý** và MUST NOT bị vô hiệu hoá để chống gửi trùng; người dùng MUST gửi lại được, và server MUST nhận bản cuối cùng trước hạn. Chống trùng MUST là việc của server. *(US-018 · PRD-REQ-072 · AGENTS.md §UX · AC-127)*
 - **FR-121**: Khoá **theo luật chơi** — chuông đã bấm, Ngôi sao hy vọng đã dùng, chưa tới lượt, ghế bị loại — MUST vẫn vô hiệu hoá nút bình thường, và hệ thống MUST đánh dấu rõ đó là khoá theo luật chơi chứ không phải chống gửi trùng. *(US-018 · PRD-REQ-072 · GR-034 C5, GR-006 · AC-128, AC-130)*
-- **FR-122**: Hệ thống MUST có **một thành phần dùng chung** cho các nút một chiều — chấm, start timer, chuyển câu, duyệt tín hiệu — kèm ghi chú phân loại giữa *khoá chống bấm trùng* và *khoá theo luật chơi*. *(US-018 · PRD-REQ-072 · CLAUDE.md §UX · AC-129)*
-- **FR-123**: Dialog xác nhận MUST là **ngoại lệ có chủ đích** của quy tắc không chặn gửi lại: nó chống bấm nhầm một hành động không thu hồi được, MUST NOT được dùng như một cơ chế chống gửi trùng. *(US-018, US-010 · PRD-REQ-072, PRD-REQ-056 · CLAUDE.md §UX, STATE-035 · AC-127, AC-129)*
+- **FR-122**: Hệ thống MUST có **một thành phần dùng chung** cho các nút một chiều — chấm, start timer, chuyển câu, duyệt tín hiệu — kèm ghi chú phân loại giữa *khoá chống bấm trùng* và *khoá theo luật chơi*. *(US-018 · PRD-REQ-072 · AGENTS.md §UX · AC-129)*
+- **FR-123**: Dialog xác nhận MUST là **ngoại lệ có chủ đích** của quy tắc không chặn gửi lại: nó chống bấm nhầm một hành động không thu hồi được, MUST NOT được dùng như một cơ chế chống gửi trùng. *(US-018, US-010 · PRD-REQ-072, PRD-REQ-056 · AGENTS.md §UX, STATE-035 · AC-127, AC-129)*
 
 #### Nhóm N — Cảnh báo vỡ bộ Vượt chướng ngại vật (US-019)
 
@@ -563,10 +563,10 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 #### Nhóm O — Ràng buộc xuyên suốt
 
 - **FR-126**: **Mọi** thao tác của admin trong phạm vi feature này MUST vào nhật ký thao tác kèm người bấm, hành động, đối tượng, mốc thời gian. Hệ thống MUST NOT có thao tác nào miễn trừ audit, kể cả những thao tác không hiển thị lý do ra ngoài. *(US-001 → US-019 · PRD-REQ-055, PRD-REQ-057, PRD-REQ-061, PRD-REQ-113 · GR-029 C1, GR-037, STATE-040 §Bốn ràng buộc suy ra, EVENT-052 · AC-133)*
-- **FR-127**: Nội dung chính của mỗi màn điều khiển MUST nằm trong **một khung nhìn** trên khung nhìn tham chiếu của dự án; bảng dài MUST ưu tiên phân trang với số dòng theo khung nhìn. *(US-004, US-013, US-015 · PRD-REQ-053, PRD-REQ-059, PRD-REQ-060 · CLAUDE.md §UX Bố cục theo viewport · AC-134)*
-- **FR-128**: Mọi ô nhập văn bản của admin — lý do điều chỉnh điểm, lý do cửa ra phá huỷ — MUST được cắt khoảng trắng hai đầu ở **cả** giao diện lẫn server. *(US-007, US-008 · PRD-REQ-055, PRD-REQ-031 · CLAUDE.md §Quy ước code · AC-135)*
-- **FR-129**: Mọi chuỗi giao diện MUST là tiếng Việt và mọi mốc thời gian hiển thị MUST theo UTC+7. *(US-001 → US-019 · CLAUDE.md §Quy ước code · AC-136)*
-- **FR-130**: Mọi thao tác async trên màn điều khiển MUST có chỉ báo trạng thái đang xử lý, và MUST có phản hồi thành công hoặc thất bại sau mỗi hành động. *(US-018 · PRD-REQ-072 · CLAUDE.md §UX Trạng thái và phản hồi · AC-127, AC-130)*
+- **FR-127**: Nội dung chính của mỗi màn điều khiển MUST nằm trong **một khung nhìn** trên khung nhìn tham chiếu của dự án; bảng dài MUST ưu tiên phân trang với số dòng theo khung nhìn. *(US-004, US-013, US-015 · PRD-REQ-053, PRD-REQ-059, PRD-REQ-060 · AGENTS.md §UX Bố cục theo viewport · AC-134)*
+- **FR-128**: Mọi ô nhập văn bản của admin — lý do điều chỉnh điểm, lý do cửa ra phá huỷ — MUST được cắt khoảng trắng hai đầu ở **cả** giao diện lẫn server. *(US-007, US-008 · PRD-REQ-055, PRD-REQ-031 · AGENTS.md §Quy ước code · AC-135)*
+- **FR-129**: Mọi chuỗi giao diện MUST là tiếng Việt và mọi mốc thời gian hiển thị MUST theo UTC+7. *(US-001 → US-019 · AGENTS.md §Quy ước code · AC-136)*
+- **FR-130**: Mọi thao tác async trên màn điều khiển MUST có chỉ báo trạng thái đang xử lý, và MUST có phản hồi thành công hoặc thất bại sau mỗi hành động. *(US-018 · PRD-REQ-072 · AGENTS.md §UX Trạng thái và phản hồi · AC-127, AC-130)*
 
 ### Key Entities
 
@@ -637,9 +637,9 @@ Không có. Mọi requirement của feature này đều có nguồn chuẩn tắ
 | US-015 | PRD-REQ-060 | `GR-031` C5, C6, C7, C8, §Ranh giới "đã dùng", `INV-011` | FR-052, FR-101 → FR-104 | AC-061, AC-107 → AC-109b |
 | US-016 | PRD-REQ-061 | `GR-036` C2, C3, C5, C6, C7, C9, `STATE-023` → `STATE-025`, `EVENT-029`, `EVENT-030`, `INV-016` | FR-105 → FR-113 | AC-110 → AC-119 |
 | US-017 | EPIC-007 §11 Scope · PRD-REQ-075, PRD-REQ-076 *(mệnh đề về admin)* | `GR-035`, `GR-028`, `STATE-033`, `STATE-040`, `EVENT-032` → `EVENT-035`, `T-087` → `T-090`, `INV-016`, `INV-021` | FR-010, FR-114 → FR-119 | AC-010, AC-120 → AC-126 |
-| US-018 | PRD-REQ-072 | `GR-034` C5, `GR-006`, `GR-029` §Bấm trùng, `GR-033` C2, `CLAUDE.md` §UX | FR-084, FR-089, FR-120 → FR-123, FR-130 | AC-090b, AC-099, AC-127 → AC-130 |
+| US-018 | PRD-REQ-072 | `GR-034` C5, `GR-006`, `GR-029` §Bấm trùng, `GR-033` C2, `AGENTS.md` §UX | FR-084, FR-089, FR-120 → FR-123, FR-130 | AC-090b, AC-099, AC-127 → AC-130 |
 | US-019 | PRD-REQ-093 | `GR-031` C3b, C3c, `GR-023` §Nguồn đề, `TERM-058` | FR-124, FR-125 | AC-131, AC-132 |
-| *(xuyên suốt)* | PRD-REQ-055, 057, 061, 072, 113 · `CLAUDE.md` §UX, §Quy ước code | — | FR-126 → FR-130 | AC-133 → AC-136 |
+| *(xuyên suốt)* | PRD-REQ-055, 057, 061, 072, 113 · `AGENTS.md` §UX, §Quy ước code | — | FR-126 → FR-130 | AC-133 → AC-136 |
 
 ### Bản đồ phủ bảng quyết định
 
@@ -1405,7 +1405,7 @@ Không có. Mọi requirement của feature này đều có nguồn chuẩn tắ
 
 #### Nhóm M — Nút một chiều và khoá theo luật chơi (US-018)
 
-**AC-127** — *US*: US-010, US-018 · *FR*: FR-120, FR-123, FR-130 · *GR*: `CLAUDE.md` §UX
+**AC-127** — *US*: US-010, US-018 · *FR*: FR-120, FR-123, FR-130 · *GR*: `AGENTS.md` §UX
 **Given** một nút hành động trên màn admin và mạng đang chậm,
 **When** admin bấm nút đó hai lần liên tiếp trước khi phản hồi đầu tiên về,
 **Then** nút chỉ hiện trạng thái **đang xử lý** chứ **không** bị vô hiệu hoá để chống trùng; người dùng gửi lại được; server nhận bản cuối và tự chống trùng; và một phản hồi thành công hoặc thất bại hiện sau mỗi lần.
@@ -1415,7 +1415,7 @@ Không có. Mọi requirement của feature này đều có nguồn chuẩn tắ
 **When** admin xem trạng thái nút của ghế đó trên màn điều khiển,
 **Then** nút hiện ở trạng thái **vô hiệu hoá thật**, khác với trạng thái đang xử lý; và hệ thống đánh dấu rõ đây là khoá **theo luật chơi**, không phải chống gửi trùng.
 
-**AC-129** — *US*: US-018 · *FR*: FR-122, FR-123 · *GR*: `CLAUDE.md` §UX
+**AC-129** — *US*: US-018 · *FR*: FR-122, FR-123 · *GR*: `AGENTS.md` §UX
 **Given** bốn nút một chiều của admin — chấm, start timer, chuyển câu, duyệt tín hiệu,
 **When** kiểm tra cách bốn nút này được dựng,
 **Then** cả bốn dùng **một thành phần dùng chung**; thành phần đó mang ghi chú phân loại giữa *khoá chống bấm trùng* và *khoá theo luật chơi*; và dialog xác nhận được dùng đúng cho các thao tác không thu hồi được chứ không phải như một cơ chế chống gửi trùng.
@@ -1444,17 +1444,17 @@ Không có. Mọi requirement của feature này đều có nguồn chuẩn tắ
 **When** admin xuất nhật ký thao tác của trận đó,
 **Then** **mỗi** thao tác có đúng một dòng kèm người bấm, hành động, đối tượng và mốc thời gian; **0** thao tác thiếu dấu vết — kể cả banner tạm dừng, thứ không hiển thị lý do ra ngoài; và không dòng nào sửa được.
 
-**AC-134** — *US*: US-004, US-013, US-015 · *FR*: FR-127 · *GR*: `CLAUDE.md` §UX Bố cục theo viewport
+**AC-134** — *US*: US-004, US-013, US-015 · *FR*: FR-127 · *GR*: `AGENTS.md` §UX Bố cục theo viewport
 **Given** ba màn điều khiển có nhiều dữ liệu nhất — màn chấm Tăng tốc bốn ghế, màn hàng đợi có lịch sử dài, màn danh sách câu của một contest lớn,
 **When** mở từng màn ở khung nhìn tham chiếu của dự án,
 **Then** nội dung chính của mỗi màn nằm trọn trong một khung nhìn; **0** phần tử thao tác bắt buộc nằm dưới mép dưới khi trang vừa tải; và bảng dài dùng phân trang với số dòng theo khung nhìn.
 
-**AC-135** — *US*: US-007, US-008 · *FR*: FR-128 · *GR*: `CLAUDE.md` §Quy ước code
+**AC-135** — *US*: US-007, US-008 · *FR*: FR-128 · *GR*: `AGENTS.md` §Quy ước code
 **Given** admin nhập lý do `"  sửa nhầm câu 2  "` cho một điều chỉnh điểm, và ở lần khác nhập một lý do chỉ gồm khoảng trắng cho một cửa ra hạng phá huỷ,
 **When** admin xác nhận từng thao tác,
 **Then** lý do thứ nhất được lưu là `"sửa nhầm câu 2"` — cắt hai đầu ở cả giao diện lẫn server; lý do thứ hai bị coi là **trống** và thao tác bị từ chối ở cả hai đầu.
 
-**AC-136** — *US*: US-001 → US-019 · *FR*: FR-129 · *GR*: `CLAUDE.md` §Quy ước code
+**AC-136** — *US*: US-001 → US-019 · *FR*: FR-129 · *GR*: `AGENTS.md` §Quy ước code
 **Given** một trận chạy vào buổi tối theo giờ UTC+7,
 **When** admin xem mọi màn điều khiển và xuất nhật ký thao tác,
 **Then** mọi chuỗi giao diện là tiếng Việt; mọi mốc thời gian hiển thị và mọi dòng nhật ký format theo **UTC+7**; và không có thiết lập múi giờ theo người dùng nào tồn tại.
@@ -1464,5 +1464,5 @@ Không có. Mọi requirement của feature này đều có nguồn chuẩn tắ
 Ba mục dưới đây là **mặc định hợp lý** cho chi tiết mà `docs/` không quy định và việc đoán sai **không** đổi kết quả trận — ghi lại theo Nguyên tắc III của `.specify/memory/constitution.md`. Mọi thứ ảnh hưởng tới luật chơi, quyền hạn, ngưỡng thời gian hay quy tắc phân xử đều **không** nằm ở đây mà ở §Open Questions.
 
 - **Trình bày của gợi ý so khớp**: `GR-027` quy định *"tô ký tự khác"* nhưng không quy định màu, kiểu chữ hay cách đánh dấu cụ thể — trừ **màu đỏ** cho bản quá hạn, thứ được nêu thẳng. Spec này giả định cách đánh dấu còn lại là quyết định thiết kế, miễn nó phân biệt được với dấu đỏ của bản quá hạn.
-- **Vị trí đặt các nút trên màn điều khiển**: `docs/` chỉ ràng buộc **hai** điều — Tăng tốc chấm trên một màn (`PRD-REQ-053`), và nút **Huỷ trận** không đặt cạnh nút bỏ vòng (`EVENT-008`). Bố cục còn lại là quyết định thiết kế trong khuôn khổ `CLAUDE.md` §UX.
+- **Vị trí đặt các nút trên màn điều khiển**: `docs/` chỉ ràng buộc **hai** điều — Tăng tốc chấm trên một màn (`PRD-REQ-053`), và nút **Huỷ trận** không đặt cạnh nút bỏ vòng (`EVENT-008`). Bố cục còn lại là quyết định thiết kế trong khuôn khổ `AGENTS.md` §UX.
 - **Ngưỡng hiển thị của danh sách lịch sử tín hiệu**: `GR-032` đòi lịch sử **không bao giờ xoá** nhưng không nêu bao nhiêu mục hiện cùng lúc. Spec này giả định phân trang theo khung nhìn như mọi bảng dài khác (FR-127), miễn không mục nào bị mất khỏi lịch sử.

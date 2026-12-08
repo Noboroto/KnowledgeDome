@@ -39,7 +39,7 @@ Tầng dưới phải truy nguyên được về tầng trên.
 - **`plans/` không bao giờ là nguồn.** Plan là tầng dưới của `spec.md`; một requirement nghiệp vụ **không được phép ra đời ở đó**.
 - **Không mở rộng phạm vi feature trong lúc implement.**
 
-> Chi tiết cưỡng chế — 6 cổng chất lượng, định dạng marker, quy tắc sửa đổi — ở `.specify/memory/constitution.md` **bản 1.4.0**.
+> Chi tiết cưỡng chế — 6 cổng chất lượng, định dạng marker, quy tắc sửa đổi — ở `.specify/memory/constitution.md` **bản 1.4.1**.
 >
 > **Không còn đường nào đưa nội dung ngoài `docs/` vào spec.** `docs/reviews/**`, `public/`, lịch sử git và ghi chú trong chat đều **không** thoả cổng truy nguyên.
 
@@ -239,3 +239,13 @@ Mọi màn có nút **Back** rõ ràng về màn trước hoặc menu. `Esc` = b
 - **Giới hạn kích thước media là env config**, mỗi loại *(ảnh, video, audio)* một ngưỡng riêng. **Không hard-code con số** ở bất kỳ đâu trong code hay giao diện; thông điệp từ chối phải đọc ngưỡng từ config.
 - **Font "Be Vietnam Pro"** + fallback font hệ thống hỗ trợ tiếng Việt *(stack chuẩn ở `public/assets/tokens.css`, biến `--font-sans`)*. App thật **self-host** woff2 trong bundle vì bản portable chạy LAN offline — không dùng CDN; demo tĩnh dùng Google Fonts.
 - **Commit theo Conventional Commits, KHÔNG AI attribution.**
+
+## Tận dụng package có sẵn
+
+Luật của chủ repo (10/10/2026), áp cho mọi phiên agent và mọi repo trong whitelist Syncthing.
+
+- Trước khi viết một tính năng, module, công cụ hay giao diện: tìm package/thư viện/template đang được bảo trì (npm, PyPI, GitHub, tài liệu qua Context7) và dùng hoặc mở rộng nó. Chỉ tự viết phần không package nào đáp ứng.
+- Không viết lại toàn bộ thứ mà một package tốt đã làm được.
+- Chọn theo: còn bảo trì (có bản phát hành gần đây), giấy phép phù hợp, hợp stack hiện có, mức độ phổ biến.
+- Khi buộc phải tự viết: ghi lý do vào docs hoặc serena memory — đã xét package nào, vì sao loại từng cái.
+- Báo cáo/plan so sánh phương án phải liệt kê cả các package chuyên dụng có sẵn, không chỉ framework chung.

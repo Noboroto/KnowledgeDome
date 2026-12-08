@@ -72,7 +72,7 @@ Mỗi phát biểu trong `game-rules.md` và `decisions.md` mang **đúng một*
 | `GR-016` thứ tự lượt thi | §Về đích — lần lượt từng thí sinh | `QĐ-002` `QĐ-058` |
 | `GR-017` chọn gói câu | §Về đích — gói 3 câu từ hai mức **20** và **30** | `QĐ-058` |
 | `GR-018` trả lời câu của mình | 20đ → **15 giây**, 30đ → **20 giây** | `QĐ-029` `QĐ-058` |
-| `GR-019` câu hỏi thực hành | *"Trong câu hỏi thực hành… chương trình sẽ giới thiệu các dụng cụ liên quan"* · 20đ → **30 giây**, 30đ → **60 giây**; người cướp **20/40 giây** | `QĐ-051` `QĐ-058` `QĐ-066` |
+| `GR-019` câu hỏi thực hành | *"Trong câu hỏi thực hành… chương trình sẽ giới thiệu các dụng cụ liên quan"* · 20đ → **30 giây**, 30đ → **60 giây**; người cướp **20/40 giây** | `QĐ-051` `QĐ-058` `QĐ-162` |
 | `GR-020` cướp quyền | §Về đích — cửa sổ **5 giây**; cướp đúng **lấy** điểm của người sai; cướp sai **−½** giá trị câu | `QĐ-012` `QĐ-021` `QĐ-058` `QĐ-061` |
 | `GR-021` Ngôi sao hy vọng | *"Trả lời sai sẽ bị trừ đi số điểm của câu hỏi, kể cả các thí sinh còn lại có giành quyền trả lời hay không"* | `QĐ-019` `QĐ-026` `QĐ-058` |
 

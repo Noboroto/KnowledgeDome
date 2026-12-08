@@ -8,7 +8,7 @@
 
 **Input**: EPIC-012 — Vận hành và hai hồ sơ triển khai (`docs/PRD.md` §11 dòng 539-550, §12 mục EPIC-012)
 
-**Nguồn**: `docs/PRD.md` (EPIC-012 §11; `PRD-REQ-085`, `PRD-REQ-106`, `PRD-REQ-098`, `PRD-REQ-086`, `PRD-REQ-087`, `PRD-REQ-107` §12 mục EPIC-012; `PRD-REQ-019` — requirement khai **Related epic** gồm EPIC-012, nằm ở §12 mục EPIC-003; JOURNEY-003, JOURNEY-004 §10; §14 FS-36; §15.1 `NFR-06`, §15.2 `NFR-11`, §15.4 `NFR-20`, §15.6 `NFR-30`, `NFR-31`, `NFR-32`, §15.7 `NFR-35b`, §15.8 `NFR-36`, `NFR-38`; §17 NON-GOAL-006, NON-GOAL-019; §18 `ASSUMPTION-002`, `ASSUMPTION-008`, `RISK-003`, `RISK-007`, `RISK-008`, `RISK-010`; §20 MVP status; §21 chuỗi chặn; ma trận truy nguyên §22) · `docs/game-rules.md` (`GR-037` ở vế **cấu trúc kênh public**; `GR-036` qua JOURNEY-004) · `docs/game-state-machine.md` (không state, không transition nào thuộc feature này — xem §Phạm vi) · `docs/decisions.md` (`QĐ-067`, `QĐ-084`, `QĐ-086`, `QĐ-087`, `QĐ-088`, `QĐ-089`, `QĐ-091`, `QĐ-096`, `QĐ-102`, `QĐ-128`, `QĐ-129`, `QĐ-148`) · `docs/permissions.md` (`PERM-049` nút khoá cổng; §8 kênh public) · `docs/glossary.md` (`TERM-007`, `TERM-015`, `TERM-048`, `TERM-049`) · `docs/traceability.md` · `.specify/memory/constitution.md` bản 1.4.0 · `CLAUDE.md` §Phạm vi phiên bản, §Kiến trúc và bảo mật, §UX, §Quy ước code.
+**Nguồn**: `docs/PRD.md` (EPIC-012 §11; `PRD-REQ-085`, `PRD-REQ-106`, `PRD-REQ-098`, `PRD-REQ-086`, `PRD-REQ-087`, `PRD-REQ-107` §12 mục EPIC-012; `PRD-REQ-019` — requirement khai **Related epic** gồm EPIC-012, nằm ở §12 mục EPIC-003; JOURNEY-003, JOURNEY-004 §10; §14 FS-36; §15.1 `NFR-06`, §15.2 `NFR-11`, §15.4 `NFR-20`, §15.6 `NFR-30`, `NFR-31`, `NFR-32`, §15.7 `NFR-35b`, §15.8 `NFR-36`, `NFR-38`; §17 NON-GOAL-006, NON-GOAL-019; §18 `ASSUMPTION-002`, `ASSUMPTION-008`, `RISK-003`, `RISK-007`, `RISK-008`, `RISK-010`; §20 MVP status; §21 chuỗi chặn; ma trận truy nguyên §22) · `docs/game-rules.md` (`GR-037` ở vế **cấu trúc kênh public**; `GR-036` qua JOURNEY-004) · `docs/game-state-machine.md` (không state, không transition nào thuộc feature này — xem §Phạm vi) · `docs/decisions.md` (`QĐ-067`, `QĐ-084`, `QĐ-086`, `QĐ-087`, `QĐ-088`, `QĐ-089`, `QĐ-091`, `QĐ-096`, `QĐ-102`, `QĐ-128`, `QĐ-129`, `QĐ-148`) · `docs/permissions.md` (`PERM-049` nút khoá cổng; §8 kênh public) · `docs/glossary.md` (`TERM-007`, `TERM-015`, `TERM-048`, `TERM-049`) · `docs/traceability.md` · `.specify/memory/constitution.md` bản 1.4.0 · `AGENTS.md` §Phạm vi phiên bản, §Kiến trúc và bảo mật, §UX, §Quy ước code.
 
 ## Phạm vi
 
@@ -156,8 +156,8 @@ Actor chính: **ACTOR-001 admin** *(và người cài đặt — `docs/PRD.md` �
 - **FR-021**: Ngưỡng kích thước media MUST là **một bộ giá trị duy nhất** ở phạm vi **bản cài**, một ngưỡng riêng cho mỗi loại media *(ảnh · video · âm thanh)*. Hệ thống MUST NOT tách ngưỡng theo hồ sơ triển khai: hai hồ sơ MUST dùng **cùng** bộ mặc định, vì gói contest đi **từ** hồ sơ máy chủ **sang** hồ sơ portable, nên một ngưỡng rộng hơn ở đầu này sẽ tạo ra đúng những gói đầu kia không nhận được. *(US-004 · `PRD-REQ-019` · `QĐ-159` · AC-022, AC-023)*
 - **FR-022**: Ngưỡng **giới hạn tần suất** của cổng khán giả MUST là một giá trị cấu hình ở phạm vi **bản cài**. Hai bản cài MUST đặt được hai giá trị khác nhau — ngưỡng này phụ thuộc sức chứa của chính máy đang chạy và **không** đi theo gói contest, nên nó **không** chịu ràng buộc dùng chung của FR-021. *(US-004 · `PRD-REQ-086`, `PRD-REQ-087` · `QĐ-067` §Hệ quả · AC-022, AC-024)*
 - **FR-023**: **Mục tiêu quy mô viewer** và **ngưỡng độ trễ** MUST là mặc định cấu hình được ở phạm vi **bản cài**, đặt được khác nhau giữa hai bản cài vì cùng lý do với FR-022. *(US-004 · `PRD-REQ-087` · `NFR-06`, `QĐ-067` · AC-022, AC-024)*
-- **FR-024**: Mọi ngưỡng ở FR-021 → FR-023 MUST đổi được **mà không sửa code** và **không** dựng lại một bản phát hành khác. *(US-004 · `PRD-REQ-019`, `PRD-REQ-087` · `CLAUDE.md` §Quy ước code · AC-023, AC-025)*
-- **FR-025**: Mọi ngưỡng ở FR-021 → FR-023 MUST NOT được viết cứng ở bất kỳ đâu trong sản phẩm — không trong logic, không trong giao diện, và không trong thông điệp từ chối. *(US-004, US-005 · `PRD-REQ-019` §Note, `PRD-REQ-087` · `CLAUDE.md` §Quy ước code · AC-026)*
+- **FR-024**: Mọi ngưỡng ở FR-021 → FR-023 MUST đổi được **mà không sửa code** và **không** dựng lại một bản phát hành khác. *(US-004 · `PRD-REQ-019`, `PRD-REQ-087` · `AGENTS.md` §Quy ước code · AC-023, AC-025)*
+- **FR-025**: Mọi ngưỡng ở FR-021 → FR-023 MUST NOT được viết cứng ở bất kỳ đâu trong sản phẩm — không trong logic, không trong giao diện, và không trong thông điệp từ chối. *(US-004, US-005 · `PRD-REQ-019` §Note, `PRD-REQ-087` · `AGENTS.md` §Quy ước code · AC-026)*
 - **FR-026**: Thông điệp từ chối vì vượt ngưỡng MUST đọc ngưỡng **đang áp** từ cấu hình của chính bản triển khai đó. *(US-004 · `PRD-REQ-019` · — · AC-026, AC-027)*
 - **FR-027**: Một bản triển khai **không khai** giá trị cho một ngưỡng MUST chạy bằng **mặc định** của ngưỡng đó; hệ thống MUST NOT từ chối khởi chạy vì thiếu một giá trị ngưỡng, và MUST NOT chạy **không** ngưỡng. *(US-004 · `PRD-REQ-019`, `PRD-REQ-087` · — · AC-028)*
 - **FR-028**: Đổi một ngưỡng MUST NOT làm đổi dữ liệu đã có: media đã tải lên trước khi ngưỡng bị hạ MUST vẫn dùng được, và **0** hiện vật đã xuất nào bị đụng tới. *(US-004 · `PRD-REQ-019` · — · AC-029)*
@@ -183,14 +183,14 @@ Actor chính: **ACTOR-001 admin** *(và người cài đặt — `docs/PRD.md` �
 
 #### Nhóm G — Ràng buộc xuyên suốt
 
-- **FR-041**: Mọi bề mặt của feature này MUST hiển thị **trạng thái đang xử lý** cho thao tác bất đồng bộ — đặc biệt là nhập gói và xuất hiện vật, hai thao tác dài nhất của epic. *(mọi US · `NFR-36`, `CLAUDE.md` §UX · AC-040)*
+- **FR-041**: Mọi bề mặt của feature này MUST hiển thị **trạng thái đang xử lý** cho thao tác bất đồng bộ — đặc biệt là nhập gói và xuất hiện vật, hai thao tác dài nhất của epic. *(mọi US · `NFR-36`, `AGENTS.md` §UX · AC-040)*
 - **FR-042**: Mọi từ chối của feature này MUST NOT làm đổi bất kỳ dữ liệu nào. *(mọi US · `NFR-18` · AC-015, AC-027, AC-029)*
-- **FR-043**: Mọi chuỗi giao diện của feature này MUST tách ra file hằng số và MUST chỉ dùng **tiếng Việt**; mọi mốc thời gian hiển thị MUST theo **UTC+7**, ở cả hai hồ sơ. *(mọi US · `NFR-38`, `CLAUDE.md` §Quy ước code · AC-041)*
-- **FR-044**: Hai hồ sơ MUST dựng từ **cùng một** bản phát hành nguồn; hệ thống MUST NOT duy trì hai nhánh sản phẩm song song. *(US-001 · `PRD-REQ-085` · `CLAUDE.md` §Quy ước code *(DRY)* · AC-003, AC-042)*
+- **FR-043**: Mọi chuỗi giao diện của feature này MUST tách ra file hằng số và MUST chỉ dùng **tiếng Việt**; mọi mốc thời gian hiển thị MUST theo **UTC+7**, ở cả hai hồ sơ. *(mọi US · `NFR-38`, `AGENTS.md` §Quy ước code · AC-041)*
+- **FR-044**: Hai hồ sơ MUST dựng từ **cùng một** bản phát hành nguồn; hệ thống MUST NOT duy trì hai nhánh sản phẩm song song. *(US-001 · `PRD-REQ-085` · `AGENTS.md` §Quy ước code *(DRY)* · AC-003, AC-042)*
 
 ### Key Entities
 
-- **Hồ sơ triển khai**: một cách dựng **cùng một** sản phẩm. Đúng **hai** giá trị: **hồ sơ máy chủ dựng bằng container** và **hồ sơ portable chạy LAN offline trên Windows**. Là tính chất **của một bản cài**, không phải của một contest hay một trận — nên **0** state và **0** transition nào của máy trạng thái trận đọc nó. Nó **không** đổi tập tính năng (FR-003) và **không** đổi kết cục của luật chơi (FR-005); nó chỉ đổi **giá trị của các ngưỡng vận hành** (Nhóm D). *(`docs/glossary.md` **chưa có** `TERM-*` cho khái niệm này — xem `OQ-003`.)*
+- **Hồ sơ triển khai**: một cách dựng **cùng một** sản phẩm. Đúng **hai** giá trị: **hồ sơ máy chủ dựng bằng container** và **hồ sơ portable chạy LAN offline trên Windows**. Là tính chất **của một bản cài**, không phải của một contest hay một trận — nên **0** state và **0** transition nào của máy trạng thái trận đọc nó. Nó **không** đổi tập tính năng (FR-003) và **không** đổi kết cục của luật chơi (FR-005); nó chỉ đổi **giá trị của các ngưỡng vận hành** (Nhóm D). *(`TERM-064` · `QĐ-160` — *hồ sơ triển khai*, *bản cài*, *bản triển khai* là một khái niệm.)*
 - **Ngưỡng vận hành**: một giá trị cấu hình ở mức **bản triển khai**. Ba nhóm: **kích thước media** *(một ngưỡng riêng cho mỗi loại — ảnh, video, âm thanh)*, **giới hạn tần suất cổng khán giả**, và **quy mô viewer cùng ngưỡng độ trễ**. Cả ba mang cùng một hình dạng: có mặc định, đổi được không sửa code, **không** hard-code, và **0** rule hay transition nào đọc. Khác hẳn **RuleConfig** — thứ đó là giá trị **luật**, đóng băng theo trận, và engine đọc.
 - **Mục tiêu định cỡ**: một con số dùng để **chọn phần cứng và dựng bài kiểm thử tải**, không dùng để từ chối gì. **Mỗi hồ sơ một giá trị**: **6 trận** chạy đồng thời cho hồ sơ máy chủ *(trường hợp thường trực 1-2)*, **1 trận** cho hồ sơ portable — một hội trường chạy một trận. Nó **không** là một hạn ngạch ở bất kỳ hồ sơ nào: hệ thống không đếm và không chặn, nên trận thứ hai trên portable vẫn mở được.
 - **Năm hiện vật xuất được**: tập đóng các tệp phải xuất được ở **cả hai** hồ sơ — gói contest · gói toàn bộ kết quả và nhật ký sự kiện · bản kê câu đã dùng · gói kết quả rút gọn · biên bản trận. Nội dung và định dạng của từng cái thuộc `specs/003` và `specs/010`; ở đây chúng là **các phần tử của một danh sách phải đầy đủ**. Sau khi rời hệ thống, mỗi cái trở thành **hiện vật đã xuất** — nằm ngoài tầm với của hạn lưu trữ và không phải thực thể hệ thống theo dõi.
@@ -470,7 +470,7 @@ Actor chính: **ACTOR-001 admin** *(và người cài đặt — `docs/PRD.md` �
 - Bản cài **hồ sơ máy chủ** đang có **đúng 6** trận chạy đồng thời, mở trận thứ bảy — mở được, không đếm, không chặn (AC-031).
 - Bản cài **hồ sơ portable** đang có **đúng 1** trận chạy, mở trận thứ hai — mở được, không đếm, không chặn (AC-031a). Mục tiêu định cỡ của portable là **1**, và nó vẫn không phải hạn ngạch.
 - Số khán giả tăng tới **đúng** mục tiêu định cỡ của hồ sơ, rồi vượt — không kết cục luật chơi nào đổi (AC-033, AC-034).
-- Gói contest có kích thước sát ngưỡng mang được của vật mang — **chưa nguồn nào khai một ngưỡng cho toàn gói**, chỉ có ngưỡng cho từng file media (xem `OQ-004`).
+- Gói contest có kích thước sát ngưỡng mang được của vật mang — nguồn chỉ khai ngưỡng cho **từng file media**, dùng chung cho cả hai hồ sơ (`PRD-REQ-019`, `QĐ-159`); spec này **không** đặt thêm ngưỡng cho toàn gói.
 
 **Invalid state**
 
@@ -503,15 +503,11 @@ Actor chính: **ACTOR-001 admin** *(và người cài đặt — `docs/PRD.md` �
 - Mất kết nối **LAN** giữa trận trên bản portable ⇒ thuộc `GR-036` và `specs/007`; hồ sơ triển khai không đổi kết cục đó.
 - Một trong năm hiện vật xuất thất bại trên portable trong khi bốn cái kia thành công ⇒ **gọi lại là cách xử lý duy nhất** (`QĐ-128`); feature này không thêm nhánh phục hồi.
 
-**Conflicting rule**
+**Ranh giới đã chốt**
 
-- `specs/001` FR-035 đặc tả **hành vi** nút khoá cổng, còn `specs/009` §Edge cases viết *"cơ chế của nút này thuộc EPIC-012"* ⇒ ranh giới chủ sở hữu chưa nhất quán giữa hai spec ⇒ `OQ-002` **còn mở**.
-
-**Missing source behavior**
-
-- Không nguồn nào trong `docs/` khai **giá trị mặc định** của ngưỡng media theo từng hồ sơ, dù `specs/003` §Out of Scope đẩy phần đó sang EPIC-012 ⇒ `OQ-004`.
-- Không nguồn nào khai **quy mô viewer tối đa** cho hồ sơ portable LAN, cũng không khai hồ sơ máy chủ có cần con số cao hơn không ⇒ `QĐ-067` để mở hai vế này ⇒ `OQ-006`.
-- `docs/glossary.md` **không có** `TERM-*` cho *hồ sơ triển khai*, *hồ sơ máy chủ dựng bằng container* hay *hồ sơ portable* ⇒ `OQ-003`.
+- **Hành vi** nút khoá cổng thuộc `specs/001` FR-035; feature này chỉ sở hữu vế **ngưỡng tần suất là giá trị vận hành đặt theo bản cài** (FR-022).
+- Ngưỡng media là **một bộ giá trị dùng chung** cho cả hai hồ sơ (`QĐ-159`, FR-021); con số cụ thể **không** thuộc `docs/` (`PRD-REQ-019` §Note).
+- **Quy mô viewer tối đa** và ngưỡng độ trễ **hoãn có chủ đích** (`QĐ-067`): mọi chỗ cần con số dùng mặc định cấu hình được (FR-022, FR-023, FR-029).
 
 ## Out of Scope
 
@@ -544,7 +540,7 @@ Không có.
 
 Các giả định dưới đây được ghi ra để phân biệt với requirement có nguồn. Không giả định nào ở đây được dùng làm cơ sở cho một FR.
 
-- **Bản phát hành là một hiện vật đơn nhất mà hai hồ sơ cùng dựng từ đó.** FR-044 phát biểu điều này như một ràng buộc, dựa trên `PRD-REQ-085` *("cùng một sản phẩm")* và nguyên tắc DRY của `CLAUDE.md`. Không nguồn nào mô tả quy trình dựng, nên hình dạng cụ thể của *"bản phát hành nguồn"* là giả định.
+- **Bản phát hành là một hiện vật đơn nhất mà hai hồ sơ cùng dựng từ đó.** FR-044 phát biểu điều này như một ràng buộc, dựa trên `PRD-REQ-085` *("cùng một sản phẩm")* và nguyên tắc DRY của `AGENTS.md`. Không nguồn nào mô tả quy trình dựng, nên hình dạng cụ thể của *"bản phát hành nguồn"* là giả định.
 - **Tài liệu vận hành là một hiện vật đi kèm bản phát hành, không phải một bề mặt trong sản phẩm.** `docs/PRD.md` đặt ba `MUST` lên *"tài liệu vận hành"* mà không khai nó nằm ở đâu. Spec này đọc nó là tài liệu đi kèm; nếu chủ dự án muốn nó là một màn trong sản phẩm thì Nhóm F phải viết lại.
 - **Ngưỡng vận hành áp tại thời điểm hành động, không áp hồi tố.** FR-028 và AC-029 dựa trên cách đọc này. Không nguồn nào khai kết cục của việc hạ ngưỡng xuống dưới kích thước media đã có; cách đọc *"không hồi tố"* được chọn vì nó là cách duy nhất không phá dữ liệu đã hợp lệ, và vì `specs/003` FR-011 đặt ngưỡng ở đường **tải lên**.
 - **"Đầy đủ không cần Internet" nghiệm thu bằng bài kiểm ngắt mạng, không bằng một cơ chế tự phát hiện.** `PRD-REQ-085` §Acceptance intent mô tả đúng bài kiểm đó. Spec này **không** đòi sản phẩm tự phát hiện và từ chối một phụ thuộc ngoài.
@@ -577,7 +573,7 @@ Các giả định dưới đây được ghi ra để phân biệt với requir
 
 | Quyết định | Ảnh hưởng tới |
 |---|---|
-| `QĐ-067` — Quy mô viewer và ngưỡng độ trễ: hoãn, không treo | FR-022, FR-023, FR-029; `OQ-006` |
+| `QĐ-067` — Quy mô viewer và ngưỡng độ trễ: hoãn, không treo | FR-022, FR-023, FR-029 |
 | `QĐ-084` — Bốn loại gói xuất, có đủ ở cả hai hồ sơ | FR-015, FR-019 |
 | `QĐ-086` — Gói contest mang danh sách người tham gia, luôn mã hoá | FR-009, FR-014, FR-037 |
 | `QĐ-087` — Cài đặt lần đầu: hai đường cho hai thời điểm | FR-009 → FR-012, FR-035 |

@@ -470,7 +470,7 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-071`, `QĐ-084`, `QĐ-086`, `QĐ
 **Thao tác lặp**
 - Nhập cùng một gói contest nhiều lần: mỗi lần tạo một contest nháp mới, độc lập *(AC-004)*.
 - Nhập cùng một bản kê câu đã dùng nhiều lần: idempotent, không đổi thêm từ lần thứ hai *(AC-016)*.
-- Xuất gói kèm danh sách người tham gia nhiều lần liên tiếp cho cùng một contest — mỗi lần có bắt buộc một cụm mật khẩu mới hay dùng lại được cụm cũ chưa được nguồn nào quy định *(xem `OQ-006`)*.
+- Xuất gói kèm danh sách người tham gia nhiều lần liên tiếp cho cùng một contest: **mỗi** lần đều đòi khai lại cụm mật khẩu, vì hệ thống không lưu cụm nào. Hai lần xuất dùng cùng cụm hay khác cụm là lựa chọn của người gõ; hệ thống không gợi ý lại và không so với cụm cũ *(`QĐ-156` · FR-030 · AC-029)*.
 
 **Trạng thái cũ / sự kiện trùng**
 - Hai phiên admin cùng nhập gói contest (X1) vào cùng một bản đích gần như đồng thời: mỗi phiên tạo một contest nháp riêng, không đụng nhau *(AC-004)*.
@@ -480,7 +480,8 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-071`, `QĐ-084`, `QĐ-086`, `QĐ
 **Hỏng một phần**
 - Quá trình nhập hoặc xuất gói bị ngắt giữa chừng *(mất kết nối, mất điện)*: **tất cả-hoặc-không** — thao tác đã hoàn tất ở server thì bản ghi đầy đủ, chưa hoàn tất thì không để lại bản ghi dở dang nào *(AC-027, FR-029)*.
 
-**Hành vi nguồn không quy định** — hai mục còn mở: `OQ-006` (cụm mật khẩu mới hay dùng lại khi xuất lại danh sách), `OQ-007` (gói với kho đề rỗng) ở §9; spec này không tự điền các hành vi đó.
+**Gói rỗng**
+- Contest có **0 câu hỏi** bị chặn ở **cả** bước xuất lẫn bước nhập, thông điệp nêu *gói không có câu hỏi nào*. Gói có **1 câu** trở lên đi qua bình thường, kể cả khi chưa đủ đề cho vòng nào — phép kiểm đủ đề thuộc cửa vào vòng *(`QĐ-157` · FR-031 · AC-030)*.
 
 ---
 
@@ -547,4 +548,4 @@ Các giá trị mặc định dưới đây được chọn cho **chi tiết kh�
 - **Định dạng đóng gói cụ thể** *(cấu trúc file, cách nén, cách mã hoá)* không được chốt trong spec này — đây là quyết định kỹ thuật thuộc `plan.md`. Spec chỉ chốt **nội dung** gói phải mang gì và **hành vi quan sát được** khi xuất/nhập.
 - **Cơ chế mã hoá cụ thể** cho danh sách người tham gia *(thuật toán, độ dài khoá)* không được nguồn nào quy định — spec chỉ yêu cầu *luôn mã hoá, chìa khoá không nằm trong gói, sai cụm thì từ chối toàn bộ*.
 - **Nhật ký ở FR-015, FR-026, FR-028** được hiểu là ghi vào cùng nhật ký thao tác chung mà EPIC-011 sở hữu; spec này không đặc tả cấu trúc của nhật ký đó.
-- **Ràng buộc kỹ thuật toàn repo** — zero-trust, DRY, chỉ tiếng Việt, dialog xác nhận phía admin cho thao tác không hoàn tác được — áp cho feature này theo `CLAUDE.md`; spec **tham chiếu, không sao chép**.
+- **Ràng buộc kỹ thuật toàn repo** — zero-trust, DRY, chỉ tiếng Việt, dialog xác nhận phía admin cho thao tác không hoàn tác được — áp cho feature này theo `AGENTS.md`; spec **tham chiếu, không sao chép**.

@@ -8,12 +8,12 @@
 
 **Input**: EPIC-008 — Trải nghiệm thí sinh (`docs/PRD.md` §11 dòng 483-494, §12 mục EPIC-008)
 
-**Nguồn**: `docs/PRD.md` (EPIC-008 §11; PRD-REQ-064 → PRD-REQ-072 §12 mục EPIC-008; PRD-REQ-015, PRD-REQ-046, PRD-REQ-049, PRD-REQ-050 — các requirement khai **Related epic** gồm EPIC-008; §9.1 → §9.5; JOURNEY-004, JOURNEY-005, JOURNEY-006 §10; §14 FS-20, FS-28, FS-29, FS-30; §15.8 NFR-36 → NFR-39; ma trận truy nguyên §22) · `docs/game-rules.md` (`GR-034`, `GR-036`, `GR-006`, `GR-015` — dải EPIC-008 khai; và các rule mà PRD-REQ của epic này tham chiếu: `GR-003`, `GR-007`, `GR-008`, `GR-009`, `GR-013`, `GR-017`, `GR-020`, `GR-021`, `GR-027`, `GR-028`, `GR-032`, `GR-037`; bốn bảng dùng chung; 23 nguyên tắc nền) · `docs/game-state-machine.md` (`STATE-017` → `STATE-028`, `STATE-029` → `STATE-032`, `STATE-034`, `STATE-038`, `STATE-040`; `EVENT-037` → `EVENT-042`, `EVENT-045`, `EVENT-046`; §Invalid transitions; `INV-001` → `INV-022`) · `docs/decisions.md` (`QĐ-004`, `QĐ-005`, `QĐ-012`, `QĐ-015`, `QĐ-019`, `QĐ-023`, `QĐ-029`, `QĐ-045`, `QĐ-046`, `QĐ-059`, `QĐ-060`, `QĐ-072`, `QĐ-080`, `QĐ-105`, `QĐ-109`, `QĐ-110`) · `docs/glossary.md` (`TERM-001`, `TERM-025`, `TERM-027`, `TERM-037`, `TERM-043`, `TERM-053`) · `docs/traceability.md` · `.specify/memory/constitution.md` bản 1.4.0 · `CLAUDE.md` §UX, §Quy ước code.
+**Nguồn**: `docs/PRD.md` (EPIC-008 §11; PRD-REQ-064 → PRD-REQ-072 §12 mục EPIC-008; PRD-REQ-015, PRD-REQ-046, PRD-REQ-049, PRD-REQ-050 — các requirement khai **Related epic** gồm EPIC-008; §9.1 → §9.5; JOURNEY-004, JOURNEY-005, JOURNEY-006 §10; §14 FS-20, FS-28, FS-29, FS-30; §15.8 NFR-36 → NFR-39; ma trận truy nguyên §22) · `docs/game-rules.md` (`GR-034`, `GR-036`, `GR-006`, `GR-015` — dải EPIC-008 khai; và các rule mà PRD-REQ của epic này tham chiếu: `GR-003`, `GR-007`, `GR-008`, `GR-009`, `GR-013`, `GR-017`, `GR-020`, `GR-021`, `GR-027`, `GR-028`, `GR-032`, `GR-037`; bốn bảng dùng chung; 23 nguyên tắc nền) · `docs/game-state-machine.md` (`STATE-017` → `STATE-028`, `STATE-029` → `STATE-032`, `STATE-034`, `STATE-038`, `STATE-040`; `EVENT-037` → `EVENT-042`, `EVENT-045`, `EVENT-046`; §Invalid transitions; `INV-001` → `INV-022`) · `docs/decisions.md` (`QĐ-004`, `QĐ-005`, `QĐ-012`, `QĐ-015`, `QĐ-019`, `QĐ-023`, `QĐ-029`, `QĐ-045`, `QĐ-046`, `QĐ-059`, `QĐ-060`, `QĐ-072`, `QĐ-080`, `QĐ-105`, `QĐ-109`, `QĐ-110`) · `docs/glossary.md` (`TERM-001`, `TERM-025`, `TERM-027`, `TERM-037`, `TERM-043`, `TERM-053`) · `docs/traceability.md` · `.specify/memory/constitution.md` bản 1.4.0 · `AGENTS.md` §UX, §Quy ước code.
 
 **Quy ước truy nguyên của feature này** — bốn điểm cần biết trước khi đọc bảng truy nguyên:
 
 1. **Requirement khai nhiều epic vẫn thuộc epic này.** PRD-REQ-015, 046, 049, 050, 066, 069, 070, 072 đều khai `EPIC-008` trong trường **Related epic**. Spec này chỉ đặc tả **mặt máy thí sinh** của những requirement đó; **luật số học, mô hình điểm và hệ quả phía engine** thuộc `specs/006`, còn **bề mặt bấm của admin** thuộc `specs/007` — cả hai **không** đặc tả lại ở đây (xem §Out of Scope).
-2. **`docs/decisions.md` là nguồn hợp lệ và được dùng.** `CLAUDE.md` §1 khai nó là *"nơi duy nhất ghi vì sao"* và nó nằm trong `docs/`, nên nó thoả Cổng 1 của constitution.
+2. **`docs/decisions.md` là nguồn hợp lệ và được dùng.** `AGENTS.md` §1 khai nó là *"nơi duy nhất ghi vì sao"* và nó nằm trong `docs/`, nên nó thoả Cổng 1 của constitution.
 3. **Một câu có ĐÚNG MỘT mốc nhận bài: `hạn chót`.** Nút gửi phía thí sinh tắt **đúng tại `hạn chót`** ở **mọi** vòng, và **không** vòng nào có thêm một mốc cắt thứ hai (`QĐ-109`, `QĐ-110`). Spec này dùng chữ **`hạn chót`** ở mọi FR để khỏi tái tạo nhiều tên gọi cho một mốc. Ngoại lệ **duy nhất** là **người cướp quyền Về đích** — ca này không có `hạn chót` riêng, mốc đóng của nó là **cú bấm chấm của admin** (FR-021a).
 4. **Mode trả lời là cấu hình cấp CONTEST, không phải requirement của spec này.** Ở chỗ một hành vi rẽ nhánh theo *mode sân khấu* / *mode nhập liệu*, spec này phát biểu **hành vi của máy thí sinh trong từng nhánh**; việc **đặt** giá trị đó thuộc EPIC-004.
 
@@ -204,7 +204,7 @@ Actor chính: **ACTOR-003 thí sinh**. Journey: **JOURNEY-004 — Vào phòng**,
 - **Priority rationale**: Ghi rõ ranh giới để lần rà quy tắc giao diện sau **không ai gỡ nhầm khoá theo luật chơi**. Chống gửi trùng là việc của server *(nhật ký sự kiện)*; disable nút để chống gửi trùng là đẩy trách nhiệm sai chỗ và làm hỏng trải nghiệm khi mạng chậm.
 - **Independent test**: Với một thao tác không phải chuông, bấm liên tiếp 10 lần trong 1 giây; xác nhận nút **chỉ** hiện trạng thái đang xử lý, **không** bị disable, và server chỉ ghi nhận một kết quả. Sau đó đặt ghế vào trạng thái *chuông đã khoá* và xác nhận nút **có** disable kèm dấu hiệu nêu rõ đó là khoá **theo luật chơi**.
 - **Related PRD requirements**: PRD-REQ-072
-- **Related game rules**: `GR-034` C5, `GR-006` §Điều kiện, `GR-032` §Bấm trùng · `STATE-026`, `STATE-027`, `STATE-028` · `CLAUDE.md` §UX · `QĐ-060`
+- **Related game rules**: `GR-034` C5, `GR-006` §Điều kiện, `GR-032` §Bấm trùng · `STATE-026`, `STATE-027`, `STATE-028` · `AGENTS.md` §UX · `QĐ-060`
 - **Related journey**: JOURNEY-005
 
 ---
@@ -300,7 +300,7 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 - **FR-006**: Biên của mọi cửa sổ chuông MUST là biên **đóng**: một click đúng mốc kết thúc MUST vẫn tạo tín hiệu. *(US-001 · PRD-REQ-064 · GR-034 §Biên, GR-032 §Biên · INV-005 · AC-007)*
 - **FR-007**: Ở **Câu hỏi phụ**, nút chuông MUST chưa sống trước mốc **start timer** của admin; server MUST cũng từ chối một tín hiệu chuông tới trước mốc đó. *(US-001, US-011 · PRD-REQ-064 · GR-034, GR-024, EVENT-037 §Không hợp lệ ở · AC-008)*
 - **FR-008**: Các phím tắt **khác** MUST giữ nguyên và MUST NOT bị gỡ theo: `Enter` gửi đáp án · `1`–`8` chọn hàng ngang · `Esc` xoá ô nhập. Gõ `Enter` trong lúc đang nhập đáp án MUST **gửi đáp án** và MUST NOT phát tín hiệu chuông. *(US-001, US-011 · PRD-REQ-064, PRD-REQ-071 · GR-034 §Điều kiện, C4 · AC-003)*
-- **FR-009**: Server MUST bỏ qua một tín hiệu chuông **trùng** kể cả khi giao diện đã khoá — khoá phía giao diện MUST chỉ là lớp thứ nhất, MUST NOT là lớp duy nhất. *(US-001 · PRD-REQ-064 · GR-034 §Bấm trùng, GR-032 §Bấm trùng · CLAUDE.md §Zero-trust · AC-005)*
+- **FR-009**: Server MUST bỏ qua một tín hiệu chuông **trùng** kể cả khi giao diện đã khoá — khoá phía giao diện MUST chỉ là lớp thứ nhất, MUST NOT là lớp duy nhất. *(US-001 · PRD-REQ-064 · GR-034 §Bấm trùng, GR-032 §Bấm trùng · AGENTS.md §Zero-trust · AC-005)*
 - **FR-010**: Ghế **đã bị loại khỏi Vượt chướng ngại vật** và ghế thuộc một vòng **đã có người giải đúng Chướng ngại vật** MUST NOT thấy nút *"Mở chướng ngại vật"*, và thao tác MUST không phản hồi. *(US-001, US-011 · PRD-REQ-064 · GR-009 C9, C10, GR-010, STATE-022 · AC-011, AC-012)*
 
 #### Nhóm B — Nút gửi đáp án sống tới hạn chót (US-002)
@@ -317,7 +317,7 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 - **FR-015**: Bản gửi **rỗng sau khi cắt khoảng trắng** MUST bị bỏ qua và MUST NOT ghi đè bản hợp lệ đã có. *(US-002 · PRD-REQ-065, PRD-REQ-015 · GR-006 C7 · AC-018)*
 - **FR-016**: Gửi lại **nội dung y hệt** ở Khởi động MUST vẫn được coi là bản cuối và MUST NOT đổi kết quả nào. *(US-002 · PRD-REQ-065 · GR-006 C6 · AC-019)*
 - **FR-017**: **Lịch sử các bản đã gửi MUST NOT bị xoá**; chỉ *bản được ghi nhận* thay đổi. Thí sinh MUST NOT có đường xoá một bản đã gửi. *(US-002 · PRD-REQ-065 · GR-006 §Không đổi gì, GR-015 §Không đổi gì · INV-001 · AC-020)*
-- **FR-018**: Mọi đầu vào văn bản của thí sinh MUST được **cắt khoảng trắng hai đầu ở CẢ giao diện lẫn server**; validate ở giao diện MUST chỉ là trải nghiệm, MUST NOT là lớp cưỡng chế duy nhất. *(US-002 · PRD-REQ-015 · GR-027 §Điều kiện, GR-006 §Điều kiện · CLAUDE.md §Quy ước code · AC-021)*
+- **FR-018**: Mọi đầu vào văn bản của thí sinh MUST được **cắt khoảng trắng hai đầu ở CẢ giao diện lẫn server**; validate ở giao diện MUST chỉ là trải nghiệm, MUST NOT là lớp cưỡng chế duy nhất. *(US-002 · PRD-REQ-015 · GR-027 §Điều kiện, GR-006 §Điều kiện · AGENTS.md §Quy ước code · AC-021)*
 - **FR-019**: Ở **mode sân khấu**, nút gửi đáp án MUST NOT tồn tại ở Khởi động, Về đích và Câu hỏi phụ — thí sinh **nói** đáp án. *(US-002, US-011 · PRD-REQ-065 · EVENT-040 §Không hợp lệ ở, bảng §Kênh trả lời · AC-022)*
 - **FR-020**: **Vượt chướng ngại vật** *(câu hàng ngang và câu ô trung tâm)* và **Tăng tốc** MUST luôn có ô nhập và nút gửi **bất kể mode contest**. *(US-002, US-003 · PRD-REQ-065, PRD-REQ-066 · bảng §Kênh trả lời, GR-008 §Điều kiện · AC-023)*
 - **FR-021**: Sau khi admin đã chấm đối tượng tương ứng, nút gửi của ghế đó MUST khoá lại. *(US-002 · PRD-REQ-065 · GR-006 §Đồng thời, EVENT-040 §Không hợp lệ ở · AC-024)*
@@ -330,7 +330,7 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 - **FR-024**: Một bản có nội dung **khác** bản trước MUST cập nhật **cả** nội dung lẫn mốc xếp hạng. *(US-003 · PRD-REQ-066 · GR-015 C2 · AC-027)*
 - **FR-025**: Một bản có nội dung **y hệt** bản trước sau khi cắt khoảng trắng MUST NOT cập nhật mốc xếp hạng; mốc MUST giữ ở lần gửi **đầu tiên** khai nội dung đó. *(US-003 · PRD-REQ-066 · GR-015 C1, §Vì sao không cập nhật mốc · AC-028)*
 - **FR-026**: Ở Tăng tốc, một bản **rỗng sau khi trim** MUST bị bỏ qua, giữ nguyên **cả** bản được ghi nhận **lẫn** mốc của nó. *(US-003 · PRD-REQ-066 · GR-015 C3, C4 · AC-029, AC-030)*
-- **FR-027**: Máy thí sinh MUST hiển thị rõ rằng bản vừa gửi đã được server nhận, để thí sinh biết mình còn cần gửi lại hay không. *(US-003, US-002 · PRD-REQ-066 · NFR-36 · CLAUDE.md §UX · AC-031)*
+- **FR-027**: Máy thí sinh MUST hiển thị rõ rằng bản vừa gửi đã được server nhận, để thí sinh biết mình còn cần gửi lại hay không. *(US-003, US-002 · PRD-REQ-066 · NFR-36 · AGENTS.md §UX · AC-031)*
 
 #### Nhóm D — Bảng điểm realtime của tất cả các ghế (US-004)
 
@@ -343,7 +343,7 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 #### Nhóm E — Thao tác đua tốc độ: tức thời, không dialog, không rút lại (US-005)
 
 - **FR-033**: Bấm chuông, bấm *"Mở chướng ngại vật"* và gửi đáp án MUST có hiệu lực **tức thời** ở phía thí sinh — tín hiệu MUST rời máy ngay tại cú bấm. *(US-005 · PRD-REQ-068 · TERM-001, GR-034 C1 · AC-037)*
-- **FR-034**: Ba đường trên MUST NOT có dialog xác nhận nào trên máy thí sinh. *(US-005 · PRD-REQ-068 · QĐ-005 · CLAUDE.md §UX · AC-038)*
+- **FR-034**: Ba đường trên MUST NOT có dialog xác nhận nào trên máy thí sinh. *(US-005 · PRD-REQ-068 · QĐ-005 · AGENTS.md §UX · AC-038)*
 - **FR-035**: Máy thí sinh MUST NOT có nút huỷ, rút lại hay thu hồi cho bất kỳ tín hiệu nào đã phát. *(US-005 · PRD-REQ-068 · PRD §11 EPIC-008 Out of scope · AC-039)*
 - **FR-036**: **Ngoại lệ duy nhất** có dialog phía thí sinh MUST là **chọn hàng ngang ở mode nhập liệu**; hệ thống MUST NOT mở rộng ngoại lệ này sang thao tác nào khác. *(US-005, US-006 · PRD-REQ-068, PRD-REQ-069 · GR-007 §Điều kiện, C7, STATE-038 · QĐ-005, QĐ-019 · AC-040)*
 - **FR-037**: Đường sửa lỗi bấm nhầm của thí sinh MUST là **admin bấm No** trong hàng đợi; hệ thống MUST NOT drop tín hiệu và MUST cho mọi tín hiệu đã tới server một kết cục — thực thi, bị từ chối, hoặc **trơ**. *(US-005, US-006 · PRD-REQ-068, PRD-REQ-046 · GR-032 §Mục đích, §Điều kiện · INV-006 · AC-041)*
@@ -372,18 +372,18 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 
 #### Nhóm H — Chọn gói câu Về đích (US-008)
 
-- **FR-054**: Gói câu MUST gồm **đúng ba mục**, mỗi mục thuộc **hai mức điểm cấu hình được** *(preset `O26_DEFAULT@1` đặt {20, 30})*. Hệ thống MUST NOT hard-code hai con số đó vào giao diện. *(US-008 · PRD-REQ-070 · GR-017 §Điều kiện · CLAUDE.md §Quy ước code · AC-059)*
+- **FR-054**: Gói câu MUST gồm **đúng ba mục**, mỗi mục thuộc **hai mức điểm cấu hình được** *(preset `O26_DEFAULT@1` đặt {20, 30})*. Hệ thống MUST NOT hard-code hai con số đó vào giao diện. *(US-008 · PRD-REQ-070 · GR-017 §Điều kiện · AGENTS.md §Quy ước code · AC-059)*
 - **FR-055**: Ở **mode sân khấu**, máy thí sinh MUST NOT render nút chọn gói; **admin bấm theo lời thí sinh** MUST là đường vào duy nhất, MUST NOT được mô tả như một fallback. Server MUST **từ chối** một tín hiệu chọn gói tới từ máy thí sinh. *(US-008 · PRD-REQ-070 · GR-017 §bảng theo mode, C4, C5 · AC-060, AC-061)*
 - **FR-056**: Ở **mode nhập liệu**, thí sinh MUST tự chọn được gói của mình. *(US-008 · PRD-REQ-070 · GR-017 §bảng theo mode · AC-062)*
 - **FR-057**: Ở **mode nhập liệu**, admin MUST có **fallback chọn hộ** một gói mặc định khi thí sinh chưa chọn lúc tới lượt, và MUST override được giá trị mặc định đó. Cú chọn hộ MUST là một **giá trị khởi tạo**, MUST NOT là một cú chốt: nút chọn trên máy thí sinh MUST **vẫn sống** sau đó, và thí sinh MUST đổi lại được theo bản-cuối-thắng. Hệ thống MUST NOT tạo ra một mốc khoá thứ hai cho ca này. *(US-008 · PRD-REQ-070 · GR-017 C3, C6, §Điều kiện · AC-063)*
 - **FR-058**: Đổi gói MUST theo nguyên tắc **bản-cuối-thắng** cho tới mốc **admin bấm hiển thị câu đầu tiên** của gói; từ mốc đó nút MUST khoá. Đây MUST là **mốc khoá duy nhất** của việc chọn gói — cú chọn hộ của admin MUST NOT là một mốc thứ hai. *(US-008 · PRD-REQ-070 · GR-017 §Điều kiện, C6, C7 · AC-063, AC-064, AC-065)*
-- **FR-059**: Một gói có **số mục khác ba** hoặc mang **mức ngoài tập cấu hình** MUST bị từ chối ở **cả** giao diện lẫn server. *(US-008 · PRD-REQ-070 · GR-017 C8, §Điều kiện · CLAUDE.md §Zero-trust · AC-066)*
+- **FR-059**: Một gói có **số mục khác ba** hoặc mang **mức ngoài tập cấu hình** MUST bị từ chối ở **cả** giao diện lẫn server. *(US-008 · PRD-REQ-070 · GR-017 C8, §Điều kiện · AGENTS.md §Zero-trust · AC-066)*
 - **FR-060**: Chọn gói MUST NOT áp cơ chế *"bấm xong thì tắt"* của chuông — nó MUST mang ngữ nghĩa của nút gửi đáp án. *(US-008, US-012 · PRD-REQ-070, PRD-REQ-072 · GR-017 §Bấm trùng · AC-064)*
 
 #### Nhóm I — Đáp án chỉ tới máy thí sinh từ mốc câu khép (US-009)
 
 - **FR-061**: **Trước mốc CÂU KHÉP**, đáp án chuẩn và tiêu chí đạt của câu thực hành MUST NOT rời server tới máy thí sinh, ở **mọi** kênh và **mọi** thời điểm. *(US-009 · PRD-REQ-049 · GR-037 §Điều kiện, C4 · INV-017 · AC-067)*
-- **FR-062**: Hệ thống MUST NOT đẩy đáp án xuống máy thí sinh trước mốc rồi ẩn bằng một **cờ hiển thị**; server MUST chỉ đẩy **tại đúng mốc**. *(US-009 · PRD-REQ-049 · GR-037 §Cấm · CLAUDE.md §Phạm vi hiển thị đáp án · AC-068)*
+- **FR-062**: Hệ thống MUST NOT đẩy đáp án xuống máy thí sinh trước mốc rồi ẩn bằng một **cờ hiển thị**; server MUST chỉ đẩy **tại đúng mốc**. *(US-009 · PRD-REQ-049 · GR-037 §Cấm · AGENTS.md §Phạm vi hiển thị đáp án · AC-068)*
 - **FR-063**: Từ **mốc câu khép** trở đi, nếu cờ *hiện đáp án sau khi chấm* của trận **bật**, server MUST đẩy đáp án tới máy thí sinh. Cờ này MUST ở **cấp trận** và MUST mặc định **bật**. *(US-009 · PRD-REQ-049 · GR-037 §Điều kiện, C5 · QĐ-062, QĐ-080 · AC-069)*
 - **FR-064**: Khi cờ **tắt**, máy thí sinh MUST NOT nhận đáp án ở bất kỳ thời điểm nào của câu. *(US-009 · PRD-REQ-049 · GR-037 C3 · AC-070)*
 - **FR-065**: Ở **Về đích**, trong lúc **cửa sổ cướp quyền còn mở**, server MUST NOT đẩy đáp án tới máy thí sinh; câu MUST chỉ khép khi cửa sổ đã đóng **và** người cướp đã được chấm, hoặc hết cửa sổ không ai bấm, hoặc người thi chính được chấm Đúng. *(US-009 · PRD-REQ-049 · GR-037 §bảng mốc câu khép, C6, GR-020 §Cấm · AC-071, AC-072)*
@@ -417,24 +417,24 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
   - **Có nghĩa nhưng ghế này bị luật cấm ⇒ MUST render ở trạng thái vô hiệu hoá kèm nhãn** — xem FR-086.
 
   Cả hai kết cục MUST cho ra **không tín hiệu nào được tạo**, và cả hai MUST NOT bị hiện thực thành một cơ chế **drop** ở server. *(US-011, US-012 · PRD-REQ-071, PRD-REQ-072 · §Invalid transitions hạng **KHÔNG CÓ TÍN HIỆU**, PRD §9.4, GR-034 C5, C6, GR-003 C5, QĐ-004 · INV-006 · AC-089, AC-089a, AC-096)*
-- **FR-080**: Server MUST kiểm lại mọi tín hiệu của thí sinh và MUST từ chối tín hiệu ở trạng thái không hợp lệ, bất kể giao diện đã ẩn control hay chưa. *(US-011 · PRD-REQ-071 · §Invalid transitions, CLAUDE.md §Zero-trust · AC-090)*
-- **FR-081**: Ở **màn thi đấu của thí sinh**, `Esc` MUST NOT là nút quay lại và MUST NOT rời trận hay đổi màn. *(US-011 · PRD-REQ-071 · NFR-39, QĐ-072 · CLAUDE.md §Điều hướng · AC-091)*
+- **FR-080**: Server MUST kiểm lại mọi tín hiệu của thí sinh và MUST từ chối tín hiệu ở trạng thái không hợp lệ, bất kể giao diện đã ẩn control hay chưa. *(US-011 · PRD-REQ-071 · §Invalid transitions, AGENTS.md §Zero-trust · AC-090)*
+- **FR-081**: Ở **màn thi đấu của thí sinh**, `Esc` MUST NOT là nút quay lại và MUST NOT rời trận hay đổi màn. *(US-011 · PRD-REQ-071 · NFR-39, QĐ-072 · AGENTS.md §Điều hướng · AC-091)*
 - **FR-082**: Ở **mode nhập liệu**, `Esc` MUST chỉ **xoá ô nhập** đang có tiêu điểm. Ở **mode sân khấu** — nơi không có ô nhập ở Khởi động, Về đích và Câu hỏi phụ — `Esc` MUST không làm gì. *(US-011 · PRD-REQ-071 · GR-034 §Điều kiện, QĐ-004 · AC-092, AC-093)*
-- **FR-083**: Màn thi đấu của thí sinh MUST là **ngoại lệ** của quy tắc *"mọi màn có nút quay lại"*; hệ thống MUST NOT đặt một đường rời trận bằng phím tắt ở màn này. *(US-011 · PRD-REQ-071 · NFR-39 · CLAUDE.md §Điều hướng · AC-091)*
+- **FR-083**: Màn thi đấu của thí sinh MUST là **ngoại lệ** của quy tắc *"mọi màn có nút quay lại"*; hệ thống MUST NOT đặt một đường rời trận bằng phím tắt ở màn này. *(US-011 · PRD-REQ-071 · NFR-39 · AGENTS.md §Điều hướng · AC-091)*
 
 #### Nhóm L — Không chặn gửi lại; khoá theo luật chơi thì vẫn khoá (US-012)
 
-- **FR-084**: Nút hành động MUST chỉ hiện **trạng thái đang xử lý** và MUST NOT bị vô hiệu hoá để chống gửi trùng; người dùng MUST gửi lại được và server MUST nhận bản cuối cùng trước hạn. *(US-012 · PRD-REQ-072 · CLAUDE.md §UX · QĐ-060 · AC-094)*
+- **FR-084**: Nút hành động MUST chỉ hiện **trạng thái đang xử lý** và MUST NOT bị vô hiệu hoá để chống gửi trùng; người dùng MUST gửi lại được và server MUST nhận bản cuối cùng trước hạn. *(US-012 · PRD-REQ-072 · AGENTS.md §UX · QĐ-060 · AC-094)*
 - **FR-085**: Chống trùng và bảo đảm tính idempotent MUST là việc của **server** *(nhật ký sự kiện)*, MUST NOT là việc của giao diện. *(US-012 · PRD-REQ-072 · GR-028, GR-032 §Bấm trùng · INV-002 · AC-095)*
 - **FR-086**: Khoá **theo LUẬT CHƠI** MUST render nút ở trạng thái vô hiệu hoá **kèm nhãn nêu lý do**, MUST NOT ẩn nút, và MUST NOT để trạng thái đó lẫn với **trạng thái đang xử lý** của FR-084. Tập ca MUST gồm đúng sáu mục, mỗi mục một nhãn **khác nhau**: ghế **đã bấm chuông và bị chấm Sai** ở câu này · **Ngôi sao hy vọng đã dùng** · **lượt chọn hàng ngang đã dùng** · **chưa tới lượt** · tín hiệu **đang chờ admin duyệt** · tín hiệu **đã trơ vì thua tốc độ** *(FR-005a)*. *(US-012, US-011 · PRD-REQ-072 · GR-034 C5, PRD §9.4, STATE-026, STATE-027, STATE-028, STATE-029 · AC-096, AC-097)*
 - **FR-087**: Ranh giới giữa hai loại khoá MUST được ghi lại như một quy ước dùng chung của các nút một chiều phía thí sinh, để một lần rà quy tắc giao diện về sau MUST NOT gỡ nhầm khoá theo luật chơi. *(US-012 · PRD-REQ-072 · PRD-REQ-072 §Acceptance intent · AC-098)*
 
 #### Nhóm M — Ràng buộc xuyên suốt của màn thí sinh
 
-- **FR-088**: Mọi thao tác bất đồng bộ trên máy thí sinh MUST hiển thị trạng thái đang xử lý, và MUST có phản hồi thành công hoặc thất bại sau mỗi hành động. *(US-002, US-003, US-012 · NFR-36 · CLAUDE.md §UX · AC-099)*
-- **FR-089**: Nội dung chính của màn thi đấu MUST nằm gọn trong **một khung nhìn tham chiếu** — không ép cuộn để thấy phần quan trọng, cũng không nhồi nhét. Con số kích thước MUST là quyết định thiết kế, MUST NOT được khai như một requirement chuẩn tắc. *(US-004, US-011 · NFR-37 · CLAUDE.md §UX · AC-100)*
-- **FR-090**: Mọi chuỗi giao diện trên máy thí sinh MUST chỉ dùng tiếng Việt, và mọi mốc thời gian hiển thị MUST theo UTC+7. *(US-004, US-010 · NFR-38 · CLAUDE.md §Quy ước code · AC-101)*
-- **FR-091**: Media của thí sinh MUST được preload ở dạng **mã hoá**, với khoá phát đúng lúc reveal theo server time, và MUST có đường lui reveal-only khi cơ chế preload không khả dụng. *(US-009 · PRD-REQ-049 · CLAUDE.md §Quy ước code · INV-017 · AC-102)*
+- **FR-088**: Mọi thao tác bất đồng bộ trên máy thí sinh MUST hiển thị trạng thái đang xử lý, và MUST có phản hồi thành công hoặc thất bại sau mỗi hành động. *(US-002, US-003, US-012 · NFR-36 · AGENTS.md §UX · AC-099)*
+- **FR-089**: Nội dung chính của màn thi đấu MUST nằm gọn trong **một khung nhìn tham chiếu** — không ép cuộn để thấy phần quan trọng, cũng không nhồi nhét. Con số kích thước MUST là quyết định thiết kế, MUST NOT được khai như một requirement chuẩn tắc. *(US-004, US-011 · NFR-37 · AGENTS.md §UX · AC-100)*
+- **FR-090**: Mọi chuỗi giao diện trên máy thí sinh MUST chỉ dùng tiếng Việt, và mọi mốc thời gian hiển thị MUST theo UTC+7. *(US-004, US-010 · NFR-38 · AGENTS.md §Quy ước code · AC-101)*
+- **FR-091**: Media của thí sinh MUST được preload ở dạng **mã hoá**, với khoá phát đúng lúc reveal theo server time, và MUST có đường lui reveal-only khi cơ chế preload không khả dụng. *(US-009 · PRD-REQ-049 · AGENTS.md §Quy ước code · INV-017 · AC-102)*
 
 ### Key Entities
 
@@ -506,7 +506,7 @@ Không có.
 | US-010 | PRD-REQ-050 | `GR-036` C1, C2, C4, C8, C10, §Biên, §Nối lại nhiều lần, `STATE-023`, `STATE-024`, `STATE-034`, `INV-004`, `INV-016`, `QĐ-046` | FR-069 → FR-078 | AC-078 → AC-088 |
 | US-011 | PRD-REQ-071, PRD-REQ-072 | `GR-034` §Điều kiện, C5, C6, `GR-003` C5, `GR-007` §Thứ tự đánh giá, `GR-032` §Điều kiện, §Invalid transitions, `PRD` §9.4, `NFR-39`, `QĐ-004`, `QĐ-072` | FR-079 → FR-083 **+ FR-005, FR-046, FR-086** | AC-089 → AC-093 **+ AC-089a** |
 | US-012 | PRD-REQ-072 | `GR-034` C5, `GR-006` §Điều kiện, `GR-032` §Bấm trùng, `GR-028`, `PRD` §9.4, `STATE-026` → `STATE-029`, `QĐ-060` | FR-084 → FR-087 **+ FR-051, FR-060, FR-079** | AC-094 → AC-098 **+ AC-089a** |
-| *(xuyên suốt)* | PRD-REQ-067, 071 · `NFR-36` → `NFR-39` · `CLAUDE.md` §UX, §Quy ước code | — | FR-088 → FR-091 | AC-099 → AC-102 |
+| *(xuyên suốt)* | PRD-REQ-067, 071 · `NFR-36` → `NFR-39` · `AGENTS.md` §UX, §Quy ước code | — | FR-088 → FR-091 | AC-099 → AC-102 |
 
 ### Bản đồ phủ bảng quyết định
 
@@ -1079,7 +1079,7 @@ Không có.
 
 #### Nhóm L — Không chặn gửi lại; khoá theo luật chơi (US-012)
 
-**AC-094** — *US*: US-012 · *FR*: FR-084 · *GR*: `CLAUDE.md` §UX, `QĐ-060`
+**AC-094** — *US*: US-012 · *FR*: FR-084 · *GR*: `AGENTS.md` §UX, `QĐ-060`
 **Given** một trận mode nhập liệu ở Khởi động, câu đang đếm giờ, mạng có độ trễ đáng kể,
 **When** thí sinh bấm nút **gửi đáp án** 10 lần liên tiếp trong 1 giây,
 **Then** nút **chỉ hiện trạng thái đang xử lý** và **không** bị vô hiệu hoá; cả 10 lần bấm đều gửi được; server nhận **bản cuối cùng** trước hạn; và **không** lần bấm nào bị giao diện chặn.
@@ -1121,7 +1121,7 @@ Không có.
 **When** rà toàn bộ chuỗi giao diện và mọi mốc thời gian hiển thị,
 **Then** **100%** chuỗi là tiếng Việt và **0** chuỗi hard-code trong mã giao diện — chúng nằm ở file hằng số dùng chung; **100%** mốc thời gian hiển thị theo **UTC+7**; và không có thiết lập múi giờ theo người dùng.
 
-**AC-102** — *US*: US-009 · *FR*: FR-091 · *GR*: `CLAUDE.md` §Quy ước code · `INV-017`
+**AC-102** — *US*: US-009 · *FR*: FR-091 · *GR*: `AGENTS.md` §Quy ước code · `INV-017`
 **Given** một câu có media, chưa tới mốc reveal,
 **When** máy thí sinh preload media của câu đó,
 **Then** media nằm trên máy ở dạng **mã hoá** và **không** giải mã được trước mốc; khoá được phát đúng lúc reveal theo **server time**; khi cơ chế preload không khả dụng, hệ thống lui về đường **reveal-only** mà **không** đẩy media trước; và không nhánh nào để media giải mã được nằm sẵn trên máy trước mốc.

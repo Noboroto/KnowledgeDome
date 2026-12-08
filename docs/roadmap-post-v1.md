@@ -25,7 +25,7 @@
 
 ### Căn cứ lộ trình
 
-`CLAUDE.md` §Lộ trình version · `QĐ-007` — ba phiên bản, mô hình dữ liệu chuẩn bị **đầy đủ ngay từ v1** để phiên bản sau không phải chuyển đổi dữ liệu:
+`AGENTS.md` §Phạm vi phiên bản · `QĐ-007` — ba phiên bản, mô hình dữ liệu chuẩn bị **đầy đủ ngay từ v1** để phiên bản sau không phải chuyển đổi dữ liệu:
 
 | Phiên bản | Nội dung | Vị trí đặc tả |
 |---|---|---|
@@ -88,7 +88,7 @@
 - **Related game rules**: `GR-031` C9, `GR-037`
 - **Dependencies**: EPIC-006, EPIC-011 *(đều thuộc v1)*
 - **MVP status**: **v1.5 — sau MVP**
-- **Source**: `product-discovery.md` §5 E-13 · `CLAUDE.md` §Lộ trình version · `QĐ-007`, `QĐ-040`, `QĐ-062`
+- **Source**: `product-discovery.md` §5 E-13 · `AGENTS.md` §Phạm vi phiên bản · `QĐ-007`, `QĐ-040`, `QĐ-062`
 
 ### EPIC-014 — Thi đội `[v2]`
 
@@ -101,13 +101,13 @@
 - **Related game rules**: `GR-010` C6 `[v2]`
 - **Dependencies**: EPIC-013
 - **MVP status**: **v2 — sau MVP**. **Hai câu hỏi luật còn mở**: `QUESTION-010`, `QUESTION-011`
-- **Source**: `product-discovery.md` §5 E-14 · `TERM-003`, `TERM-009` · `CLAUDE.md` §Lộ trình version
+- **Source**: `product-discovery.md` §5 E-14 · `TERM-003`, `TERM-009` · `AGENTS.md` §Phạm vi phiên bản
 
 ---
 
 ## 6. Requirements
 
-> Giữ nguyên định dạng của `PRD.md` §12. Dãy bắt đầu từ `PRD-REQ-099` vì `PRD.md` dùng tới `098`.
+> Giữ nguyên định dạng của `PRD.md` §12. Dãy này giữ `PRD-REQ-099` → `103`; `PRD.md` dùng `001` → `098` và nối tiếp từ `104`.
 
 ### EPIC-013 — Luyện tập `[v1.5]`
 
@@ -123,14 +123,14 @@
 - **Actor**: ACTOR-007, ACTOR-003 · **Related epic**: EPIC-013 · **Related journey**: JOURNEY-008 · **Related game rules**: `GR-031`
 - **Priority**: P3 · **Rationale**: Đây là chỗ cờ *đã từng public* sinh ra, và cũng là lý do hàng rào chặn trận official phải tồn tại.
 - **Acceptance intent**: Câu vào bộ đề public mang dấu vết một chiều ngay lập tức.
-- **Source**: `CLAUDE.md` §Lộ trình version · `QĐ-063`, `QĐ-071` · **Status**: CONFIRMED
+- **Source**: `AGENTS.md` §Phạm vi phiên bản · `QĐ-063`, `QĐ-071` · **Status**: CONFIRMED
 
 **PRD-REQ-101 — Luật cho 1-12 thí sinh `[v1.5]`**
 - **Description**: v1.5 MUST bổ sung luật cho 1-12 thí sinh — thang điểm Tăng tốc và các quy tắc phụ thuộc số ghế — và MUST chỉ đổi luật cùng lớp điều khiển, MUST NOT đổi mô hình dữ liệu.
 - **Actor**: ACTOR-003 · **Related epic**: EPIC-013 · **Related journey**: JOURNEY-005 · **Related game rules**: `GR-013` C5, `GR-014`, `GR-016`, `GR-020` C6
 - **Priority**: P3 · **Rationale**: Mô hình dữ liệu và giao diện đã làm cho 1-12 từ v1 chính là để bước này không phải chuyển đổi dữ liệu.
 - **Acceptance intent**: Ship luật đa ghế không kèm bước chuyển đổi dữ liệu nào.
-- **Source**: `QĐ-007` · `CLAUDE.md` §Lộ trình version · **Status**: NEEDS CLARIFICATION — *thang điểm Tăng tốc cho số ghế ≠ 4 chưa có trong bất kỳ nguồn nào; ai quyết giá trị và theo căn cứ gì?* (`QUESTION-009`)
+- **Source**: `QĐ-007` · `AGENTS.md` §Phạm vi phiên bản · **Status**: NEEDS CLARIFICATION — *thang điểm Tăng tốc cho số ghế ≠ 4 chưa có trong bất kỳ nguồn nào; ai quyết giá trị và theo căn cứ gì?* (`QUESTION-009`)
 
 ### EPIC-014 — Thi đội `[v2]`
 

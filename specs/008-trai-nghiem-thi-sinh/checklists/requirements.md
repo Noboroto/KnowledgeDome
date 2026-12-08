@@ -43,4 +43,4 @@
 
 ## Notes
 
-Một mục còn mở — `OQ-004`: mặt EPIC-003 của `PRD-REQ-098` *(ràng buộc "xuất gói contest không phụ thuộc dịch vụ ngoài hay kết nối Internet")* chưa có FR nào neo vào. Không phát biểu hành vi nào của máy thí sinh nên **không chặn** feature này.
+Không còn mục mở — mặt EPIC-003 của `PRD-REQ-098` *(xuất/nhập gói contest không phụ thuộc dịch vụ ngoài hay kết nối Internet)* neo ở `specs/003` FR-032.

@@ -8,7 +8,7 @@
 
 **Input**: EPIC-004 — Contest builder và luật tuỳ biến (`docs/PRD.md` §11, §12)
 
-**Nguồn**: `docs/PRD.md` (EPIC-004 §11 dòng 430-441, PRD-REQ-020→026 và PRD-REQ-105 §12 dòng 758-814, JOURNEY-002 §10) · `docs/glossary.md` · `docs/game-rules.md` (`GR-001`→`GR-025`, `GR-031`) · `docs/game-state-machine.md` (`STATE-001`, guard cửa vào vòng) · `docs/traceability.md`. `docs/reviews/**` và `plans/**` không phải nguồn.
+**Nguồn**: `docs/PRD.md` (EPIC-004 §11 dòng 430-441, PRD-REQ-020→026 và PRD-REQ-105 §12 dòng 758-814; PRD-REQ-078 — requirement khai **Related epic** gồm EPIC-004, nằm ở §12 mục EPIC-009; JOURNEY-002 §10) · `docs/glossary.md` · `docs/game-rules.md` (`GR-001`→`GR-025`, `GR-031`) · `docs/game-state-machine.md` (`STATE-001`, guard cửa vào vòng) · `docs/traceability.md`. `docs/reviews/**` và `plans/**` không phải nguồn.
 
 ## Phạm vi
 
@@ -133,7 +133,7 @@ Admin bắt buộc phải chọn một danh sách câu hỏi cụ thể (qua tì
 
 Admin chọn chủ đề hiển thị và tải lên âm thanh cho từng slot hiệu ứng của contest.
 
-**Actor**: ACTOR-001 admin · **Intent**: chuẩn bị phần lên hình của contest cùng lúc với luật, không phải nghĩ nhiều nếu không cần tuỳ biến sâu · **User value**: `GOAL-008` (trình diễn) · **Related PRD requirements**: không có `PRD-REQ` số hoá riêng trong `docs/PRD.md` §12 (chỉ liệt kê ở phạm vi EPIC-004 §11) — SHOULD, không MUST; xem `OQ-001` · **Related game rules**: không có `GR-*` — chủ đề/âm thanh là cấu hình trình diễn, đứng ngoài luật thi đấu · **Related journey**: JOURNEY-002
+**Actor**: ACTOR-001 admin · **Intent**: chuẩn bị phần lên hình của contest cùng lúc với luật, không phải nghĩ nhiều nếu không cần tuỳ biến sâu · **User value**: `GOAL-008` (trình diễn) · **Related PRD requirements**: `PRD-REQ-078` (nằm ở §12 mục EPIC-009, khai **Related epic** gồm EPIC-004) — cấu hình tuỳ chọn, không chặn tạo hay bắt đầu contest · **Related game rules**: không có `GR-*` — chủ đề/âm thanh là cấu hình trình diễn, đứng ngoài luật thi đấu · **Related journey**: JOURNEY-002
 
 **Why this priority**: Ảnh hưởng tới trình diễn (`GOAL-008`) nhưng không chặn khả năng chạy trận đúng luật — mọi story trước có thể hoàn thành và trận vẫn thi đấu được dù chưa cấu hình chủ đề/âm thanh.
 
@@ -179,13 +179,13 @@ Trước khi admin bắt đầu trận và tại mỗi lần mở một vòng, h
 - **Duplicate event — gán một vị trí đã bị ghế khác giữ**: không có tranh chấp đồng thời thật (một admin cho mỗi contest); hệ thống hiện dialog xác nhận "thay thế?" (FR-029).
 - **Partial failure — upload âm thanh thất bại giữa chừng (mất kết nối khi tải)**: US-006 AC4 chỉ phủ ca vượt ngưỡng kích thước; ca mất kết nối giữa chừng không có bảng quyết định nguồn nào mô tả (không phải phạm vi cấu hình luật của EPIC-004, cũng không nằm trong `GR-*`) — không ghi thành yêu cầu ở đây.
 - **Conflicting rule — admin vừa khoá cứng playlist bốn vòng (US-002 AC3), vừa cần "chạy lại vòng" trong lúc vận hành**: đây **không phải xung đột** — `QĐ-069` phân biệt rõ khoá ở **thiết kế** contest (EPIC-004, phạm vi feature này) với quyền **chạy lại một vòng đã hỏng** lúc vận hành (EPIC-007, ngoài phạm vi).
-- **Missing source behavior — chủ đề và âm thanh nằm trong phạm vi liệt kê của EPIC-004 nhưng chưa có `PRD-REQ` số hoá riêng**: cấu hình này là tuỳ chọn (SHOULD) và không chặn tạo hay bắt đầu contest (FR-023, FR-024); khoảng trống truy nguyên trong `docs/PRD.md` §12 vẫn còn ⇒ `OQ-001`.
+- **Chủ đề và âm thanh chưa cấu hình**: cấu hình này là tuỳ chọn và không chặn tạo hay bắt đầu contest (FR-023, FR-024); khe âm thanh trống là im lặng (`PRD-REQ-078`).
 
 ## Requirements *(mandatory)*
 
 ### Functional Requirements
 
-- **FR-033**: Với **mọi** quy tắc chặn/khoá/validate trong feature này — cả ba khoá cứng v1 (FR-004, FR-006, FR-007), pre-flight kho đề (FR-016), khoá sửa theo trạng thái vòng/trận (FR-014, FR-018, FR-028), khoá gỡ câu đã hiển thị (FR-019), chặn `everPublic` (FR-022), và chặn số ghế **lớn hơn 4** tại cửa bắt đầu trận (FR-030) — server MUST là nơi thực thi quyết định, và MUST từ chối mọi request vi phạm bất kể request đến từ giao diện contest builder hay gọi thẳng API/socket. Giao diện MUST chỉ đóng vai trò **lớp tăng cường (enhancement)** — ẩn lựa chọn không hợp lệ, disable nút, báo lỗi tức thời — để admin có phản hồi nhanh mà không cần chờ round-trip; giao diện **MUST NOT** là hàng rào duy nhất cho bất kỳ quy tắc nào trong danh sách trên. *(Toàn bộ US-002, US-004, US-005, US-007; `CLAUDE.md` §Quy ước code (zero-trust))*
+- **FR-033**: Với **mọi** quy tắc chặn/khoá/validate trong feature này — cả ba khoá cứng v1 (FR-004, FR-006, FR-007), pre-flight kho đề (FR-016), khoá sửa theo trạng thái vòng/trận (FR-014, FR-018, FR-028), khoá gỡ câu đã hiển thị (FR-019), chặn `everPublic` (FR-022), và chặn số ghế **lớn hơn 4** tại cửa bắt đầu trận (FR-030) — server MUST là nơi thực thi quyết định, và MUST từ chối mọi request vi phạm bất kể request đến từ giao diện contest builder hay gọi thẳng API/socket. Giao diện MUST chỉ đóng vai trò **lớp tăng cường (enhancement)** — ẩn lựa chọn không hợp lệ, disable nút, báo lỗi tức thời — để admin có phản hồi nhanh mà không cần chờ round-trip; giao diện **MUST NOT** là hàng rào duy nhất cho bất kỳ quy tắc nào trong danh sách trên. *(Toàn bộ US-002, US-004, US-005, US-007; `AGENTS.md` §Quy ước code (zero-trust))*
 - **FR-001**: Hệ thống MUST cho phép admin tạo một contest mới, ở trạng thái chưa cấu hình luật và chưa có trận nào. *(US-001; PRD-REQ-020; `GR-031` (contest là điều kiện tiên quyết của mọi rút đề); JOURNEY-002; AC US1-1)*
 - **FR-002**: Hệ thống MUST cung cấp một thao tác duy nhất **"Áp dụng luật 2026"** đặt toàn bộ giá trị luật của mọi vòng trong contest về preset `O26_DEFAULT@1`. *(US-001; PRD-REQ-021; GOAL-003; `TERM-051`; AC US1-2, US1-3, US1-4)*
 - **FR-003**: Hệ thống MUST cho phép sửa từng giá trị thời gian, số câu, và mức điểm của mọi vòng như dữ liệu cấu hình — không giá trị luật nào được viết cứng trong giao diện. *(US-002; PRD-REQ-020; `GR-001`…`GR-025`; AC US2-1, US2-7)*
@@ -212,9 +212,9 @@ Trước khi admin bắt đầu trận và tại mỗi lần mở một vòng, h
 - **FR-020**: Hệ thống MUST cho phép gỡ khỏi danh sách đã gán một câu đã rút nhưng chưa hiển thị, và MUST coi câu đó là chưa tiêu (trả lại pool hiệu dụng của kho đề). *(US-005; `GR-031` C7; AC US5-7)*
 - **FR-021**: Khi tính pool khả dụng cho một trận `practice` chạy trong một contest `official`, hệ thống MUST đảo chiều phép lọc — chỉ gồm câu đã có `usedInContest = true`; nếu contest chưa từng chạy trận nào, pool đó MUST rỗng và mọi vòng của trận practice đó tự chặn ở cửa vào. *(US-005; `GR-031` C9; AC US5-9)*
 - **FR-022**: Khi admin thêm vào danh sách đã gán một câu mang `everPublic = true` cho một contest `official`, server MUST chặn cứng thao tác đó — bất kể qua UI hay gọi thẳng API (FR-033) — chỉ ép được bằng xác nhận hai bước kèm audit, và server MUST xác thực đủ hai bước xác nhận trước khi ghi. *(US-005; JOURNEY-002 alternative flow; AC US5-10)*
-- **FR-023**: Hệ thống MUST cho phép admin chọn một chủ đề hiển thị cho contest; cấu hình này là **tuỳ chọn (SHOULD)**, MUST NOT chặn tạo hoặc bắt đầu contest nếu admin chưa chọn. *(US-006; không có `PRD-REQ` số hoá riêng — xem `OQ-001`; GOAL-008; AC US6-1, US6-6)*
-- **FR-024**: Hệ thống MUST cho phép admin tải lên âm thanh riêng cho từng slot hiệu ứng của contest, trong ngưỡng kích thước đọc từ cấu hình môi trường; cấu hình này là **tuỳ chọn (SHOULD)**, MUST NOT chặn tạo hoặc bắt đầu contest nếu admin chưa cấu hình. *(US-006; không có `PRD-REQ` số hoá riêng — xem `OQ-001`; `CLAUDE.md` §Quy ước code; AC US6-2, US6-4, US6-6)*
-- **FR-025**: Hệ thống MUST để một slot âm thanh chưa được gán file phát ra im lặng — MUST NOT có bộ hiệu ứng âm thanh mặc định nào tự động điền vào slot trống khi admin không thao tác gì. *(US-006; `CLAUDE.md` §Sound; AC US6-3, US6-6)*
+- **FR-023**: Hệ thống MUST cho phép admin chọn một chủ đề hiển thị cho contest; cấu hình này là **tuỳ chọn (SHOULD)**, MUST NOT chặn tạo hoặc bắt đầu contest nếu admin chưa chọn. *(US-006; `PRD-REQ-078`, `QĐ-121`; GOAL-008; AC US6-1, US6-6)*
+- **FR-024**: Hệ thống MUST cho phép admin tải lên âm thanh riêng cho từng slot hiệu ứng của contest, trong ngưỡng kích thước đọc từ cấu hình môi trường; cấu hình này là **tuỳ chọn (SHOULD)**, MUST NOT chặn tạo hoặc bắt đầu contest nếu admin chưa cấu hình. *(US-006; `PRD-REQ-078`, `QĐ-079`, `QĐ-122`; `AGENTS.md` §Quy ước code; AC US6-2, US6-4, US6-6)*
+- **FR-025**: Hệ thống MUST để một slot âm thanh chưa được gán file phát ra im lặng — MUST NOT có bộ hiệu ứng âm thanh mặc định nào tự động điền vào slot trống khi admin không thao tác gì. *(US-006; `AGENTS.md` §Quy ước code; AC US6-3, US6-6)*
 - **FR-031**: Hệ thống MUST cung cấp các gói chủ đề/âm thanh dựng sẵn (preset) mà admin chọn nguyên gói bằng một thao tác, thay cho việc phải tự cấu hình từng phần; admin MUST vẫn sửa lại được từng phần sau khi áp preset. Preset MUST chỉ có hiệu lực khi admin **chủ động chọn** — hệ thống MUST NOT tự điền một gói mặc định vào contest nào (FR-025). *(US-006; GOAL-008; AC US6-5, US6-6)*
 - **FR-026**: Tập câu khả dụng của một vòng MUST bất biến trong suốt thời gian vòng đó đang chạy — không tồn tại tình huống "cạn kho giữa vòng". *(US-007; `GR-031` C4, C8; AC US7-3)*
 - **FR-028**: Server MUST cho phép admin sửa RuleConfig cấp contest bất cứ khi nào trận hiện tại của contest đó ở `LOBBY` hoặc đã `FINISHED`; sửa đổi đó MUST NOT tác động tới bản cấu hình đã đóng băng vào một trận đã bắt đầu hoặc đã đóng sổ, và MUST chỉ áp cho trận kế tiếp. Server MUST chặn sửa RuleConfig cấp contest trong lúc một vòng của trận hiện tại đang chạy, bất kể request đến từ UI hay gọi thẳng API (FR-033); lần bị chặn MUST để RuleConfig nguyên trạng. *(US-002; `GR-031` C8 (cùng cửa khoá với danh sách câu); `QĐ-075`; AC US2-10, US2-11)*
@@ -243,7 +243,7 @@ Trước khi admin bắt đầu trận và tại mỗi lần mở một vòng, h
 - Admin dựng contest là cùng một tài khoản với admin sẽ vận hành trận sau này, hoặc ít nhất mang cùng vai `Quản trị` — contest builder không phân biệt "admin thiết kế" với "admin vận hành" như hai vai khác nhau (khớp `TERM-004`, `TERM-062`: đúng một vai Quản trị).
 - Kho đề đã có sẵn câu `ACTIVE` đủ dùng trước khi admin bắt đầu chọn danh sách câu — việc soạn và duyệt câu hỏi thuộc EPIC-002, là điều kiện tiên quyết chứ không phải một bước của feature này.
 - "Đặt trước trận" và "trước khi vòng đầu tiên chạy" được coi là cùng một mốc thời gian cho mục đích khoá vị trí ghế (US-004), khớp cách `docs/PRD.md` §7 ACTOR-001 và `game-state-machine.md` STATE-001 mô tả ranh giới "chưa vòng nào từng chạy".
-- Ngưỡng kích thước media (ảnh/video/audio) và giới hạn khác đọc từ cấu hình môi trường đã tồn tại sẵn ở tầng hạ tầng (theo `CLAUDE.md` §Quy ước khác) — feature này chỉ tiêu thụ ngưỡng đó, không định nghĩa lại.
+- Ngưỡng kích thước media (ảnh/video/audio) và giới hạn khác đọc từ cấu hình môi trường đã tồn tại sẵn ở tầng hạ tầng (theo `AGENTS.md` §Quy ước code) — feature này chỉ tiêu thụ ngưỡng đó, không định nghĩa lại.
 
 ## Out of Scope
 
@@ -269,7 +269,7 @@ Không có.
 | US-003 — Mode trả lời cấp contest | PRD-REQ-023 | `GR-007`, `GR-017`, `GR-021` | FR-009, FR-010, FR-011 | US3-1…US3-4 |
 | US-004 — Gán ghế và vị trí | PRD-REQ-026 | `GR-016`, `GR-007` | FR-012, FR-013, FR-014, FR-029, FR-030, FR-033 | US4-1, US4-2, US4-3, US4-4, US4-5, US4-6 |
 | US-005 — Chọn danh sách câu hỏi | (JOURNEY-002; `GR-031` không mang `PRD-REQ` riêng — xem `traceability.md` §Xuyên vòng, dòng `GR-031`) | `GR-031` (toàn bộ, C1–C9) | FR-015, FR-016, FR-017, FR-018, FR-019, FR-020, FR-021, FR-022, FR-033 | US5-1…US5-10 |
-| US-006 — Chủ đề và âm thanh | (GOAL-008, phạm vi liệt kê trong EPIC-004 §11; không có `PRD-REQ` số hoá — xem `OQ-001`) | — | FR-023, FR-024, FR-025, FR-031 | US6-1…US6-6 |
+| US-006 — Chủ đề và âm thanh | `PRD-REQ-078` (GOAL-008) | — | FR-023, FR-024, FR-025, FR-031 | US6-1…US6-6 |
 | US-007 — Pre-flight kho đề | (`QĐ-042`; cùng nền `GR-031` với US-005) | `GR-031` C3, C3b, C3c, C4, C8, §Đồng thời | FR-016, FR-017, FR-026, FR-033 | US7-1…US7-4 |
 
 **Ghi chú truy nguyên**: US-005 và US-007 dùng chung một quy tắc chuẩn tắc (`GR-031`) nhưng tách thành hai user story vì hai lát cắt giá trị khác nhau — US-005 là hành động của admin (chọn/sửa danh sách), US-007 là hành vi hệ thống (chặn cứng tại cửa vào vòng) — cả hai vẫn kiểm thử độc lập được theo đúng yêu cầu "vertical slice".

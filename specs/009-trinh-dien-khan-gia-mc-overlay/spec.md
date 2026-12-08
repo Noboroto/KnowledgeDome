@@ -8,13 +8,13 @@
 
 **Input**: EPIC-009 — Trình diễn: khán giả · lớp phủ · MC · chủ đề · âm thanh (`docs/PRD.md` §11 dòng 498-509, §12 mục EPIC-009)
 
-**Nguồn**: `docs/PRD.md` (EPIC-009 §11; PRD-REQ-073 → PRD-REQ-078 §12 mục EPIC-009; PRD-REQ-041, PRD-REQ-049, PRD-REQ-107 — ba requirement khai **Related epic** gồm EPIC-009; §9.1 → §9.5; JOURNEY-004, JOURNEY-005 §10; §14 FS-04, FS-19, FS-31, FS-32, FS-33; §15.1 NFR-06, §15.4 NFR-20, NFR-21, NFR-21b, §15.8 NFR-36 → NFR-39; §18 RISK-005; ma trận truy nguyên §22) · `docs/game-rules.md` (`GR-037` — rule mà epic khai trực tiếp; và các rule mà PRD-REQ của epic này tham chiếu: `GR-004`, `GR-016`, `GR-025`, `GR-028`, `GR-030`, `GR-035`; `GR-012` ở đúng vế **hiện Chướng ngại vật cho khán giả**) · `docs/game-state-machine.md` (§F Cấp LỚP PHỦ; `STATE-033`, `STATE-034`, `STATE-039`, `STATE-040`; `EVENT-032` → `EVENT-035`, `EVENT-051`; `T-087` → `T-090`, `T-092` → `T-095`; §Invalid transitions; `INV-016` → `INV-018`, `INV-021`) · `docs/decisions.md` (`QĐ-049`, `QĐ-050`, `QĐ-051`, `QĐ-062`, `QĐ-067`, `QĐ-076`, `QĐ-079`, `QĐ-080`, `QĐ-088`, `QĐ-093`, `QĐ-096`, `QĐ-102`, `QĐ-115`) · `docs/permissions.md` (`PERM-023`, `PERM-044`, `PERM-045`, `PERM-047`, `PERM-048`, `PERM-049`, `PERM-054`; §8 kênh public) · `docs/glossary.md` (`TERM-005`, `TERM-007`, `TERM-017`, `TERM-018`, `TERM-057`) · `docs/traceability.md` · `.specify/memory/constitution.md` bản 1.4.0 · `CLAUDE.md` §UX, §Quy ước code.
+**Nguồn**: `docs/PRD.md` (EPIC-009 §11; PRD-REQ-073 → PRD-REQ-078 §12 mục EPIC-009; PRD-REQ-041, PRD-REQ-049, PRD-REQ-107 — ba requirement khai **Related epic** gồm EPIC-009; §9.1 → §9.5; JOURNEY-004, JOURNEY-005 §10; §14 FS-04, FS-19, FS-31, FS-32, FS-33; §15.1 NFR-06, §15.4 NFR-20, NFR-21, NFR-21b, §15.8 NFR-36 → NFR-39; §18 RISK-005; ma trận truy nguyên §22) · `docs/game-rules.md` (`GR-037` — rule mà epic khai trực tiếp; và các rule mà PRD-REQ của epic này tham chiếu: `GR-004`, `GR-016`, `GR-025`, `GR-028`, `GR-030`, `GR-035`; `GR-012` ở đúng vế **hiện Chướng ngại vật cho khán giả**) · `docs/game-state-machine.md` (§F Cấp LỚP PHỦ; `STATE-033`, `STATE-034`, `STATE-039`, `STATE-040`; `EVENT-032` → `EVENT-035`, `EVENT-051`; `T-087` → `T-090`, `T-092` → `T-095`; §Invalid transitions; `INV-016` → `INV-018`, `INV-021`) · `docs/decisions.md` (`QĐ-049`, `QĐ-050`, `QĐ-051`, `QĐ-062`, `QĐ-067`, `QĐ-076`, `QĐ-079`, `QĐ-080`, `QĐ-088`, `QĐ-093`, `QĐ-096`, `QĐ-102`, `QĐ-115`) · `docs/permissions.md` (`PERM-023`, `PERM-044`, `PERM-045`, `PERM-047`, `PERM-048`, `PERM-049`, `PERM-054`; §8 kênh public) · `docs/glossary.md` (`TERM-005`, `TERM-007`, `TERM-017`, `TERM-018`, `TERM-057`) · `docs/traceability.md` · `.specify/memory/constitution.md` bản 1.4.0 · `AGENTS.md` §UX, §Quy ước code.
 
 **Quy ước truy nguyên của feature này** — bốn điểm cần biết trước khi đọc bảng truy nguyên:
 
 1. **Requirement khai nhiều epic vẫn thuộc epic này.** PRD-REQ-041, PRD-REQ-049 và PRD-REQ-107 đều khai `EPIC-009` trong trường **Related epic**. Spec này chỉ đặc tả **mặt trình diễn** của chúng — cái gì hiện trên màn khán giả, lớp phủ dựng stream và màn MC. **Số học điểm, mô hình sự kiện và hàng rào server** thuộc `specs/006`; **cú bấm của admin** thuộc `specs/007`; **mã phòng, URL vào phòng và catalog permission** thuộc `specs/001`. Không thứ nào trong ba nhóm đó được đặc tả lại ở đây (xem §Out of Scope).
 2. **Ba kênh, ba mô hình truy cập khác nhau.** *Màn khán giả* và *lớp phủ dựng stream* là **public, một chiều, không tài khoản** (`TERM-007`, `QĐ-088`, `QĐ-096`). *Màn MC* là **kênh có xác thực**, hai chiều, mang vai *MC* với đúng một permission ghi (`PERM-054`). Trộn ba kênh này thành *"màn hiển thị"* là lỗi — chúng khác nhau ở cả chiều truyền lẫn phạm vi đáp án.
-3. **`docs/decisions.md` là nguồn hợp lệ và được dùng.** `CLAUDE.md` §1 khai nó là *"nơi duy nhất ghi vì sao"* và nó nằm trong `docs/`, nên nó thoả Cổng 1 của constitution. Hai quyết định gần đây chi phối trực tiếp epic này: **`QĐ-096`** *(hai kênh public vào bằng **đúng một URL**, mã phòng nằm trong URL, không có bước nhập mã riêng)* và **`QĐ-102`** *(nút khoá cổng áp **chỉ** cho màn khán giả; lớp phủ luôn vào được)*.
+3. **`docs/decisions.md` là nguồn hợp lệ và được dùng.** `AGENTS.md` §1 khai nó là *"nơi duy nhất ghi vì sao"* và nó nằm trong `docs/`, nên nó thoả Cổng 1 của constitution. Hai quyết định gần đây chi phối trực tiếp epic này: **`QĐ-096`** *(hai kênh public vào bằng **đúng một URL**, mã phòng nằm trong URL, không có bước nhập mã riêng)* và **`QĐ-102`** *(nút khoá cổng áp **chỉ** cho màn khán giả; lớp phủ luôn vào được)*.
 4. **Chuẩn tắc từ ngữ.** *"Overlay"* và *"lớp phủ dựng stream"* là **một thứ** — frame stream cho phần mềm dựng hình (`TERM-007` §Đừng nhầm với). Chữ *"lớp phủ"* trần trụi trong `game-state-machine.md` §F lại là **thang bậc trạng thái** `STATE-033` → `STATE-040`. Spec này dùng **`lớp phủ dựng stream`** cho kênh, và **`lớp hiển thị`** cho thang bậc trạng thái, để hai nghĩa không đè lên nhau.
 
 ## Phạm vi
@@ -25,7 +25,7 @@ Actor chính: **ACTOR-005 khán giả** · **ACTOR-006 máy dựng stream** · *
 
 **Mục tiêu của epic** (`docs/PRD.md` §11): *"Trận lên hình được và khán giả theo dõi được"*, với **user value** là *"giải `PS-4` — tích hợp livestream mà không cần dựng thủ công"*.
 
-**Không thuộc phạm vi feature này** (xem §Out of Scope): số học điểm và mô hình sự kiện (EPIC-006); mọi cú bấm của admin sinh ra các lớp hiển thị này (EPIC-007); màn thi đấu của thí sinh (EPIC-008); xác thực, mã phòng 6 số, URL vào phòng và cơ chế giành quyền điều khiển (EPIC-001); việc **đặt** giá trị chủ đề và tải file âm thanh trong contest builder (EPIC-004); rate-limit và nút khoá cổng (EPIC-012); biên bản và bảng điểm cuối sau trận (EPIC-010).
+**Không thuộc phạm vi feature này** (xem §Out of Scope): số học điểm và mô hình sự kiện (EPIC-006); mọi cú bấm của admin sinh ra các lớp hiển thị này (EPIC-007); màn thi đấu của thí sinh (EPIC-008); xác thực, mã phòng 6 số, URL vào phòng và cơ chế giành quyền điều khiển (EPIC-001); việc **đặt** giá trị chủ đề và tải file âm thanh trong contest builder (EPIC-004); hành vi của rate-limit và nút khoá cổng (EPIC-001), ngưỡng của chúng theo bản cài (EPIC-012); biên bản và bảng điểm cuối sau trận (EPIC-010).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -291,7 +291,7 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 - **FR-051**: Lớp công bố MUST chịu được **điểm âm** và MUST NOT hard-code số ghế. *(US-005 · PRD-REQ-075, PRD-REQ-041 · `INV-018`, `GR-028` §Biên · AC-005, AC-006)*
 - **FR-052**: Mở hoặc đóng lớp công bố MUST NOT sinh event điểm, MUST NOT đổi trạng thái trận / vòng / câu / ghế / tín hiệu, MUST NOT đụng đồng hồ, MUST NOT đụng hàng đợi và MUST NOT đổi quyền thao tác. *(US-005, US-006 · PRD-REQ-075 · `INV-021`, `STATE-033` §Cấm, `T-087` · AC-047)*
 - **FR-053**: Đóng lớp công bố MUST làm lộ lại trạng thái bên dưới **nguyên vẹn** — tức trạng thái **hiện tại**, MUST NOT là ảnh chụp lúc mở. *(US-005 · PRD-REQ-075 · `STATE-033` §Ra, `T-088` · AC-048)*
-- **FR-054**: Lớp công bố MUST NOT lộ đáp án. Nhịp lộ từng người MUST là **animation phía client**, MUST NOT là một cơ chế của engine. *(US-005, US-003 · PRD-REQ-075, PRD-REQ-049 · `STATE-033` §Cấm, `EVENT-032`, `QĐ-049`, `CLAUDE.md` §Quy ước code · AC-049)*
+- **FR-054**: Lớp công bố MUST NOT lộ đáp án. Nhịp lộ từng người MUST là **animation phía client**, MUST NOT là một cơ chế của engine. *(US-005, US-003 · PRD-REQ-075, PRD-REQ-049 · `STATE-033` §Cấm, `EVENT-032`, `QĐ-049`, `AGENTS.md` §Quy ước code · AC-049)*
 
 #### Nhóm F — Banner tạm dừng (US-006)
 
@@ -302,7 +302,7 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 - **FR-058**: Chiều còn lại của ràng buộc MUST được cưỡng chế: hệ thống MUST NOT cho start timer trong lúc banner đang bật; phải đóng banner trước. *(US-006 · PRD-REQ-076 · `STATE-040` §Cấm, §Invalid transitions, `QĐ-050` · AC-053)*
 - **FR-058a**: Banner tạm dừng và lớp hiển thị công bố kết quả MUST **loại trừ lẫn nhau**, ràng buộc **hai chiều**: hệ thống MUST NOT cho mở lớp công bố khi banner đang bật, và MUST NOT cho mở banner khi lớp công bố đang bật. Ở cả hai chiều, nút MUST NOT bật; lệnh lọt tới server MUST bị từ chối kèm phản hồi hạng **invalid state**, và MUST NOT ép được. Ràng buộc này MUST NOT là một chỗ **chặn cứng** thứ tư của luật chơi, và MUST NOT mở rộng thành một quy tắc thứ tự chồng lớp cho các cặp lớp phủ khác. *(US-006, US-005 · PRD-REQ-076, PRD-REQ-075 · `STATE-033` §Vào, `STATE-040` §Vào, §Invalid transitions · `INV-014`, `INV-021` · AC-058a)*
 - **FR-059**: Hệ thống MUST NOT có bộ đếm tự đóng cho banner; mốc đóng MUST là một thao tác bấm. *(US-006 · PRD-REQ-076 · `STATE-040` §Cấm, §Ra, `EVENT-035` · AC-054)*
-- **FR-060**: Việc chặn thao tác MUST được **server cưỡng chế**, MUST NOT chỉ dựa vào client. *(US-006 · PRD-REQ-076 · `STATE-040` §Bốn ràng buộc suy ra, `CLAUDE.md` §Zero-trust · AC-055)*
+- **FR-060**: Việc chặn thao tác MUST được **server cưỡng chế**, MUST NOT chỉ dựa vào client. *(US-006 · PRD-REQ-076 · `STATE-040` §Bốn ràng buộc suy ra, `AGENTS.md` §Zero-trust · AC-055)*
 - **FR-061**: Tín hiệu của thí sinh tới server trong lúc banner đang bật MUST NOT bị **drop**; nó MUST vào lịch sử với kết cục **trơ**. *(US-006 · PRD-REQ-076 · `STATE-040` §Bốn ràng buộc suy ra, `INV-006` · AC-056)*
 - **FR-062**: Mở và đóng banner MUST vào nhật ký thao tác. *"Không ghi lý do"* MUST là một ràng buộc **hiển thị**, MUST NOT là một miễn trừ audit. *(US-006 · PRD-REQ-076 · `STATE-040` §Bốn ràng buộc suy ra, `NFR-14` · AC-057)*
 - **FR-063**: Banner MUST NOT đòi dialog xác nhận — thao tác đảo ngược được bằng một cú bấm. *(US-006 · PRD-REQ-076 · `STATE-040` §Bốn ràng buộc suy ra, `QĐ-005` · AC-058)*
@@ -322,7 +322,7 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 #### Nhóm H — Chủ đề và các khe âm thanh (US-008)
 
 - **FR-072**: Contest MUST cấu hình được một **chủ đề hiển thị** gồm đúng **ba trục tĩnh**: **bảng màu** · **logo giải** · **ảnh nền**. *(US-008 · PRD-REQ-078 · `PERM-023` · AC-067)*
-- **FR-072a**: Chủ đề MUST NOT chứa **tài sản động** — hình hiệu, clip mở màn hay chuỗi animation. Hiệu ứng động thuộc **module animation** (`FR-085`) và âm thanh thuộc **khe âm thanh** (`FR-073` → `FR-078`); chủ đề MUST NOT lấn sang hai trục đó. Chủ đề cũng MUST NOT chứa **phông chữ** — phông khoá cứng ở `CLAUDE.md` §Quy ước code. *(US-008 · PRD-REQ-078 · `QĐ-079`, `CLAUDE.md` §Quy ước code · AC-067)*
+- **FR-072a**: Chủ đề MUST NOT chứa **tài sản động** — hình hiệu, clip mở màn hay chuỗi animation. Hiệu ứng động thuộc **module animation** (`FR-085`) và âm thanh thuộc **khe âm thanh** (`FR-073` → `FR-078`); chủ đề MUST NOT lấn sang hai trục đó. Chủ đề cũng MUST NOT chứa **phông chữ** — phông khoá cứng ở `AGENTS.md` §Quy ước code. *(US-008 · PRD-REQ-078 · `QĐ-079`, `AGENTS.md` §Quy ước code · AC-067)*
 - **FR-072b**: Chủ đề MUST áp cho đúng **hai kênh public** — màn khán giả và lớp phủ dựng stream. Hệ thống MUST NOT áp chủ đề lên **màn thí sinh, màn MC và màn admin**; ba màn này là bề mặt **vận hành** và MUST giữ nguyên bảng màu hệ thống để một chủ đề đặt sai MUST NOT làm hỏng khả năng đọc của người đang thao tác. *(US-008, US-004 · PRD-REQ-078, PRD-REQ-074 · `FR-082`, `NFR-37` · AC-067a)*
 - **FR-073**: Hệ thống MUST cho admin **tải lên** file âm thanh cho từng **khe sự kiện**. *(US-008 · PRD-REQ-078 · `QĐ-079`, `PERM-023` · AC-068)*
 - **FR-074**: Danh sách khe MUST phủ **cả sự kiện điều khiển**: hoàn nguyên · bỏ vòng · chạy lại vòng · kết thúc sớm · ép qua cảnh báo · mở màn công bố. *(US-008 · PRD-REQ-078 · `QĐ-079` · AC-069)* Danh sách **đầy đủ** của nhóm *mốc thi đấu* ở **FR-074d**.
@@ -344,18 +344,18 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 - **FR-074e**: Danh sách `FR-074d` MUST là **tập đóng ở v1** — hệ thống MUST NOT tự sinh thêm khe từ sự kiện engine nào khác, và MUST NOT bỏ khe nào trong danh sách kể cả khi chưa gán file. Khe **thiếu trên nguồn** *(ví dụ: vòng Câu hỏi phụ không có khe cho phán quyết **sai** vì wiki không liệt kê)* MUST giữ nguyên tình trạng thiếu; bổ sung là một quyết định mới của chủ dự án, MUST NOT suy diễn từ luật. *(US-008 · PRD-REQ-078 · `QĐ-079` · AC-069d)*
 - **FR-075**: Khe **chưa gán file** MUST là **im lặng**, và MUST NOT sinh lỗi hay cảnh báo. *(US-008 · PRD-REQ-078 · `QĐ-079` · AC-070)*
 - **FR-076**: Hệ thống MUST NOT có **bộ âm thanh mặc định**. *(US-008 · PRD-REQ-078 · `QĐ-079`, `RISK-005` · AC-071)*
-- **FR-077**: Engine MUST chỉ phát **tín hiệu ngữ nghĩa**; ánh xạ tín hiệu sang âm thanh MUST là cấu hình **phía client**. Sửa luật MUST NOT đụng âm thanh, và ngược lại. *(US-008 · PRD-REQ-078 · `QĐ-079`, `CLAUDE.md` §Quy ước code · AC-072)*
-- **FR-078**: Client MUST tải trước toàn bộ file âm thanh của contest khi vào phòng. *(US-008 · PRD-REQ-078 · `CLAUDE.md` §Quy ước code · AC-073)*
-- **FR-079**: Giới hạn kích thước file âm thanh MUST đọc từ cấu hình môi trường; hệ thống MUST NOT hard-code con số ở code hay ở thông điệp từ chối. *(US-008 · PRD-REQ-078, PRD-REQ-085 (vế giới hạn media) · `CLAUDE.md` §Quy ước code · AC-074)*
+- **FR-077**: Engine MUST chỉ phát **tín hiệu ngữ nghĩa**; ánh xạ tín hiệu sang âm thanh MUST là cấu hình **phía client**. Sửa luật MUST NOT đụng âm thanh, và ngược lại. *(US-008 · PRD-REQ-078 · `QĐ-079`, `AGENTS.md` §Quy ước code · AC-072)*
+- **FR-078**: Client MUST tải trước toàn bộ file âm thanh của contest khi vào phòng. *(US-008 · PRD-REQ-078 · `AGENTS.md` §Quy ước code · AC-073)*
+- **FR-079**: Giới hạn kích thước file âm thanh MUST đọc từ cấu hình môi trường; hệ thống MUST NOT hard-code con số ở code hay ở thông điệp từ chối. *(US-008 · PRD-REQ-078, PRD-REQ-085 (vế giới hạn media) · `AGENTS.md` §Quy ước code · AC-074)*
 - **FR-080**: Đổi chủ đề hoặc đổi file âm thanh của một contest MUST NOT đụng một trận **đã bắt đầu** — cấu hình đã đóng băng tại cú bấm bắt đầu trận. *(US-008 · PRD-REQ-078 · `PRD-REQ-028`, `GR-037` §Điều kiện (khuôn chụp-vào-trận) · AC-075)*
 
 #### Nhóm I — Ràng buộc xuyên suốt (mọi US)
 
-- **FR-081**: Mọi thao tác bất đồng bộ trên màn khán giả, lớp phủ và màn MC MUST hiển thị trạng thái đang xử lý rõ ràng. *(mọi US · `NFR-36` · `CLAUDE.md` §UX · AC-076)*
+- **FR-081**: Mọi thao tác bất đồng bộ trên màn khán giả, lớp phủ và màn MC MUST hiển thị trạng thái đang xử lý rõ ràng. *(mọi US · `NFR-36` · `AGENTS.md` §UX · AC-076)*
 - **FR-082**: Nội dung chính của màn khán giả và màn MC MUST nằm gọn trong **một** khung nhìn tham chiếu, không nhồi nhét và không ép cuộn để thấy phần quan trọng. *(US-001, US-004 · `NFR-37` · AC-077)*
-- **FR-083**: Mọi chuỗi giao diện MUST chỉ dùng tiếng Việt, tách ra file hằng số, và mọi mốc thời gian hiển thị MUST theo UTC+7. *(mọi US · `NFR-38` · `CLAUDE.md` §Quy ước code · AC-078)*
-- **FR-084**: Bố cục màn khán giả MUST đưa **sân khấu và bảng điểm** lên trước — đó là thông tin quan trọng nhất với vai đang xem. *(US-001 · `CLAUDE.md` §UX · AC-079)*
-- **FR-085**: Ánh xạ sự kiện ngữ nghĩa → animation MUST là một **module độc lập** với engine và với rule. *(mọi US · `CLAUDE.md` §Quy ước code, `EVENT-032` · AC-072)*
+- **FR-083**: Mọi chuỗi giao diện MUST chỉ dùng tiếng Việt, tách ra file hằng số, và mọi mốc thời gian hiển thị MUST theo UTC+7. *(mọi US · `NFR-38` · `AGENTS.md` §Quy ước code · AC-078)*
+- **FR-084**: Bố cục màn khán giả MUST đưa **sân khấu và bảng điểm** lên trước — đó là thông tin quan trọng nhất với vai đang xem. *(US-001 · `AGENTS.md` §UX · AC-079)*
+- **FR-085**: Ánh xạ sự kiện ngữ nghĩa → animation MUST là một **module độc lập** với engine và với rule. *(mọi US · `AGENTS.md` §Quy ước code, `EVENT-032` · AC-072)*
 - **FR-085a**: Khi một lớp phủ đang bật mà trạng thái bên dưới **chưa cho nội dung có nghĩa**, hai kênh public MUST dựng lớp phủ đó **bình thường với dữ liệu hiện có**. Hệ thống MUST NOT hiện một **trạng thái rỗng** riêng, MUST NOT để trống phần dữ liệu của lớp phủ, và MUST NOT từ chối cú mở vì lý do *"chưa đáng hiển thị"* — việc mở là **phán quyết của admin** (`QĐ-001`), và các quy tắc nội dung đã có *(đồng hạng, điểm âm, đủ số ghế)* đã định nghĩa trọn vẹn kết cục cho mọi giá trị dữ liệu, gồm cả giá trị toàn `0`. *(mọi US · PRD-REQ-075 · `GR-025` C5, `EVENT-032` §Hợp lệ ở, `QĐ-001` · AC-079a)*
 
 ### Key Entities
@@ -369,7 +369,7 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 - **Banner tạm dừng**: Lớp phủ `STATE-040`, **không chữ**, là lớp phủ **duy nhất** chặn thao tác mà không gắn với một thao tác cụ thể nào. **Loại trừ lẫn nhau với đồng hồ** theo cả hai chiều. Trên máy thí sinh nó **che toàn bộ màn**; trên hai kênh public nó là báo hiệu **thuần thị giác**. *(`STATE-040`, `QĐ-050`, `QĐ-115`)*
 - **Khe âm thanh**: Một điểm neo ngữ nghĩa mà admin gán một file vào. Khe **trống là im lặng**; **không** có bộ mặc định. Danh sách khe phủ **cả sự kiện điều khiển**, không chỉ mốc thi đấu: **58 khe** — `52` mốc thi đấu *(dẫn xuất từ trang `Âm thanh` của wiki Fandom, lọc biến thể ngoài O26 và khe truyền hình; xem `FR-074d`)* cộng `6` khe điều khiển. Mỗi vòng có đúng **một** khe *đếm giờ*; **không** khe nào mang con số giây trong tên. Mỗi khe thuộc đúng **một** trong hai nhóm — **hướng khán giả** *(mốc thi đấu + mở màn công bố)* hoặc **chỉ-admin** *(năm thao tác sự cố)* — và tiêu chí phân định là *khán giả có được nghe khe này không*. *(`QĐ-079`, `QĐ-076`, `RISK-005`)*
 - **Nguồn phát**: Giá trị cấu hình với đúng hai lựa chọn — **máy admin** hoặc **lớp phủ dựng stream** — mặc định **lớp phủ**, bật/tắt và đổi được bởi admin. Chỉ áp cho **nhóm hướng khán giả**; nhóm chỉ-admin không đi qua nó. **Màn khán giả không bao giờ là nguồn phát.** Thiếu lớp phủ ⇒ im lặng, **không** lui tự động. *(`QĐ-102`, `QĐ-001` · FR-074b, FR-074c)*
-- **Chủ đề hiển thị**: Cấu hình cấp contest, đặt qua `PERM-023`, gồm đúng **ba trục tĩnh** — **bảng màu · logo giải · ảnh nền**. **Không** chứa tài sản động *(hình hiệu, clip, animation)* và **không** chứa phông chữ. Áp cho đúng **hai kênh public**; màn thí sinh, màn MC và màn admin nằm **ngoài** phạm vi chủ đề. *(`PRD-REQ-078`, `PERM-023`, `CLAUDE.md` §Quy ước code)*
+- **Chủ đề hiển thị**: Cấu hình cấp contest, đặt qua `PERM-023`, gồm đúng **ba trục tĩnh** — **bảng màu · logo giải · ảnh nền**. **Không** chứa tài sản động *(hình hiệu, clip, animation)* và **không** chứa phông chữ. Áp cho đúng **hai kênh public**; màn thí sinh, màn MC và màn admin nằm **ngoài** phạm vi chủ đề. *(`PRD-REQ-078`, `PERM-023`, `AGENTS.md` §Quy ước code)*
 
 ## Success Criteria *(mandatory)*
 
@@ -407,7 +407,7 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 - **Xác thực và vào phòng**: đăng nhập, mã phòng 6 số và URL vào phòng, catalog permission gồm `PERM-044`, `PERM-045`, `PERM-047`, `PERM-048`, `PERM-054`, mô hình vai, **cơ chế giành quyền điều khiển** `EVENT-050` và luật phân xử khi nhiều người cùng giành — thuộc EPIC-001 (`specs/001-xac-thuc-phan-quyen`). Spec này chỉ đặc tả **mặt màn MC** của `PRD-REQ-074`: prompt hiện ở đâu, không đóng được, và không có bề mặt ghi nào khác.
 - **Vòng đời cấp trận**: cú bấm bắt đầu trận và việc đóng băng cấu hình, chốt trận, huỷ trận, niêm phong — thuộc EPIC-005.
 - **Contest builder**: việc **đặt** giá trị chủ đề, **tải file** âm thanh lên trong luồng dựng contest, đặt cờ *hiện đáp án sau khi chấm* — thuộc EPIC-004. Spec này đặc tả **hành vi** của chủ đề và âm thanh lúc trận chạy, không đặc tả màn cấu hình.
-- **Kho đề và bộ đề** (EPIC-002) · **nhập/xuất gói contest** (EPIC-003) · **sau trận: bảng điểm cuối, biên bản theo lần chạy, thống kê** (EPIC-010) · **nhật ký thao tác chung và hạn lưu trữ** (EPIC-011) · **hai hồ sơ triển khai, giới hạn media, rate-limit và nút khoá cổng** (EPIC-012 — spec này chỉ nhận ràng buộc `QĐ-102` rằng khoá cổng **không** chặn lớp phủ).
+- **Kho đề và bộ đề** (EPIC-002) · **nhập/xuất gói contest** (EPIC-003) · **sau trận: bảng điểm cuối, biên bản theo lần chạy, thống kê** (EPIC-010) · **nhật ký thao tác chung và hạn lưu trữ** (EPIC-011) · **hai hồ sơ triển khai, giới hạn media, ngưỡng rate-limit** (EPIC-012) · **hành vi nút khoá cổng** (EPIC-001 — `specs/001` FR-035; spec này chỉ nhận ràng buộc `QĐ-102` rằng khoá cổng **không** chặn lớp phủ).
 - **Truyền video** (`NON-GOAL-003`) — hệ thống sinh **lớp đồ hoạ**, không sinh hay truyền hình ảnh video.
 - **Phát lại một trận** (`product-discovery.md` §5 E-10) · **giao diện luyện tập solo và vai trainer** (v1.5) · **luật cho số ghế trên 4** (`NON-GOAL-012`) · **thi đội** (`NON-GOAL-013`).
 
@@ -429,7 +429,7 @@ Không có.
 | US-006 | PRD-REQ-076 | `GR-035` *(vế đồng hồ)* · `STATE-040`, `STATE-039` §Cho phép, `STATE-033` §Vào, `EVENT-034`, `EVENT-035`, `T-089`, `T-090`, §Invalid transitions · `INV-006`, `INV-014`, `INV-016`, `INV-021` | FR-055 → FR-064 **+ FR-055a, FR-058a, FR-052** | AC-050 → AC-059 **+ AC-050a, AC-058a** |
 | US-007 | PRD-REQ-077 | `GR-030` C1, C2, C3, §Ở phía viewer, `GR-016` C1 → C5, `GR-028` C4 · `INV-020` | FR-065 → FR-071 **+ FR-065a, FR-041** | AC-060 → AC-066 **+ AC-038, AC-069a** |
 | US-008 | PRD-REQ-078 | — *(requirement khai **Related game rules: —**)*; vế **không báo khán giả** kéo `GR-030` §Ở phía viewer vào qua FR-074a | FR-072 → FR-080 **+ FR-072a, FR-072b, FR-074a → FR-074e, FR-065a** | AC-067 → AC-075 **+ AC-067a, AC-069a → AC-069d** |
-| *(xuyên suốt)* | `NFR-36` → `NFR-39` · `CLAUDE.md` §UX, §Quy ước code | — | FR-081 → FR-085 **+ FR-085a** | AC-076 → AC-079 **+ AC-079a** |
+| *(xuyên suốt)* | `NFR-36` → `NFR-39` · `AGENTS.md` §UX, §Quy ước code | — | FR-081 → FR-085 **+ FR-085a** | AC-076 → AC-079 **+ AC-079a** |
 
 ### Bản đồ phủ bảng quyết định
 
@@ -934,7 +934,7 @@ Không có.
 **When** rà toàn bộ chuỗi hiển thị và mọi mốc thời gian,
 **Then** mọi chuỗi đều là tiếng Việt và đến từ file hằng số, **không** hard-code trong markup; mọi mốc thời gian hiển thị theo **UTC+7**; và **không** có thiết lập múi giờ theo người dùng.
 
-**AC-079** — *US*: US-001 · *FR*: FR-084 · `CLAUDE.md` §UX
+**AC-079** — *US*: US-001 · *FR*: FR-084 · `AGENTS.md` §UX
 **Given** màn khán giả đang mở giữa một vòng,
 **When** kiểm thứ tự đọc của bố cục,
 **Then** **sân khấu** và **bảng điểm** nằm ở vị trí được đọc trước; thông tin giá trị thấp **không** chiếm chỗ đẹp; và bố cục ưu tiên đúng thông tin quan trọng với vai đang xem.
@@ -946,7 +946,7 @@ Không có.
 
 ## Assumptions
 
-- **Trận là trận official, bốn ghế, mode sân khấu, cờ hiện đáp án BẬT** trừ khi kịch bản nói khác. Đây là mặc định của nguồn (`QĐ-062`, `QĐ-080`, `CLAUDE.md` §Hai mode trả lời), không phải một lựa chọn của spec này.
+- **Trận là trận official, bốn ghế, mode sân khấu, cờ hiện đáp án BẬT** trừ khi kịch bản nói khác. Đây là mặc định của nguồn (`QĐ-062`, `QĐ-080`, `AGENTS.md` §Hai mode trả lời), không phải một lựa chọn của spec này.
 - **Một phiên admin giữ quyền điều khiển cho mỗi contest** tại một thời điểm (`NFR-07`, `GR-026` §Đồng thời). Mọi kịch bản trong spec này đứng trên giả định đó; ca nhiều người cùng giành quyền thuộc EPIC-001.
 - **Kích thước khung nhìn tham chiếu** cho màn khán giả và màn MC là một quyết định thiết kế, không phải yêu cầu chuẩn tắc (`NFR-37`). Spec này phát biểu ràng buộc mà không khai con số pixel. Riêng lớp phủ dựng stream **có** con số chuẩn tắc `1920×1080` vì `PRD-REQ-073` khai thẳng.
 - **Cỡ chữ của màn MC** cũng thuộc tầng thiết kế; nguồn chỉ nói *"chữ rất to"* (`PRD-REQ-074`), nên spec này phát biểu tiêu chí **đọc được ở khoảng cách sân khấu**.

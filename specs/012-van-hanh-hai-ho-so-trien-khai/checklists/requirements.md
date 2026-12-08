@@ -34,6 +34,6 @@
 - [x] **Cổng truy nguyên** — mọi FR tra được về `PRD-REQ-*` trong `docs/PRD.md`. **0** requirement nghiệp vụ ra đời trong spec này.
 - [x] **Cổng không bịa luật** — spec không thêm hành vi game nào. `GR-037` chỉ vào ở vế **cấu trúc kênh public**; bảng quyết định của nó thuộc spec khác *(§Out of Scope)*.
 - [x] **Cổng phơi bày mâu thuẫn** — **0** mâu thuẫn nào bị spec tự hoà giải.
-- [x] **Cổng thiếu thông tin** — bốn mục ghi nguyên ở §Open Questions: **2 còn mở** (`OQ-002`, `OQ-004`), **2 hoãn có chủ đích** (`OQ-003`, `OQ-006`). **0** mục được tự trả lời, và **0** mục chặn một FR.
+- [x] **Cổng thiếu thông tin** — §Open Questions **không còn mục nào**: ranh giới nút khoá cổng thuộc `specs/001` FR-035, ngưỡng media dùng chung theo `QĐ-159`, khái niệm hồ sơ triển khai có `TERM-064` (`QĐ-160`), quy mô viewer hoãn có chủ đích theo `QĐ-067`. **0** mục được tự trả lời.
 - [x] **Cổng ranh giới epic** — §Out of Scope liệt kê **12** hạng mục kèm chủ sở hữu, và khai bốn requirement dùng chung với epic khác vào spec ở **phần hẹp** nào.
 - [x] **Cổng độc lập user story** — sáu US, mỗi US có §Independent test chạy được mà không cần US khác đã dựng.

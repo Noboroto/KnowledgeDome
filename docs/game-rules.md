@@ -11,7 +11,7 @@
 | File | Vai trò |
 |---|---|
 | `source/fandom-olympia-26-luat-choi.md` | **Luật gốc O26 nguyên văn** — source of truth duy nhất |
-| `decisions.md` | **Vì sao** — 163 quyết định `QĐ-001` → `QĐ-163` |
+| `decisions.md` | **Vì sao** — 162 quyết định `QĐ-001` → `QĐ-163` |
 | `glossary.md` | Thuật ngữ chuẩn `TERM-*`; file này dùng đúng tên ở đó |
 | `game-state-machine.md` | Máy trạng thái: `STATE-*` · `EVENT-*` · `T-*` · `INV-*`. Mọi rule ở đây phải khớp với một hoặc nhiều transition ở đó |
 | `traceability.md` | Ma trận truy nguyên requirement ↔ luật gốc ↔ `QĐ-*` |
@@ -999,7 +999,7 @@ Thiếu ⇒ **không mở được vòng Về đích**.
 - *Không hợp lệ*: gộp *"start timer"* và *"bắt đầu thực hành"* thành một nút ⇒ mất mốc đóng pha suy nghĩ.
 - *Không hợp lệ*: cho máy tự kết luận *"đạt yêu cầu"* từ `acceptanceCriteria` — đó là văn bản để **người** đối chiếu.
 
-**Nguồn**: luật gốc §Về đích đoạn *"Trong câu hỏi thực hành…"* · `QĐ-010`, `QĐ-027`, `QĐ-028`, `QĐ-051`, `QĐ-058`, `QĐ-066`
+**Nguồn**: luật gốc §Về đích đoạn *"Trong câu hỏi thực hành…"* · `QĐ-010`, `QĐ-027`, `QĐ-028`, `QĐ-051`, `QĐ-058`, `QĐ-162`
 
 ---
 

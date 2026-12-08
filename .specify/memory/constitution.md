@@ -1,7 +1,7 @@
 <!--
 SYNC IMPACT REPORT
 ==================
-Version change: TEMPLATE (chưa khởi tạo) → 1.0.0 → 1.1.0 → 1.2.0 → 1.3.0 → 1.4.0
+Version change: TEMPLATE (chưa khởi tạo) → 1.0.0 → 1.1.0 → 1.2.0 → 1.3.0 → 1.4.0 → 1.4.1
 Bump rationale: Lần phê chuẩn đầu tiên — mọi placeholder được thay bằng nội dung cụ thể,
   toàn bộ nguyên tắc là mới (MAJOR-level khởi tạo, đánh số 1.0.0 theo quy ước ratification).
 
@@ -92,6 +92,23 @@ AMENDMENT 1.4.0 (2026-07-31) — ĐỔI QUYỀN SỞ HỮU SANG CLAUDEKIT
   Templates đã rà lại: `.specify/templates/` — spec-template.md, plan-template.md,
   tasks-template.md, checklist-template.md, constitution-template.md đều không khai công cụ
   sở hữu và không tham chiếu đường dẫn `plans/`. Không cần sửa file nào.
+
+AMENDMENT 1.4.1 (2026-12-08) — ĐỔI TÊN FILE HƯỚNG DẪN REPO `CLAUDE.md` → `AGENTS.md`
+  Chỉ đạo chủ dự án: đổi tên file hướng dẫn cấp repo thành `AGENTS.md` để mọi coding agent
+  dùng chung một file. Nội dung giữ nguyên; Claude Code (≥ 2.1.277) tự đọc `AGENTS.md` khi
+  repo không có `CLAUDE.md`.
+
+  Mục bị ảnh hưởng:
+    - "Ràng buộc tài liệu & phạm vi" → bullet "Thứ bậc nguồn" và tiểu mục `### AGENTS.md`
+      (trước là `### CLAUDE.md`) chỉ đổi tên file được tham chiếu.
+    - "Governance" → dòng "Hướng dẫn vận hành hằng ngày" đổi tên file.
+    - KHÔNG nguyên tắc I–VI nào bị sửa; vai trò của file (ràng buộc kỹ thuật, tham chiếu
+      không sao chép) giữ nguyên.
+
+  Bump PATCH: đổi tên một file được tham chiếu, không đổi ngữ nghĩa. Các dòng lịch sử phía
+  trên vẫn ghi `CLAUDE.md` vì chúng mô tả trạng thái tại thời điểm sửa đổi đó.
+
+  Templates đã rà lại: `.specify/templates/` không tham chiếu `CLAUDE.md`. Không cần sửa file nào.
 -->
 
 # KnowledgeDome Constitution
@@ -187,7 +204,7 @@ làm là phần chạy được.
 
 - **Thư mục nguồn sự thật**: `docs/`. Nguyên tắc I áp cho toàn bộ nội dung trong đó.
   Chỉ nội dung đã nằm trong `docs/` mới là requirement chính thức.
-- **Thứ bậc nguồn** (định nghĩa đầy đủ tại `CLAUDE.md` → "Product and Specification Workflow";
+- **Thứ bậc nguồn** (định nghĩa đầy đủ tại `AGENTS.md` §1 "Nguồn sự thật" → "Thứ bậc nguồn";
   KHÔNG sao chép lại ở đây để tránh hai bản sự thật):
   `docs/source/` (tài liệu gốc, chỉ đọc) → `docs/PRD.md` (requirement cấp sản phẩm, truy được
   về `docs/source/`) → `specs/<feature>/spec.md` → `plans/**/plan.md` → `specs/<feature>/tasks.md`.
@@ -222,9 +239,9 @@ làm là phần chạy được.
   chưa phủ, **hoặc** người viết spec chưa đọc hết `docs/` — cả hai đều đáng dừng lại kiểm,
   khác hẳn giai đoạn trước khi marker dày là chuyện bình thường.
 
-### CLAUDE.md
+### AGENTS.md
 
-`CLAUDE.md` là ràng buộc KỸ THUẬT có hiệu lực ngay (không phải nháp, không phải business
+`AGENTS.md` là ràng buộc KỸ THUẬT có hiệu lực ngay (không phải nháp, không phải business
 requirement): các quy ước bắt buộc toàn repo — UX, zero-trust security, server-authoritative,
 DRY, i18n/timezone, font, conventional commits. Spec MUST tham chiếu tới nó, MUST NOT sao
 chép lại nội dung — sao chép tạo hai bản sự thật.
@@ -265,6 +282,6 @@ còn tồn đọng không chặn việc *viết* spec, nhưng chặn việc impl
 - **Tuân thủ**: mọi spec review và code review MUST kiểm 6 cổng ở mục trên. Vi phạm được
   chấp nhận chỉ khi ghi rõ lý do trong mục "Complexity Tracking" của plan, kèm phương án
   đơn giản hơn đã bị loại và vì sao.
-- **Hướng dẫn vận hành hằng ngày**: `CLAUDE.md` (quy ước code, UX, bảo mật, commit).
+- **Hướng dẫn vận hành hằng ngày**: `AGENTS.md` (quy ước code, UX, bảo mật, commit).
 
-**Version**: 1.4.0 | **Ratified**: 2026-07-23 | **Last Amended**: 2026-07-31
+**Version**: 1.4.1 | **Ratified**: 2026-07-23 | **Last Amended**: 2026-12-08

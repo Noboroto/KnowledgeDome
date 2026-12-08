@@ -12,7 +12,8 @@
 | **Vì sao** | Lý do chọn, và **phương án bị loại** khi có. Phần này tồn tại để lần sau không ai mở lại một cuộc tranh luận đã xong. |
 | **Hệ quả** | Những chỗ khác buộc phải theo. |
 | **Nguồn** | Luật gốc, phát biểu của chủ dự án, hoặc suy luận từ quyết định khác. |
-| **Thay cho** | **Hiếm gặp.** Chỉ dùng khi mục này thay **một phần** của một quyết định khác, hoặc lấp một chỗ trống/mâu thuẫn đã biết. Ánh xạ **mã cũ → mã mới** không nằm ở đây mà ở **§M**. |
+
+**Mỗi mục nói trạng thái HIỆN HÀNH.** Khi một quyết định sau đổi một vế của quyết định trước, vế đó được viết lại ngay trong mục cũ kèm trỏ tới mục mới; sổ không giữ chuỗi trung gian. Lịch sử thay đổi tra ở `git log`.
 
 **Ba hạng nguồn, không trộn lẫn:**
 
@@ -22,7 +23,7 @@
 
 **Tiền tố `QĐ-` cố ý khác `Đ-` cũ** — thấy `Đ-` là biết đang đọc tài liệu chưa dọn.
 
-**Số hiệu là ĐỊNH DANH, không phải chỉ mục.** Mục mới nhận số kế tiếp còn trống và được đặt vào **đúng chương chủ đề** của nó — nên thứ tự đọc không nhất thiết tăng dần. Đây là chủ đích: đánh số lại mỗi lần thêm một quyết định sẽ làm mọi trích dẫn cũ trôi nghĩa, kể cả trích dẫn nằm ngoài repo.
+**Số hiệu là ĐỊNH DANH, không phải chỉ mục.** Mục mới nhận số kế tiếp còn trống và được đặt vào **đúng chương chủ đề** của nó — nên thứ tự đọc không nhất thiết tăng dần. Đây là chủ đích: đánh số lại mỗi lần thêm một quyết định sẽ làm mọi trích dẫn cũ trôi nghĩa, kể cả trích dẫn nằm ngoài repo. Mục bị thay **trọn vẹn** thì bị xoá khỏi sổ, và số của nó **không cấp lại**.
 
 ---
 
@@ -231,9 +232,9 @@ Con số này là **mục tiêu vận hành**, **không** phải ràng buộc ch
 
 Cái con số dùng để làm là **định cỡ máy** và **dựng bài kiểm thử tải**. `INV-014` chốt chỉ có **ba** chỗ chặn cứng; đây không phải chỗ thứ tư.
 
-**Hệ quả.** `ASSUMPTION-002` chuyển từ *"con số chốt mà không dẫn nguồn nhu cầu"* sang **có con số từ chủ dự án**, nhưng vế *"nhiều trận song song là nhu cầu thật"* **vẫn là giả định chưa kiểm chứng** — 6 là kỳ vọng, không phải quan sát.
+**Theo hồ sơ.** **6** là mục tiêu của **hồ sơ máy chủ**; **hồ sơ portable** có mục tiêu riêng là **1 trận** (`QĐ-148`). Nguyên tắc *"mục tiêu, không phải chặn cứng"* áp cho cả hai con số.
 
-> ⚠️ **`QĐ-148` đã khai con số này áp cho hồ sơ nào**: **6** là mục tiêu của **hồ sơ máy chủ**; **hồ sơ portable** có mục tiêu riêng là **1 trận**. Nguyên tắc *"mục tiêu, không phải chặn cứng"* của mục này **giữ nguyên và áp cho cả hai** con số.
+**Hệ quả.** Con số đến từ chủ dự án, nhưng vế *"nhiều trận song song là nhu cầu thật"* của `ASSUMPTION-002` **vẫn là giả định chưa kiểm chứng** — 6 là kỳ vọng, không phải quan sát.
 
 *Nguồn*: `[CHỦ DỰ ÁN]`
 
@@ -256,12 +257,12 @@ Cái con số dùng để làm là **định cỡ máy** và **dựng bài kiể
 
 **Hệ quả.**
 
-- **`NFR-11` phải viết lại** thành hai mục tiêu theo hồ sơ, giữ nguyên vế *"không đếm, không từ chối"*.
+- **`NFR-11`** khai hai mục tiêu theo hồ sơ, giữ nguyên vế *"không đếm, không từ chối"*.
 - **Bài kiểm thử tải tách làm hai**, mỗi hồ sơ một ngưỡng.
 - **`ASSUMPTION-002` không đổi hạng**: *"nhiều trận song song là nhu cầu thật"* vẫn là giả định chưa kiểm chứng, và nay chỉ còn nói về **hồ sơ máy chủ**.
 - **`QĐ-067` không bị đụng tới**: hai vế còn mở ở đó nói về **số viewer đồng thời** và **ngưỡng độ trễ** — một trục khác với số trận.
 
-*Nguồn*: `[CHỦ DỰ ÁN]` · nền: `QĐ-089` · `PRD-REQ-085`, `PRD-REQ-087`, `NFR-11` · `specs/012-van-hanh-hai-ho-so-trien-khai` `OQ-007`
+*Nguồn*: `[CHỦ DỰ ÁN]` · nền: `QĐ-089` · `PRD-REQ-085`, `PRD-REQ-087`, `NFR-11`
 
 ### QĐ-008 — Một contest có nhiều TÀI KHOẢN admin, nhưng đúng MỘT PHIÊN điều khiển
 
@@ -420,10 +421,10 @@ Không có tầng trung gian: **một bản cài mang đúng một hồ sơ**, v
 - **Nút Chốt trận không phải "đúng một lần trong đời một trận"**: nó tắt trong lúc một vòng đang chạy *(gồm `TIE_BREAK`)* và **sống lại khi trận về `LOBBY`**. *"Một chiều"* nghĩa là mỗi cú bấm chỉ được phân giải một lần. Cú bấm thứ hai có guard riêng — `GR-022` C7.
 - **Gỡ một kết quả tie-break đi qua bỏ vòng `TIE_BREAK`**, không qua hoàn nguyên (`GR-028`) hay điều chỉnh thủ công (`GR-029`): hai đường đó là đường **điểm**, mà vòng này không sinh điểm.
 - **Sau khi trận `FINISHED` thì hết cửa** — niêm phong áp cho kết quả tie-break y như mọi thứ khác (`QĐ-037`).
-- **`TERM-021` bổ sung `TIE_BREAK_RESOLVED`** vào danh sách loại event đã đặt tên. Đây chính là chỗ trống mà `GRR-156` chỉ ra.
+- **`TERM-021` có `TIE_BREAK_RESOLVED`** trong danh sách loại event đã đặt tên.
 - **Nhánh bốc thăm không phải làm lại gì**: `EVENT-027` *(xác nhận kết quả bốc thăm)* là cái sinh ra `TIE_BREAK_RESOLVED` với `method = 'random-draw'`. Các lần bốc trước vẫn nằm nguyên trong log theo `QĐ-011`.
 
-*Nguồn*: `[CHỦ DỰ ÁN]` · *Thay cho*: mâu thuẫn `LOBBY` / `FINISHED` giữa `game-rules.md` và `game-state-machine.md`
+*Nguồn*: `[CHỦ DỰ ÁN]`
 
 ---
 
@@ -527,9 +528,7 @@ Luật được viết theo **mode sân khấu**; mode nhập liệu là **biế
 
 ### QĐ-023 — Chuông chỉ nhận click chuột và tự khoá ngay khi bấm
 
-**Quyết định.** **Không gán hotkey** cho chuông — tránh bấm nhầm khi đang gõ đáp án. Nút tự khoá **ở frontend, trước khi gửi**, gỡ khoá khi sang câu mới. Nút *"Mở chướng ngại vật"* của VCNV **được xếp là chuông** ⇒ cũng chỉ nhận click, cũng tự khoá, nên mỗi ghế chỉ phát **một** tín hiệu cho cả vòng.
-
-> ⚠️ **Vế cuối đã bị `QĐ-111` thay.** *"Mỗi ghế chỉ phát một tín hiệu cho cả vòng"* nay đọc là **một PHÁN QUYẾT Đúng/Sai cho cả vòng**: tín hiệu bị **từ chối** hoặc bị chấm **Huỷ kết quả** không tiêu hạn mức, và nút **mở lại**. Hai vế đầu — không gán hotkey, tự khoá ở frontend trước khi gửi — **giữ nguyên**.
+**Quyết định.** **Không gán hotkey** cho chuông — tránh bấm nhầm khi đang gõ đáp án. Nút tự khoá **ở frontend, trước khi gửi**. Nút *"Mở chướng ngại vật"* của VCNV **được xếp là chuông** ⇒ cũng chỉ nhận click, cũng tự khoá. Điều kiện **gỡ** khoá theo `QĐ-111`: chuông thường gỡ khi câu kết thúc; nút *"Mở chướng ngại vật"* có hạn mức **một PHÁN QUYẾT Đúng/Sai cho cả vòng** — tín hiệu bị **từ chối** hoặc bị chấm **Huỷ kết quả** không tiêu hạn mức, và nút **mở lại**.
 
 *Nguồn*: `[CHỦ DỰ ÁN]`
 
@@ -561,8 +560,6 @@ Hai nhánh Đúng/Sai **tự** cưỡng chế hạn mức mà không cần khoá
 **Chứng cứ trong nguồn.** `GR-032` §Kích hoạt tay khai tập ứng viên gồm *"ghế **vừa bị Huỷ kết quả** ở chính câu/vòng đó *(được đưa lại, tức **nhận lượt thứ hai**)*"* — nguồn **đã** cho ghế đó một lượt thứ hai, chỉ khác là qua đường admin kích hoạt tay. Quyết định này cho ghế **tự bấm lại**; cùng nguyên tắc `QĐ-061`, khác đường vào.
 
 **Hệ quả cần biết, không phải luật mới.** `GR-009` C7 chốt băng điểm theo **số hàng ngang đã hỏi tại mốc admin xác nhận**. Ghế bấm lại sau một cú Huỷ kết quả được xác nhận ở mốc **muộn hơn**, nên băng của lần sau có thể **thấp hơn** lần đầu *(60 → 50 → 40…)*. Đây là hệ quả tự nhất quán của `GR-009`, nêu ra để không ai đọc băng tụt thành lỗi.
-
-**Thay cho.** Vế cuối của `QĐ-023` — *"nên mỗi ghế chỉ phát **một** tín hiệu cho cả vòng"*. Hai vế đầu của `QĐ-023` *(không gán hotkey; tự khoá ở frontend trước khi gửi)* giữ nguyên.
 
 *Nguồn*: `[CHỦ DỰ ÁN]`
 
@@ -634,7 +631,7 @@ Việc báo này **không đổi trạng thái nào của luật**: tín hiệu 
 | *"MC đọc xong câu hỏi"* | Admin bấm **start timer** |
 | *"hiệu lệnh của người dẫn chương trình"* (Câu hỏi phụ) | Admin **bấm** — admin là người **nghe** hiệu lệnh |
 | *"câu hỏi được đọc lên **hoặc** hiện lên màn hình"* (đóng cửa sổ NSHV) | Admin bấm **hiển thị câu hỏi** — mốc đến trước |
-| *"MC công bố đáp án"* ~~(mốc cắt Khởi động)~~ | Admin **bấm** — ⚠️ **`QĐ-110` đã gỡ vai trò mốc cắt.** Ánh xạ vẫn còn, nhưng nó trỏ tới **cú bấm mở đáp án** của `QĐ-048`; `hạn chót` mới là hạn nhận bài duy nhất |
+| *"MC công bố đáp án"* | Admin bấm **mở đáp án** (`QĐ-048`) — **không** phải mốc cắt; `hạn chót` là hạn nhận bài duy nhất (`QĐ-110`) |
 
 **Vì sao.** Hệ quả trực tiếp của `QĐ-001`: máy không quan sát được sân khấu, admin là cảm biến.
 
@@ -658,9 +655,7 @@ Việc báo này **không đổi trạng thái nào của luật**: tín hiệu 
 
 **Quyết định.** Hết giờ thì ô nhập của thí sinh khoá, nút chấm của admin **không** khoá. Một cửa sổ thời gian đã mở thì **chạy hết theo server time** — hệ thống không tự dừng ở bất kỳ ngưỡng nào, kể cả khi có người mất kết nối, và **không thao tác nào đóng băng đồng hồ**.
 
-**Hai ngoại lệ tường minh của vế thứ nhất.** Nút **start timer** tự khoá sau lần bấm đầu; và ở vòng thí sinh **gõ đáp án**, nút **chấm** khoá tới khi hết giờ — tránh chấm khi thí sinh còn đang sửa.
-
-> ⚠️ **Mốc của ngoại lệ thứ hai đã được `QĐ-109` làm chính xác hơn.** *"Tới khi hết giờ"* nay đọc là **`hạn chót + padding`** — tới khi **cửa sổ giữ bản tới muộn** đã đóng; riêng vòng **Khởi động** mở ngay tại **`hạn chót`**, không chờ. Bản thân ngoại lệ và lý do của nó **không đổi**.
+**Hai ngoại lệ tường minh của vế thứ nhất.** Nút **start timer** tự khoá sau lần bấm đầu; và ở vòng thí sinh **gõ đáp án**, nút **chấm** khoá tới **`hạn chót + padding`** — tới khi **cửa sổ giữ bản tới muộn** đã đóng; riêng vòng **Khởi động** mở ngay tại **`hạn chót`** (`QĐ-109`) — tránh chấm khi thí sinh còn đang sửa.
 
 **Phân biệt KHÉP với ĐÓNG BĂNG.** Bất biến này cấm **đóng băng** — giữ đồng hồ lại rồi thả ra, vì thời gian đã trôi thì không lấy lại được. Nó **không** cấm một cửa sổ **kết thúc sớm** khi lý do tồn tại của nó đã hết (`QĐ-031`, `QĐ-034`).
 
@@ -723,8 +718,6 @@ Bỏ mốc cắt giải xong bằng cách **xoá tranh chấp** thay vì xếp t
 
 **Cái mất và vì sao chấp nhận được.** Mốc cắt là ánh xạ của *"MC công bố đáp án"* trong luật gốc. Bỏ nó **không** làm mất mốc đó trên sân khấu — MC vẫn công bố, admin vẫn bấm mở đáp án. Thứ bị bỏ chỉ là việc dùng cú bấm ấy làm **hạn nhận bài**, một vai mà đồng hồ đã đảm nhiệm.
 
-**Thay cho.** Dòng cuối bảng của `QĐ-027` — *"MC công bố đáp án (mốc cắt Khởi động) ⇒ Admin bấm"*. Ánh xạ vẫn còn, nhưng nó trỏ tới **cú bấm mở đáp án** của `QĐ-048`, **không** còn là một mốc cắt. Ba dòng còn lại của `QĐ-027` không đổi.
-
 *Nguồn*: `[CHỦ DỰ ÁN]`
 
 ### QĐ-113 — NGUYÊN TẮC HAI TRỤC: giành lượt lấy người ĐẦU TIÊN, đáp án lấy bản CUỐI CÙNG
@@ -745,8 +738,6 @@ Chứng cứ mạnh nhất là `GR-015`: **Tăng tốc xếp hạng theo tốc �
 Thêm nữa, **nguyên tắc nền số 21** vốn đã khai *"**LUÔN** ghi nhận đáp án CUỐI CÙNG"*. `GR-020` vì thế không chỉ lệch một rule khác — nó chỏi chính một nguyên tắc nền. Và vế *"chỉ tính bản đầu tiên"* của `GR-020` **không** truy về `QĐ` nào: §Nguồn của rule đó dẫn `QĐ-012`, `QĐ-021`, `QĐ-025`, `QĐ-058`, `QĐ-061`, và **không mục nào** trong năm mục ấy nói tới bản đầu.
 
 **Một chỗ dễ đọc nhầm.** *"Giành lượt lấy người đầu tiên"* là quy tắc **phân xử giữa các ghế đang đua**; nó **không** nói *"mỗi ghế chỉ được đua một lần"*. Hạn mức số lần một ghế được chấm là một trục **thứ ba** — xem `QĐ-111`.
-
-**Thay cho.** Vế *"Người cướp chỉ tính **BẢN ĐẦU TIÊN** — ngược với người thi chính"* của `GR-020` §Điều kiện, và ca C4 minh hoạ nó.
 
 *Nguồn*: `[CHỦ DỰ ÁN]`
 
@@ -828,7 +819,7 @@ Thêm nữa, **nguyên tắc nền số 21** vốn đã khai *"**LUÔN** ghi nh�
 
 **Hệ quả.** Van thoát sau khi chốt còn đúng **một** cái và nó không đụng vào trận cũ: **tạo trận mới** (`QĐ-039`). Biên bản trận cũ giữ nguyên từng dòng — muốn ghi nhận rằng nó sai thì ghi ở trận mới, không sửa ngược quá khứ.
 
-**Phương án bị loại.** `GRR-120` đề xuất cho phép **chạy lại vòng sau `FINISHED`** — **bác**, vì chạy lại vòng làm đổi điểm. Nhu cầu đằng sau nó được đáp ứng sớm hơn ở `LOBBY` và muộn hơn ở trận mới.
+**Phương án bị loại.** Cho phép **chạy lại vòng sau `FINISHED`** — **bác**, vì chạy lại vòng làm đổi điểm. Nhu cầu đằng sau nó được đáp ứng sớm hơn ở `LOBBY` và muộn hơn ở trận mới.
 
 *Nguồn*: `[CHỦ DỰ ÁN]`
 
@@ -930,7 +921,7 @@ Trong một **contest thật**, trận `practice` **chỉ được gán câu Đ�
 
 *Vì sao không cho tắt.* Tắt no-repeat là mở lại đúng ba thứ mà cả cụm quyết định kho đề dựng lên để chặn: hỏi lại câu đã lộ trên sóng · vô hiệu hoá hàng rào `everPublic` *(`QĐ-071`)* bằng một công tắc trông vô hại · và làm phép suy số trận từ kho đề mất nghĩa. Nếu về sau thật sự cần *"cho phép lặp"*, đó phải là một quyết định riêng có lý do riêng, **không phải một cờ nằm sẵn chờ ai đó bật**.
 
-*Nguồn*: `[CHỦ DỰ ÁN]` · *Thay cho*: vế *"cờ no-repeat"* của `QĐ-039`
+*Nguồn*: `[CHỦ DỰ ÁN]`
 
 ### QĐ-071 — Hàng rào `everPublic` gắn với THAO TÁC, không gắn với MỐC THỜI GIAN
 
@@ -993,7 +984,7 @@ Nghĩa là hàng ngang **không phải câu hỏi độc lập** — nó là **g
 - **Người ra đề soạn theo bộ**, không soạn hàng ngang rời. Kho VCNV là **kho các bộ**, không phải kho câu.
 - **Import/export đi theo bộ** — tách một hàng ngang khỏi bộ khi xuất là tạo ra dữ liệu không dùng được ở nơi nhận.
 
-*Nguồn*: luật gốc §Vượt chướng ngại vật, hai câu đầu · `[SUY RA]` từ chính hai câu đó · *Thay cho*: chỗ trống trong `GR-031`
+*Nguồn*: luật gốc §Vượt chướng ngại vật, hai câu đầu · `[SUY RA]` từ chính hai câu đó
 
 ### QĐ-084 — BỐN loại gói xuất, có đủ ở CẢ HAI hồ sơ triển khai
 
@@ -1012,7 +1003,7 @@ Nghĩa là hàng ngang **không phải câu hỏi độc lập** — nó là **g
 
 **Vì sao ràng buộc "một nguồn".** Ba đường tính riêng nghĩa là **ba** chỗ tính điểm và **hai** chỗ định nghĩa *"đã dùng"*. Đủ để bốn gói nói ba con số khác nhau về cùng một trận, mà không phép kiểm nào bắt được.
 
-**X3 là phép HỢP, không phải ghi đè.** Nhập bản kê chỉ đặt cờ `usedInContest` từ `false` sang `true`, **không bao giờ** ngược lại — vì `TERM-048` khai cờ này **một chiều vĩnh viễn**. Chiều `true → false` chính là lỗ hổng chống rò đề mà `GRR-111` đã chỉ ra với `everPublic`. Đổi lại được ba tính chất miễn phí: **idempotent** *(nhập lại cùng file là no-op)*, **trộn được nhiều nguồn** *(hai máy portable, nhập theo thứ tự nào cũng ra một kết quả)*, và **không tồn tại ca "nhập nhầm file làm mất cờ"**.
+**X3 là phép HỢP, không phải ghi đè.** Nhập bản kê chỉ đặt cờ `usedInContest` từ `false` sang `true`, **không bao giờ** ngược lại — vì `TERM-048` khai cờ này **một chiều vĩnh viễn**. Chiều `true → false` là lỗ hổng chống rò đề, cùng loại với lỗ hổng `everPublic` mà `QĐ-071` chặn. Đổi lại được ba tính chất miễn phí: **idempotent** *(nhập lại cùng file là no-op)*, **trộn được nhiều nguồn** *(hai máy portable, nhập theo thứ tự nào cũng ra một kết quả)*, và **không tồn tại ca "nhập nhầm file làm mất cờ"**.
 
 **Đánh dấu "đã dùng" hàng loạt bằng tay là ĐƯỜNG VÀO THỦ CÔNG của cùng cơ chế đó** — không phải một đường ghi thứ hai. Admin lọc trong danh sách gán, chọn nhiều, xác nhận; nhập X3 chỉ là *cùng thao tác ấy nhưng danh sách do máy điền sẵn*. Nhờ vậy khi file hỏng vẫn còn đường tay, và cờ `usedInContest` chỉ có **một** cửa ghi.
 
@@ -1022,20 +1013,18 @@ Nghĩa là hàng ngang **không phải câu hỏi độc lập** — nó là **g
 - **mỗi lần xuất X2 vào `AuditLog`** — nó là một lần *"xem đáp án"* ở quy mô lớn;
 - **X4 không chứa đáp án, và không chứa cả `questionId`** — chỉ điểm, thứ hạng, người thắng.
 
-**Thời điểm xuất.** X4 **chỉ từ trận đã `FINISHED`** — chưa chốt thì chưa có thứ hạng (`GR-022`), gọi là *"kết quả"* là sai. X2 xuất được **mọi lúc**, kể cả giữa trận, nhưng gói phải đóng dấu **"trận chưa đóng sổ"**.
+**Thứ tự gác** (`QĐ-126`): `PERM-020` là **cửa từ chối duy nhất** và chạy trước hết, với **một** thông điệp không đổi theo trạng thái trận hay theo quyền đọc kho đề.
 
-> ⚠️ **`QĐ-124` đã trả lời ca `FINISHED` nhãn `bỏ dở`**: X4 **xuất được**, hai trường *thứ hạng* và *người thắng* **để trống**, kèm nhãn và lý do. Câu *"chưa có thứ hạng thì gọi là kết quả là sai"* nhắm vào việc **khẳng định** một thứ hạng không tồn tại, không nhắm vào việc có gói hay không.
->
-> ⚠️ **Ba biện pháp gác của §Ranh giới đáp án bên trên đã được `QĐ-126` ấn định THỨ TỰ**: `PERM-020` là **cửa từ chối duy nhất** và chạy trước hết, với **một** thông điệp không đổi theo trạng thái trận hay theo quyền đọc kho đề.
+**Thời điểm xuất.** X4 **chỉ từ trận đã `FINISHED`** — chưa chốt thì chưa có thứ hạng (`GR-022`). Trận `FINISHED` nhãn `bỏ dở` **xuất được** X4, hai trường *thứ hạng* và *người thắng* **để trống**, kèm nhãn và lý do (`QĐ-124`): gói không được **khẳng định** một thứ hạng không tồn tại. X2 xuất được **mọi lúc**, kể cả giữa trận, nhưng gói phải đóng dấu **"trận chưa đóng sổ"**.
 
 **Ranh giới với biên bản PDF (`QĐ-077`).** Biên bản là **một trận, cho người đọc**, in theo lần chạy kèm nhãn *đã bỏ / đã chạy lại / kết thúc sớm*. X2 và X4 là **cấp contest, cho máy đọc**, gộp mọi trận. Không cái nào thay cái nào — nhưng **sinh từ cùng nguồn**, nếu không biên bản và gói sẽ trôi khỏi nhau.
 
-**Điều kiện cần: định danh câu ổn định.** X3 ghép được và X2 đọc lại được **chỉ khi** `questionId` sống sót qua xuất → nhập của X1. Gói contest **mang định danh ổn định của câu** và nhập **giữ nguyên**. Điều này vốn đã ngầm cần cho `QĐ-071` *(`everPublic` đi theo câu qua import/export)*, nhưng chưa từng được viết ra.
+**Điều kiện cần: định danh câu ổn định.** X3 ghép được và X2 đọc lại được **chỉ khi** `questionId` sống sót qua xuất → nhập của X1. Gói contest **mang định danh ổn định của câu** và nhập **giữ nguyên**. `QĐ-071` *(`everPublic` đi theo câu qua import/export)* cũng dựa trên điều kiện này.
 
 **Hệ quả.**
 
-- **Rủi ro *"không có đường mang kết quả về"* đổi hạng**: từ *"chưa quyết"* thành **ranh giới chấp nhận có chủ đích**, cùng loại với `RISK-009` — nên nó **không còn là một mục rủi ro mở** và đã rời bảng `PRD.md` §18. *(Mã `RISK-010` trong bảng hiện hành là một rủi ro khác — dữ liệu cá nhân lộ qua vật mang, `QĐ-086`.)*
-- **Thống kê ghi ngược kho đề (`PRD-REQ-081`) chỉ áp cho trận chạy trên CÙNG bản cài.** Trận chạy trên portable đóng góp đúng **một bit** *"đã dùng"*, không đóng góp số liệu. Đây là cái giá đã biết của việc bỏ đồng bộ kết quả. — ⚠️ **`QĐ-127` khai nội dung của *"số liệu"* đó**: ba nhóm trường, mọi trận đã đóng sổ đóng góp, tách hai bộ theo `matchPurpose`. Giới hạn *cùng bản cài* ở đây **giữ nguyên** và độc lập với phép tách đó.
+- ***"Không có đường mang kết quả về"* là ranh giới chấp nhận có chủ đích**, cùng loại với `RISK-009` — **không phải** một mục rủi ro mở, nên không nằm trong bảng `PRD.md` §18. *(`RISK-010` trong bảng đó là một rủi ro khác — dữ liệu cá nhân lộ qua vật mang, `QĐ-086`.)*
+- **Thống kê ghi ngược kho đề (`PRD-REQ-081`) chỉ áp cho trận chạy trên CÙNG bản cài.** Trận chạy trên portable đóng góp đúng **một bit** *"đã dùng"*, không đóng góp số liệu. Đây là cái giá đã biết của việc bỏ đồng bộ kết quả. Nội dung của *"số liệu"* đó — ba nhóm trường, mọi trận đã đóng sổ đóng góp, tách hai bộ theo `matchPurpose` — ở `QĐ-127`; giới hạn *cùng bản cài* độc lập với phép tách đó.
 - **X2 là van thoát của hạn lưu trữ.** `QĐ-077` yêu cầu job dọn không đụng biên bản đã xuất; với X2 câu đó có nghĩa vật lý — gói đã xuất nằm **ngoài** hệ thống. Xuất trước khi hết hạn thì bằng chứng phân xử còn nguyên mà dữ liệu trong máy vẫn dọn đúng hạn.
 - **Nhập X3 phải có bản xem trước ba nhóm** trước khi cho bấm: *sẽ chuyển sang đã dùng* · *đã ở trạng thái đó, bỏ qua* · **không thuộc danh sách gán của contest đích** — nhóm thứ ba **báo rõ và không tự áp**, vì cờ này gắn với contest chứ không gắn với câu.
 - **Cả hai đường ghi đều qua dialog Yes/No** (`QĐ-072`, không hoàn tác được) và ghi `AuditLog` kèm nguồn là *tay* hay *bản kê nào*. **Không** sinh `MatchEvent` — đây là thao tác cấp contest, không thuộc trận nào.
@@ -1058,7 +1047,7 @@ Nghĩa là hàng ngang **không phải câu hỏi độc lập** — nó là **g
 
 **Vì sao phải có.** Bản có Internet và bản portable là **hai hệ tài khoản độc lập** — người tạo ở bên này không tồn tại ở bên kia, còn ghế thì trỏ tới người. Gói không mang danh sách thì nhập xong **không ai đăng nhập được**, và admin phải gõ lại toàn bộ tài khoản cùng phép gán ghế ngay tại hội trường. Mất gần hết giá trị của chữ *"trọn gói"* trong `GOAL-009`.
 
-**Vì sao mã hoá là bắt buộc chứ không phải tuỳ chọn.** Nội dung này là **dữ liệu cá nhân của người tham gia** — tên, trường, lớp — đi trên một chiếc USB. Ở phương án (b) nó còn mang thêm dấu vết mật khẩu, thứ mà `CLAUDE.md` §Zero-trust xếp cao nhất. Để tuỳ chọn nghĩa là sẽ có người tắt nó đúng vào lần cần nhất. Đây cũng là **`RISK-007` ở dạng thứ hai**: không phải lộ qua mã phòng, mà lộ qua vật mang.
+**Vì sao mã hoá là bắt buộc chứ không phải tuỳ chọn.** Nội dung này là **dữ liệu cá nhân của người tham gia** — tên, trường, lớp — đi trên một chiếc USB. Ở phương án (b) nó còn mang thêm dấu vết mật khẩu, thứ mà `AGENTS.md` §Zero-trust xếp cao nhất. Để tuỳ chọn nghĩa là sẽ có người tắt nó đúng vào lần cần nhất. Đây cũng là **`RISK-007` ở dạng thứ hai**: không phải lộ qua mã phòng, mà lộ qua vật mang.
 
 **Vì sao (a) là mặc định mà không phải là ép buộc.** (a) an toàn hơn thật — mật khẩu cũ không rời hệ nguồn, nên kể cả lộ cụm mật khẩu gói thì cũng không lộ mật khẩu nào đang dùng ở bản trung tâm. Nhưng (b) là thứ duy nhất cho thí sinh đăng nhập bằng đúng mật khẩu quen, và người xuất là người biết ngày thi của mình phát phiếu được hay không. Nên: mặc định (a), đổi được, và giao diện nói rõ cái giá của từng lựa chọn ngay cạnh chỗ chọn.
 
@@ -1339,8 +1328,6 @@ Nó cũng khớp chính `QĐ-050`: banner **KHÔNG CHỮ**, *"khán giả tự h
 
 **MC vẫn biết trận đang tạm dừng — qua kênh người, không qua lớp phủ.** MC là vai **có mặt tại sân khấu** và là người tuyên bố việc tạm dừng bằng **lời** (`QĐ-001` tầng MC). Đây cùng khuôn với chính `QĐ-050`: banner **không chữ** vì *"khán giả tự hiểu từ bối cảnh sân khấu"*.
 
-**Thay cho.** Cột *"Ai thấy"* của bảng phân nhóm lớp phủ trong `game-state-machine.md` §F, dòng nhóm chặn-toàn-cục, trước đây liệt kê **MC**. Vế đó **bị gỡ**. Nguyên nhân của sai sót: cột đó trộn **hai** câu hỏi khác nhau — *ai nhìn thấy lớp phủ* và *lớp phủ chặn thao tác của ai* — mà nhóm chặn-toàn-cục chỉ có nghĩa với vế thứ hai.
-
 *Nguồn*: `[CHỦ DỰ ÁN]`
 
 ### QĐ-117 — Banner tạm dừng và lớp công bố kết quả LOẠI TRỪ LẪN NHAU
@@ -1395,8 +1382,8 @@ Nó cũng khớp chính `QĐ-050`: banner **KHÔNG CHỮ**, *"khán giả tự h
 **Quyết định.** Bốn vế, không tách rời được:
 
 1. **Mốc công bố là CÂU KHÉP**, không phải *"đã chấm"*. Câu khép = **không còn ai được trả lời câu đó nữa**. Ở Khởi động, VCNV hàng ngang, VCNV ô trung tâm và Tăng tốc, hai mốc **trùng nhau**. Ở **Về đích** thì không: cú bấm *chấm Sai* của người thi chính **chính là** cú mở cửa sổ cướp quyền (`GR-018`), nên câu chỉ khép **sau khi cửa sổ cướp đóng và người cướp đã được chấm** — hoặc hết 5 giây không ai bấm.
-2. **Phạm vi người nhận là cả bốn vai còn lại**: thí sinh · viewer · **overlay**. Lệnh cấm tuyệt đối với overlay **bị gỡ**.
-3. **`revealAnswerAfterJudge` giữ nguyên là cờ cấp trận, nhưng mặc định đổi thành BẬT cho cả `official` lẫn `practice`.** Admin tắt được cho từng trận. **Không đường nào vòng qua cờ** — kể cả câu bị bỏ qua ở vế 4.
+2. **Phạm vi người nhận là cả bốn vai còn lại**: thí sinh · viewer · **overlay**. Overlay **không** có lệnh cấm riêng.
+3. **`revealAnswerAfterJudge` là cờ cấp trận, mặc định BẬT cho cả `official` lẫn `practice`.** Admin tắt được cho từng trận. **Không đường nào vòng qua cờ** — kể cả câu bị bỏ qua ở vế 4.
 4. **Ba ca biên:**
    - **Câu bị bỏ qua** *(Khởi động lượt chung, hết 3 giây không ai bấm chuông — `GR-005`)*: câu **chưa từng được chấm** nhưng **đã tiêu**. **VẪN công bố.**
    - **Phán quyết *Huỷ kết quả*** (`QĐ-061`): **KHÔNG** tự công bố.
@@ -1408,7 +1395,7 @@ Nó cũng khớp chính `QĐ-050`: banner **KHÔNG CHỮ**, *"khán giả tự h
 
 Chọn *"câu khép"* thay vì *"đã chấm, trừ Về đích"* vì nó **không đẻ nhánh đặc biệt**: mốc này đã có sẵn trong đặc tả — `TERM-031` ghi *"cửa sổ cướp **thuộc về câu và khép theo câu**"*, và `STATE-021 → EVENT-003` chính là nó.
 
-*Vì sao mở cho overlay.* Overlay là kênh đẩy dữ liệu cho phần mềm dựng hình. Công bố đáp án trên sóng sau khi đã chấm là chuẩn của gameshow truyền hình; giữ lệnh cấm tuyệt đối chỉ khiến người dựng hình phải chèn tay đáp án từ một nguồn khác.
+*Vì sao mở cho overlay.* Overlay là kênh đẩy dữ liệu cho phần mềm dựng hình. Công bố đáp án trên sóng sau khi đã chấm là chuẩn của gameshow truyền hình; một lệnh cấm tuyệt đối *(phương án bị loại)* chỉ khiến người dựng hình phải chèn tay đáp án từ một nguồn khác.
 
 *Vì sao `GOAL-005` không bị vi phạm.* Mục tiêu là *"đáp án không bao giờ tới client **trước lúc công bố**"*. Tại mốc câu khép, câu đã hỏi xong và đề đã lộ — không còn gì để giữ. Ràng buộc chỉ **dịch chỗ**: không phải *ai được thấy* mà **đáp án được phép rời server vào lúc nào**.
 
@@ -1420,10 +1407,10 @@ Chọn *"câu khép"* thay vì *"đã chấm, trừ Về đích"* vì nó **khô
 
 - **Ràng buộc kỹ thuật bắt buộc**: server chỉ đẩy đáp án **tại đúng mốc công bố**. **Cấm** đẩy đáp án xuống client sớm rồi ẩn bằng một cờ hiển thị. Đây là **lỗi của tiền lệ Athena** — nó nạp toàn bộ ngân hàng đề xuống mọi máy client, mã hoá bằng phép dịch ký tự, và chỉ dựa vào một cờ `Visibility` của giao diện; đáp án nằm sẵn trong bộ nhớ máy thí sinh suốt trận. Đó đúng là `PS-6`.
 - **Công bố là một chiều ở phía engine**: đã công bố thì engine không tự thu lại. Quyền **đóng thủ công** của admin giữ nguyên theo `QĐ-048`.
-- `INV-017` mất vế *"overlay không bao giờ"*; `GR-008` mất vế *"không thứ gì tự lộ"* đối với **đáp án chuẩn** — vế đó vẫn đúng cho **bài làm của thí sinh khác**.
-- Ba loại thông tin nay có ba chế độ mới: **đáp án chuẩn** = mật tới mốc câu khép, sau đó công khai theo cờ · **bài làm của thí sinh khác** = ẩn tạm thời, lộ khi admin bấm · **điểm số** = công khai luôn luôn.
+- `INV-017` không có ngoại lệ riêng cho overlay; vế *"không thứ gì tự lộ"* của `GR-008` áp cho **bài làm của thí sinh khác**, không áp cho **đáp án chuẩn** sau mốc câu khép.
+- Ba loại thông tin có ba chế độ: **đáp án chuẩn** = mật tới mốc câu khép, sau đó công khai theo cờ · **bài làm của thí sinh khác** = ẩn tạm thời, lộ khi admin bấm · **điểm số** = công khai luôn luôn.
 
-*Nguồn*: `[CHỦ DỰ ÁN]` · *Thay cho*: vế *"overlay không bao giờ nhận đáp án"* của `QĐ-051`, và mặc định `official ⇒ TẮT` của `QĐ-062`
+*Nguồn*: `[CHỦ DỰ ÁN]`
 
 ### QĐ-118 — Đáp án Chướng ngại vật tới CẢ overlay: đứng ngoài cơ chế công bố chỉ đổi THỜI ĐIỂM, không đổi NGƯỜI NHẬN
 
@@ -1436,13 +1423,11 @@ Chọn *"câu khép"* thay vì *"đã chấm, trừ Về đích"* vì nó **khô
 | **THỜI ĐIỂM** — lộ lúc nào | **Ngoài** cơ chế của `QĐ-080`: không theo mốc câu khép, không theo cờ `revealAnswerAfterJudge`; theo `GR-012` |
 | **NGƯỜI NHẬN** — lộ cho ai | **Trong** phạm vi chung: hai kênh public nhận **như nhau**, theo `QĐ-080` vế 2 |
 
-`QĐ-080` vế 4 loại Chướng ngại vật khỏi **trục thứ nhất**, và chỉ trục thứ nhất. Trục thứ hai đã được chính `QĐ-080` vế 2 chốt dứt điểm bằng câu *"lệnh cấm tuyệt đối với overlay **bị gỡ**"*.
-
-**Vì sao vế này từng thiếu.** `GR-012` C2 viết *"hiện Chướng ngại vật **cho viewer**"* — chính xác **tại thời điểm viết**, khi overlay **vẫn** đang mang lệnh cấm tuyệt đối. Nó thành thiếu sót **sau** khi `QĐ-080` gỡ lệnh cấm. Đây là **thiếu chữ do trình tự ban hành**, không phải một lệnh cấm có chủ ý.
+`QĐ-080` vế 4 loại Chướng ngại vật khỏi **trục thứ nhất**, và chỉ trục thứ nhất. Trục thứ hai theo `QĐ-080` vế 2: overlay **không** có lệnh cấm riêng.
 
 **Vì sao phương án ngược lại bị loại.** Giữ lệnh cấm riêng ở đúng đường này biến **bản phát sóng** — kênh đông người xem nhất — thành kênh **duy nhất** không thấy khoảnh khắc mở toàn bộ miếng ghép, tức **cao trào của cả vòng** Vượt chướng ngại vật. `QĐ-102` đã khai lớp phủ là *"chính buổi phát sóng, không phải khán giả của nó"*. Nó cũng **không bảo vệ được gì**: tới mốc đó đề đã lộ cho toàn bộ khán giả tại chỗ.
 
-*Nguồn*: `[CHỦ DỰ ÁN]` · *Thay cho*: chữ *"cho viewer"* ở `GR-012` C2, nay đọc là **cho cả hai kênh public**
+*Nguồn*: `[CHỦ DỰ ÁN]`
 
 ### QĐ-072 — Ba hạng cảnh báo giao diện, phân biệt bằng thứ chúng bảo vệ
 
@@ -1453,6 +1438,8 @@ Chọn *"câu khép"* thay vì *"đã chấm, trừ Về đích"* vì nó **khô
 | **Toast** | Thao tác ở **invalid state** — không tồn tại đường thực hiện | Thông báo trôi, **nói rõ vì sao** | Không |
 | **Dialog Yes/No** | Thao tác **không hoàn tác được** nhưng hợp lệ — mở đáp án, xác nhận tín hiệu, điều chỉnh điểm | Hộp thoại hai nút | Chỉ điều chỉnh điểm |
 | **Dialog phá huỷ** | Bỏ vòng · chạy lại vòng · kết thúc sớm · huỷ trận | **Không tắt được** bằng `Esc` hay click ra ngoài | **Có** |
+
+**Hình thức chi tiết từng tầng dialog** — cách thoát, bắt lý do, phím tắt — ở `QĐ-108`; ở đó *điều chỉnh điểm* là một tầng riêng, nằm giữa Yes/No thường và phá huỷ.
 
 **Thao tác ĐÓNG hiển thị không có dialog.** Dialog chống thứ **không thu hồi được**; đóng lại thì mở lại được và không lộ thêm gì.
 
@@ -1468,7 +1455,7 @@ Mỗi loại invalid state phải có **thông điệp riêng**. Một câu chun
 
 ### QĐ-108 — Hạng dialog xác định bằng CÁCH THOÁT; "bắt lý do" là trục riêng
 
-**Quyết định.** Hạng của một dialog xác định bằng **cách thoát khỏi nó**. *"Bắt nhập lý do"* là một **trục độc lập**, **không** suy ra được từ hạng. Ba tầng, và tầng giữa là mới:
+**Quyết định.** Hạng của một dialog xác định bằng **cách thoát khỏi nó**. *"Bắt nhập lý do"* là một **trục độc lập**, **không** suy ra được từ hạng. Ba tầng:
 
 | Tầng | `Esc` | Click ra ngoài | Bắt lý do | Phím tắt `Y`/`N` |
 |---|---|---|---|---|
@@ -1485,9 +1472,7 @@ Mỗi loại invalid state phải có **thông điệp riêng**. Một câu chun
 **Hệ quả.**
 
 - Bốn loại phản hồi phải **phân biệt được bằng mắt**: toast, và ba tầng dialog trên. `QĐ-072` nói ba là đếm **hạng cảnh báo**; đây đếm **tầng dialog**.
-- `PRD.md` và máy trạng thái phải mô tả **hai trục** thay vì một danh sách thao tác — xem §Thay cho.
-
-**Thay cho.** Vế **hình thức** của hạng *Dialog Yes/No* trong `QĐ-072`: bảng ở đó khai đúng *"điều chỉnh điểm nằm ở hạng Yes/No và là thao tác duy nhất bắt lý do"* — mục này **giữ nguyên** phần đó và **thêm** trục cách thoát mà `QĐ-072` chỉ định nghĩa cho hạng phá huỷ. Phần *"cảnh báo lệch luật là dialog Yes/No, không bắt lý do"* của `QĐ-072` **không đổi**; nó xuất hiện trong bảng trên chỉ để đọc một chỗ.
+- `PRD.md` và máy trạng thái mô tả **hai trục** — cách thoát và bắt lý do — thay vì một danh sách thao tác.
 
 *Nguồn*: `[CHỦ DỰ ÁN]` · vế phím tắt: `[CHỦ DỰ ÁN]` + `[SUY RA]` từ `QĐ-023`
 
@@ -1507,8 +1492,6 @@ Mỗi loại invalid state phải có **thông điệp riêng**. Một câu chun
 **Hai trục đừng lẫn.** Hạng **invalid state** của `PRD.md` §9.4 nói về **quyền ép được** *(không ép được, khác hẳn cảnh báo lệch luật vốn ép được)* — nó **không** tự nó quy định ẩn hay mờ. Mục này quy định trục hiển thị; §9.4 quy định trục quyền.
 
 ***"Chưa tới lượt"* thuộc nhóm mờ.** `GR-034` C5 đã xếp nó cạnh *đã trả lời sai* và *đã dùng hết quyền* trong cùng một dòng *"khoá theo luật chơi"*; tách nó ra sẽ chẻ chính danh sách của nguồn.
-
-**Thay cho.** `GR-003` C5 — ca *"ghế đã bấm và bị chấm Sai ở câu này"* chuyển từ *"nút **không hiển thị**"* sang **mờ kèm nhãn**. Ca C6 *(ngoài cửa sổ)* **giữ nguyên** kết cục ẩn; hai ca đó thuộc hai nhóm khác nhau và trước nay bị cho cùng một kết cục.
 
 *Nguồn*: `[CHỦ DỰ ÁN]`
 
@@ -1532,9 +1515,7 @@ Mỗi loại invalid state phải có **thông điệp riêng**. Một câu chun
 
 **Độc quyền admin** — chính xác hơn: **phiên đang giữ quyền điều khiển** (`QĐ-008`). MC **không có nút nào ở trục hiển thị**; nút duy nhất của MC là duyệt cú giành quyền (`QĐ-093`), và nó không đụng gì tới đáp án hay ô chữ.
 
-**Không có khái niệm "engine tự mở".** Engine không bao giờ tự mở gì, nên `AuditLog` **không cần** phân biệt *do-admin* với *do-engine* — mọi lần mở đều do admin. Chỗ **cần** phân biệt là khác: ô VCNV chuyển sang *đã hỏi* do **luồng** hay do **admin đánh dấu tay** (`GR-009` C12), vì hai đường đó cùng đổi băng điểm.
-
-> ⚠️ **Vế *"engine không bao giờ tự mở gì"* đã bị `QĐ-080` làm cũ, và được `QĐ-119` viết lại.** `QĐ-080` dựng một đường **engine tự đẩy** đáp án tại mốc **câu khép** theo cờ. Nên nay có **hai** đường mở, và `AuditLog` **có** chỗ để phân biệt. Vế *"thao tác tay thắng cờ tự động"* ở đầu mục này **giữ nguyên** và được `QĐ-119` mở rộng sang chiều **đóng**.
+**Hai đường mở, phân biệt được trong `AuditLog`**: *do-admin* (`QĐ-048`) và *do-engine* tại mốc **câu khép** theo cờ (`QĐ-080`). Thao tác tay thắng ở **cả hai chiều** mở và đóng (`QĐ-119`). Cũng phải phân biệt ô VCNV chuyển sang *đã hỏi* do **luồng** hay do **admin đánh dấu tay** (`GR-009` C12), vì hai đường đó cùng đổi băng điểm.
 
 *Nguồn*: `[SUY RA]` từ `QĐ-048`, `QĐ-051`, `QĐ-062`
 
@@ -1548,9 +1529,9 @@ Mỗi loại invalid state phải có **thông điệp riêng**. Một câu chun
 
 **Không phá *"công bố là một chiều ở phía engine"*.** Câu đó nói về **engine**: engine không tự thu lại thứ nó đã đẩy. Nó **không** nói *"cú đẩy của engine đè được lên phán quyết của người"*. Hai mệnh đề độc lập, và cả hai cùng đúng: **engine đi một chiều, admin đi được cả hai** — đó chính là hình dạng của mô hình ADVISORY.
 
-**Hệ quả.** `AuditLog` nay phân biệt được **hai** đường công bố: *do-admin* (`QĐ-048`) và *do-engine tại mốc câu khép* (`QĐ-080`). Trạng thái hiển thị của một câu là hàm của **cả hai**, với thao tác tay ở **hạng cao hơn**.
+**Hệ quả.** `AuditLog` phân biệt **hai** đường công bố: *do-admin* (`QĐ-048`) và *do-engine tại mốc câu khép* (`QĐ-080`). Trạng thái hiển thị của một câu là hàm của **cả hai**, với thao tác tay ở **hạng cao hơn**.
 
-*Nguồn*: `[CHỦ DỰ ÁN]` · *Thay cho*: vế *"engine không bao giờ tự mở gì"* của `QĐ-074`, đã cũ từ khi có `QĐ-080`
+*Nguồn*: `[CHỦ DỰ ÁN]`
 
 ### QĐ-075 — Mode trả lời: chụp vào trận, không thuộc preset luật
 
@@ -1576,9 +1557,7 @@ Mỗi loại invalid state phải có **thông điệp riêng**. Một câu chun
 
 ### QĐ-077 — Biên bản trận ghi theo LẦN CHẠY
 
-**Quyết định.** Một vòng chạy nhiều lần thì biên bản in **nhiều khối**, theo thứ tự thời gian, mỗi khối một **số lần chạy** và một **nhãn**: *đã bỏ* · *đã chạy lại* · *kết thúc sớm* · *hoàn thành*. Không gộp, không giấu lần hỏng.
-
-> ⚠️ **Hai thứ ở trên đã được `QĐ-125` tách thành HAI TRƯỜNG độc lập**: *cách rời* mang tập bốn giá trị, và *lần chạy thứ mấy* là số nguyên từ `1`. Giá trị `hoàn thành` áp cho **mọi** lần chạy kết thúc bình thường, kể cả lần chạy sinh ra bởi một cú chạy lại. Vế *"không gộp, không giấu lần hỏng"* **giữ nguyên**.
+**Quyết định.** Một vòng chạy nhiều lần thì biên bản in **nhiều khối**, theo thứ tự thời gian. Mỗi khối mang **hai trường độc lập** (`QĐ-125`): *cách rời* — `đã bỏ` · `đã chạy lại` · `kết thúc sớm` · `hoàn thành` — và *lần chạy thứ mấy*, số nguyên từ `1`. Không gộp, không giấu lần hỏng.
 
 **Event hoàn nguyên hiện trong biên bản** như mọi event khác — nó là một dòng có tên người bấm và lý do, không phải một phép trừ thầm lặng.
 
@@ -1596,13 +1575,9 @@ Mỗi loại invalid state phải có **thông điệp riêng**. Một câu chun
 
 ### QĐ-079 — Danh sách `sound-cue` phủ cả sự kiện điều khiển
 
-**Quyết định.** Ngoài các mốc thi đấu, danh sách slot có thêm: **hoàn nguyên · bỏ vòng · chạy lại vòng · kết thúc sớm · ép qua cảnh báo · mở màn công bố**. Slot trống = **im lặng**; không có bộ âm mặc định.
+**Quyết định.** Ngoài các khe **mốc thi đấu** *(52 khe, liệt kê ở `QĐ-122`)*, danh sách slot có thêm: **hoàn nguyên · bỏ vòng · chạy lại vòng · kết thúc sớm · ép qua cảnh báo · mở màn công bố**. Sáu khe này chia hai nhóm (`QĐ-120`): *mở màn công bố* hướng khán giả; năm khe còn lại **chỉ phát trên máy admin**. Slot trống = **im lặng**; không có bộ âm mặc định.
 
 **Vì sao.** Thiếu slot thì không thêm được về sau mà không sửa engine. Có slot mà để trống thì **không tốn gì**.
-
-> ⚠️ **Danh sách phẳng ở trên đã được `QĐ-120` tách làm HAI NHÓM.** *Mở màn công bố* hướng khán giả; năm mục còn lại **chỉ phát trên máy admin**. Vế *"slot trống = im lặng, không có bộ âm mặc định"* **giữ nguyên**.
->
-> ⚠️ **Cụm *"ngoài các mốc thi đấu"* ở trên đã được `QĐ-122` liệt kê đích danh.** Mục này chỉ kể **phần bổ sung** và để trống phần *mốc thi đấu*; `QĐ-122` lấp bằng **52 khe** dẫn xuất từ `docs/source/fandom-olympia-26-am-thanh.md`.
 
 *Nguồn*: `[SUY RA]` từ `QĐ-049`
 
@@ -1621,7 +1596,7 @@ Mỗi loại invalid state phải có **thông điệp riêng**. Một câu chun
 
 **3. Không lui tự động.** Nguồn phát đang là lớp phủ mà **không lớp phủ nào kết nối** ⇒ khán giả **không nghe gì**; hệ thống **không** tự đổi nguồn và **không** báo lỗi. Admin **tự đổi cấu hình** khi cần.
 
-**Vì sao chia nhóm — và vì sao ranh giới nằm ở đúng chỗ đó.** `QĐ-076` cấm báo cho khán giả về can thiệp của admin, và một khe phát ra bản trộn phát sóng **là** một thông báo — nó chỉ đổi phương tiện từ **mắt** sang **tai**. Nhưng danh sách cấm của `QĐ-076` gồm đúng **bốn thao tác SỰ CỐ**; *mở màn công bố* **không** nằm trong đó, và nó là một **mốc trình diễn có chủ đích**, không phải sự cố hậu trường. `QĐ-079` gộp cả sáu vào một danh sách phẳng chỉ vì cả sáu đều là **cú bấm của admin** — nhưng *mở màn công bố* là cú bấm **trình diễn**, năm cái kia là cú bấm **sửa lỗi**. Nhờ tách đúng chỗ này, `QĐ-076` **giữ nguyên và không cần ngoại lệ nào**.
+**Vì sao chia nhóm — và vì sao ranh giới nằm ở đúng chỗ đó.** `QĐ-076` cấm báo cho khán giả về can thiệp của admin, và một khe phát ra bản trộn phát sóng **là** một thông báo — nó chỉ đổi phương tiện từ **mắt** sang **tai**. Nhưng danh sách cấm của `QĐ-076` gồm đúng **bốn thao tác SỰ CỐ**; *mở màn công bố* **không** nằm trong đó, và nó là một **mốc trình diễn có chủ đích**, không phải sự cố hậu trường. Cả sáu khe bổ sung của `QĐ-079` đều là **cú bấm của admin** — nhưng *mở màn công bố* là cú bấm **trình diễn**, năm cái kia là cú bấm **sửa lỗi**. Nhờ tách đúng chỗ này, `QĐ-076` **giữ nguyên và không cần ngoại lệ nào**.
 
 **Vì sao mặc định là lớp phủ.** Lớp phủ **chính là buổi phát sóng** (`QĐ-102`), nên tiếng của nó vào thẳng bản trộn mà không cần định tuyến âm thanh thủ công.
 
@@ -1631,7 +1606,7 @@ Mỗi loại invalid state phải có **thông điệp riêng**. Một câu chun
 
 **Không đổi gì.** Khe trống vẫn là **im lặng** · vẫn **không** có bộ âm mặc định (`RISK-005` giữ nguyên) · engine vẫn chỉ phát **tín hiệu ngữ nghĩa**, ánh xạ sang âm thanh vẫn là cấu hình phía client · câu *"bỏ một vòng phát đúng khe đã gán"* vẫn đúng nguyên văn — chủ ngữ của nó là **máy admin**.
 
-*Nguồn*: `[CHỦ DỰ ÁN]` · *Thay cho*: danh sách phẳng sáu khe của `QĐ-079`
+*Nguồn*: `[CHỦ DỰ ÁN]`
 
 ### QĐ-121 — Chủ đề hiển thị gồm BA TRỤC TĨNH, áp cho ĐÚNG hai kênh public
 
@@ -1643,7 +1618,7 @@ Mỗi loại invalid state phải có **thông điệp riêng**. Một câu chun
 
 **Vì sao không có tài sản động.** Hiệu ứng động đã có **module animation** riêng, và âm thanh đã có **khe âm thanh** riêng (`QĐ-079`, `QĐ-120`) — hai trục được tách ra có chủ đích để *"sửa luật không đụng animation và ngược lại"*. Nhét hình hiệu vào chủ đề là dựng một loại media **thứ ba** phải preload, phải có ngưỡng dung lượng riêng, và giao thoa với cả hai trục kia — trả giá bằng ba thứ để đổi lấy một thứ mà hai trục sẵn có đã làm được.
 
-**Vì sao không có phông chữ.** `CLAUDE.md` §Quy ước code khoá cứng *"Be Vietnam Pro"* + fallback hỗ trợ tiếng Việt, và bản portable **self-host woff2 trong bundle** vì chạy LAN offline. Một trục phông tuỳ biến đòi hoặc CDN — trái ràng buộc offline — hoặc một luồng tải font riêng, cho một giá trị nhận diện mà logo và bảng màu đã phủ.
+**Vì sao không có phông chữ.** `AGENTS.md` §Quy ước code khoá cứng *"Be Vietnam Pro"* + fallback hỗ trợ tiếng Việt, và bản portable **self-host woff2 trong bundle** vì chạy LAN offline. Một trục phông tuỳ biến đòi hoặc CDN — trái ràng buộc offline — hoặc một luồng tải font riêng, cho một giá trị nhận diện mà logo và bảng màu đã phủ.
 
 **Vì sao ba màn vận hành đứng ngoài.** Màn khán giả và lớp phủ là bề mặt **trình diễn**; ba màn kia là bề mặt **vận hành**. Người ngồi trước màn admin đang chấm điểm, người ngồi trước màn MC đang **đọc câu hỏi trên sân khấu**, người ngồi trước màn thí sinh đang đua tốc độ. Cho chủ đề chạm vào chúng nghĩa là một cấu hình đặt sai màu **làm hỏng khả năng đọc ở đúng ba chỗ mà đọc sai hoặc đọc chậm gây hậu quả trực tiếp lên trận** — trong khi cùng cấu hình đó, nếu chỉ chạm hai kênh public, cùng lắm là xấu trên sóng. Cách này cũng khỏi phải dựng một luật *"tương phản tối thiểu"* để cưỡng chế, vì không có đối tượng để cưỡng chế nữa.
 
@@ -1862,7 +1837,7 @@ Lớp dữ liệu nào không nằm ở một trong hai trục thì bước dọ
 - **`PRD-REQ-083` khai hai trục**; `NFR-33` và `NFR-34` giữ nguyên nhưng thu về đúng trục thứ nhất.
 - **Dòng nhật ký thuộc một trận KHÔNG bị dọn theo hạn của trận đó.** Trận bị dọn xong, dòng nhật ký của nó vẫn còn tới khi hạn riêng tới.
 - **`NFR-17` nay có một mốc hết hiệu lực**, và mốc đó là hạn riêng — không phải hạn của trận.
-- ⚠️ **Còn mở: giá trị mặc định của hạn riêng.** Cùng lập luận của `QĐ-091` áp nguyên — không có con số thì bước dọn không dựng được. Cũng chưa chốt: có biên dưới không, và nó có phải **≥** hạn dài nhất của trục thứ nhất không *(để chuỗi phân xử không bị cắt trước dữ liệu mà nó mô tả)*.
+- **Giá trị mặc định của hạn riêng** là **24 tháng**; quan hệ giữa hai trục **không** bị cưỡng chế (`QĐ-136`).
 
 **Không đổi gì.** Hai con số 12 và 3 tháng · admin đặt được rất dài, không có biên trên (`QĐ-091` §Rủi ro) · **0** rule và **0** transition đọc bất kỳ giá trị nào của cả hai trục · job dọn tự động vẫn thuộc v1.5, ràng buộc đặt lên nó vẫn thuộc v1 · gói đã xuất vẫn nằm **ngoài** tầm với của cả hai trục (`NFR-35b`).
 
@@ -1878,19 +1853,19 @@ Lớp dữ liệu nào không nằm ở một trong hai trục thì bước dọ
 
 **Hệ quả.**
 
-- **`CLAUDE.md` §Nhật ký thao tác**: câu trong ngoặc *"(đã có `MatchEvent` log riêng)"* — vốn chỉ **mô tả một sự thật** — trở thành một câu **khai quan hệ**.
+- **`AGENTS.md` §Nhật ký thao tác** khai quan hệ này: event trong trận vào nhật ký bằng **tham chiếu**, không nhân bản.
 - **Màn đọc phải cho đi tiếp** từ một dòng tham chiếu sang nhật ký sự kiện của trận.
-- ⚠️ **Còn mở: tham chiếu trỏ tới dữ liệu đã bị dọn.** Cộng `QĐ-131`, hai bảng nay có **hai vòng đời khác nhau**, nên sẽ có mốc mà một dòng còn sống trong khi thứ nó trỏ tới đã bị dọn — và ca ngược lại. Chưa chốt: dòng đó hiện thế nào, có bị đánh dấu không, và `NFR-17` có còn được coi là thoả ở trạng thái đó không.
+- **Tham chiếu trỏ tới nhật ký sự kiện đã bị dọn** vẫn hiện đủ năm trường, kèm nhãn *"nguồn đã hết hạn"* (`QĐ-137`).
 
 **Không đổi gì.** `TERM-021` `MatchEvent` vẫn là nhật ký **của một trận** và là nguồn để tính điểm · `NFR-12`, `INV-001` nguyên vẹn · nhật ký thao tác vẫn **không** tham gia phép tính điểm nào.
 
 *Nguồn*: `[CHỦ DỰ ÁN]` · nền: `QĐ-011`, `QĐ-130`, `QĐ-131` · `PRD-REQ-082`, `PRD-REQ-116`, `TERM-021`, `NFR-12`, `NFR-17`, `INV-001`
 
-### QĐ-133 — Ghi audit MỌI yêu cầu xem đáp án, kèm KẾT QUẢ — sửa `GR-037` bước (6)
+### QĐ-133 — Ghi audit MỌI yêu cầu xem đáp án, kèm KẾT QUẢ
 
-**Quyết định.** **Mọi** yêu cầu xem đáp án để lại **đúng một** dòng nhật ký mang **kết quả** — *đã trả* hoặc *bị từ chối* — **cùng một loại dòng**, phân biệt nhau bằng trường *kết quả*. Bước **(6)** của `GR-037` §Thứ tự đánh giá đổi từ *"ghi audit **nếu có trả**"* thành *"ghi audit **mọi lần**, kèm kết quả"*.
+**Quyết định.** **Mọi** yêu cầu xem đáp án để lại **đúng một** dòng nhật ký mang **kết quả** — *đã trả* hoặc *bị từ chối* — **cùng một loại dòng**, phân biệt nhau bằng trường *kết quả*. Bước **(6)** của `GR-037` §Thứ tự đánh giá là *"ghi audit **mọi lần**, kèm kết quả"*.
 
-**Vì sao.** Một chuỗi yêu cầu **bị từ chối liên tiếp** từ một phiên là dấu hiệu **dò đề**. Ở lối cũ, hành vi đó **vô hình** — không dòng nào tồn tại để tra. Nghĩa là vế *"chứng minh đáp án không rò"* của `PRD-REQ-082` chỉ chứng minh được **nửa có phép** của bức tranh, đúng nửa vốn không đáng nghi.
+**Vì sao.** Một chuỗi yêu cầu **bị từ chối liên tiếp** từ một phiên là dấu hiệu **dò đề**. Chỉ ghi lần *có trả* *(phương án bị loại)* thì hành vi đó **vô hình** — không dòng nào tồn tại để tra. Nghĩa là vế *"chứng minh đáp án không rò"* của `PRD-REQ-082` chỉ chứng minh được **nửa có phép** của bức tranh, đúng nửa vốn không đáng nghi.
 
 **Vì sao khuôn này đã có tiền lệ chuẩn tắc.** `NFR-14` và `QĐ-128` đã chốt đúng hình dạng đó cho gói xuất: *"mỗi lần gọi để lại **đúng một** dòng mang **kết quả**, gồm cả lần **bị từ chối** lẫn lần **thất bại**"*. Quyết định này chỉ **áp cùng khuôn** cho một bề mặt thứ hai — không phát minh gì.
 
@@ -1900,9 +1875,9 @@ Lớp dữ liệu nào không nằm ở một trong hai trục thì bước dọ
 
 **Hệ quả.**
 
-- **`GR-037` §Thứ tự đánh giá bước (6)** sửa nghĩa; §Bấm trùng nhận thêm vế *yêu cầu bị từ chối*.
-- **Sáu ca có kết cục *không trả*** — C3, C4, C6, C8, C8b, C10 — nay đều sinh **một** dòng mang kết quả *bị từ chối*.
-- ⚠️ **Còn mở: cú ĐẨY HÀNG LOẠT của engine tại mốc câu khép** *(C5, C7)*. Đó không phải một *yêu cầu của một phiên*, nên quyết định này không phủ nó. Cộng `QĐ-132`, nó là một **sự kiện trong trận** và tra được qua đường tham chiếu — nhưng chưa nơi nào khai điều đó tường minh.
+- **`GR-037`** §Bấm trùng có vế *yêu cầu bị từ chối*.
+- **Sáu ca có kết cục *không trả*** — C3, C4, C6, C8, C8b, C10 — đều sinh **một** dòng mang kết quả *bị từ chối*.
+- **Cú ĐẨY HÀNG LOẠT của engine tại mốc câu khép** *(C5, C7)* không phải yêu cầu của một phiên: nó là **một sự kiện trong trận**, không phải dòng nhật ký thao tác (`QĐ-145`).
 
 **Không đổi gì.** Bảng quyết định `GR-037` C1 → C10 ở cột kết quả · §Cấm · §Biên · mốc câu khép theo vòng · `PERM-045` và `PERM-044` · `NFR-21`, `NFR-21b`.
 
@@ -1938,7 +1913,7 @@ Lớp dữ liệu nào không nằm ở một trong hai trục thì bước dọ
 
 - **`permissions.md` §2.2** khai rõ `PERM-015` ở phạm vi **bản cài**; §2.4 nhận **`PERM-062`** ở phạm vi `CONTEST`.
 - **`PRD-REQ-116`** khai hai cửa thay vì một.
-- ⚠️ **Còn mở, ba vế.** **(1)** Tên chuẩn tắc của `PERM-062`. **(2)** Vai dựng sẵn nào giữ nó — hiện **không** vai seed nào giữ `PERM-015`, và `TERM-059` *chủ contest* chưa gắn với một permission đọc nhật ký nào. **(3)** Vế chặn thật: **quy tắc *"dòng nào thuộc contest nào"***. Nhật ký chứa dòng **không thuộc contest nào** *(đăng nhập, kho đề, quản lý tài khoản)*, và chưa chốt một phiên giữ `PERM-062` nhìn thấy gì trong số đó.
+- **`PERM-062`** mang tên `audit.readContest`; vai seed *Quản trị* giữ **cả hai** cửa đọc (`QĐ-142`). Dòng thuộc contest nào được phân loại theo **đối tượng** của dòng, không theo người thực hiện (`QĐ-138`).
 
 **Không đổi gì.** `PERM-015` vẫn gác bề mặt đọc đầy đủ và vẫn ở phạm vi bản cài · `QĐ-094` điều cấm *hỏi permission, không hỏi tên vai* · bề mặt đọc vẫn **chỉ đọc** ở cả hai cửa · `PRD-REQ-116` vế *"0 đường sửa hay xoá"* và vế **UTC+7**.
 
@@ -1969,7 +1944,7 @@ Lớp dữ liệu nào không nằm ở một trong hai trục thì bước dọ
 
 **Quyết định.** Khi một dòng nhật ký thao tác trỏ tới một nhật ký sự kiện **đã bị bước dọn xoá**, dòng đó **MUST vẫn hiện đủ năm trường**; **đường đi tiếp MUST bị vô hiệu hoá**; và dòng **MUST mang nhãn *"nguồn đã hết hạn"***, phân biệt được với ca *trận không có sự kiện nào*. Ở trạng thái này `NFR-17` **MUST được coi là KHÔNG còn thoả** cho mốc đó, và bề mặt đọc **MUST nói ra điều đó**.
 
-**Vì sao phải có nhãn riêng.** Không có nhãn thì người tra không phân biệt được *đã hết hạn* với *chưa bao giờ có* — hai kết luận trái ngược nhau về cùng một màn hình. `specs/010` đã bác đúng loại nhập nhằng này một lần ở bề mặt thống kê kho đề (`OQ-009`): một bề mặt phải **nói ra được một điều đúng**, không để người đọc đoán.
+**Vì sao phải có nhãn riêng.** Không có nhãn thì người tra không phân biệt được *đã hết hạn* với *chưa bao giờ có* — hai kết luận trái ngược nhau về cùng một màn hình. Cùng khuôn với bề mặt thống kê kho đề của `specs/010`: một bề mặt phải **nói ra được một điều đúng**, không để người đọc đoán.
 
 **Vì sao khai thẳng *"`NFR-17` không còn thoả"* thay vì lờ đi.** Vì đó là sự thật, và một hệ thống kiểm toán mà nói dối về giới hạn của chính nó thì tệ hơn một hệ thống có giới hạn. Người phân xử cần biết **ngay** rằng chuỗi họ đang đọc đã cụt, chứ không phải kết luận sai từ một chuỗi thiếu.
 
@@ -1999,7 +1974,7 @@ Lớp dữ liệu nào không nằm ở một trong hai trục thì bước dọ
 - **Chủ contest không thấy dòng đăng nhập, dòng kho đề, dòng quản lý tài khoản** — kể cả của người mình quản.
 - **Phản hồi MUST NOT tiết lộ sự tồn tại** của dòng ngoài phạm vi: không đếm, không mã lỗi riêng, không chênh thời gian phản hồi.
 
-**Không đổi gì.** `QĐ-135` *(hai permission tách bạch, không lồng nhau)* · `PERM-015` vẫn đọc được mọi dòng · `QĐ-094` *(cửa hỏi permission, không hỏi tên vai)* · bề mặt đọc vẫn **chỉ đọc** ở cả hai cửa. ⚠️ **Tên chuẩn tắc của `PERM-062` và vai seed nào giữ nó vẫn CHƯA chốt.**
+**Không đổi gì.** `QĐ-135` *(hai permission tách bạch, không lồng nhau)* · `PERM-015` vẫn đọc được mọi dòng · `QĐ-094` *(cửa hỏi permission, không hỏi tên vai)* · bề mặt đọc vẫn **chỉ đọc** ở cả hai cửa. Tên và vai giữ `PERM-062` ở `QĐ-142`.
 
 *Nguồn*: `[CHỦ DỰ ÁN]` · nền: `QĐ-094`, `QĐ-131`, `QĐ-135` · `PRD-REQ-116`, `PERM-062`, `TERM-059`
 
@@ -2023,11 +1998,11 @@ Lớp dữ liệu nào không nằm ở một trong hai trục thì bước dọ
 
 **Hệ quả.**
 
-- ⚠️ **Còn mở: giá trị mặc định của biên**, phạm vi đặt của nó, và việc phiên giữ `PERM-062` có chịu **cùng** biên với phiên giữ `PERM-015` không. Khác `QĐ-136`, đây **không** phải lựa chọn quyền riêng tư mà là lựa chọn về **tải và tiện dụng**, nên nó gần khuôn `QĐ-067` *(quy mô viewer)* — có thể cần một ước lượng số dòng mỗi tháng.
+- **Giá trị mặc định của biên** là **24 tháng**, đặt ở cấp **bản cài**, **một** giá trị chung cho cả hai cửa đọc (`QĐ-141`).
 
 **Không đổi gì.** Bốn trục lọc của `PRD-REQ-116` · bề mặt đọc vẫn **chỉ đọc** · `NFR-37` và quy tắc một khung nhìn · trạng thái rỗng đọc được khi không dòng nào khớp.
 
-*Nguồn*: `[CHỦ DỰ ÁN]` · nền: `QĐ-067`, `QĐ-133`, `QĐ-136` · `PRD-REQ-116`, `NFR-11`, `NFR-37` · `CLAUDE.md` §Mô hình ADVISORY
+*Nguồn*: `[CHỦ DỰ ÁN]` · nền: `QĐ-067`, `QĐ-133`, `QĐ-136` · `PRD-REQ-116`, `NFR-11`, `NFR-37` · `AGENTS.md` §Mô hình ADVISORY
 
 ### QĐ-140 — Hạn lưu trữ đặt ở cấp BẢN CÀI; v1 bày ĐỦ HAI ô mục đích trận
 
@@ -2039,11 +2014,11 @@ Lớp dữ liệu nào không nằm ở một trong hai trục thì bước dọ
 
 **Vì sao cấp bản cài.** `QĐ-091` khai *"đơn vị tự host là bên chịu trách nhiệm pháp lý, nên bên đó phải là bên quyết"*. Trách nhiệm nằm ở cấp **đơn vị**, không ở cấp contest. Cho từng contest ghi đè là **phân mảnh trách nhiệm** xuống một tầng mà không ai ký, và làm câu *"bản cài này giữ dữ liệu bao lâu"* — câu đầu tiên một cơ quan quản lý sẽ hỏi — không trả lời được bằng một câu.
 
-**Vì sao v1 bày cả ô `practice`.** Giấu rồi hiện lại là **một bề mặt phải dựng hai lần và một mốc phải nhớ bật**. Ô đặt được ở v1 **nói ra được một điều đúng** — đơn vị đã chọn giữ dữ liệu luyện tập bao lâu — thay vì để người vận hành đoán giữa *chưa cấu hình* và *tính năng chưa có*. Khớp `CLAUDE.md` §Phạm vi phiên bản: v1 dựng đủ hạ tầng và giao diện cho phạm vi rộng hơn, chỉ chưa bật engine-path. Cùng khuôn với phán quyết `OQ-009` của `specs/010` cho bề mặt thống kê kho đề.
+**Vì sao v1 bày cả ô `practice`.** Giấu rồi hiện lại là **một bề mặt phải dựng hai lần và một mốc phải nhớ bật**. Ô đặt được ở v1 **nói ra được một điều đúng** — đơn vị đã chọn giữ dữ liệu luyện tập bao lâu — thay vì để người vận hành đoán giữa *chưa cấu hình* và *tính năng chưa có*. Khớp `AGENTS.md` §Phạm vi phiên bản: v1 dựng đủ hạ tầng và giao diện cho phạm vi rộng hơn, chỉ chưa bật engine-path. Cùng khuôn với bề mặt thống kê kho đề của `specs/010`.
 
 **Không đổi gì.** Ba con số 12 · 3 · 24 tháng · không có biên trên, không có biên dưới · admin đặt được rất dài · **0** rule và **0** transition đọc chúng · phép phân tầng của `QĐ-131`.
 
-*Nguồn*: `[CHỦ DỰ ÁN]` · nền: `QĐ-040`, `QĐ-091`, `QĐ-131`, `QĐ-136` · `PRD-REQ-083`, `NFR-33`, `NFR-34`, `TERM-015` · `CLAUDE.md` §Phạm vi phiên bản
+*Nguồn*: `[CHỦ DỰ ÁN]` · nền: `QĐ-040`, `QĐ-091`, `QĐ-131`, `QĐ-136` · `PRD-REQ-083`, `NFR-33`, `NFR-34`, `TERM-015` · `AGENTS.md` §Phạm vi phiên bản
 
 ### QĐ-141 — Biên tra cứu nhật ký: mặc định 24 THÁNG, cấp bản cài, MỘT giá trị chung cho cả hai cửa
 
@@ -2091,13 +2066,13 @@ Lớp dữ liệu nào không nằm ở một trong hai trục thì bước dọ
 
 **Vì sao quy về một dialog.** `PRD-REQ-080` và `NFR-35` khai ràng buộc bằng đúng ba chữ *"cảnh báo trước"* — không người nhận, không khoảng thời gian, không kênh. Ở v1 bước dọn **chỉ chạy bằng tay** (`product-discovery.md` §5 E-11 xếp job tự động ngoài phạm vi), nên chữ *"trước"* chỉ có **một** mốc để trỏ tới: **cú bấm**. Đặt một con số ngày ở v1 là khai một lịch trình cho một **bộ hẹn giờ chưa tồn tại** — tức bịa một luật ở chỗ không có luật, đúng thứ Nguyên tắc II của constitution cấm.
 
-`CLAUDE.md` §Dialog xác nhận đã có sẵn khuôn cho đúng hình dạng này: *"mọi thao tác không hoàn tác được đều qua dialog Yes/No"*. Xoá dữ liệu quá hạn là thao tác **không hoàn tác được đậm nhất** của epic này, nên nó rơi thẳng vào khuôn đó mà không cần một cơ chế mới.
+`AGENTS.md` §Dialog xác nhận đã có sẵn khuôn cho đúng hình dạng này: *"mọi thao tác không hoàn tác được đều qua dialog Yes/No"*. Xoá dữ liệu quá hạn là thao tác **không hoàn tác được đậm nhất** của epic này, nên nó rơi thẳng vào khuôn đó mà không cần một cơ chế mới.
 
 **Vì sao ràng buộc vẫn thuộc v1 dù job thuộc v1.5.** `PRD.md` §11 EPIC-011 §Out of scope khai rõ: *"ràng buộc là điều kiện đặt lên job, không phải job"*. Hợp đồng phải có **trước** khi bên kia được dựng, không phải sau — và một ràng buộc không có hình dạng thì không có gì để kiểm.
 
 **Không đổi gì.** Ràng buộc *"không đụng hiện vật đã xuất"* (`QĐ-077`, `NFR-35b`) giữ nguyên và vẫn đúng ở **mọi** thời điểm của mọi lần chạy · mỗi lần chạy bước dọn vẫn để lại dòng nhật ký · job dọn tự động vẫn ngoài phạm vi v1.
 
-*Nguồn*: `[CHỦ DỰ ÁN]` · nền: `QĐ-077`, `QĐ-091`, `QĐ-131` · `PRD-REQ-080`, `NFR-35`, `NFR-35b` · `CLAUDE.md` §Dialog xác nhận
+*Nguồn*: `[CHỦ DỰ ÁN]` · nền: `QĐ-077`, `QĐ-091`, `QĐ-131` · `PRD-REQ-080`, `NFR-35`, `NFR-35b` · `AGENTS.md` §Dialog xác nhận
 
 ### QĐ-144 — BỎ HẲN disclaimer bản quyền khi tải âm thanh lên
 
@@ -2107,15 +2082,13 @@ Lớp dữ liệu nào không nằm ở một trong hai trục thì bước dọ
 
 **Hạng của câu hỏi: PHẠM VI SẢN PHẨM, không phải kỹ thuật hay pháp lý bắt buộc.** Không luật nào ép một nền tảng tự host hiển thị disclaimer bản quyền cho file mà chính người vận hành tải lên máy chủ của chính họ; trách nhiệm về nguồn gốc file nằm ở **bên tải lên**, và ở mô hình tự host thì bên tải lên **chính là** đơn vị chịu trách nhiệm. Một dòng chữ hệ thống tự hiện cho chính người đó không dịch chuyển trách nhiệm đi đâu cả.
 
-**Vì sao bỏ chứ không hoãn.** Ở lối *"chỉ hiển thị"* — đúng chữ nghĩa `PRD-REQ-084` — disclaimer **không để lại dấu vết nào**, nên nó không chứng minh được ai đã đọc; giá trị pháp lý gần bằng không. Ở lối *"đòi xác nhận"* thì nó thành một bước chắn **mỗi lần tải lên** cho một tính năng P3, cộng một loại dòng nhật ký mới, cộng một câu hỏi kéo theo *(đường nhập gói có áp không, hiện ở mốc nào)*. Cả hai lối đều **trả giá thật để đổi lấy một thứ không dùng được**. Bỏ hẳn là lối duy nhất không mang chi phí nào.
+**Vì sao bỏ chứ không hoãn.** Ở lối *"chỉ hiển thị"*, disclaimer **không để lại dấu vết nào**, nên nó không chứng minh được ai đã đọc; giá trị pháp lý gần bằng không. Ở lối *"đòi xác nhận"* thì nó thành một bước chắn **mỗi lần tải lên** cho một tính năng P3, cộng một loại dòng nhật ký mới, cộng một câu hỏi kéo theo *(đường nhập gói có áp không, hiện ở mốc nào)*. Cả hai lối đều **trả giá thật để đổi lấy một thứ không dùng được**. Bỏ hẳn là lối duy nhất không mang chi phí nào.
 
-**Đây là lần đầu một requirement `CONFIRMED` bị RÚT khỏi `PRD.md`.** Nó được xử lý theo §Quy ước bảo trì: `PRD-REQ-084` **rút thành `NON-GOAL-020`**, không giữ lại dưới dạng ghi chú lịch sử ở chỗ cũ; lịch sử tra ở `git log`.
+**Hệ quả.** `PRD.md` §17 ghi mục này là **`NON-GOAL-020`**; EPIC-011 không có vế disclaimer · `specs/011` `SC-016` là tiêu chí **nghịch** — không bề mặt nào hiện disclaimer.
 
-**Hệ quả.** `PRD.md`: `PRD-REQ-084` rút thành **`NON-GOAL-020`** · §11 EPIC-011 §Scope bỏ vế disclaimer · §18 bảng rủi ro và §18 hàng *"Bản quyền nhạc nền"* sửa theo · §22 ma trận bỏ hàng. `specs/011`: **US-007 bỏ hẳn**, `FR-047` → `FR-050` bỏ *(số hiệu để trống, không dùng lại)*, `AC-039` → `AC-041` bỏ, `SC-016` đổi thành tiêu chí **nghịch**.
+**Rủi ro đã cân và chấp nhận.** Hệ thống **không kiểm được** nguồn gốc nhạc nền, và **không giả vờ** đã làm gì đó về việc ấy. Nếu sau này một đơn vị cần dấu vết bản quyền, nó quay lại như một FR mới có yêu cầu thật đằng sau, không phải một dòng chữ trang trí.
 
-**Rủi ro đã cân và chấp nhận.** Hệ thống vẫn **không kiểm được** nguồn gốc nhạc nền — điều đó không đổi. Cái đổi là hệ thống **thôi giả vờ** đã làm gì đó về việc ấy. Nếu sau này một đơn vị cần dấu vết bản quyền, nó quay lại như một FR mới có yêu cầu thật đằng sau, không phải một dòng chữ trang trí.
-
-*Nguồn*: `[CHỦ DỰ ÁN]` · nền: `QĐ-090` khuôn xử lý · `PRD-REQ-084` *(rút)*, `NFR-36`, NON-GOAL-018 · `product-discovery.md` §3 *(nguồn cũ, nay không còn hiệu lực cho vế này)*
+*Nguồn*: `[CHỦ DỰ ÁN]` · nền: `QĐ-090` khuôn xử lý · `NFR-36`, NON-GOAL-018
 
 ### QĐ-145 — Cú ĐẨY đáp án hàng loạt tại mốc câu khép là MỘT sự kiện trong trận, không phải dòng nhật ký thao tác
 
@@ -2317,12 +2290,12 @@ Rào này bắt buộc: nếu để mặc định quét cả tín hiệu CNV đa
 
 **Hệ quả.**
 
-- **Sàn kho đề của một trận KHÔNG tăng.** Trước quyết định này, một trận chuẩn cần **69 câu + 3 câu phụ = 72**. Nay là **69**, và nhánh Câu hỏi phụ được phục vụ bởi 12 câu Về đích vốn đã bắt buộc phải có. Với N trận: dư Về đích tại mọi thời điểm là `24N − 12j ≥ 12`, nên **mọi trận đều có đủ đề cho tie-break**. Vế 5 **không** làm sàn này tăng, vì chỉ định ở `LOBBY` cuối có chi phí **0**.
+- **Sàn kho đề của một trận là 69 câu**, không cộng thêm câu phụ: nhánh Câu hỏi phụ được phục vụ bởi 12 câu Về đích vốn đã bắt buộc phải có. Với N trận: dư Về đích tại mọi thời điểm là `24N − 12j ≥ 12`, nên **mọi trận đều có đủ đề cho tie-break**. Vế 5 **không** làm sàn này tăng, vì chỉ định ở `LOBBY` cuối có chi phí **0**.
 - **Chặn cứng ở cửa vào vòng vẫn giữ** — nó vẫn là *"cửa vào vòng thiếu câu"*, nên `QĐ-003` giữ nguyên con số **ba**. Nhưng nó **gần như không còn chạm tới**: chỉ xảy ra khi admin chủ động gỡ hết câu dư ở `LOBBY`, hoặc chỉ định một danh sách rồi để nó cạn.
 - **Ngoại lệ duy nhất của quy tắc "per-question override thắng preset"** (`TERM-045`) nằm ở vế 4: 15 giây của Câu hỏi phụ là **cố định, không cấu hình** (`GR-023`), nên nó thắng ngược lại `timeSeconds` của câu. Hai quy tắc này đá nhau ở đúng ca mượn kho, và vế 4 phân xử.
 - **Câu mượn vẫn tiêu như mọi câu khác** — cờ đã-dùng bật tại mốc hiển thị, không lặp lại trong contest.
 
-*Nguồn*: `[CHỦ DỰ ÁN]` · *Thay cho*: vế *"kho câu phụ riêng"* của `QĐ-055` và `GR-022`
+*Nguồn*: `[CHỦ DỰ ÁN]`
 
 ### QĐ-056 — Khởi động: đọc nguồn cho bốn chỗ từng bị coi là thiếu
 
@@ -2363,7 +2336,7 @@ Câu VCNV **không** khai thời lượng theo từng câu: người soạn đ�
 
 **Vì sao hai, không phải một.** Nguồn nói **hai** con số 15 giây ở **hai câu khác nhau** và cho **hai đại lượng khác nhau**: *"Thời gian suy nghĩ cho mỗi từ hàng ngang là 15 giây"* và *"Các thí sinh sẽ có 15 giây suy nghĩ để **đưa ra Chướng ngại vật**"*. Chúng chỉ **trùng giá trị**. Gộp vào một knob thì đổi giờ hàng ngang sẽ kéo cửa sổ giải Chướng ngại vật đổi theo — một hành vi **không nguồn nào cho**.
 
-**Vì sao không phải ba.** Nguồn **không nói** thời lượng suy nghĩ của câu ô trung tâm — chỗ trống này từng là `OQ-001`. Đẻ một knob thứ ba cho nó là bịa một trục cấu hình mà không ai cần; cho nó **dùng chung** knob với hàng ngang là lựa chọn ít giả định nhất, vì cả hai đều là *"một câu hỏi, thí sinh gõ máy, trong vòng VCNV"*.
+**Vì sao không phải ba.** Nguồn **không nói** thời lượng suy nghĩ của câu ô trung tâm. Đẻ một knob thứ ba cho nó là bịa một trục cấu hình mà không ai cần; cho nó **dùng chung** knob với hàng ngang là lựa chọn ít giả định nhất, vì cả hai đều là *"một câu hỏi, thí sinh gõ máy, trong vòng VCNV"*.
 
 **Vì sao không khai theo từng câu.** Đây là **ngoại lệ có chủ đích** của `QĐ` về thời lượng là metadata từng câu. Bốn hàng ngang chạy trong **cùng một lượt trình diễn** và thuộc **cùng một bộ** (`QĐ-082`); để mỗi câu một đồng hồ thì bốn hàng ngang của một bộ có thể có bốn thời lượng khác nhau mà không lý do sân khấu nào biện minh. Về đích thì ngược lại — ở đó thời lượng gắn với **mức điểm của câu**, nên metadata từng câu là đúng.
 
@@ -2439,7 +2412,7 @@ Nên phép ngoại suy tuyến tính thẳng là **sai**, không chỉ là khó 
 
 **Vẫn KHÔNG hard-code.** Đây là **mặc định của preset**, không phải một hằng số trong engine. `GR-009` C11 giữ nguyên: mảng băng là **cấu hình bắt buộc** dài bằng `rowCount`, và người dựng contest đổi được từng phần tử.
 
-**Hệ quả.** Câu hỏi mở *"băng điểm cho `rowCount` 5-8"* của `specs/006` **đóng** · `rowCount` vẫn **khoá cứng ở 4 trong v1** (`QĐ-068`) — quyết định này chỉ có hiệu lực khi khoá được mở.
+**Hệ quả.** `rowCount` vẫn **khoá cứng ở 4 trong v1** (`QĐ-068`) — quyết định này chỉ có hiệu lực khi khoá được mở.
 
 *Nguồn*: `[SUY RA]` từ `source/fandom-olympia-26-luat-choi.md` §Vượt chướng ngại vật *(thang 60/50/40/30 và giá trị 20 sau gợi ý cuối — nguồn **không** phát biểu một quy tắc sàn)* · nền: `QĐ-068` · `GR-009` C11
 
@@ -2576,11 +2549,11 @@ Pre-flight chặn theo **`everPublic`**, không theo `visibility` — vì thứ 
 
 **Quyết định.** Vai **admin** duyệt; hàng chờ duyệt nằm trên dashboard admin. **Không có vai reviewer riêng.**
 
-**Vì sao.** `CLAUDE.md` §UX đã khai thẳng hàng chờ này thuộc dashboard admin, và danh sách vai của hệ thống không có vai nào khác đảm nhiệm được.
+**Vì sao.** `AGENTS.md` §UX đã khai thẳng hàng chờ này thuộc dashboard admin, và danh sách vai của hệ thống không có vai nào khác đảm nhiệm được.
 
 **Phân biệt với `QĐ-008`.** `QĐ-008` nói *"mỗi contest một admin"* — đó là **admin của một trận đang chạy**. Duyệt đề diễn ra ở **kho đề**, vốn nằm **ngoài** phạm vi một contest, nên ràng buộc một-người không áp ở đây.
 
-*Nguồn*: `CLAUDE.md` §UX
+*Nguồn*: `AGENTS.md` §UX
 
 ### QĐ-065 — `User` là TÀI KHOẢN, và mỗi tài khoản mang ĐÚNG MỘT vai
 
@@ -2598,15 +2571,17 @@ Pre-flight chặn theo **`everPublic`**, không theo `visibility` — vì thứ 
 
 **Vai hệ thống ≠ vai vận hành là chuyện PHẠM VI, không phải chuyện số vai.** *MC*, *trainer*, *host* gán theo **contest**; quyền trên kho đề gán ở phạm vi **hệ thống**. Cả hai đều là phép gán của cùng một cơ chế (`QĐ-094`), khác nhau ở cột phạm vi — không phải hai loại vai, và không mở đường cho một tài khoản mang hai vai.
 
-*Nguồn*: `[CHỦ DỰ ÁN]` · vế lý do: `[SUY RA]` từ `QĐ-051` + `CLAUDE.md` §Mô hình truy cập
+*Nguồn*: `[CHỦ DỰ ÁN]` · vế lý do: `[SUY RA]` từ `QĐ-051` + `AGENTS.md` §Kênh và mô hình truy cập
 
 ### QĐ-162 — MỘT kiểu nhập đáp án duy nhất; format yêu cầu nằm trong ĐỀ
 
-**Quyết định.** Bỏ trường `answerInputKind` và trường `options[]` khỏi `Question`. Mọi câu hỏi có ô nhập đều dùng **một** ô nhập chữ duy nhất; **câu hỏi lựa chọn** và **câu hỏi sắp xếp** của luật gốc được soạn như câu hỏi thường, và **phần đề tự nêu format** mà thí sinh phải theo — ví dụ *"chọn A, B, C hay D"* hoặc *"viết thứ tự, cách nhau bởi dấu phẩy"*.
+**Quyết định.** `Question` **không** có trường kiểu nhập (`answerInputKind`) và **không** có danh sách phương án (`options[]`). Mọi câu hỏi có ô nhập đều dùng **một** ô nhập chữ duy nhất; **câu hỏi lựa chọn** và **câu hỏi sắp xếp** của luật gốc được soạn như câu hỏi thường, và **phần đề tự nêu format** mà thí sinh phải theo — ví dụ *"chọn A, B, C hay D"* hoặc *"viết thứ tự, cách nhau bởi dấu phẩy"*.
 
-**Đáp án và bài làm vẫn là CHUỖI**, và vẫn đi qua đúng một đường so khớp của `GR-027`.
+**Đáp án và bài làm luôn là CHUỖI** — câu lựa chọn lưu `"B"`, câu sắp xếp lưu `"B, D, A, C"` — và đi qua đúng một đường so khớp của `GR-027`. Cơ chế **tô khác biệt ký tự** chạy nguyên, không đẻ ra nhánh chấm mới: câu sắp xếp `BDCA` so với đáp án `BDAC` cho ra highlight đúng hai vị trí bị hoán.
 
-**Vì sao bỏ hẳn thay vì giữ ba kiểu.** `QĐ-066` giữ hai kiểu thêm với lý do *"chỉ đổi widget, không đổi cách chấm"* — nhưng nếu nó **chỉ** đổi widget thì nó không mua được gì mà luật đòi. Máy **không chấm** (`QĐ-010`), nên một thứ tự kéo thả và một chuỗi gõ tay đi vào cùng một chỗ: mắt admin. Đổi lại, hai kiểu đó bắt hệ thống mang thêm một trường mảng, một trục render riêng trên máy thí sinh, một nhánh xuất/nhập, và một câu hỏi *"`options[]` dài bao nhiêu"* không nguồn nào trả lời được.
+**Vì sao không có widget riêng cho lựa chọn và sắp xếp.** Một widget riêng **chỉ** đổi cách nhập, nên nó không mua được gì mà luật đòi. Máy **không chấm** (`QĐ-010`), nên một thứ tự kéo thả và một chuỗi gõ tay đi vào cùng một chỗ: mắt admin. Đổi lại, widget riêng bắt hệ thống mang thêm một trường mảng, một trục render riêng trên máy thí sinh, một nhánh xuất/nhập, và một câu hỏi *"`options[]` dài bao nhiêu"* không nguồn nào trả lời được.
+
+**Loại câu của luật gốc là phân loại cho người soạn đề, không phải nhánh của engine.** Luật gốc liệt kê 3 loại ở Khởi động và 4 loại ở Tăng tốc, nhưng *nhìn nhanh · suy luận · đoạn băng · hình ảnh · đoạn nhạc* khác nhau ở **nội dung và media**, không ở **cơ chế trả lời** — tất cả đều gõ một chuỗi. Chúng thuộc về trường mô tả, không cần trường điều khiển.
 
 **Vì sao format nằm trong ĐỀ là chỗ đúng của nó.** Người ra đề là người biết câu hỏi của mình cần thí sinh trả lời ra sao. Đặt yêu cầu format vào phần đề giữ nó **cạnh nội dung nó ràng buộc**, hiện ra cho thí sinh đúng lúc, và không đòi hệ thống hiểu ngữ nghĩa của một loại câu nào.
 
@@ -2614,32 +2589,7 @@ Pre-flight chặn theo **`everPublic`**, không theo `visibility` — vì thứ 
 
 **Không đổi gì.** `isPractical` — **kênh trả lời thứ tư** — giữ nguyên và nằm ngoài trục này: không có ô nhập, admin chấm *đạt / không đạt* · `GR-027` không đổi một chữ, nó vốn đã viết *"nhận được một bài làm dạng chữ"* · mode sân khấu vẫn là thí sinh **đọc** đáp án, không gõ.
 
-**Thay cho.** `QĐ-066` — hai kiểu `choice` và `ordering` cùng trường `options[]` **không còn tồn tại**.
-
-*Nguồn*: `[CHỦ DỰ ÁN]` · nền: `QĐ-010`, `QĐ-027` · `GR-027`, `TERM-044`
-
----
-
-### QĐ-066 — Ba kiểu NHẬP đáp án; đáp án luôn là CHUỖI
-
-**Quyết định.** Thêm hai trường vào `Question`:
-
-| Trường | Giá trị | Dùng để |
-|---|---|---|
-| `answerInputKind` | `text` · `choice` · `ordering` | Quyết định **widget nhập** trên máy thí sinh |
-| `options[]` | danh sách phương án | Nội dung để render, cho `choice` và `ordering` |
-
-**Đáp án và bài làm vẫn là CHUỖI ở cả ba kiểu**: câu lựa chọn lưu `"B"`, câu sắp xếp lưu `"B, D, A, C"`.
-
-> ⚠️ **`QĐ-162` đã thay mục này.** `answerInputKind` và `options[]` **không còn tồn tại**: chỉ còn **một** ô nhập chữ, và format yêu cầu nằm trong phần đề. Vế *"đáp án luôn là chuỗi"* giữ nguyên hiệu lực.
-
-**Vì sao — `QĐ-010` làm bài toán nhỏ đi rất nhiều.** Máy **không chấm**, nên nó **không cần đánh giá** một thứ tự hay một lựa chọn; nó chỉ cần **hiển thị bài làm cạnh đáp án** để admin phán quyết. Serialise về chuỗi thì cơ chế **tô khác biệt ký tự** chạy nguyên và **không đẻ ra nhánh chấm mới** — câu sắp xếp `BDCA` so với đáp án `BDAC` cho ra highlight đúng hai vị trí bị hoán.
-
-**Vì sao chỉ hai kiểu mới, không phải bảy.** Luật gốc liệt kê 3 loại ở Khởi động và 4 loại ở Tăng tốc, nhưng *nhìn nhanh · suy luận · đoạn băng · hình ảnh · đoạn nhạc* khác nhau ở **nội dung và media**, không ở **cơ chế trả lời** — tất cả đều gõ một chuỗi. Chúng là **phân loại cho người soạn đề**, không phải nhánh của engine, nên thuộc về trường mô tả chứ không cần trường điều khiển.
-
-**Hệ quả.** `isPractical` là kênh trả lời **thứ tư**, nằm ngoài trục này — nó không có ô nhập nào, admin chấm *"đạt / không đạt"*.
-
-*Nguồn*: luật gốc §Khởi động (3 loại), §Tăng tốc (4 loại) + `[SUY RA]` từ `QĐ-010`
+*Nguồn*: `[CHỦ DỰ ÁN]` · luật gốc §Khởi động (3 loại câu), §Tăng tốc (4 loại câu) · nền: `QĐ-010`, `QĐ-027` · `GR-027`, `TERM-044`
 
 ### QĐ-087 — Cài đặt lần đầu: dòng lệnh khi dựng máy, tài khoản admin đi theo gói khi ra hội trường
 
@@ -2683,7 +2633,7 @@ Hai con số là **mặc định**, không phải luật: không rule, không tr
 
 **Hệ quả.**
 
-- **Hai con số nay thuộc `docs/`.** `CLAUDE.md` bỏ chúng khỏi §Lộ trình version; chỗ đó chỉ còn nói *"retention riêng theo mục đích trận"*.
+- **Hai con số nay thuộc `docs/`.** `AGENTS.md` bỏ chúng khỏi §Lộ trình version; chỗ đó chỉ còn nói *"retention riêng theo mục đích trận"*.
 - **`game-state-machine.md` `T-022`** ghi *"retention 3 tháng"* — đọc là **mặc định**, không phải hằng số.
 - **Job dọn thuộc v1.5** (`roadmap-post-v1.md` §8.1), nhưng **ràng buộc đặt lên nó** (`PRD-REQ-080`: cảnh báo trước, không đụng biên bản đã xuất) thuộc v1 và không đổi.
 - **Gói đã xuất nằm ngoài tầm với của hạn lưu trữ** — gồm cả gói mang danh sách người tham gia (`QĐ-086`). Đây là lý do tài liệu vận hành phải nhắc xoá gói sau ngày thi.
@@ -2716,115 +2666,9 @@ Hai con số là **mặc định**, không phải luật: không rule, không tr
 
 *Nguồn*: `[CHỦ DỰ ÁN]` · nền: `QĐ-091`, `QĐ-131`, `QĐ-143`, `QĐ-078` · `NFR-35`, `PRD-REQ-080`, `PERM-021`
 
-
-# M. Bảng tra mã CŨ → MỚI
-
-> Dùng khi đọc `docs/reviews/**` hoặc tài liệu ngoài repo. Mã cũ **không còn xuất hiện** trong đặc tả, và **không mã nào còn là một mục** trong sổ này.
-
-**Bảng này ĐỦ — 188 mã, không còn nguồn nào khác phải tra.** Mục nào chi phối **một vế** của mã cũ thì vế đó ghi trong ngoặc; một mã cũ tách sang nhiều mục là bình thường.
-
-| Mã cũ | Mã mới | Mã cũ | Mã mới |
-|---|---|---|---|
-| `Đ-1` | `QĐ-010` | `C-12` | `QĐ-010` |
-| `Đ-2` | `QĐ-012` | `C-13` | `QĐ-016` |
-| `Đ-3` | `QĐ-058` | `C-14` | `QĐ-009` |
-| `Đ-4` | `QĐ-016` | `C-15` | `QĐ-002` |
-| `Đ-4.a2` | `QĐ-017` | `C-18` | `QĐ-043` |
-| `Đ-4.b` | `QĐ-018` | `C-19` | `QĐ-049` |
-| `Đ-4.f` | `QĐ-056` | `C-20` | `QĐ-015` |
-| `Đ-4.X2` | `QĐ-018` | `C-21` | `QĐ-050` |
-| `Đ-4.1` | `QĐ-016` | `K-4` | `QĐ-062` |
-| `Đ-4.2` | `QĐ-019` | `K-6` | `QĐ-010` |
-| `Đ-4.3` | `QĐ-005` · `QĐ-023` *(vế chuông)* | `K-8` | `QĐ-059` |
-| `Đ-4.5` | `QĐ-002` | `K-10` | `QĐ-063` |
-| `Đ-4.6` | `QĐ-002` | `U-3` | `QĐ-068` |
-| `Đ-5` | `QĐ-002` | `U-7` | `QĐ-066` |
-| `Đ-5.a` | `QĐ-056` | `U-8` | `QĐ-058` |
-| `Đ-5.1` | `QĐ-035` | `U-13` | `QĐ-045` |
-| `Đ-5.1d` | `QĐ-033` | `U-20` | `QĐ-058` |
-| `Đ-5.1e` | `QĐ-033` | `U-30` | `QĐ-044` |
-| `Đ-5.2` | `QĐ-035` | `U-31` | `QĐ-040` |
-| `Đ-5.2f` | `QĐ-044` | `U-32` | `QĐ-052` |
-| `Đ-5.3` | `QĐ-011` | `U-34` | `QĐ-066` |
-| `Đ-5.3.1` | `QĐ-013` | `U-36` | `QĐ-066` |
-| `Đ-5.3.X` | `QĐ-011` | `G-2` | `QĐ-069` *(vế "số vòng không cứng")* |
-| `Đ-6` | `QĐ-027` | `S-1` | `QĐ-078` |
-| `Đ-6.1` | `QĐ-027` | `S-3` | `QĐ-072` |
-| `Đ-6.2` | `QĐ-054` | `S-4` | `QĐ-076` |
-| `Đ-6.3` | `QĐ-006` | `S-5` | `QĐ-079` |
-| `Đ-6.4` | `QĐ-054` | `S-6` | `QĐ-077` |
-| `Đ-6.4a` | `QĐ-001` | `S-7` | `QĐ-072` |
-| `Đ-7` | `QĐ-005` *(vế dialog)* · `QĐ-020` · `QĐ-022` *(vế reject)* | `S-8` | `QĐ-073` |
-| `Đ-7.a` | `QĐ-020` | `S-9` | `QĐ-073` |
-| `Đ-7.b` | `QĐ-020` | `S-10` | `QĐ-077` |
-| `Đ-7.1` | `QĐ-002` | `S-11` | `QĐ-076` |
-| `Đ-7.2` | `QĐ-021` | `S-16` | `QĐ-008` |
-| `Đ-7.3` | `QĐ-033` | `S-17` | `QĐ-070` |
-| `Đ-9` | `QĐ-055` | `S-18` | `QĐ-072` |
-| `Đ-9.a` | `QĐ-055` | `S-21` | `QĐ-071` |
-| `Đ-10.6` | `QĐ-055` | `S-22` | `QĐ-076` |
-| `Đ-10.7` | `QĐ-055` | `S-24` | `QĐ-049` |
-| `Đ-11` | `QĐ-048` | `S-25` | `QĐ-049` |
-| `Đ-11.B` | `QĐ-035` | `Q-A1` | `QĐ-072` |
-| `Đ-14` | `QĐ-018` | `Q-C1b` | `QĐ-075` |
-| `Đ-15.3` | `QĐ-003` | `Q-C1c` | `QĐ-075` |
-| `Đ-16` | `QĐ-004` | `Q-B2` | `QĐ-073` |
-| `Đ-17` | `QĐ-014` | `Q-C2` | `QĐ-075` |
-| `Đ-18` | `QĐ-008` | `Q-A3` | `QĐ-074` |
-| `Đ-19` | `QĐ-056` | `Q-C3` | `QĐ-075` |
-| `Đ-20` | `QĐ-030` | `Q-B4` | `QĐ-073` |
-| `Đ-21` | `QĐ-030` | `Q-C4` | `QĐ-075` |
-| `Đ-22` | `QĐ-031` | `Q-A5` | `QĐ-074` |
-| `Đ-23` | `QĐ-025` | `Q-B5` | `QĐ-073` |
-| `Đ-24` | `QĐ-023` | `Q-A6` | `QĐ-074` |
-| `Đ-25` | `QĐ-024` | `Q-A7` | `QĐ-074` |
-| `Đ-26` | `QĐ-028` | `A-12` | `QĐ-065` |
-| `Đ-27` | `QĐ-020` | `D16` | `QĐ-063` *(vế "cột set tay" bị thay thế)* |
-| `Đ-28` | `QĐ-029` | `NT-C` | `QĐ-032` |
-| `Đ-29` | `QĐ-060` | `R-GEN-07` | `QĐ-011` *(bị thay thế)* |
-| `Đ-30` | `QĐ-041` | `GRR-005` | `QĐ-056` |
-| `Đ-31` | `QĐ-003` · `QĐ-042` | `GRR-006` | `QĐ-056` |
-| `Đ-32` | `QĐ-059` | `GRR-012` | `QĐ-056` |
-| `Đ-33` | `QĐ-027` | `GRR-013` | `QĐ-057` |
-| `Đ-34` | `QĐ-061` | `GRR-016` | `QĐ-057` |
-| `Đ-35` | `QĐ-030` *(vế nút chấm)* | `GRR-019` | `QĐ-057` |
-| `Đ-36` | `QĐ-005` *(vế ngoại lệ)* · `QĐ-019` | `GRR-021` | `QĐ-057` |
-| `Đ-37` | `QĐ-043` | `GRR-025` | `QĐ-057` |
-| `Đ-38` | `QĐ-032` | `GRR-027` | `QĐ-057` |
-| `Đ-39` | `QĐ-033` | `GRR-032` | `QĐ-049` |
-| `Đ-40` | `QĐ-019` | `GRR-033` | `QĐ-059` |
-| `Đ-41` | `QĐ-019` | `GRR-039` | `QĐ-059` |
-| `Đ-42` | `QĐ-033` | `GRR-041` | `QĐ-058` |
-| `Đ-43` | `QĐ-053` | `GRR-047` | `QĐ-058` |
-| `Đ-44` | `QĐ-052` | `GRR-048` | `QĐ-027` · `QĐ-058` |
-| `Đ-45a` | `QĐ-047` *(bị thay thế)* | `GRR-056` | `QĐ-058` |
-| `Đ-45b` | `QĐ-046` | `GRR-057` | `QĐ-049` |
-| `Đ-46` | `QĐ-034` | `GRR-058` | `QĐ-055` |
-| `Đ-47` | `QĐ-038` | `GRR-059` | `QĐ-055` |
-| `Đ-48` | `QĐ-036` | `GRR-061` | `QĐ-055` |
-| `Đ-49` | `QĐ-039` | `GRR-064` | `QĐ-055` |
-| `Đ-50` | `QĐ-052` | `GRR-071` | `QĐ-013` |
-| `Đ-51` | `QĐ-037` | `GRR-073` | `QĐ-011` *(mất đối tượng)* |
-| `Đ-52` | `QĐ-047` | `GRR-077` | `QĐ-038` *(vế 2)* · `QĐ-032` *(vế 1)* |
-| `Đ-53` | `QĐ-031` | `GRR-085` | `QĐ-044` |
-| `Đ-54` | `QĐ-026` | `GRR-111` | `QĐ-071` |
-| `Đ-55` | `QĐ-054` | `GRR-115` | `QĐ-033` |
-| `Đ-56` | `QĐ-014` | `GRR-116` | `QĐ-033` |
-| `Đ-57` | `QĐ-040` | `GRR-117` | `QĐ-033` |
-| `C-1` | `QĐ-062` | `GRR-118` | `QĐ-044` |
-| `C-2` | `QĐ-067` | `GRR-120` | `QĐ-037` *(bác)* |
-| `C-3` | `QĐ-064` | `GRR-129` | `QĐ-007` |
-| `C-5` | `QĐ-067` | `GRR-143` | `QĐ-022` |
-| `C-7` | `QĐ-007` · `QĐ-068` *(vế `rowCount`)* · `QĐ-069` *(vế playlist)* | `GRR-156` | `QĐ-083` |
-| `C-9` | `QĐ-039` | `GRR-158` | `QĐ-085` |
-| `C-10` | `QĐ-063` | `TERM-026` | `QĐ-013` |
-| `C-11` | `QĐ-048` | `RISK-010` | `QĐ-084` |
-
-> **Chiều ngược lại** *(một quyết định thay một phần của quyết định khác)* không nằm ở bảng này — nó được đính chính **ngay tại chỗ** trong mục bị ảnh hưởng: `QĐ-051` và `QĐ-062` *(mốc công bố và mặc định — `QĐ-080`)* · `QĐ-055` *(kho đề — `QĐ-081`)* · `QĐ-039` *(no-repeat là phạm vi, không phải cờ — `QĐ-044`)*.
-
 ---
 
-# N. Đã hoãn có chủ đích
+# M. Đã hoãn có chủ đích
 
 **Không còn mục treo nào.** Hai mục dưới đây **không phải câu hỏi chưa trả lời** — chúng là câu hỏi chủ dự án đã quyết là **chưa cần trả lời lúc này**.
 
@@ -2865,48 +2709,34 @@ Bốn chỉ số hoãn **chỉ được đặt ngưỡng sau khi có người d�
 
 ---
 
-# O. Quy ước tài liệu và mã hiệu
+# N. Quy ước tài liệu và mã hiệu
 
-Hai mục dưới đây không nói về luật chơi hay về sản phẩm. Chúng nói về **cách đọc chính bộ tài liệu này**, và chúng ở đây vì cả hai đều sinh ra từ một chỗ hỏng có thật đã xảy ra.
+Hai mục dưới đây không nói về luật chơi hay về sản phẩm. Chúng nói về **cách đọc chính bộ tài liệu này**.
 
 ### QĐ-146 — Đánh số lại cho liền CHỈ áp cho mã đã được giải phóng; mã đang có chủ thì không
 
-**Quyết định.** Quy ước *"dãy số liên quan được đánh lại cho liền"* của `PRD.md` §Quy ước bảo trì **chỉ** áp cho một mã mà mục giữ nó **đã bị xoá khỏi tài liệu**. Một mã **đang có chủ** MUST NOT được cấp cho một mục khác, kể cả khi mục mới ra đời sau.
+**Quyết định.** Quy ước *"dãy số liên quan được đánh lại cho liền"* của `PRD.md` §Quy ước bảo trì **chỉ** áp cho một mã mà mục giữ nó **đã bị xoá khỏi tài liệu**. Một mã **đang có chủ** MUST NOT được cấp cho một mục khác, kể cả khi mục mới ra đời sau. Hai mục va cùng một mã ⇒ **mục cũ giữ mã**, mục mới nhận **số kế tiếp còn trống**.
 
-**Chỗ hỏng đã xảy ra.** `QĐ-144` rút `PRD-REQ-084` thành `NON-GOAL-019`, nhưng `NON-GOAL-019` **đã thuộc về** mục *trình hướng dẫn cài đặt lần đầu trên trình duyệt* từ `QĐ-087`. Kết quả: `PRD.md` §17 có **hai** hàng cùng mang một mã, và ba chỗ trỏ tới mã đó với nghĩa cũ — §11 EPIC-012 §Out of scope, `PRD-REQ-106` §Source, `specs/001` FR-039 — trở thành ba chỗ sai **trong im lặng**.
+**Vì sao mục cũ giữ, không phải mục mới.** Đây chính là lý lẽ mà sổ này đã ghi ở §Cách đọc cho `QĐ-*`: *"đánh số lại mỗi lần thêm một quyết định sẽ làm mọi trích dẫn cũ trôi nghĩa, kể cả trích dẫn nằm ngoài repo."* Mã đã phát ra thì có người đang trỏ vào; kéo nó sang nghĩa khác làm mọi trích dẫn đó sai **trong im lặng** — không phép kiểm nào bắt được. Mục mới thì chưa ai trỏ tới, nên đổi nó không tốn gì.
 
-**Phân xử.** Mục **cũ giữ mã**: `NON-GOAL-019` vẫn là *trình hướng dẫn cài đặt lần đầu trên trình duyệt*. *Disclaimer bản quyền khi tải âm thanh* chuyển sang **`NON-GOAL-020`** — số kế tiếp còn trống.
+**Không mâu thuẫn với §Quy ước bảo trì.** Quy ước đó nói về mã **được giải phóng** khi một mục bị xoá — như `PRD-REQ-083` được `QĐ-090` dùng lại sau khi tuỳ chọn biệt danh bị bỏ hẳn. Ca đó hợp lệ. Mã **chưa** được giải phóng mà bị cấp lần nữa là **va chạm**, không phải đánh số lại.
 
-**Vì sao mục cũ giữ, không phải mục mới.** Đây chính là lý lẽ mà sổ này đã ghi ở §Cách đọc cho `QĐ-*`: *"đánh số lại mỗi lần thêm một quyết định sẽ làm mọi trích dẫn cũ trôi nghĩa, kể cả trích dẫn nằm ngoài repo."* Mã đã phát ra thì có người đang trỏ vào; kéo nó sang nghĩa khác làm mọi trích dẫn đó sai mà không phép kiểm nào bắt được. Mục mới thì chưa ai trỏ tới, nên đổi nó không tốn gì.
-
-**Không mâu thuẫn với §Quy ước bảo trì.** Quy ước đó nói về mã **được giải phóng** khi một mục bị xoá — như `PRD-REQ-083` được `QĐ-090` dùng lại sau khi tuỳ chọn biệt danh bị bỏ hẳn. Ca đó hợp lệ và không đổi. Ca ở đây khác hẳn: mã **chưa** được giải phóng, nên đây là **va chạm**, không phải đánh số lại.
-
-**Hệ quả.**
-
-- **`PRD.md` §17**: hàng disclaimer đổi thành `NON-GOAL-020`; hàng trình hướng dẫn giữ `NON-GOAL-019`; hai hàng xếp lại đúng thứ tự số.
-- **Mọi chỗ trỏ tới disclaimer đổi theo**: `PRD.md` §Version, §11 EPIC-011 §Out of scope, §18 hai hàng, §22 ma trận · `QĐ-144` §Hệ quả · `specs/011`.
-- **Mọi chỗ trỏ tới trình hướng dẫn cài đặt giữ nguyên**: `PRD.md` §10, §11 EPIC-012, §22 · `specs/001` FR-039 · `specs/004` · `specs/012` FR-012.
-- **Số kế tiếp còn trống của dãy `NON-GOAL-*` nay là 021.**
-
-*Nguồn*: `[CHỦ DỰ ÁN]` · nền: `QĐ-087`, `QĐ-144` · `PRD.md` §Quy ước bảo trì, §Cách đọc của sổ này · `specs/012-van-hanh-hai-ho-so-trien-khai` `CONFLICT-001`
+*Nguồn*: `[CHỦ DỰ ÁN]` · nền: `PRD.md` §Quy ước bảo trì · §Cách đọc của sổ này
 
 ### QĐ-147 — §12 là danh sách phạm vi CHUẨN TẮC; bảng `FS-*` ở §14 là bản tóm tắt
 
 **Quyết định.** Phạm vi requirement của một epic được đọc từ **`PRD.md` §12** — nơi mỗi requirement được phát biểu đầy đủ — cộng mọi requirement **khai epic đó trong trường `Related epic`** dù nằm ở mục epic khác. Bảng `FS-*` ở §14 là **bản tóm tắt cho người đọc lướt**, không phải danh sách chuẩn tắc; `FS-*` lệch với §12 là dấu hiệu **`FS-*` sai**.
 
-**Chỗ hỏng đã xảy ra.** `FS-36` khai phạm vi EPIC-012 gồm năm requirement, trong khi §12 mục EPIC-012 chứa sáu — `PRD-REQ-106` và `PRD-REQ-107` vắng mặt — cộng `PRD-REQ-019` khai `Related epic` gồm EPIC-012 nhưng nằm ở mục EPIC-003. Ba cách đọc cho ra ba phạm vi khác nhau cho cùng một epic.
+**Vì sao §12 thắng.** §12 là nơi requirement được phát biểu đầy đủ, và §11 khai phạm vi epic bằng chính các requirement đó. Một bảng tóm tắt thiếu một requirement là bảng sai, không phải một phạm vi hẹp hơn. Ví dụ EPIC-012: §11 EPIC-012 §Scope khai thẳng *"cài đặt lần đầu: dòng lệnh khi dựng máy, tài khoản admin theo gói khi ra hội trường (`QĐ-087`)"*, nên `PRD-REQ-106` thuộc epic đó dù bảng tóm tắt có liệt kê hay không.
 
-**Vì sao §12 thắng.** §11 EPIC-012 §Scope khai thẳng *"cài đặt lần đầu: dòng lệnh khi dựng máy, tài khoản admin theo gói khi ra hội trường (`QĐ-087`)"*, tức `PRD-REQ-106` chắc chắn thuộc epic đó. Một bảng tóm tắt thiếu nó là bảng sai, không phải một phạm vi hẹp hơn. Lấy `FS-36` làm chuẩn sẽ cắt đúng phần *"người thật dùng được hồ sơ thứ hai"* — phần mà `QĐ-087` sinh ra để giải.
-
-**Vì sao không bỏ bảng `FS-*` cho gọn.** Nó là bề mặt duy nhất trả lời câu *"epic này gồm những nhóm tính năng nào"* trong một dòng. Vấn đề không phải sự tồn tại của nó mà là **hạng** của nó chưa được khai; khai xong thì nó hết là một nguồn cạnh tranh.
+**Vì sao không bỏ bảng `FS-*` cho gọn.** Nó là bề mặt duy nhất trả lời câu *"epic này gồm những nhóm tính năng nào"* trong một dòng. Vấn đề không phải sự tồn tại của nó mà là **hạng** của nó; khai hạng xong thì nó hết là một nguồn cạnh tranh.
 
 **Hệ quả.**
 
-- **`FS-36` sửa**: thêm `PRD-REQ-106` và `PRD-REQ-107`. Phạm vi EPIC-012 là **bảy** requirement.
-- **Quy tắc kiểm được cho mọi epic về sau**: một requirement khai `Related epic` gồm `E` thì thuộc phạm vi của `E`, bất kể nó nằm ở mục epic nào của §12; mọi spec đã có đều đang theo quy tắc này.
+- **Quy tắc kiểm được cho mọi epic**: một requirement khai `Related epic` gồm `E` thì thuộc phạm vi của `E`, bất kể nó nằm ở mục epic nào của §12.
 - **`FS-*` không thoả cổng truy nguyên một mình.** Một FR trong `specs/**` MUST trỏ về một `PRD-REQ-*` ở §12, MUST NOT chỉ trỏ về một mã `FS-*`.
 
-*Nguồn*: `[CHỦ DỰ ÁN]` · nền: `QĐ-087` · `PRD.md` §12, §14 · `.specify/memory/constitution.md` §I · `specs/012-van-hanh-hai-ho-so-trien-khai` `OQ-001`
+*Nguồn*: `[CHỦ DỰ ÁN]` · nền: `QĐ-087` · `PRD.md` §11, §12, §14 · `.specify/memory/constitution.md` §I
 
 ### QĐ-161 — Ranh giới EPIC-004 ↔ EPIC-005 về danh sách câu gán: TRƯỚC và SAU khi trận bắt đầu
 

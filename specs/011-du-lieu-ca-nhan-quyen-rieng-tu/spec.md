@@ -8,7 +8,7 @@
 
 **Input**: EPIC-011 — Dữ liệu cá nhân và quyền riêng tư (`docs/PRD.md` §11 dòng 525-536, §12 mục EPIC-011)
 
-**Nguồn**: `docs/PRD.md` (EPIC-011 §11; `PRD-REQ-082`, `PRD-REQ-083`, `PRD-REQ-116` §12 mục EPIC-011; `PRD-REQ-080` và `PRD-REQ-104` — hai requirement khai **Related epic** gồm EPIC-011; JOURNEY-003 và JOURNEY-007 §10; §14 FS-35, FS-35b; §15.3 `NFR-14`, `NFR-15`, `NFR-17`; §15.4 `NFR-18`, `NFR-19`, `NFR-21`, `NFR-24b`; §15.7 `NFR-33`, `NFR-34`, `NFR-35`, `NFR-35b`; §15.8 `NFR-36`, `NFR-37`; §18 `RISK-010`; NON-GOAL-018; ma trận truy nguyên §22) · `docs/game-rules.md` (`GR-037` — rule **duy nhất** mà epic này khai, và chỉ ở **mặt audit** của nó) · `docs/game-state-machine.md` (`T-021`, `T-022` — hai transition mang giá trị retention mặc định; `INV-001` ở đúng vế *nhật ký không xoá*) · `docs/decisions.md` (`QĐ-040`, `QĐ-074`, `QĐ-077`, `QĐ-086`, `QĐ-087`, `QĐ-090`, `QĐ-091`, `QĐ-094`, `QĐ-128`, `QĐ-130`) · `docs/permissions.md` (`PERM-015` `audit.read`, `PERM-045` `match.readAnswer`, `PERM-044`; §2.2, §2.4, §3 túi permission bốn vai dựng sẵn) · `docs/glossary.md` (`TERM-004`, `TERM-007`, `TERM-015`, `TERM-021`, `TERM-028`, `TERM-029`, `TERM-057`, `TERM-061`, `TERM-062`) · `docs/traceability.md` · `.specify/memory/constitution.md` bản 1.4.0 · `CLAUDE.md` §Kiến trúc và bảo mật, §UX, §Quy ước code.
+**Nguồn**: `docs/PRD.md` (EPIC-011 §11; `PRD-REQ-082`, `PRD-REQ-083`, `PRD-REQ-116` §12 mục EPIC-011; `PRD-REQ-080` và `PRD-REQ-104` — hai requirement khai **Related epic** gồm EPIC-011; JOURNEY-003 và JOURNEY-007 §10; §14 FS-35, FS-35b; §15.3 `NFR-14`, `NFR-15`, `NFR-17`; §15.4 `NFR-18`, `NFR-19`, `NFR-21`, `NFR-24b`; §15.7 `NFR-33`, `NFR-34`, `NFR-35`, `NFR-35b`; §15.8 `NFR-36`, `NFR-37`; §18 `RISK-010`; NON-GOAL-018; ma trận truy nguyên §22) · `docs/game-rules.md` (`GR-037` — rule **duy nhất** mà epic này khai, và chỉ ở **mặt audit** của nó) · `docs/game-state-machine.md` (`T-021`, `T-022` — hai transition mang giá trị retention mặc định; `INV-001` ở đúng vế *nhật ký không xoá*) · `docs/decisions.md` (`QĐ-040`, `QĐ-074`, `QĐ-077`, `QĐ-086`, `QĐ-087`, `QĐ-090`, `QĐ-091`, `QĐ-094`, `QĐ-128`, `QĐ-130`) · `docs/permissions.md` (`PERM-015` `audit.read`, `PERM-045` `match.readAnswer`, `PERM-044`; §2.2, §2.4, §3 túi permission bốn vai dựng sẵn) · `docs/glossary.md` (`TERM-004`, `TERM-007`, `TERM-015`, `TERM-021`, `TERM-028`, `TERM-029`, `TERM-057`, `TERM-061`, `TERM-062`) · `docs/traceability.md` · `.specify/memory/constitution.md` bản 1.4.0 · `AGENTS.md` §Kiến trúc và bảo mật, §UX, §Quy ước code.
 
 **Quy ước truy nguyên của feature này** — sáu điểm cần biết trước khi đọc bảng truy nguyên:
 
@@ -57,7 +57,7 @@ Actor chính: **ACTOR-001 admin** *(và đơn vị tự host, với tư cách b�
 - **Intent**: Mỗi lần một phiên nhận được đáp án chuẩn của câu đang chạy, hệ thống ghi lại việc đó — kể cả khi cùng một người xem đi xem lại nhiều lần.
 - **User value**: `PRD-REQ-082` đặt ra hai lý do tồn tại, và đây là lý do thứ hai: *"chứng minh đáp án không rò"*. Không có dòng nào cho việc xem đáp án thì `GR-037` là một lời hứa không kiểm được — và đề rò thì không có cách nào truy ra ai.
 - **Priority**: P1
-- **Priority rationale**: `GR-037` là **rule duy nhất** mà EPIC-011 khai, và mặt audit là **toàn bộ** phần của rule đó thuộc epic này. `CLAUDE.md` §Phạm vi hiển thị đáp án xếp hàng rào này là *"sai ở đây là hỏng sản phẩm"*. Slice này tách khỏi US-001 vì nó có **cửa kiểm riêng**, **thứ tự đánh giá riêng**, và một ca lặp mà `GR-037` §Bấm trùng khai tường minh — nó kiểm thử độc lập được mà không cần sáu loại thao tác kia tồn tại.
+- **Priority rationale**: `GR-037` là **rule duy nhất** mà EPIC-011 khai, và mặt audit là **toàn bộ** phần của rule đó thuộc epic này. `AGENTS.md` §Phạm vi hiển thị đáp án xếp hàng rào này là *"sai ở đây là hỏng sản phẩm"*. Slice này tách khỏi US-001 vì nó có **cửa kiểm riêng**, **thứ tự đánh giá riêng**, và một ca lặp mà `GR-037` §Bấm trùng khai tường minh — nó kiểm thử độc lập được mà không cần sáu loại thao tác kia tồn tại.
 - **Independent test**: Với một trận đang chạy và một câu **chưa khép**, cho một phiên giữ `PERM-045` mở đáp án **ba lần liên tiếp**; xác nhận có **ba** dòng nhật ký riêng biệt, mỗi dòng đủ năm trường, và **0** event nào được sinh trong nhật ký sự kiện của trận. Lặp lại với một phiên giữ `PERM-045` nhưng **không** giữ quyền điều khiển *(vai MC dựng sẵn)* và xác nhận vẫn ghi đủ.
 - **Related PRD requirements**: `PRD-REQ-082`
 - **Related game rules**: `GR-037` C1, C2, §Thứ tự đánh giá bước (6), §Bấm trùng, §Không đổi gì · `NFR-14`, `NFR-21`
@@ -187,7 +187,7 @@ Actor chính: **ACTOR-001 admin** *(và đơn vị tự host, với tư cách b�
 - **FR-008a**: Hệ thống MUST NOT ghi dòng cho việc một **khán giả vào phòng**. Hệ thống MUST NOT bịa một chủ ngữ cho hai kênh public — không giá trị ẩn danh, không định danh phiên mới, không chủ ngữ *"hệ thống"*. *(US-001 · `PRD-REQ-082`, `PRD-REQ-001` · `TERM-007`, `QĐ-088` · AC-006)*
 - **FR-009**: Hệ thống MUST ghi một dòng cho mỗi lần **nhập** và mỗi lần **xuất**. Mỗi lần gọi MUST để lại **đúng một** dòng mang **kết quả** — *thành công* · *bị từ chối* · *thất bại*. *(US-001 · `PRD-REQ-082`, `PRD-REQ-080` · `NFR-14`, `QĐ-128` · AC-007)*
 - **FR-010**: Hệ thống MUST ghi một dòng cho mỗi lần **xem đáp án** — xem Nhóm B. *(US-001, US-002 · `PRD-REQ-082` · `GR-037` C1, C2 · AC-008, AC-009)*
-- **FR-011**: Thời điểm trong mỗi dòng MUST là **server time**; hệ thống MUST NOT nhận mốc thời gian do client khai. *(US-001 · `PRD-REQ-082` · `GR-035`, `CLAUDE.md` §Server-authoritative · AC-003)*
+- **FR-011**: Thời điểm trong mỗi dòng MUST là **server time**; hệ thống MUST NOT nhận mốc thời gian do client khai. *(US-001 · `PRD-REQ-082` · `GR-035`, `AGENTS.md` §Server-authoritative · AC-003)*
 - **FR-012**: Một dòng nhật ký MUST tồn tại độc lập với vòng đời của **đối tượng** mà nó trỏ tới: đối tượng bị xoá mềm, bị vô hiệu hoá, hay không còn tồn tại MUST NOT làm dòng đó biến mất hay trở nên không đọc được. *(US-001 · `PRD-REQ-082`, `PRD-REQ-116` · `NFR-17` · AC-010)*
 
 #### Nhóm B — Dấu vết của mỗi lần xem đáp án (US-002)
@@ -209,15 +209,15 @@ Actor chính: **ACTOR-001 admin** *(và đơn vị tự host, với tư cách b�
 - **FR-019**: Cửa kiểm ở FR-018 và FR-018a MUST hỏi **permission**, MUST NOT hỏi **tên vai**, và MUST trả lời bằng **có hoặc không** mà không phải tra thêm một trục thứ hai. *(US-003 · `PRD-REQ-116` · `QĐ-094` · AC-014, AC-014a)*
 - **FR-020**: Bề mặt đọc MUST cho lọc và tra theo cả **bốn** trục: **người thực hiện** · **hành động** · **đối tượng** · **khoảng thời gian**; và MUST cho kết hợp nhiều trục trong một lần tra. *(US-003 · `PRD-REQ-116` · `NFR-17` · AC-015, AC-017)*
 - **FR-021**: Kết quả tra MUST đủ để **dựng lại chuỗi thao tác** quanh một sự kiện bị khiếu nại — tức phải trả về các dòng theo **thứ tự thời gian**, phải bao gồm các dòng do **mọi** vai ghi *(không lọc bỏ theo vai của người tra)*, và với dòng trỏ tới một sự kiện trong trận thì phải cho **đi tiếp tới** nhật ký sự kiện của trận đó (FR-007). Phép lọc theo **phạm vi permission** ở FR-018a là ngoại lệ **duy nhất**: phiên giữ permission phạm vi contest chỉ nhận dòng thuộc contest đó. *(US-003 · `PRD-REQ-116`, `PRD-REQ-082` · `NFR-17` · AC-015, AC-014a)*
-- **FR-022**: Bề mặt đọc MUST là **chỉ đọc**: MUST NOT tồn tại đường sửa, đường xoá, hay đường đánh dấu vô hiệu một dòng nào — kể cả khi lệnh được gửi thẳng tới server. *(US-003 · `PRD-REQ-116` · `NFR-18`, `CLAUDE.md` §Zero-trust · AC-016)*
-- **FR-023**: Mọi mốc thời gian trên bề mặt đọc MUST hiển thị theo **UTC+7**. *(US-003 · `PRD-REQ-116` · `CLAUDE.md` §Quy ước code · AC-018)*
+- **FR-022**: Bề mặt đọc MUST là **chỉ đọc**: MUST NOT tồn tại đường sửa, đường xoá, hay đường đánh dấu vô hiệu một dòng nào — kể cả khi lệnh được gửi thẳng tới server. *(US-003 · `PRD-REQ-116` · `NFR-18`, `AGENTS.md` §Zero-trust · AC-016)*
+- **FR-023**: Mọi mốc thời gian trên bề mặt đọc MUST hiển thị theo **UTC+7**. *(US-003 · `PRD-REQ-116` · `AGENTS.md` §Quy ước code · AC-018)*
 - **FR-024**: Bề mặt đọc MUST tra ra được các dòng do **các epic khác ghi vào** — gồm dòng của lần in biên bản và lần xuất gói *(EPIC-010)*, dòng của lần xuất và nhập danh sách người tham gia *(EPIC-003, và FR-039 của spec này)*, và dòng của mỗi lần xem đáp án gồm cả lần **bị từ chối** *(FR-013, FR-017)*. Phép tra này MUST tuân phạm vi permission của FR-018a. *(US-003 · `PRD-REQ-116`, `PRD-REQ-082` · `QĐ-130` · AC-015, AC-017)*
 - **FR-025**: Việc **mở** bề mặt đọc và việc **chạy một lần tra** MUST để lại dòng nhật ký như mọi thao tác khác — chúng là thao tác của một vai, và FR-001 không có ngoại lệ. *(US-003 · `PRD-REQ-082` · `NFR-14` · AC-019)*
 - **FR-026**: Một lần tra MUST NOT làm đổi bất kỳ dữ liệu nào ngoài dòng nhật ký của chính nó ở FR-025; chạy lại cùng một truy vấn trên cùng một tập dữ liệu MUST cho cùng một kết quả. *(US-003 · `PRD-REQ-116` · AC-020)*
-- **FR-027**: Bề mặt đọc MUST hiện **trạng thái đang xử lý** trong lúc tra, và MUST hiện một **trạng thái rỗng đọc được** khi không dòng nào khớp — trạng thái rỗng MUST NOT trình bày như một lỗi. *(US-003 · `PRD-REQ-116` · `NFR-36`, `CLAUDE.md` §UX · AC-021)*
-- **FR-028**: Khi **khoảng thời gian không hợp lệ** — mốc kết thúc sớm hơn mốc bắt đầu — hệ thống MUST **từ chối kèm lý do nêu rõ**, MUST NOT chạy truy vấn, và MUST NOT tự hoán đổi hai mốc. **0** dữ liệu nào được đổi. *(US-003 · `PRD-REQ-116` · `CLAUDE.md` §Mô hình ADVISORY · AC-022)*
+- **FR-027**: Bề mặt đọc MUST hiện **trạng thái đang xử lý** trong lúc tra, và MUST hiện một **trạng thái rỗng đọc được** khi không dòng nào khớp — trạng thái rỗng MUST NOT trình bày như một lỗi. *(US-003 · `PRD-REQ-116` · `NFR-36`, `AGENTS.md` §UX · AC-021)*
+- **FR-028**: Khi **khoảng thời gian không hợp lệ** — mốc kết thúc sớm hơn mốc bắt đầu — hệ thống MUST **từ chối kèm lý do nêu rõ**, MUST NOT chạy truy vấn, và MUST NOT tự hoán đổi hai mốc. **0** dữ liệu nào được đổi. *(US-003 · `PRD-REQ-116` · `AGENTS.md` §Mô hình ADVISORY · AC-022)*
 - **FR-028a**: Hệ thống MUST có một **biên cứng cho độ dài khoảng thời gian** của một lần tra, **cấu hình được** và MUST NOT hard-code. Yêu cầu vượt biên MUST bị **từ chối kèm lý do nêu rõ biên**, và MUST NOT trả về một tập kết quả bị cắt bớt trong im lặng. Giá trị **mặc định** MUST là **24 tháng** — bằng đúng hạn lưu trữ mặc định của nhật ký thao tác (FR-029a). *(US-003 · `PRD-REQ-116` · `NFR-11b`, `NFR-37` · AC-022a)*
-- **FR-028b**: Trong phạm vi biên của FR-028a, hệ thống MUST NOT đặt thêm giới hạn nghiệp vụ nào cho **số dòng** trả về; tập kết quả lớn MUST được xử lý bằng **phân trang**, không bằng cắt bớt. *(US-003 · `PRD-REQ-116` · `NFR-37`, `CLAUDE.md` §UX · AC-022a, AC-043)*
+- **FR-028b**: Trong phạm vi biên của FR-028a, hệ thống MUST NOT đặt thêm giới hạn nghiệp vụ nào cho **số dòng** trả về; tập kết quả lớn MUST được xử lý bằng **phân trang**, không bằng cắt bớt. *(US-003 · `PRD-REQ-116` · `NFR-37`, `AGENTS.md` §UX · AC-022a, AC-043)*
 - **FR-028c**: Biên của FR-028a MUST là **một** giá trị ở phạm vi **BẢN CÀI**; hệ thống MUST áp **cùng** biên đó cho phiên giữ `PERM-015` và cho phiên giữ `PERM-062`, và MUST NOT đặt một biên riêng theo cửa vào. Cửa kiểm MUST NOT phải tra *"phiên vào bằng permission nào"* để biết biên áp cho nó. *(US-003 · `PRD-REQ-116` · `NFR-11b`, `QĐ-094`, `QĐ-135` · AC-022a)*
 
 #### Nhóm D — Hạn lưu trữ (US-004)
@@ -225,9 +225,9 @@ Actor chính: **ACTOR-001 admin** *(và đơn vị tự host, với tư cách b�
 - **FR-029**: Hạn lưu trữ theo **mục đích trận** MUST là **giá trị cấu hình ở phạm vi BẢN CÀI**, đặt được bởi admin, **riêng cho từng mục đích trận**; hệ thống MUST NOT dùng một hạn chung cho mọi mục đích trận, và MUST NOT cho một contest **ghi đè** giá trị của bản cài — trách nhiệm pháp lý nằm ở cấp đơn vị, không ở cấp contest. Hạn này MUST áp cho **dữ liệu trận** và **media do người dùng tải lên**. *(US-004 · `PRD-REQ-083` · `NFR-33`, `QĐ-040`, `QĐ-091` · AC-023)*
 - **FR-029a**: **Nhật ký thao tác MUST có một hạn lưu trữ RIÊNG** — **một** giá trị, **không** đi theo trục mục đích trận, mặc định **24 tháng**. Hệ thống MUST NOT tính hạn của một dòng nhật ký từ `matchPurpose`, vì phần lớn dòng **không thuộc trận nào**. Bước dọn theo hạn này MUST là **đường duy nhất** mà một dòng rời hệ thống, và MUST NOT hiện ra thành một thao tác trên bề mặt sản phẩm (FR-002). *(US-004 · `PRD-REQ-082`, `PRD-REQ-083` · `NFR-17`, `NFR-33b` · AC-028)*
 - **FR-029b**: Khi admin đặt hạn nhật ký **thấp hơn** hạn dài nhất của trục mục đích trận, hệ thống MUST **cảnh báo** và MUST NÊU cái giá — chuỗi phân xử sẽ hết hạn trước dữ liệu mà nó mô tả. Hệ thống MUST NOT từ chối giá trị đó và MUST NOT có biên nào cưỡng chế quan hệ giữa hai trục: đơn vị tự host là bên chịu trách nhiệm pháp lý nên là bên quyết. *(US-004 · `PRD-REQ-083` · `NFR-17`, `NFR-34`, `QĐ-091` §Rủi ro · AC-028a)*
-- **FR-029c**: Cả hai giá trị của trục mục đích trận MUST hiện ở bề mặt cấu hình **ngay từ v1**, gồm cả ô `practice`, và ô `practice` MUST đặt được dù chưa trận nào mang giá trị đó. Hệ thống MUST NOT ẩn ô đó ở v1 rồi hiện lại ở v1.5. *(US-004 · `PRD-REQ-083` · `TERM-015`, `CLAUDE.md` §Phạm vi phiên bản · AC-023)*
+- **FR-029c**: Cả hai giá trị của trục mục đích trận MUST hiện ở bề mặt cấu hình **ngay từ v1**, gồm cả ô `practice`, và ô `practice` MUST đặt được dù chưa trận nào mang giá trị đó. Hệ thống MUST NOT ẩn ô đó ở v1 rồi hiện lại ở v1.5. *(US-004 · `PRD-REQ-083` · `TERM-015`, `AGENTS.md` §Phạm vi phiên bản · AC-023)*
 - **FR-030**: Giá trị **mặc định** MUST là **12 tháng** cho trận chính thức và **3 tháng** cho trận luyện tập. *(US-004 · `PRD-REQ-083` · `NFR-34`, `QĐ-091` · AC-023)*
-- **FR-031**: Hai giá trị ở FR-030 MUST là **mặc định cấu hình**, MUST NOT được viết cứng ở bất kỳ đâu trong sản phẩm, và MUST đổi được **mà không sửa code**. *(US-004 · `PRD-REQ-083` · `NFR-34`, `CLAUDE.md` §Quy ước code · AC-024)*
+- **FR-031**: Hai giá trị ở FR-030 MUST là **mặc định cấu hình**, MUST NOT được viết cứng ở bất kỳ đâu trong sản phẩm, và MUST đổi được **mà không sửa code**. *(US-004 · `PRD-REQ-083` · `NFR-34`, `AGENTS.md` §Quy ước code · AC-024)*
 - **FR-032**: **0** rule và **0** transition nào MUST đọc hai giá trị này; hạn lưu trữ MUST NOT tham gia vào bất kỳ phép quyết định nào của luật chơi hay của máy trạng thái trận. *(US-004 · `PRD-REQ-083` · `QĐ-091`, `T-022` · AC-025)*
 - **FR-033**: Hệ thống MUST NOT đặt biên trên cho hạn lưu trữ và MUST NOT từ chối một giá trị vì nó dài; việc admin đặt được rất dài là ranh giới **đã chấp nhận**. *(US-004 · `PRD-REQ-083` · `QĐ-091` §Rủi ro · AC-026)*
 - **FR-034**: Mỗi lần đổi hạn lưu trữ MUST để lại một dòng nhật ký, **kể cả** khi giá trị mới trùng giá trị cũ. *(US-004 · `PRD-REQ-082`, `PRD-REQ-083` · `NFR-14` · AC-027)*
@@ -254,15 +254,15 @@ Actor chính: **ACTOR-001 admin** *(và đơn vị tự host, với tư cách b�
 - **FR-043**: Bước dọn dữ liệu MUST NOT đụng vào **hiện vật đã xuất** — biên bản, gói kết quả, gói rút gọn, gói contest. *(US-006 · `PRD-REQ-080` · `NFR-35`, `NFR-35b` · AC-035)*
 - **FR-044**: Ràng buộc ở FR-042 và FR-043 MUST đúng ở **mọi** lần chạy bước dọn, gồm cả lần chạy kết thúc bất thường. *(US-006 · `PRD-REQ-080` · `NFR-35` · AC-036)*
 - **FR-045**: Mỗi lần chạy bước dọn MUST để lại dòng nhật ký. *(US-006 · `PRD-REQ-082` · `NFR-14` · AC-037)*
-- **FR-046**: Cảnh báo ở FR-042 MUST là một **dialog xác nhận Yes/No** phát ra **tại mốc kích hoạt** bước dọn, tới **phiên đang bấm** — không phát tới phiên khác, không phát trước theo lịch. Dialog MUST **liệt kê phạm vi sắp bị xoá** đủ để người bấm biết mình đang đồng ý xoá cái gì, và bước dọn MUST NOT xoá một byte nào trước khi nhận Yes. *(US-006 · `PRD-REQ-080` · `NFR-35`, `QĐ-077`, `CLAUDE.md` §Dialog xác nhận · AC-038)*
+- **FR-046**: Cảnh báo ở FR-042 MUST là một **dialog xác nhận Yes/No** phát ra **tại mốc kích hoạt** bước dọn, tới **phiên đang bấm** — không phát tới phiên khác, không phát trước theo lịch. Dialog MUST **liệt kê phạm vi sắp bị xoá** đủ để người bấm biết mình đang đồng ý xoá cái gì, và bước dọn MUST NOT xoá một byte nào trước khi nhận Yes. *(US-006 · `PRD-REQ-080` · `NFR-35`, `QĐ-077`, `AGENTS.md` §Dialog xác nhận · AC-038)*
 - **FR-046a**: Ở v1, hệ thống MUST NOT đặc tả và MUST NOT dựng một tầng cảnh báo **theo lịch trình** *(báo trước N ngày, banner, thông báo ngoài luồng)* — v1 không có bộ hẹn giờ nào để báo trước. Khi job dọn tự động của v1.5 được dựng, một tầng cảnh báo lịch trình MUST được đặc tả **thêm** và MUST NOT thay thế dialog của FR-046. *(US-006 · `PRD-REQ-080` · `NFR-35` · AC-038)*
 
 #### Nhóm G — Ràng buộc xuyên suốt
 
-- **FR-051**: Mọi cửa kiểm của feature này MUST được cưỡng chế ở **server**; ẩn nút ở giao diện MUST NOT được coi là một biện pháp. *(mọi US · `NFR-18`, `NFR-19`, `CLAUDE.md` §Zero-trust · AC-014, AC-016)*
+- **FR-051**: Mọi cửa kiểm của feature này MUST được cưỡng chế ở **server**; ẩn nút ở giao diện MUST NOT được coi là một biện pháp. *(mọi US · `NFR-18`, `NFR-19`, `AGENTS.md` §Zero-trust · AC-014, AC-016)*
 - **FR-052**: Mọi từ chối của feature này MUST NOT làm đổi bất kỳ dữ liệu nào. *(mọi US · `NFR-18` · AC-014, AC-016, AC-030)*
-- **FR-053**: Mọi chuỗi giao diện của feature này MUST tách ra file hằng số, MUST NOT viết cứng trong thành phần hiển thị; và toàn bộ chỉ dùng **tiếng Việt**. *(mọi US · `CLAUDE.md` §Quy ước code · AC-042)*
-- **FR-054**: Nội dung chính của bề mặt đọc nhật ký MUST nằm gọn trong **một** khung nhìn tham chiếu; bảng dài MUST ưu tiên phân trang. *(US-003 · `NFR-37`, `CLAUDE.md` §UX · AC-043)*
+- **FR-053**: Mọi chuỗi giao diện của feature này MUST tách ra file hằng số, MUST NOT viết cứng trong thành phần hiển thị; và toàn bộ chỉ dùng **tiếng Việt**. *(mọi US · `AGENTS.md` §Quy ước code · AC-042)*
+- **FR-054**: Nội dung chính của bề mặt đọc nhật ký MUST nằm gọn trong **một** khung nhìn tham chiếu; bảng dài MUST ưu tiên phân trang. *(US-003 · `NFR-37`, `AGENTS.md` §UX · AC-043)*
 - **FR-055**: Hệ thống MUST NOT hiện **disclaimer bản quyền** ở bất kỳ bề mặt nào — không ở luồng tải file âm thanh lên, không ở đường nhập gói contest, không ở màn cấu hình khe âm thanh. Hệ thống MUST NOT dựng ô tích, nút *"Tôi hiểu"*, hay bất kỳ bước xác nhận pháp lý nào cho âm thanh; MUST NOT giữ một trạng thái *"đã đọc disclaimer"*; và MUST NOT ghi dòng nhật ký nào về việc đọc disclaimer. Ba luồng — tải lên, tải lại cùng file, nhập gói có kèm âm thanh — MUST hoàn tất bình thường mà không có bước chen giữa nào. *(mọi US · NON-GOAL-020 · `QĐ-144` · AC-039a)*
 
 ### Key Entities
@@ -336,7 +336,7 @@ Danh sách này ghi rõ những gì **không** thuộc feature này, và spec n�
 | US-004 | `PRD-REQ-083`, `PRD-REQ-082` *(vế hạn riêng của nhật ký)* | — *(requirement khai `Related game rules: —`)* · `NFR-17`, `NFR-33`, `NFR-33b`, `NFR-34` · `T-021`, `T-022` | FR-029 → FR-035 **+ FR-029a, FR-029b, FR-029c, FR-002** | AC-023 → AC-028 **+ AC-028a** |
 | US-005 | `PRD-REQ-104` *(vế EPIC-011)*, `PRD-REQ-082` | — *(requirement khai `Related game rules: —`)* · `NFR-24b`, `NFR-14`, `NFR-35b` · `RISK-010` | FR-036 → FR-041 **+ FR-052** | AC-029 → AC-033 |
 | US-006 | `PRD-REQ-117`, `PRD-REQ-080` *(vế ràng buộc lên bước dọn)*, `PRD-REQ-083` | — *(requirement khai `Related game rules: —`)* · `NFR-35`, `NFR-35b`, `NFR-14` | FR-041, FR-041a → FR-041e, FR-042 → FR-046 | AC-033a → AC-033c, AC-034 → AC-038 |
-| *(xuyên suốt)* | `PRD-REQ-082` · NON-GOAL-020 · `CLAUDE.md` §Zero-trust, §UX, §Quy ước code | `NFR-18`, `NFR-19`, `NFR-36`, `NFR-37` | FR-051 → FR-055 | AC-039a, AC-042, AC-043 |
+| *(xuyên suốt)* | `PRD-REQ-082` · NON-GOAL-020 · `AGENTS.md` §Zero-trust, §UX, §Quy ước code | `NFR-18`, `NFR-19`, `NFR-36`, `NFR-37` | FR-051 → FR-055 | AC-039a, AC-042, AC-043 |
 
 ### Bản đồ phủ bảng quyết định
 
@@ -618,7 +618,7 @@ Danh sách này ghi rõ những gì **không** thuộc feature này, và spec n�
 **When** bước dọn chạy một lần,
 **Then** nhật ký có ít nhất **một** dòng mới cho lần chạy đó, mang đủ năm trường; và dòng đó tra ra được từ bề mặt đọc của US-003.
 
-**AC-038** — *US*: US-006 · *FR*: FR-046, FR-046a · *GR*: `NFR-35`, `CLAUDE.md` §Dialog xác nhận
+**AC-038** — *US*: US-006 · *FR*: FR-046, FR-046a · *GR*: `NFR-35`, `AGENTS.md` §Dialog xác nhận
 **Given** một bản cài có dữ liệu quá hạn thuộc **hai** trục — dữ liệu của một trận `official` quá 12 tháng và các dòng nhật ký quá 24 tháng — và **hai** phiên admin đang đăng nhập,
 **When** phiên thứ nhất bấm kích hoạt bước dọn,
 **Then** một **dialog Yes/No** hiện trên **riêng** phiên đó, liệt kê **phạm vi sắp bị xoá** đủ để nhận ra thuộc trục nào; **0** byte nào bị xoá trong lúc dialog đang mở; bấm **No** ⇒ **0** dữ liệu nào đổi; bấm **Yes** ⇒ bước dọn chạy; **0** cảnh báo nào phát tới phiên thứ hai; và **0** thông báo báo-trước-theo-lịch nào tồn tại trên bất kỳ bề mặt nào của v1.
@@ -630,12 +630,12 @@ Danh sách này ghi rõ những gì **không** thuộc feature này, và spec n�
 **When** admin tải một file âm thanh lên cho khe đó, tải **cùng file** đó lên lần nữa, rồi nhập gói contest kia,
 **Then** **0** disclaimer bản quyền nào hiện ra ở bất kỳ mốc nào trong ba luồng; **0** ô tích, **0** nút *"Tôi hiểu"*, **0** dòng nhật ký nào về việc đọc disclaimer tồn tại; và cả ba luồng hoàn tất bình thường.
 
-**AC-042** — *US*: xuyên suốt · *FR*: FR-053 · *GR*: `CLAUDE.md` §Quy ước code
+**AC-042** — *US*: xuyên suốt · *FR*: FR-053 · *GR*: `AGENTS.md` §Quy ước code
 **Given** toàn bộ bề mặt giao diện của feature này — màn đọc nhật ký và phần cấu hình hạn lưu trữ,
 **When** người rà kiểm toàn bộ chuỗi hiển thị,
 **Then** **100%** chuỗi nằm ở file hằng số, **0** chuỗi nào viết cứng trong thành phần hiển thị; toàn bộ là **tiếng Việt**; và **0** cơ chế i18n nào tồn tại.
 
-**AC-043** — *US*: US-003 · *FR*: FR-054 · *GR*: `NFR-37`, `CLAUDE.md` §UX
+**AC-043** — *US*: US-003 · *FR*: FR-054 · *GR*: `NFR-37`, `AGENTS.md` §UX
 **Given** bề mặt đọc nhật ký ở ba trạng thái: kết quả **rỗng**, **một** dòng, và một tập kết quả lớn hơn số dòng vừa một màn,
 **When** người rà xem cả ba trạng thái trên khung nhìn tham chiếu của dự án,
 **Then** ở cả ba, nội dung chính — bộ lọc, tiêu đề bảng, các dòng, và bộ điều hướng trang — nằm **gọn trong một khung nhìn**; **0** phần tử quan trọng nào phải cuộn cả trang mới thấy; và tập kết quả lớn được xử lý bằng **phân trang** thay vì kéo dài trang.
@@ -643,7 +643,7 @@ Danh sách này ghi rõ những gì **không** thuộc feature này, và spec n�
 ## Assumptions
 
 - **Feature này không giữ trạng thái nghiệp vụ của trận.** Mọi thứ nó ghi là dấu vết của một thao tác đã xảy ra ở nơi khác; mọi thứ nó đọc là dấu vết đó. Ngoại lệ duy nhất là **hạn lưu trữ** — một giá trị cấu hình cấp bản cài, không tham gia phép quyết định nào của luật.
-- **Nhật ký thao tác được giả định là MỘT bảng chung**, theo đúng chữ của `PRD-REQ-082` *("một nhật ký chung")* và `CLAUDE.md` §Nhật ký thao tác *("bảng `AuditLog` chung, append-only")*. Spec này không giả định gì thêm về cách bảng đó được tổ chức bên trong.
+- **Nhật ký thao tác được giả định là MỘT bảng chung**, theo đúng chữ của `PRD-REQ-082` *("một nhật ký chung")* và `AGENTS.md` §Nhật ký thao tác *("bảng `AuditLog` chung, append-only")*. Spec này không giả định gì thêm về cách bảng đó được tổ chức bên trong.
 - **Mọi epic khác đã có FR ghi vào nhật ký này.** Spec này giả định các FR đó tồn tại và đúng, và không đặc tả lại chúng. Nếu một epic bỏ sót một loại thao tác thì lỗi nằm ở spec của epic đó, không ở đây — nhưng **SC-001** của spec này là chỗ phát hiện ra.
 - **Hai cửa đọc nhật ký là hai permission tách bạch, không phải giả định của spec này**: `PERM-015` `audit.read` ở phạm vi **bản cài**, `PERM-062` `audit.readContest` ở phạm vi **`CONTEST`**. Vai dựng sẵn **Quản trị** giữ **cả hai** ngay ở bản cài mới dựng; ba vai dựng sẵn còn lại không giữ cái nào (FR-018c). Việc gán hai permission đó cho một **vai tuỳ biến** là thao tác của EPIC-001.
 - **Nhật ký thao tác và nhật ký sự kiện trận có HAI vòng đời độc lập.** Trừ AC-005a và AC-028, mọi kịch bản giả định **chưa** tới mốc mà một trong hai bị dọn. Ở cấu hình mặc định *(nhật ký 24 tháng, `official` 12 tháng)*, trạng thái *nguồn đã hết hạn* là **thường trực** từ năm thứ hai — không phải một ca biên.

@@ -32,7 +32,7 @@
 ## Sáu cổng của `.specify/memory/constitution.md` 1.4.0
 
 - [x] **Cổng truy nguyên** — mọi FR truy được về một `PRD-REQ-*`, `GR-*` hoặc `QĐ-*` trong `docs/`.
-- [x] **Cổng 2 — mâu thuẫn**: `CONFLICT` duy nhất (`OQ-001`) đã ghi đúng định dạng và **đã được chủ dự án phân xử** bằng mô hình hai trục. Không FR nào còn phụ thuộc một mâu thuẫn chưa phân xử.
+- [x] **Cổng 2 — mâu thuẫn**: mâu thuẫn duy nhất — hạng dialog của điều chỉnh điểm thủ công — **đã được chủ dự án phân xử** bằng mô hình hai trục — tầng dialog × trục *bắt lý do* (`QĐ-108`, FR-061a). Không FR nào còn phụ thuộc một mâu thuẫn chưa phân xử.
 - [x] **Cổng 3 — kiểm thử được**: 132/132 FR có ít nhất một acceptance scenario `Given/When/Then`; không còn tính từ không đo được.
 - [x] **Cổng 4 — góc nhìn**: 19/19 user story có chủ ngữ là vai người dùng (ACTOR-001 admin); không tiêu đề nào chứa tên component, endpoint hay bảng dữ liệu.
 - [x] **Cổng 5 — độc lập**: 19/19 story có "Independent Test" và độ ưu tiên. Các story P1 phủ trọn vòng đời một câu — bốn mốc bấm, phán quyết, màn chấm, chốt câu, ba cửa ra, ba hạng cảnh báo, mở/đóng đáp án, bàn cờ, hàng đợi — nên tự chúng đã là một MVP điều khiển dùng được.

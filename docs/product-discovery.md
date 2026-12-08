@@ -191,7 +191,7 @@ Các quyết định ở `decisions.md` ràng buộc giao diện. Bảng dưới
 | **Permission riêng cho từng thao tác phá huỷ**, không suy ra từ *"là admin"* | `QĐ-078` | E-1 |
 | **Danh sách `sound-cue` phủ cả sự kiện điều khiển**; slot trống là im lặng | `QĐ-079` | E-9 |
 | **Biên bản in theo LẦN CHẠY** kèm nhãn; event hoàn nguyên hiện như mọi event khác | `QĐ-077` | E-10 |
-| **Audit mọi thao tác, mọi vai** | `CLAUDE.md` | E-11 |
+| **Audit mọi thao tác, mọi vai** | `AGENTS.md` | E-11 |
 
 ---
 
@@ -277,6 +277,6 @@ Một trận thử với người thật, trọn bốn vòng kèm livestream, kh
 
 # 11. Nguồn đã đọc
 
-Bộ nháp planning ban đầu — yêu cầu sản phẩm, user story, sổ hoãn `D1`→`D27`, lộ trình, và phần research gồm luật O26, spec engine, khoảng trống sản phẩm, khoảng trống UX, ba vòng red-team, khảo sát Athena, kiến trúc kỹ thuật, hiệu ứng âm thanh, và các bản bàn về hàng đợi. Cộng với `CLAUDE.md`.
+Bộ nháp planning ban đầu — yêu cầu sản phẩm, user story, sổ hoãn `D1`→`D27`, lộ trình, và phần research gồm luật O26, spec engine, khoảng trống sản phẩm, khoảng trống UX, ba vòng red-team, khảo sát Athena, kiến trúc kỹ thuật, hiệu ứng âm thanh, và các bản bàn về hàng đợi. Cộng với `AGENTS.md`.
 
 **Toàn bộ là bản nháp.** Không dòng nào ở trên được trích như requirement đã chốt.

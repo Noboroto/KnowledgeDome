@@ -817,4 +817,4 @@ Các giá trị mặc định dưới đây được chọn cho **chi tiết kh�
 - **Cơ chế xác thực cụ thể** *(mật khẩu, thời hạn phiên, chính sách khoá tài khoản sau N lần sai)* không được nguồn nào quy định và **không** thuộc spec này — đây là lựa chọn kỹ thuật thuộc `plan.md`. FR-001 và FR-004 chỉ yêu cầu *có tài khoản* và *có ghi nhật ký đăng nhập*.
 - **Nhật ký ở FR-004, FR-017 và ở `GR-037`** được hiểu là ghi vào cùng một nhật ký thao tác chung mà EPIC-011 sở hữu. Spec này không đặc tả cấu trúc nhật ký đó; nó chỉ yêu cầu **có dòng ghi** ở đúng ba chỗ mà nguồn của EPIC-001 tự đòi.
 - **Mã phòng được sinh ra như thế nào, và đường dẫn phòng có hình dạng gì** thuộc EPIC-005. Spec này giả định đường dẫn đã tồn tại và hợp lệ khi khán giả mở nó.
-- **Ràng buộc kỹ thuật toàn repo** — zero-trust, server-authoritative, chỉ tiếng Việt, múi giờ UTC+7, phản hồi tức thì cho thao tác bất đồng bộ — áp cho feature này theo `CLAUDE.md`; spec **tham chiếu, không sao chép**.
+- **Ràng buộc kỹ thuật toàn repo** — zero-trust, server-authoritative, chỉ tiếng Việt, múi giờ UTC+7, phản hồi tức thì cho thao tác bất đồng bộ — áp cho feature này theo `AGENTS.md`; spec **tham chiếu, không sao chép**.

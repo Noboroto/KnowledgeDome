@@ -20,7 +20,7 @@
 | `docs/game-state-machine.md` | ✅ đã đọc §9 (bảy thang trạng thái) để xác nhận: **không** có `STATE-*`/`EVENT-*`/`T-*` nào thuộc trực tiếp EPIC-002 — xem §1 |
 | `docs/traceability.md` | ✅ đã đọc — bảng đối chiếu giá trị luật và biến thể bị loại |
 
-Ngoài ra đã đọc `docs/decisions.md` (`QĐ-041`…`QĐ-044`, `QĐ-063`, `QĐ-064`, `QĐ-066`, `QĐ-071`, `QĐ-082`, `QĐ-084`) và `docs/product-discovery.md` §5 E-2 vì `docs/PRD.md` khai chúng là nguồn của các `PRD-REQ-*` thuộc EPIC-002.
+Ngoài ra đã đọc `docs/decisions.md` (`QĐ-041`…`QĐ-044`, `QĐ-063`, `QĐ-064`, `QĐ-162`, `QĐ-071`, `QĐ-082`, `QĐ-084`) và `docs/product-discovery.md` §5 E-2 vì `docs/PRD.md` khai chúng là nguồn của các `PRD-REQ-*` thuộc EPIC-002.
 
 ---
 
@@ -538,12 +538,12 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-041`…`QĐ-044`, `QĐ-063`, `Q�
 **Trạng thái cũ / sự kiện trùng**
 - Hai phiên admin cùng thao tác trên một câu đang chờ duyệt: quyết định tới trước theo server timestamp thắng, quyết định tới sau bị từ chối và ghi nhật ký, không lật kết quả *(AC-014b)*.
 - Câu `ACTIVE` bị sửa sau khi đã hiển thị ở một trận trước: cú Save sinh một phiên bản mới, còn phiên bản mà trận cũ tham chiếu **đứng yên** — phát lại trận cũ vẫn ra đúng nội dung thí sinh đã thấy *(AC-004b)*.
-- Câu bị xoá mềm trong khi đang là thành phần của một bộ đề hoặc một bộ VCNV: câu biến khỏi tìm kiếm và khỏi danh sách chọn cho contest *(AC-014c)*, nên một bộ VCNV có thành phần bị xoá mềm không còn chọn được cho contest mới. Việc quan hệ thành viên có bị gỡ theo hay không, và việc có tồn tại thao tác **phục hồi** câu đã xoá mềm hay không, chưa được nguồn nào quy định *(xem `OQ-005`)*.
+- Câu bị xoá mềm trong khi đang là thành phần của một bộ đề hoặc một bộ VCNV: câu biến khỏi tìm kiếm và khỏi danh sách chọn cho contest *(AC-014c)*, đồng thời **bị gỡ tư cách thành viên** khỏi mọi bộ đang chứa nó; bộ VCNV mất thành phần thì **vỡ** và không dùng được cho vòng VCNV. Xoá mềm là **một chiều** — không có đường phục hồi *(FR-028, FR-029 · `QĐ-154` · AC-030, AC-031)*.
 
 **Hỏng một phần**
-- Tải media thất bại giữa chừng khi lưu câu — hành vi cụ thể (giữ câu ở trạng thái gì, có cho lưu câu không kèm media hay không) chưa được nguồn nào quy định *(xem `OQ-007`)*.
+- Tải media thất bại giữa chừng khi lưu câu: câu **vẫn được lưu** ở dạng thiếu media, ở `DRAFT`, kèm cảnh báo nêu rõ tệp nào chưa lên; hệ thống không tự thử lại và không chặn cú lưu *(FR-030 · `QĐ-155` · AC-032)*.
 
-**Hành vi nguồn không quy định** — ba mục còn mở ở §9: `OQ-003` (giới hạn số lượng trường mảng), `OQ-005` (phục hồi câu đã xoá mềm), `OQ-007` (hỏng media giữa chừng); spec này không tự điền các hành vi đó.
+**Hành vi nguồn không quy định** — không còn: §9 không có câu hỏi mở nào.
 
 ---
 
@@ -603,8 +603,8 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-041`…`QĐ-044`, `QĐ-063`, `Q�
 
 Các giá trị mặc định dưới đây được chọn cho **chi tiết không quan trọng**; mọi thứ quan trọng mà nguồn không nói đều nằm ở §9.
 
-- **Định dạng và giới hạn dung lượng của media** không được chốt trong spec này — `CLAUDE.md` §Quy ước khác khai đây là **env config theo từng loại media**, không hard-code; spec chỉ yêu cầu *media lưu và phát lại được* (FR-001).
+- **Định dạng và giới hạn dung lượng của media** không được chốt trong spec này — `AGENTS.md` §Quy ước code khai đây là **env config theo từng loại media**, không hard-code; spec chỉ yêu cầu *media lưu và phát lại được* (FR-001).
 - **Thuật toán sinh định danh nội bộ ổn định** (FR-001b, Key Entities) là lựa chọn kỹ thuật thuộc `plan.md`, không phải nội dung của spec; spec chỉ chốt **tính chất quan sát được**: `displayId` duy nhất + mang tiền tố loại câu, và tồn tại một định danh nội bộ tách biệt, ổn định qua sửa `displayId`.
 - **Cấu trúc chính xác của "ghi chú duyệt"** ở FR-011 (độ dài, có bắt buộc hay không khi trả về) không được nguồn nào quy định; spec chỉ yêu cầu *có ghi chú tới được setter*.
 - **Nhật ký ở FR-017** được hiểu là ghi vào cùng nhật ký thao tác chung mà EPIC-011 sở hữu; spec này không đặc tả cấu trúc của nhật ký đó.
-- **Ràng buộc kỹ thuật toàn repo** — DRY, zero-trust, chỉ tiếng Việt, trim ở cả hai đầu, string UI tách file constants — áp cho feature này theo `CLAUDE.md`; spec **tham chiếu, không sao chép**.
+- **Ràng buộc kỹ thuật toàn repo** — DRY, zero-trust, chỉ tiếng Việt, trim ở cả hai đầu, string UI tách file constants — áp cho feature này theo `AGENTS.md`; spec **tham chiếu, không sao chép**.

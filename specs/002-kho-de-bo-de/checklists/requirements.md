@@ -33,8 +33,8 @@
 
 | Cổng | Kết quả |
 |---|---|
-| **1. Truy nguyên** | ✅ **33/33 FR** truy về `docs/` hoặc về phiên `/speckit-clarify` 2026-07-30 *(bảy FR mới — FR-001b, FR-002b, FR-004b, FR-013b→d, FR-015b — chưa vào `docs/decisions.md`, xem ghi chú dưới)*. Không trích nguồn ngoài `docs/` cho phần đã có nguồn. |
-| **2. Mâu thuẫn** | ✅ **0 CONFLICT chưa phân xử.** `OQ-001` (CONFLICT duy nhất) đã đóng — "bộ đề" là entity riêng, N-N với câu hỏi (FR-014, FR-015). |
+| **1. Truy nguyên** | ✅ **Mọi FR** truy về một `PRD-REQ-*` trong `docs/PRD.md`, kèm `GR-*` hoặc `QĐ-*` khi có. Không trích nguồn ngoài `docs/`. |
+| **2. Mâu thuẫn** | ✅ **0 CONFLICT chưa phân xử.** "Bộ đề" là entity riêng, N-N với câu hỏi (FR-014, FR-015). |
 | **3. Kiểm thử được** | ✅ Mọi FR có ≥1 AC `Given/When/Then` (trừ FR-019, FR-026 — kiểm ở EPIC-003). |
 | **4. Góc nhìn** | ✅ 8/8 user story có chủ ngữ là vai người dùng thật (setter, admin); không tiêu đề nào chứa tên component, endpoint hay bảng dữ liệu. |
 | **5. Độc lập** | ✅ 8/8 story có "Independent Test" và độ ưu tiên. US-001 *(P1)* tự nó kiểm thử được không cần contest hay trận nào. |
