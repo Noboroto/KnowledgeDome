@@ -82,7 +82,7 @@
 - **Goal**: Thí sinh và người phụ trách luyện tập được mà không đốt kho đề.
 - **Primary actor**: ACTOR-007 người phụ trách luyện tập
 - **User value**: Chuẩn bị trước trận thật, và dùng lại đề đã lộ một cách an toàn.
-- **Scope**: `matchPurpose: practice` · bộ đề public và liên kết chia sẻ · giao diện luyện tập một mình · vai trainer · hạn lưu trữ riêng · `revealAnswerAfterJudge` mặc định bật · **luật cho 1-12 thí sinh** *(chỉ ship luật và sửa bộ điều khiển, không đổi mô hình dữ liệu)*.
+- **Scope**: `matchPurpose: practice` *(`QĐ-169`)* · liên kết chia sẻ bộ đề ra ngoài bản cài *(bộ đề công khai **trong** bản cài có ở v1 — `QĐ-183`)* · giao diện luyện tập một mình · vai trainer · hạn lưu trữ riêng · `revealAnswerAfterJudge` mặc định bật · **luật cho 1-12 thí sinh** *(chỉ ship luật và sửa bộ điều khiển, không đổi mô hình dữ liệu)*.
 - **Out of scope**: Thi đội (NON-GOAL-013).
 - **Related journeys**: JOURNEY-008
 - **Related game rules**: `GR-031` C9, `GR-037`
@@ -118,12 +118,12 @@
 - **Acceptance intent**: Tạo trận luyện tập trong contest thật chưa chạy trận nào ⇒ kho đề rỗng, không mở vòng được.
 - **Source**: `QĐ-040` · `GR-031` · `TERM-015`, `TERM-048` · **Status**: CONFIRMED
 
-**PRD-REQ-100 — Bộ đề public và liên kết chia sẻ cho luyện tập**
-- **Description**: Hệ thống MUST hỗ trợ bộ đề public kèm liên kết chia sẻ, và giao diện luyện tập một mình.
+**PRD-REQ-100 — Liên kết chia sẻ bộ đề public cho luyện tập**
+- **Description**: Hệ thống MUST hỗ trợ liên kết chia sẻ bộ đề public **ra ngoài bản cài**, và giao diện luyện tập một mình. Cờ công khai **trong** bản cài đã có ở v1 (`QĐ-183`).
 - **Actor**: ACTOR-007, ACTOR-003 · **Related epic**: EPIC-013 · **Related journey**: JOURNEY-008 · **Related game rules**: `GR-031`
 - **Priority**: P3 · **Rationale**: Đây là chỗ cờ *đã từng public* sinh ra, và cũng là lý do hàng rào chặn trận official phải tồn tại.
 - **Acceptance intent**: Câu vào bộ đề public mang dấu vết một chiều ngay lập tức.
-- **Source**: `AGENTS.md` §Phạm vi phiên bản · `QĐ-063`, `QĐ-071` · **Status**: CONFIRMED
+- **Source**: `AGENTS.md` §Phạm vi phiên bản · `QĐ-063`, `QĐ-071`, `QĐ-183` · **Status**: CONFIRMED
 
 **PRD-REQ-101 — Luật cho 1-12 thí sinh `[v1.5]`**
 - **Description**: v1.5 MUST bổ sung luật cho 1-12 thí sinh — thang điểm Tăng tốc và các quy tắc phụ thuộc số ghế — và MUST chỉ đổi luật cùng lớp điều khiển, MUST NOT đổi mô hình dữ liệu.
@@ -154,7 +154,7 @@
 
 | Mã | Hạng mục | Epic | Requirement |
 |---|---|---|---|
-| FS-37 | Luyện tập: phép lọc kho đề đảo chiều, bộ đề public, luật đa ghế | EPIC-013 | PRD-REQ-099, 100, 101 |
+| FS-37 | Luyện tập: phép lọc kho đề đảo chiều, liên kết chia sẻ bộ đề, luật đa ghế | EPIC-013 | PRD-REQ-099, 100, 101 |
 | FS-38 | Thi đội | EPIC-014 | PRD-REQ-102, 103 |
 
 ---
@@ -165,7 +165,7 @@
 
 | Hạng mục | Epic | Requirement |
 |---|---|---|
-| Trận luyện tập, bộ đề public, liên kết chia sẻ, giao diện luyện tập một mình, vai trainer, hạn lưu trữ riêng | EPIC-013 | PRD-REQ-099, 100 |
+| Trận luyện tập, liên kết chia sẻ bộ đề ra ngoài bản cài, giao diện luyện tập một mình, vai trainer, hạn lưu trữ riêng | EPIC-013 | PRD-REQ-099, 100 |
 | **Luật cho 1-12 thí sinh** — chỉ ship luật và lớp điều khiển, không đổi mô hình dữ liệu | EPIC-013 | PRD-REQ-101 |
 | **Job dọn dữ liệu theo hạn lưu trữ** | EPIC-011 | PRD-REQ-080 *(yêu cầu vẫn ở `PRD.md`; chỉ **mốc ship** là v1.5)* |
 
@@ -217,7 +217,7 @@
 | PRD requirement | Goal | Epic | Journey | Actor | Game rules | Source | Status |
 |---|---|---|---|---|---|---|---|
 | PRD-REQ-099 | GOAL-001 | EPIC-013 | J8 | TR | `GR-031` | `QĐ-040`, `TERM-015` | CONFIRMED |
-| PRD-REQ-100 | GOAL-001 | EPIC-013 | J8 | TR, TS | `GR-031` | `QĐ-063`, `QĐ-071` | CONFIRMED |
+| PRD-REQ-100 | GOAL-001 | EPIC-013 | J8 | TR, TS | `GR-031` | `QĐ-063`, `QĐ-071`, `QĐ-183` | CONFIRMED |
 | PRD-REQ-101 | GOAL-002 | EPIC-013 | J5 | TS | `GR-013`, `GR-014`, `GR-016`, `GR-020` | `QĐ-007` | **NEEDS CLARIFICATION** |
 | PRD-REQ-102 | GOAL-002 | EPIC-014 | — | TS | `GR-010` C6 `[v2]` | `TERM-003`, `TERM-009` | CONFIRMED |
 | PRD-REQ-103 | GOAL-002 | EPIC-014 | — | TS | `GR-021`, `GR-023` | `reviews/` GRR-170, GRR-171 | **NEEDS CLARIFICATION** |

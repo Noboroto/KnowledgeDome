@@ -2,7 +2,7 @@
 
 > **Vai trò tài liệu.** Đây là **catalog tra cứu** — danh sách permission, phạm vi của chúng, và các vai seed. Cùng loại với `glossary.md`: nó **không đặt ra luật**. Mô hình và các điều cấm nằm ở `QĐ-094`; yêu cầu cấp sản phẩm ở `PRD.md` `PRD-REQ-109`→`111`.
 >
-> **Mã**: `PERM-001` → `PERM-063`.
+> **Mã**: `PERM-001` → `PERM-064`.
 
 ---
 
@@ -114,6 +114,7 @@
 | `PERM-047` | `overlay.announce` | Mở và đóng lớp công bố kết quả. **Loại trừ với `PERM-048`**: không mở được khi banner tạm dừng đang bật | phiên giữ quyền | `QĐ-049`, `QĐ-117` |
 | `PERM-048` | `overlay.pause` | Mở và đóng banner tạm dừng. **Loại trừ với `PERM-047`**: không mở được khi lớp công bố đang bật. Banner **không phủ màn admin và màn MC** | phiên giữ quyền | `QĐ-050`, `QĐ-116`, `QĐ-117` |
 | `PERM-049` | `viewer.gate.lock` | **Khoá cổng** phòng khán giả | | `QĐ-067`, `PRD-REQ-086` |
+| `PERM-064` | `viewer.kick` | **Đuổi** một khán giả đang xem — đối tượng là **mã phiên ẩn danh** của kết nối đó, không phải một người. Ngắt phiên ngay; khán giả mở lại trang là một phiên mới, nên muốn chặn hẳn thì khoá cổng (`PERM-049`). Mỗi cú đuổi vào nhật ký thao tác | | `QĐ-170`, `QĐ-134` |
 
 > **Đừng lẫn `PERM-044` với `PERM-045`** — đây là cặp dễ lẫn nhất trong catalog. `PERM-044` là **hành vi GHI**: một cú bấm đẩy đáp án ra **mọi màn đang xem**. `PERM-045` là **hành vi ĐỌC**: đáp án hiện trên màn của **chính người giữ permission**, không ai khác thấy gì. Vai *Quản trị* giữ cả hai; vai **MC chỉ giữ `PERM-045`** — MC đọc được đáp án nhưng **không** công bố được cho ai.
 >
@@ -181,7 +182,7 @@ Bản cài trống có đúng bốn vai dựng sẵn, khớp bốn vai cần xá
 
 | Vai | Phạm vi gán được | Túi permission |
 |---|---|---|
-| **Quản trị** *(admin)* | `HỆ THỐNG` và `CONTEST` | **Toàn bộ** `PERM-001`→`PERM-053`, gồm cả bảy thao tác ⚠️ và cả `PERM-015` `audit.read`. **Cộng `PERM-062`** `audit.readContest` và **`PERM-063`** `retention.purge`. **Trừ** `PERM-054`→`PERM-061` *(túi của thí sinh và MC)*. Giữ **cả hai** cửa đọc nhật ký là có chủ đích (`QĐ-142`): hai cửa **không suy ra nhau** (`QĐ-135`), nên thiếu `PERM-062` thì vai này mở được màn rộng mà **không** mở được màn hẹp |
+| **Quản trị** *(admin)* | `HỆ THỐNG` và `CONTEST` | **Toàn bộ** `PERM-001`→`PERM-053`, gồm cả bảy thao tác ⚠️ và cả `PERM-015` `audit.read`. **Cộng `PERM-062`** `audit.readContest`, **`PERM-063`** `retention.purge` và **`PERM-064`** `viewer.kick`. **Trừ** `PERM-054`→`PERM-061` *(túi của thí sinh và MC)*. Giữ **cả hai** cửa đọc nhật ký là có chủ đích (`QĐ-142`): hai cửa **không suy ra nhau** (`QĐ-135`), nên thiếu `PERM-062` thì vai này mở được màn rộng mà **không** mở được màn hẹp |
 | **Người ra đề** *(setter)* | `HỆ THỐNG` | `PERM-001`, `002`, `006`, `007`, `008`, `009`, `010`, `016`, `017` |
 | **MC** | `CONTEST` | `PERM-045`, `PERM-054`, `PERM-061` — **đúng một permission ghi** (`PERM-054`), dùng được **kể cả khi banner tạm dừng đang bật** (`QĐ-116`) |
 | **Thí sinh** | `CONTEST` | `PERM-055` → `PERM-061` |
@@ -225,6 +226,8 @@ Bản cài trống có đúng bốn vai dựng sẵn, khớp bốn vai cần xá
 ## 8. Ai KHÔNG có mục trong catalog này
 
 **Khán giả** và **máy dựng stream** không có permission nào, **không có tài khoản**, và **không có vai**. Chúng vào phòng bằng **đúng một URL** — mã phòng nằm trong URL, không bước nhập mã, không chờ duyệt (`QĐ-096`).
+
+Khán giả bị **đuổi** được nhận diện bằng **mã phiên ẩn danh** của kết nối, chỉ để làm đối tượng của dòng nhật ký — không phải tài khoản, không phải vai (`QĐ-170`). Thao tác đuổi là của **admin**, gác bằng `PERM-064`.
 
 Hai kênh này là **một chiều, không có đường ghi** — read-only là tính chất **cấu trúc**, không phải một permission bằng rỗng phải kiểm (`QĐ-088`, `PRD-REQ-107`). Đừng tạo vai *"viewer"* trong catalog: một vai rỗng gợi ý rằng có thứ để cấp thêm.
 

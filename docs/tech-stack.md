@@ -83,13 +83,13 @@ Hiện thực bằng sự kiện `pointerdown`, lọc `pointerType === 'mouse'` 
 
 | Mảng | Đề xuất | Dự phòng | Bằng chứng chính |
 |---|---|---|---|
-| CSDL | **PostgreSQL 18 cho cả hai hồ sơ**; portable chạy Postgres như dịch vụ Windows | — | Tìm kiếm tiếng Việt bằng `unaccent` + `pg_trgm` đã thử chạy đúng; SQLite FTS5 không đổi *"đ"* thành *"d"* nên tìm *"da nang"* không ra *"Đà Nẵng"* |
+| CSDL | **PostgreSQL 18 cho cả hai hồ sơ**; portable chạy Postgres như **tiến trình con** do app khởi động và dừng — không đăng ký dịch vụ Windows (§4 #4) | — | Tìm kiếm tiếng Việt bằng `unaccent` + `pg_trgm` đã thử chạy đúng; SQLite FTS5 không đổi *"đ"* thành *"d"* nên tìm *"da nang"* không ra *"Đà Nẵng"* |
 | Truy vấn | **Drizzle** | Kysely; Prisma 7 | Prisma 7 còn lỗi tự sinh lệnh xoá index tạo tay và chưa hỗ trợ cột sinh; Prisma 8 mới ở RC |
 | Xác thực | **Better Auth**, cấu hình hẹp, **tắt** cookie cache | Tự viết theo mẫu Lucia | [Advisory](https://github.com/better-auth/better-auth/security/advisories) 11/2026 về phiên đã thu hồi còn hiệu lực khi bật cookie cache |
 | Phân quyền | **CASL**, bọc trong một hàm `can()` | Casbin | Cửa kiểm hỏi permission (`QĐ-094`) |
 | Lưu media | Code đi qua [`flydrive`](https://github.com/flydrive-js/core) *(MIT, 2.2.0)*; backend mặc định là **thư mục cục bộ** (driver `fs`) ở **cả hai** hồ sơ | **SeaweedFS** *(Apache-2.0, 4.57 — 12/2026)* — thêm làm một service trong Compose, nối qua driver `s3` — chỉ khi cần nhân bản, nhiều máy hoặc dung lượng vượt một ổ; đổi bằng cấu hình, không sửa code | Repo [MinIO](https://github.com/minio/minio) đã archive. Cùng backend ở hai hồ sơ giữ hành vi giống nhau (`specs/012`); portable không thêm dịch vụ; media thí sinh mã hoá nên app vẫn đứng giữa đường phát |
 | Job nền | **Không** framework queue ở v1 | `pg-boss` khi có job hẹn giờ | — |
-| Đóng gói portable | Zip gồm `node.exe` chính thức đã ký, [Postgres bản EDB](https://www.enterprisedb.com/download-postgresql-binaries), [WinSW](https://github.com/winsw/winsw), CLI quản trị | Node SEA khi có chứng thư ký mã | `postgres.exe` từ chối chạy dưới tài khoản admin — khởi qua `pg_ctl` |
+| Đóng gói portable | Zip gồm `node.exe` chính thức đã ký, [Postgres bản EDB](https://www.enterprisedb.com/download-postgresql-binaries), CLI quản trị; không kèm trình bọc dịch vụ Windows (§4 #4) | Node SEA khi có chứng thư ký mã | `postgres.exe` từ chối chạy dưới tài khoản admin — khởi qua `pg_ctl` |
 | Mã hoá gói contest | `age-encryption` + danh sách SHA-256 mọi file trong phần mã hoá | libsodium | — |
 | Excel | **SheetJS CE** | `read-excel-file` + `write-excel-file` | [ExcelJS](https://github.com/exceljs/exceljs) không có commit từ 01/2024 |
 
@@ -102,6 +102,7 @@ Hiện thực bằng sự kiện `pointerdown`, lọc `pointerType === 'mouse'` 
 | State trận | **Zustand** nhận ảnh chụp theo vai + cập nhật đánh số; thiếu số thì xin ảnh chụp mới. Điểm, phán quyết, chuông **không** hiện trước khi server xác nhận | Server-authoritative |
 | Dữ liệu thường | **TanStack Query**; sự kiện socket báo cache nào cần làm mới | — |
 | Form, bảng | Form và Table của Ant Design, dùng chung schema Zod; trim bằng `z.string().trim()` ở schema dùng chung | — |
+| Đề có định dạng *(`QĐ-168`)* | **`@ant-design/x-markdown` 2.x** *(engine `marked`)* + chỉ số dưới/trên + **KaTeX 0.19** *(kèm `mhchem`, `trust: false`)*, lọc qua **DOMPurify 3.5**; renderer thoát chữ cho HTML thô, liên kết, ảnh, tiêu đề. Bộ dựng chạy cả ở server để đánh chỉ mục chữ thuần. **Kiểm lại khi nghiên cứu**: x-markdown kéo theo React *(họ Trình chiếu và Thi đấu không dùng Ant Design)*, nên có thể chỉ giữ `marked` + KaTeX + DOMPurify ở hai họ đó | Cùng module Markdown đã chạy ở JudgeHub *(cùng chủ dự án)* — dùng lại thay vì viết mới; x-markdown thuộc hệ antd mà họ Quản trị đã dùng. KaTeX dựng đồng bộ, không cần mạng, hợp bản LAN offline. Đã xét markdown-it *(tắt luật tốt nhưng lệch engine với JudgeHub)* và TipTap *(soạn WYSIWYG: chuyển ngược ra Markdown kém ổn định với chỉ số và công thức)* |
 | Media mã hoá | Tải bản mã hoá trước, giải mã trong worker bằng `@noble/ciphers` khi có key, phát từ blob URL | Chạy được cả khi không có nguồn an toàn |
 | Âm thanh | **Web Audio API** trực tiếp | Howler không hẹn giờ phát được và ngừng ra bản từ 09/2023 |
 | Overlay | Mức tối thiểu **Chromium 127** | OBS 31/32 nhúng Chromium 127; OBS 33.0 *(10/2026)* lên 150 ([OBS 33.0](https://obsproject.com/blog/obs-studio-33-0-release-notes)) |
@@ -111,13 +112,15 @@ Hiện thực bằng sự kiện `pointerdown`, lọc `pointerType === 'mouse'` 
 
 ---
 
-## 4. NEEDS CLARIFICATION
+## 4. Câu hỏi đã trả lời
 
-| # | Câu hỏi | Vì sao cần |
-|---|---|---|
-| 1 | Ngưỡng độ trễ của màn thí sinh — đề xuất **p95 ≤ 50 ms** từ cú bấm tới khung hình, **≤ 33 ms** từ sự kiện server tới khung hình; máy tham chiếu và hệ số giảm tốc CPU khi kiểm | `NFR-05` không có ngưỡng mili-giây; §2.1 cần nó làm tiêu chí nghiệm thu |
-| 2 | Nguồn nhập *"Google Sheet"* — `AGENTS.md` §3 nhắc tới, nhưng `PRD.md` và `specs/003` không có requirement này; bản portable offline không tải được Google Sheet | Đề xuất hiểu là người dùng tải `.xlsx`/`.csv` về rồi nhập như thường |
-| 3 | Better Auth bắt buộc cột email kể cả khi đăng nhập bằng username — chấp nhận email tổng hợp không hiện ra giao diện? | Đăng nhập bằng username + password, không email |
-| 4 | Máy portable có quyền admin để đăng ký dịch vụ Windows và mở tường lửa không? Có ngân sách chứng thư ký mã không? | Quyết cách đóng gói §3.2 |
-| 5 | Hồ sơ container có đặt sau reverse proxy TLS không? | Có TLS thì kênh public lên HTTP/2, hết giới hạn 6 kết nối mỗi tên miền của HTTP/1.1 |
-| 6 | Trạng thái trận nằm trong RAM của một tiến trình — khởi động lại giữa trận thì dựng lại từ event log, hay chấp nhận mất trận đang chạy? | Quyết độ phức tạp của §3.1 |
+Sáu câu từng ở trạng thái **NEEDS CLARIFICATION**. Chủ dự án xác nhận câu trả lời ngày 09/12/2026; #1, #3, #4, #5 chốt theo uỷ quyền, không có mục `QĐ-*` riêng.
+
+| # | Câu hỏi | Trả lời | Nguồn |
+|---|---|---|---|
+| 1 | Ngưỡng độ trễ của màn thí sinh *(`NFR-05` không có ngưỡng mili-giây; §2.1 cần nó làm tiêu chí nghiệm thu)* | **p95 ≤ 50 ms** từ cú bấm tới khung hình; **≤ 33 ms** từ sự kiện server tới khung hình. Đo trên Chrome bản ổn định mới nhất, laptop tầm trung, giảm tốc CPU **×4** | Chốt theo uỷ quyền |
+| 2 | Nguồn nhập *"Google Sheet"* | Nhập thẳng bằng **link**, chỉ ở hồ sơ có Internet; tiêu chí nghiệm thu chống SSRF | `QĐ-171` |
+| 3 | Thư viện xác thực bắt buộc cột email kể cả khi đăng nhập bằng username | Chấp nhận **email tổng hợp** `<username>@users.invalid` — không hiện ra giao diện, không gửi thư. Đăng nhập vẫn bằng username + password | Chốt theo uỷ quyền |
+| 4 | Máy portable có quyền admin để đăng ký dịch vụ Windows và mở tường lửa không? Có ngân sách chứng thư ký mã không? | **Không giả định quyền admin**: portable chạy như **ứng dụng người dùng**, không đăng ký dịch vụ. Windows hỏi mở tường lửa thì người vận hành bấm cho phép. v1 **không ký mã**; tài liệu hướng dẫn vượt SmartScreen | Chốt theo uỷ quyền |
+| 5 | Hồ sơ container có đặt sau reverse proxy TLS không? | **Khuyến nghị** đặt hồ sơ container sau reverse proxy TLS khi có tên miền | Chốt theo uỷ quyền |
+| 6 | Trạng thái trận nằm trong RAM của một tiến trình — khởi động lại giữa trận thì dựng lại hay chấp nhận mất trận? | **Dựng lại trận từ nhật ký sự kiện**. Phần mất khi server sập chỉ là các event **chưa ghi bền** (`QĐ-070`) | `QĐ-177` |

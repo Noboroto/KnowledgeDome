@@ -64,7 +64,7 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-071`, `QĐ-084`, `QĐ-086`, `QĐ
 - **Related game rules**: `GR-031`
 - **Related journey**: `JOURNEY-003`
 
-**Acceptance Scenarios**: AC-001 → AC-004, AC-027
+**Acceptance Scenarios**: AC-001 → AC-004, AC-027, AC-031a → AC-031c
 
 ---
 
@@ -94,7 +94,7 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-071`, `QĐ-084`, `QĐ-086`, `QĐ
 - **Related game rules**: —
 - **Related journey**: `JOURNEY-001`
 
-**Acceptance Scenarios**: AC-007, AC-008
+**Acceptance Scenarios**: AC-007, AC-008, AC-031a → AC-031c
 
 ---
 
@@ -363,6 +363,24 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-071`, `QĐ-084`, `QĐ-086`, `QĐ
 - **When** admin xuất gói contest rồi nhập lại gói đó vào một bản cài khác cũng đã ngắt mạng,
 - **Then** cả hai chiều **hoàn thành bình thường** · **0** lần gọi nào chờ hết thời gian vì một dịch vụ ngoài · nội dung gói **không đổi** so với lần xuất khi còn mạng · **0** dữ liệu nào bị mất qua vòng xuất-nhập
 
+**AC-031a — Happy path: nhập bảng câu hỏi bằng link Google Sheet ở hồ sơ có Internet**
+- **US**: US-001, US-003 · **FR**: FR-002a · `QĐ-171`
+- **Given** một bản cài **hồ sơ có Internet**; một Google Sheet đọc được, chứa một bảng câu hỏi hợp lệ; cùng bảng đó cũng có sẵn dưới dạng tệp bảng tính
+- **When** người nhập dán link Google Sheet vào bước nhập và xác nhận
+- **Then** câu hỏi được tạo **y hệt** lần nhập cùng bảng đó bằng tệp — cùng các bước đọc, kiểm và dựng · dữ liệu đã có ở bản cài **không đổi** ngoài các câu mới
+
+**AC-031b — Invalid state: hồ sơ portable không có đường nhập bằng link**
+- **US**: US-001, US-003 · **FR**: FR-002a · `QĐ-171`
+- **Given** một bản cài **hồ sơ portable**
+- **When** người nhập tìm thao tác nhập bằng link Google Sheet, rồi gửi thẳng một yêu cầu nhập bằng link tới server
+- **Then** giao diện **không có** thao tác đó · server **từ chối** yêu cầu gửi thẳng và **không** phát yêu cầu mạng nào ra ngoài · nhập bằng tệp vẫn chạy bình thường · **0** dữ liệu nào đổi
+
+**AC-031c — Rejection: chống SSRF ở đường nhập bằng link**
+- **US**: US-001, US-003 · **FR**: FR-002b · `QĐ-171`
+- **Given** một bản cài hồ sơ có Internet
+- **When** người nhập lần lượt gửi: **(a)** một link trỏ tới host **ngoài** danh sách cho phép — gồm địa chỉ trong mạng nội bộ và địa chỉ của chính máy chủ; **(b)** một link Google Sheets mà đích **chuyển hướng** sang một host ngoài danh sách cho phép; **(c)** một link Google Sheets trả nội dung **vượt** giới hạn dung lượng, hoặc **quá** giới hạn thời gian tải; **(d)** một link Google Sheets **không đọc được**
+- **Then** **(a)** bị từ chối **trước khi** server phát bất kỳ yêu cầu mạng nào · **(b)** server **không** đi theo chuyển hướng và từ chối · **(c)** server dừng tải và từ chối · **(d)** bị từ chối kèm thông điệp nêu link không đọc được · ở cả bốn ca: **0** câu, **0** contest nháp nào được tạo, dữ liệu của bản cài **không đổi**
+
 
 ## 4. Functional Requirements *(mandatory)*
 
@@ -372,6 +390,8 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-071`, `QĐ-084`, `QĐ-086`, `QĐ
 
 - **FR-001**: Hệ thống MUST xuất được một contest thành một gói duy nhất gồm câu hỏi, metadata media, media theo từng vòng, và cấu hình luật. · US-001 · `PRD-REQ-016` · `GR-031` · AC-001
 - **FR-002**: Hệ thống MUST nhập được gói đó trên một bản cài khác, dựng lại contest ở dạng **nháp**. · US-001 · `PRD-REQ-016` · `GR-031` · AC-001
+- **FR-002a**: Ở **hồ sơ có Internet**, khi nhập câu hỏi từ một **bảng câu hỏi** dạng bảng tính, hệ thống MUST nhận được bảng đó **từ một link Google Sheet** thay cho tệp. Đường nhập bằng link MUST chỉ có ở hồ sơ có Internet; ở **hồ sơ portable**, MUST NOT có đường này — giao diện hay server. Đường nhập bằng **tệp** MUST giữ nguyên ở cả hai hồ sơ, nên FR-032 vẫn đúng. Nội dung tải về từ link MUST đi qua **đúng** các bước đọc, kiểm và dựng của một bảng câu hỏi nhập bằng tệp *(gồm FR-006, FR-029, FR-031)* — MUST NOT có nhánh kiểm riêng nào nới hơn. · US-001, US-003 · `PRD-REQ-016`, `PRD-REQ-018` · `QĐ-171` · AC-031a, AC-031b
+- **FR-002b**: Đường nhập bằng link (FR-002a) MUST chống SSRF ở server: server MUST chỉ tải từ **host xuất bảng tính của Google Sheets** theo một **danh sách cho phép** cố định, và MUST từ chối mọi link trỏ tới host khác — kể cả địa chỉ trong mạng nội bộ hay của chính máy chủ — **trước khi** phát bất kỳ yêu cầu mạng nào. Server MUST NOT đi theo chuyển hướng sang host nằm ngoài danh sách cho phép. Mỗi lần tải MUST có giới hạn **dung lượng** và giới hạn **thời gian**; vượt một trong hai ⇒ dừng tải và từ chối. Link không đọc được ⇒ từ chối. Mọi lần từ chối MUST không tác dụng phụ: không tạo câu, không tạo contest nháp, dữ liệu của bản cài không đổi. · US-001, US-003 · `PRD-REQ-016`, `PRD-REQ-018` · `QĐ-171` · AC-031c
 - **FR-003**: Sau khi nhập một gói đầy đủ và hợp lệ, contest MUST qua được phép kiểm kho đề mà không cần thao tác sửa nào. · US-001 · `PRD-REQ-016` · `GR-031` · AC-001
 - **FR-004**: Gói MUST mang định danh ổn định của từng câu hỏi; bên nhập MUST giữ nguyên định danh đó, MUST NOT sinh định danh mới cho câu đã có trong gói. · US-001 · `PRD-REQ-016` · — · AC-003
 - **FR-005**: Mỗi lần nhập gói MUST tạo một contest nháp **mới**, độc lập; hệ thống MUST NOT tự động hợp nhất với một contest đã nhập trước đó từ cùng gói. · US-001 · `PRD-REQ-016` · — · AC-004
@@ -433,7 +453,7 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-071`, `QĐ-084`, `QĐ-086`, `QĐ
 ---
 - **FR-030**: Cụm mật khẩu bảo vệ danh sách người tham gia MUST NOT được lưu ở bất kỳ đâu trong hệ thống — nó là chìa mã hoá, không phải một thiết lập của contest. **Mỗi** lần xuất MUST đòi người xuất khai lại cụm mật khẩu. Hệ thống MUST NOT có ô *ghi nhớ cụm mật khẩu*, MUST NOT gợi ý lại cụm cũ, và MUST NOT kiểm rằng cụm mới khác cụm cũ. *(`QĐ-156` · `NFR-24b` · AC-029)*
 - **FR-031**: Gói contest có **0 câu hỏi** MUST bị chặn ở **cả** bước xuất lẫn bước nhập, kèm thông điệp nêu rõ *gói không có câu hỏi nào*. Gói có **từ 1 câu trở lên** MUST được chấp nhận, kể cả khi số câu chưa đủ để chạy bất kỳ vòng nào — phép kiểm đủ đề cho một vòng là việc của **cửa vào vòng**, không phải của bước xuất. *(`QĐ-157` · `GR-031` C3 · AC-030)*
-- **FR-032**: Việc **xuất** và **nhập** gói contest MUST NOT phụ thuộc một dịch vụ ngoài và MUST NOT phụ thuộc kết nối Internet; cả hai chiều MUST chạy được trên một bản cài đã ngắt đường ra ngoài. *(`PRD-REQ-098` vế EPIC-003 · `QĐ-084` · AC-031)*
+- **FR-032**: Việc **xuất** và **nhập** gói contest MUST NOT phụ thuộc một dịch vụ ngoài và MUST NOT phụ thuộc kết nối Internet; cả hai chiều MUST chạy được trên một bản cài đã ngắt đường ra ngoài. Đường nhập bảng câu hỏi bằng link Google Sheet (FR-002a) là đường **bổ sung** của hồ sơ có Internet, MUST NOT thay đường nhập bằng tệp. *(`PRD-REQ-098` vế EPIC-003 · `QĐ-084`, `QĐ-171` · AC-031, AC-031b)*
 
 ## 5. Key Entities
 
@@ -515,9 +535,9 @@ Không có.
 
 | User story | PRD requirement | Game rules | Functional requirements | Acceptance scenarios |
 |---|---|---|---|---|
-| **US-001** — Xuất/nhập gói contest trọn vẹn | `PRD-REQ-016` | `GR-031` | FR-001 → FR-006, FR-006b, FR-029 | AC-001 → AC-004, AC-027 |
+| **US-001** — Xuất/nhập gói contest trọn vẹn | `PRD-REQ-016` *(nhập bằng link Google Sheet: `QĐ-171`)* | `GR-031` | FR-001 → FR-006, FR-002a, FR-002b, FR-006b, FR-029 | AC-001 → AC-004, AC-027, AC-031a → AC-031c |
 | **US-002** — Chủ sở hữu hai cờ khi nhập/xuất | `PRD-REQ-017` | `GR-031` | FR-007, FR-008 | AC-005, AC-006 |
-| **US-003** — Nhập/xuất phần đề của một setter | `PRD-REQ-018` | — | FR-009, FR-010 | AC-007, AC-008 |
+| **US-003** — Nhập/xuất phần đề của một setter | `PRD-REQ-018` *(nhập bằng link Google Sheet: `QĐ-171`)* | — | FR-009, FR-010, FR-002a, FR-002b | AC-007, AC-008, AC-031a → AC-031c |
 | **US-004** — Giới hạn kích thước media | `PRD-REQ-019` | — | FR-011, FR-012 | AC-009 → AC-011 |
 | **US-005** — Đánh dấu "đã dùng" hàng loạt bằng tay | `PRD-REQ-094` | `GR-031` | FR-013 → FR-015 | AC-012 → AC-014 |
 | **US-006** — Xuất/nhập bản kê câu đã dùng | `PRD-REQ-095` | `GR-031` | FR-016 → FR-019, FR-019b | AC-015 → AC-018, AC-028 |
@@ -546,6 +566,7 @@ Không có.
 Các giá trị mặc định dưới đây được chọn cho **chi tiết không quan trọng**; mọi thứ quan trọng mà nguồn không nói đều nằm ở §9.
 
 - **Định dạng đóng gói cụ thể** *(cấu trúc file, cách nén, cách mã hoá)* không được chốt trong spec này — đây là quyết định kỹ thuật thuộc `plan.md`. Spec chỉ chốt **nội dung** gói phải mang gì và **hành vi quan sát được** khi xuất/nhập.
+- **Cách đọc một Google Sheet** *(dạng link nào được nhận, cơ chế xác thực nếu bảng không công khai)* và **giá trị** của giới hạn dung lượng và thời gian tải ở FR-002b là lựa chọn kỹ thuật thuộc `docs/tech-stack.md` và `plan.md`. Spec chỉ chốt **hành vi quan sát được**: đường link chỉ có ở hồ sơ có Internet, chỉ tải từ host trong danh sách cho phép, không theo chuyển hướng ra ngoài danh sách, có giới hạn, và link không đọc được thì bị từ chối không tác dụng phụ.
 - **Cơ chế mã hoá cụ thể** cho danh sách người tham gia *(thuật toán, độ dài khoá)* không được nguồn nào quy định — spec chỉ yêu cầu *luôn mã hoá, chìa khoá không nằm trong gói, sai cụm thì từ chối toàn bộ*.
 - **Nhật ký ở FR-015, FR-026, FR-028** được hiểu là ghi vào cùng nhật ký thao tác chung mà EPIC-011 sở hữu; spec này không đặc tả cấu trúc của nhật ký đó.
 - **Ràng buộc kỹ thuật toàn repo** — zero-trust, DRY, chỉ tiếng Việt, dialog xác nhận phía admin cho thao tác không hoàn tác được — áp cho feature này theo `AGENTS.md`; spec **tham chiếu, không sao chép**.

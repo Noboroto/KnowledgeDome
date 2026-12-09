@@ -333,10 +333,10 @@ stateDiagram-v2
 
 - **Mô tả**: **4** câu, thời gian **20/20/30/30 giây**, **luôn gõ máy**. Điểm theo **thứ hạng tốc độ trong số người được chấm ĐÚNG**: 40/30/20/10. Đồng thời gian (bằng nhau ở **millisecond**) ⇒ cùng mức điểm, bậc kế **nhảy qua** số người hoà.
 - **Vào**: admin mở vòng Tăng tốc; cửa vào vòng đủ câu.
-- **Cho phép**: thí sinh gửi và **gửi lại** đáp án tới khi hết giờ (ghi nhận **bản cuối**) · admin hiển thị câu / start timer / chấm từng người / **chốt câu khi mới chấm một phần** — mọi ghế chưa chấm **mặc định SAI**.
+- **Cho phép**: thí sinh gửi và **gửi lại** đáp án tới khi hết giờ (ghi nhận **bản cuối**) · admin hiển thị câu / start timer / chấm từng người — kể cả chấm **Đúng** ghế **không có bài**, ghế đó đứng cuối thang / **đổi thứ tự xếp hạng kèm lý do bắt buộc** trước chốt câu, hạng tay thay mốc (`QĐ-174`) / **chốt câu khi mới chấm một phần** — mọi ghế chưa chấm **mặc định SAI**.
 - **Cấm**: khoá ô nhập của thí sinh trước khi hết giờ · admin chấm **trước** khi hết giờ · sinh **nhiều** event điểm cho một câu — một câu = **MỘT** event cho **toàn bộ** bảng · **máy tự áp mặc định SAI khi hết giờ** (mặc định chỉ áp tại **cú bấm chốt câu**) · **đổi phán quyết của một người sau khi đã chốt câu** — thao tác này **không tồn tại**.
 - **Ra**: đã chốt câu thứ 4 **và** admin bấm kết thúc vòng.
-- **Nguồn**: luật gốc §Tăng tốc · `QĐ-013`, `QĐ-014`, `QĐ-053`, `QĐ-059` · `GR-013` → `GR-015`, `GR-026`, `GR-035`
+- **Nguồn**: luật gốc §Tăng tốc · `QĐ-013`, `QĐ-014`, `QĐ-053`, `QĐ-059`, `QĐ-174` · `GR-013` → `GR-015`, `GR-026`, `GR-035`
 
 > **Mặc định SAI KHÔNG phải máy tự chấm và KHÔNG phải ngoại lệ của `INV-003`.** Cú bấm *"chốt câu"* **chính là phán quyết** — nó phát biểu *"những ai tôi chưa chấm ⇒ SAI"*. Máy không tự làm gì khi hết giờ.
 >
@@ -673,7 +673,7 @@ stateDiagram-v2
 - **Ra**: admin bấm đóng. **Không có bộ đếm tự đóng.**
 - **Nguồn**: `QĐ-049` · `GR-028`, `GR-035`, `GR-037`
 
-**Ba ràng buộc nội dung**: thứ hạng **do server tính và đẩy xuống** · hoà điểm ⇒ **ĐỒNG HẠNG**, hạng kế **nhảy qua** số người đồng hạng · điểm hiển thị = `reduce(event log)` tại thời điểm mở, **điểm âm hiển thị bình thường**.
+**Bốn ràng buộc nội dung**: thứ hạng **do server tính và đẩy xuống** · hoà điểm ⇒ **ĐỒNG HẠNG**, hạng kế **nhảy qua** số người đồng hạng · **ghế bỏ thi không nhận thứ hạng** — cột hạng "—", đứng cuối, không đồng hạng với người thi (`QĐ-173`) · điểm hiển thị = `reduce(event log)` tại thời điểm mở, **điểm âm hiển thị bình thường**.
 
 ### STATE-034 — banner trạng thái kết nối `[F.1]`
 
@@ -1121,10 +1121,10 @@ sau khi đã đưa ra gợi ý cuối ⇒ băng = 20 (sàn)
 ### EVENT-029 — Phán quyết ghế mất kết nối (giữ / gia hạn)
 
 - **Actor**: Admin
-- **Mô tả**: **hai** lựa chọn, cả hai đều **không phá gì** — chúng chỉ nói *"cứ chờ tiếp"*.
+- **Mô tả**: **hai** lựa chọn, cả hai đều **không phá gì** và **không sinh event điểm**, nhưng khác hiệu lực (`QĐ-181`): **giữ** ⇒ chờ **không hạn**, tắt cảnh báo nổi bật, ghế **vẫn mang nhãn mất kết nối** · **gia hạn** ⇒ hạn mới = **thời điểm bấm gia hạn + `disconnectGraceMs`** *(RuleConfig)*, tới hạn mà ghế chưa nối lại thì cảnh báo lại.
 - **Hợp lệ ở**: `STATE-023` (can thiệp sớm cũng được — grace là **khuyến nghị**) và `STATE-024`, **bất kể trận đang ở đâu**.
 - **Không hợp lệ ở**: ghế đang kết nối bình thường.
-- **Nguồn**: `QĐ-045` · `GR-036`
+- **Nguồn**: `QĐ-045`, `QĐ-181` · `GR-036`
 
 ### EVENT-030 — Vô hiệu hoá / kích hoạt lại ghế
 
@@ -1412,7 +1412,7 @@ sau khi đã đưa ra gợi ý cuối ⇒ băng = 20 (sàn)
 |---|---|---|---|---|---|---|
 | T-050 | `STATE-019` | `EVENT-040` Gửi đáp án | Bản khác rỗng; nội dung **khác** bản trước | `STATE-019` | Cập nhật bản cuối **và** timestamp xếp hạng | `GR-015` |
 | T-051 | `STATE-019` | `EVENT-040` Gửi đáp án | Nội dung **y hệt** bản trước sau trim | `STATE-019` | Bản cuối đổi nhưng **timestamp KHÔNG cập nhật** — giữ lần đầu khai nội dung đó | `GR-015` |
-| T-052 | `STATE-020` | `EVENT-012` Chấm Đúng (từng người) | Nút chấm đã mở (đã hết giờ) | `STATE-021` | Xếp hạng theo timestamp bản cuối, độ phân giải **millisecond**; đồng thời gian ⇒ **cùng mức điểm**, bậc kế **nhảy qua** số người hoà; **MỘT** event điểm cho **toàn bộ** bảng, ghi **một lần tại mốc chốt câu** | `GR-013`, `GR-014` |
+| T-052 | `STATE-020` | `EVENT-012` Chấm Đúng (từng người) | Nút chấm đã mở (đã hết giờ) | `STATE-021` | Xếp hạng theo timestamp bản cuối, độ phân giải **millisecond** — ghế Đúng **không có mốc** đứng cuối; admin đã **đổi thứ tự** thì **hạng tay** thay mốc và lý do vào event (`QĐ-174`); đồng thời gian ⇒ **cùng mức điểm**, bậc kế **nhảy qua** số người hoà; **MỘT** event điểm cho **toàn bộ** bảng, ghi **một lần tại mốc chốt câu** | `GR-013`, `GR-014` |
 | T-053 | `STATE-020` | Admin **chốt câu** khi mới chấm một phần | Nút chấm đã mở. Không guard về độ phủ | `STATE-021` | Mọi ghế **chưa chấm** ⇒ **SAI**, 0 điểm và **không giữ chỗ** trong thang 40/30/20/10. Vẫn là **MỘT** event điểm cho toàn bảng. Dialog xác nhận **liệt kê tên các ghế sắp bị mặc định SAI** `[SUY RA]` | `GR-013`, `GR-026` |
 
 ## F. Vòng Về đích
@@ -1455,7 +1455,7 @@ sau khi đã đưa ra gợi ý cuối ⇒ băng = 20 (sàn)
 | T-077 | Ghế đang kết nối | `EVENT-045` Phát hiện mất kết nối | Socket ngắt quá ngưỡng | `STATE-023` | Mở cửa sổ **120 giây**; banner *"đang kết nối lại"* | `GR-036` |
 | T-078 | `STATE-023` | Thí sinh kết nối lại | ≤ **120 giây** (biên **đóng**) | Ghế bình thường | State-sync toàn bộ, kể cả khi câu đang mở và đồng hồ đang chạy: client dựng lại từ **hạn chót theo server time** — đồng hồ **không reset**; gói **không chứa đáp án** | `GR-036` |
 | T-079 | `STATE-023` | `EVENT-046` Hết grace | Ghế chưa quay lại | `STATE-024` | **Chỉ tô nổi bật**; trạng thái ghế **KHÔNG đổi** | `GR-036` |
-| T-080 | `STATE-024` | `EVENT-029` Giữ / gia hạn | — | `STATE-023` hoặc ghế bình thường | Grace kéo dài theo quyết định của admin | `GR-036` |
+| T-080 | `STATE-024` | `EVENT-029` Giữ / gia hạn | — | `STATE-023` hoặc ghế bình thường | **Giữ** ⇒ chờ không hạn, tắt tô nổi bật, ghế vẫn mang nhãn mất kết nối · **Gia hạn** ⇒ hạn mới = thời điểm bấm + `disconnectGraceMs`, tới hạn thì `EVENT-046` lại (`QĐ-181`) | `GR-036` |
 | T-081 | `STATE-023` / `STATE-026` | `EVENT-045` Mất kết nối lần nữa | — | `STATE-023` | Grace tính **LẠI TỪ ĐẦU**; **không giới hạn số lần**; không cộng dồn | `GR-036` |
 | T-082 | Ghế **bất kỳ** | `EVENT-030` Vô hiệu hoá | Trận **chưa đóng sổ**; dialog + lý do. **Không** ràng buộc trận đang ở đâu | **+ `STATE-025`** | Ghi `AuditLog`. **Điểm và vị trí GIỮ NGUYÊN**; ghế vẫn trong mọi bảng. Máy ghế bị chặn toàn bộ; tín hiệu lỡ tới thành **TRƠ**. Ghế **không được đề xuất lượt** — nhưng admin vẫn **ép được** | `GR-036` |
 | T-083 | `STATE-025` | `EVENT-030` Kích hoạt lại | Dialog + lý do | **− `STATE-025`** | **Không hoàn nguyên gì** — điểm ghi trong lúc bị vô hiệu hoá **giữ nguyên**. Muốn sửa ⇒ `EVENT-028` | `GR-036` |

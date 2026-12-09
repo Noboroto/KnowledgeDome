@@ -26,11 +26,11 @@
 |---|---|---|
 | `docs/source/fandom-olympia-26-luat-choi.md` | Luật gốc O26 nguyên văn (snapshot 2026-07-23) | Không sửa; source of truth **duy nhất về LUẬT** |
 | `docs/source/fandom-olympia-26-am-thanh.md` | Danh sách khe âm thanh gốc, trích lược cột `Tên` (snapshot 2026-08-04) | Không sửa; nguồn của `QĐ-122`. **Không** phải nguồn luật |
-| `docs/decisions.md` | 162 quyết định `QĐ-001`→`QĐ-163` | Source of truth về **lựa chọn sản phẩm** |
+| `docs/decisions.md` | 187 quyết định `QĐ-001`→`QĐ-188` | Source of truth về **lựa chọn sản phẩm** |
 | `docs/game-rules.md` | 37 rule `GR-001`→`GR-037`, 23 nguyên tắc nền, 4 bảng dùng chung | Chuẩn tắc; **không còn marker treo** |
 | `docs/game-state-machine.md` | 43 `STATE-*`, 52 `EVENT-*`, 102 `T-*`, 22 `INV-*`, 8 sơ đồ | Chuẩn tắc |
 | `docs/glossary.md` | 64 thuật ngữ `TERM-001`→`TERM-064` | Chuẩn tắc về tên gọi |
-| `docs/permissions.md` | Catalog `PERM-001`→`PERM-062`, bốn cổng ngoài RBAC, bốn điều cấm, bốn vai seed, vòng đời phép cấp | Catalog tra cứu; **không đặt ra luật** — mô hình ở `QĐ-094` |
+| `docs/permissions.md` | Catalog `PERM-001`→`PERM-064`, bốn cổng ngoài RBAC, bốn điều cấm, bốn vai seed, vòng đời phép cấp | Catalog tra cứu; **không đặt ra luật** — mô hình ở `QĐ-094` |
 | `docs/traceability.md` | Ma trận rule ↔ luật gốc ↔ `QĐ-*`; biến thể bị loại; biến thể ngoài O26 | Không đặt ra luật |
 | `docs/product-discovery.md` | Vấn đề, người dùng, mục tiêu, hành trình, epic, giả định, cách đo | Đầu vào cho PRD; **tự khai không phải PRD** |
 | `docs/reviews/game-rules-review.md` | Rà soát lượt 3, `GRR-137`→`GRR-171` (2026-07-25) | **Kho lưu, KHÔNG phải requirement** — dùng để phát hiện câu hỏi mở |
@@ -80,7 +80,7 @@ Trường học và câu lạc bộ muốn tổ chức thi đấu theo format Ol
 
 | ID | Mục tiêu | Nguồn |
 |---|---|---|
-| **GOAL-001** | **Một engine, hai mục đích** — contest chính thức và luyện tập, phân biệt bằng mục đích trận | `product-discovery.md` §3 G-1 · `QĐ-040` |
+| **GOAL-001** | **Một engine, hai mục đích** — contest chính thức và luyện tập, phân biệt bằng mục đích trận. v1 giữ trường mục đích trận nhưng chỉ chạy trận chính thức; đường chạy luyện tập thuộc v1.5 | `product-discovery.md` §3 G-1 · `QĐ-040`, `QĐ-169` |
 | **GOAL-002** | **Nền tảng tuỳ biến** — mọi thời gian, số câu, mức điểm là cấu hình; v1 khoá cứng playlist 4 vòng, 4 hàng ngang, luật cho đúng 4 thí sinh; dữ liệu và giao diện làm cho 1-12 ngay từ đầu | §3 G-2 · `QĐ-007`, `QĐ-068`, `QĐ-069` |
 | **GOAL-003** | **Nút "Áp dụng luật 2026"** áp preset `O26_DEFAULT@1` | §3 G-3 · `TERM-051` |
 | **GOAL-004** | **Điểm độc lập thời gian** — thời lượng là metadata từng câu, không suy ra từ mức điểm | §3 G-4 · `TERM-045` |
@@ -636,11 +636,11 @@ Ca duy nhất còn phải dùng dòng lệnh tại chỗ: **bản cài trống v
 - **Source**: `QĐ-095` · `QĐ-101` · `QĐ-094`, `QĐ-078` · **Status**: CONFIRMED
 
 **PRD-REQ-006 — Vai vận hành gán theo contest, tách khỏi vai hệ thống**
-- **Description**: *MC*, *người phụ trách luyện tập*, *host* MUST là quyền gán theo từng contest, MUST NOT là vai seed của hệ thống.
+- **Description**: *MC*, *người phụ trách luyện tập*, *host* MUST là quyền gán theo từng contest, MUST NOT là vai seed của hệ thống. *Người phụ trách luyện tập* chỉ có từ v1.5, cùng đường chạy luyện tập (`QĐ-169`).
 - **Actor**: ACTOR-001 · **Related epic**: EPIC-001 · **Related journey**: JOURNEY-002 · **Related game rules**: —
 - **Priority**: P2 · **Rationale**: Trộn hai khái niệm là cách nhanh nhất để đếm sai số vai và cấp thừa quyền.
 - **Acceptance intent**: Một tài khoản là MC ở contest A không có quyền MC ở contest B.
-- **Source**: `QĐ-065` · `product-discovery.md` §2 · **Status**: CONFIRMED
+- **Source**: `QĐ-065`, `QĐ-169` · `product-discovery.md` §2 · **Status**: CONFIRMED
 
 ### EPIC-002 — Kho đề và bộ đề
 
@@ -848,12 +848,12 @@ Ca duy nhất còn phải dùng dòng lệnh tại chỗ: **bản cài trống v
 - **Source**: `EVENT-001`, `T-001` · `QĐ-075`, `QĐ-062` · **Status**: CONFIRMED
 
 **PRD-REQ-114 — Trận dưới 4 thí sinh chạy được bằng GHẾ BỎ THI; trên 4 thì chặn**
-- **Description**: Cú bấm **bắt đầu trận** MUST bị **chặn cứng, không ép được** khi số ghế đã gán **lớn hơn 4**, kèm thông điệp nêu rõ v1 chưa có đường xử lý luật cho số ghế đó. Số ghế **từ 1 đến 4** MUST bắt đầu được: hệ thống MUST bù các ghế thiếu thành **ghế bỏ thi** — đặt trạng thái **vô hiệu hoá** ngay từ trước cú bấm bắt đầu, điểm **luôn 0**, không thao tác được gì — và MUST áp **nguyên luật 4 ghế** cho trận đó. Ghế bỏ thi MUST giữ **vị trí** của nó và MUST xuất hiện trên bảng điểm, bảng xếp hạng và biên bản, **xếp hạng bình thường như một ghế 0đ**. Phép tìm nhóm hoà cần phân định MUST **chỉ xét ghế hoạt động**. Ghế bỏ thi MUST **vẫn được cấp lượt** ở Khởi động lượt riêng và Về đích, và admin MUST bỏ qua lượt đó **bằng tay**; mọi công thức kiểm kho đề MUST giữ nguyên mẫu số là **số ghế đã gán**. Hàng rào này MUST áp như nhau cho trận official lẫn practice.
+- **Description**: Cú bấm **bắt đầu trận** MUST bị **chặn cứng, không ép được** khi số ghế đã gán **lớn hơn 4**, kèm thông điệp nêu rõ v1 chưa có đường xử lý luật cho số ghế đó. Số ghế **từ 1 đến 4** MUST bắt đầu được: hệ thống MUST bù các ghế thiếu thành **ghế bỏ thi** — đặt trạng thái **vô hiệu hoá** ngay từ trước cú bấm bắt đầu, điểm **luôn 0**, không thao tác được gì — và MUST áp **nguyên luật 4 ghế** cho trận đó. Ghế bỏ thi MUST giữ **vị trí** của nó và MUST xuất hiện trên bảng điểm, bảng xếp hạng và biên bản, nhưng MUST NOT nhận thứ hạng: cột hạng ghi **"—"**, ghế đứng **cuối bảng** và MUST NOT đồng hạng với một ghế có người thi (`QĐ-173`). Phép tìm nhóm hoà cần phân định MUST **chỉ xét ghế hoạt động**. Ghế bỏ thi MUST **vẫn được cấp lượt** ở Khởi động lượt riêng và Về đích, và admin MUST bỏ qua lượt đó **bằng tay**; mọi công thức kiểm kho đề MUST giữ nguyên mẫu số là **số ghế đã gán**. Hàng rào này MUST áp như nhau cho trận official lẫn practice.
 - **Actor**: ACTOR-001, ACTOR-007 · **Related epic**: EPIC-005, EPIC-006, EPIC-004 · **Related journey**: JOURNEY-002, JOURNEY-004, JOURNEY-005 · **Related game rules**: `GR-036` C5b, `GR-020` C6, `GR-022`, `GR-016`, `GR-017` §Biên · `INV-014`, `INV-018`
 - **Priority**: P1 · **Rationale**: *"Khác 4 thì chặn"* cấm luôn những trận mà luật 4 ghế **chạy đúng không cần sửa gì**: Tăng tốc xếp hạng chỉ trên tập người được chấm Đúng nên ghế bỏ thi không giữ chỗ trong thang; VCNV có luật quay lại vị trí số 1 nên bốn hàng ngang vẫn được hỏi hết; cướp quyền đã có `GR-020` C6. Thứ duy nhất thiếu khi số ghế **lớn hơn** 4 là **thang điểm** — không nguồn nào cho. Dùng lại cơ chế **vô hiệu hoá ghế** thay vì đẻ khái niệm *"trận N ghế"* giữ được mọi đường xử lý hiện có nguyên vẹn.
 - **Acceptance intent**: Gán 2 thí sinh rồi bắt đầu trận ⇒ trận chạy trọn bốn vòng, hai ghế còn lại hiện 0đ với nhãn bỏ thi; gán 5 thí sinh rồi bắt đầu ⇒ server từ chối, không ép qua được, phép gán ghế giữ nguyên.
 - **Note**: Chặn ở đây thuộc hạng **giới hạn phiên bản** của §9.4, **không** phải chỗ chặn cứng thứ tư của `INV-014`. Mệnh đề *"nhóm hoà chỉ xét ghế hoạt động"* tồn tại để loại một ngõ cụt: `INV-018` cho phép điểm âm, nên về lý thuyết mọi thí sinh thật cùng âm thì hai ghế bỏ thi 0đ thành nhóm hoà dẫn đầu và không ai bấm chuông được. Chủ dự án đánh giá ca này không xảy ra trên thực tế.
-- **Source**: `QĐ-105` · `QĐ-007`, `QĐ-003`, `QĐ-047` · `GR-036` C5b · **Status**: CONFIRMED
+- **Source**: `QĐ-105`, `QĐ-173` · `QĐ-007`, `QĐ-003`, `QĐ-047` · `GR-036` C5b · **Status**: CONFIRMED
 
 **PRD-REQ-029 — LOBBY là cửa vào và cửa ra duy nhất của mọi vòng**
 - **Description**: Trạng thái nghỉ của trận MUST có đúng **một** giá trị, dùng cả trước vòng đầu tiên lẫn giữa hai vòng. Mọi vòng MUST vào và ra qua trạng thái này. Hệ thống MUST NOT có đường đi thẳng từ vòng này sang vòng khác.
@@ -1008,11 +1008,11 @@ Ca duy nhất còn phải dùng dòng lệnh tại chỗ: **bản cài trống v
 - **Source**: `QĐ-042`, `QĐ-003` · `GR-031` · **Status**: CONFIRMED
 
 **PRD-REQ-049 — Trước mốc câu khép, đáp án chỉ rời server tới ai giữ permission đọc đáp án trong trận**
-- **Description**: Trước mốc **câu khép**, đáp án chuẩn và tiêu chí đạt của câu thực hành MUST chỉ tới phiên giữ permission **đọc đáp án của câu đang chạy** *(`PERM-045`; ở bốn vai dựng sẵn là Quản trị và MC)*; mỗi lần xem MUST vào nhật ký. Cửa kiểm MUST hỏi **permission**, MUST NOT hỏi tên vai. Từ mốc câu khép trở đi, server MUST đẩy đáp án tới **thí sinh, khán giả và lớp phủ dựng stream** nếu cờ *hiện đáp án sau khi chấm* **bật**. Cờ này MUST ở **cấp TRẬN**, mặc định **BẬT** cho cả trận official lẫn luyện tập, đổi được cho từng trận. Một cú **đóng hiển thị bằng tay** của người giữ `PERM-044` còn hiệu lực cho câu đang chạy MUST **chặn** cú đẩy đó, kể cả khi cờ đang bật — thao tác tay thắng cờ tự động ở **cả hai chiều**; hiệu lực ở **phạm vi câu** và MUST NOT dính sang câu sau (`QĐ-074`, `QĐ-119`). Yêu cầu không có quyền MUST bị server im lặng từ chối.
+- **Description**: Trước mốc **câu khép**, đáp án chuẩn và tiêu chí đạt của câu thực hành MUST chỉ tới phiên giữ permission **đọc đáp án của câu đang chạy** *(`PERM-045`; ở bốn vai dựng sẵn là Quản trị và MC)*; mỗi lần xem MUST vào nhật ký. Cửa kiểm MUST hỏi **permission**, MUST NOT hỏi tên vai. Từ mốc câu khép trở đi, server MUST đẩy đáp án tới **thí sinh, khán giả và lớp phủ dựng stream** nếu cờ *hiện đáp án sau khi chấm* **bật**. Cờ này MUST ở **cấp TRẬN**, mặc định **BẬT**, đổi được cho từng trận. v1 chỉ có trận official; trận luyện tập thuộc v1.5 (`QĐ-169`). Một cú **đóng hiển thị bằng tay** của người giữ `PERM-044` còn hiệu lực cho câu đang chạy MUST **chặn** cú đẩy đó, kể cả khi cờ đang bật — thao tác tay thắng cờ tự động ở **cả hai chiều**; hiệu lực ở **phạm vi câu** và MUST NOT dính sang câu sau (`QĐ-074`, `QĐ-119`). Yêu cầu không có quyền MUST bị server im lặng từ chối.
 - **Actor**: ACTOR-001, ACTOR-003, ACTOR-004, ACTOR-005, ACTOR-006 · **Related epic**: EPIC-006, EPIC-008, EPIC-009 · **Related journey**: JOURNEY-005 · **Related game rules**: `GR-037` · `INV-017`
-- **Priority**: P1 · **Rationale**: Công bố đáp án sau khi câu khép là chuẩn của gameshow truyền hình và **không** đụng `GOAL-005` — tại mốc đó câu đã hỏi xong, đề đã lộ. Cờ vẫn phải ở cấp trận vì một contest thật chứa **cả** trận official lẫn trận luyện tập.
+- **Priority**: P1 · **Rationale**: Công bố đáp án sau khi câu khép là chuẩn của gameshow truyền hình và **không** đụng `GOAL-005` — tại mốc đó câu đã hỏi xong, đề đã lộ. Cờ vẫn phải ở cấp trận vì một contest thật sẽ chứa **cả** trận official lẫn trận luyện tập khi v1.5 dựng đường chạy luyện tập (`QĐ-169`).
 - **Acceptance intent**: Bộ kiểm *"không rò đáp án"* pass cho mọi kênh **ở mọi thời điểm trước mốc câu khép**, gồm cả gói khôi phục kết nối và lớp công bố kết quả.
-- **Source**: `QĐ-051`, `QĐ-062`, `QĐ-074`, `QĐ-080`, `QĐ-119` · `GR-037` · `INV-017` · `TERM-057` · **Status**: CONFIRMED
+- **Source**: `QĐ-051`, `QĐ-062`, `QĐ-074`, `QĐ-080`, `QĐ-119`, `QĐ-169` · `GR-037` · `INV-017` · `TERM-057` · **Status**: CONFIRMED
 
 **PRD-REQ-088 — Mốc công bố là CÂU KHÉP, không phải "đã chấm"**
 - **Description**: Hệ thống MUST công bố đáp án tại mốc **câu khép** — thời điểm không còn ai được trả lời câu đó nữa. Ở Khởi động, Vượt chướng ngại vật và Tăng tốc, mốc này MUST trùng với cú bấm chấm. Ở **Về đích**, khi người thi chính bị chấm Sai, hệ thống MUST NOT công bố đáp án trong lúc cửa sổ cướp quyền còn mở; câu chỉ khép khi cửa sổ đóng **và** người cướp đã được chấm, hoặc hết cửa sổ không ai bấm. Khi admin **kích hoạt tay** một tín hiệu khác theo `PRD-REQ-113`, mốc câu khép MUST **lùi** tới sau khi người được kích hoạt đã được chấm. Ba ca biên: câu **bị bỏ qua** MUST vẫn công bố; phán quyết **Huỷ kết quả** MUST NOT tự công bố; đáp án **Chướng ngại vật** MUST NOT theo cơ chế này. Công bố MUST là một chiều ở phía engine; quyền đóng hiển thị thủ công của admin MUST giữ nguyên.
@@ -1065,12 +1065,12 @@ Ca duy nhất còn phải dùng dòng lệnh tại chỗ: **bản cài trống v
 
 ### EPIC-007 — Điều khiển và can thiệp của admin
 
-**PRD-REQ-051 — Màn chấm: tô khác biệt ký tự so với đáp án gần nhất**
-- **Description**: Màn chấm MUST hiển thị bài làm cạnh đáp án và tô khác biệt ký tự so với đáp án **gần nhất** trong danh sách đáp án được chấp nhận, đồng thời MUST cho xem cả danh sách. MUST giữ số chữ của đáp án như gợi ý phụ. Admin MUST xem được **lịch sử bài gửi** của một ghế. Chuẩn hoá MUST không phân biệt hoa thường, cắt khoảng trắng hai đầu, và gộp khoảng trắng thừa; bỏ dấu là **tuỳ chọn, mặc định tắt** và MUST chỉ đổi cách tô màu.
+**PRD-REQ-051 — Màn chấm: tô khác biệt ký tự so với đáp án chuẩn**
+- **Description**: Màn chấm MUST hiển thị bài làm cạnh **đáp án chuẩn** của câu và tô khác biệt ký tự so với đáp án đó. Câu MUST mang **một** đáp án chuẩn, MUST NOT có danh sách đáp án tương đương; biến thể được chấp nhận ghi ở trường **giải thích đáp án** để admin đọc. MUST giữ số chữ của đáp án như gợi ý phụ. Admin MUST xem được **lịch sử bài gửi** của một ghế. Chuẩn hoá MUST không phân biệt hoa thường, cắt khoảng trắng hai đầu, và gộp khoảng trắng thừa; bỏ dấu là **tuỳ chọn, mặc định tắt** và MUST chỉ đổi cách tô màu.
 - **Actor**: ACTOR-001 · **Related epic**: EPIC-007 · **Related journey**: JOURNEY-005 · **Related game rules**: `GR-027`, `GR-026`
-- **Priority**: P1 · **Rationale**: Tô theo đáp án đầu danh sách sinh báo động giả. Bài làm **gốc** phải được lưu; kết quả chuẩn hoá chỉ là tạm thời để hiển thị.
-- **Acceptance intent**: Bài làm khớp đáp án thứ ba trong danh sách được tô sạch, không phải tô đỏ toàn bộ.
-- **Source**: `QĐ-073`, `QĐ-010` · `GR-027` · **Status**: CONFIRMED
+- **Priority**: P1 · **Rationale**: Đúng hay sai là phán quyết của người, nên thứ hệ thống đưa cho người phán quyết là **chữ để đọc**, không phải một danh sách để so (`QĐ-182`). Bài làm **gốc** phải được lưu; kết quả chuẩn hoá chỉ là tạm thời để hiển thị.
+- **Acceptance intent**: Bài làm khớp đáp án chuẩn sau chuẩn hoá được tô sạch; bài làm là một biến thể khác chữ được tô khác biệt, và admin vẫn chấm Đúng được.
+- **Source**: `QĐ-073`, `QĐ-010`, `QĐ-182` · `GR-027` · **Status**: CONFIRMED
 
 **PRD-REQ-052 — Bản hợp lệ và bản quá hạn hiện cạnh nhau, chấm được cả hai**
 - **Description**: Server MUST **giữ** một bản gửi tới sau `hạn chót` nếu nó rơi trong **cửa sổ giữ bản tới muộn** `(hạn chót, hạn chót + padding]`, và MUST **từ chối** bản tới sau mốc đó — riêng vòng **Khởi động** MUST NOT có biên trên (`QĐ-109`). Với bản đã giữ: khi một câu có cả bản hợp lệ và bản quá hạn, hệ thống MUST giữ **cả hai** và tô **đỏ** bản quá hạn; khi chỉ có bản quá hạn, MUST giữ, tô đỏ, và cho thêm lựa chọn **Huỷ kết quả**. Bản quá hạn MUST NOT tự ghi đè bản hợp lệ và MUST NOT bị máy loại. Nút chấm MUST bật được cho cả hai. Cửa sổ này MUST NOT được đọc thành **ân hạn thao tác**: nút gửi phía thí sinh tắt **đúng tại `hạn chót`** ở mọi vòng, và bản được giữ **vẫn là bản quá hạn**.
@@ -1256,19 +1256,26 @@ Ca duy nhất còn phải dùng dòng lệnh tại chỗ: **bản cài trống v
 - **Source**: `QĐ-050`, `QĐ-116`, `QĐ-117` · `STATE-039`, `STATE-040`, `T-089` · **Status**: CONFIRMED
 
 **PRD-REQ-077 — Khán giả KHÔNG được báo về can thiệp của admin**
-- **Description**: Bỏ vòng, chạy lại vòng, sửa danh sách đề, gỡ lệnh cấm MUST NOT sinh thông báo nào tới khán giả; điểm và bàn cờ MUST đổi **đột ngột, không hiệu ứng, không giải thích**. Lệnh cấm này MUST áp cho **mọi phương tiện**, không riêng phương tiện nhìn: hệ thống MUST NOT phát **âm thanh** của một thao tác can thiệp tới màn khán giả hay lớp phủ — một khe âm thanh ra bản trộn phát sóng **là** một thông báo, chỉ đổi phương tiện từ mắt sang tai (`QĐ-120`). Khuyến nghị lượt MUST chỉ tới admin và MC.
+- **Description**: Bỏ vòng, chạy lại vòng, sửa danh sách đề, gỡ lệnh cấm MUST NOT sinh thông báo nào tới khán giả. Khi điểm hoặc bàn cờ đổi **do một thao tác can thiệp** — bỏ vòng, chạy lại vòng, kết thúc sớm, hoàn nguyên, điều chỉnh điểm tay, sửa danh sách đề, gỡ lệnh cấm — chúng MUST đổi **đột ngột, không hiệu ứng, không giải thích**; **diễn biến thi** *(phán quyết, cộng điểm sau phán quyết, mở câu, lộ đáp án, mở ô chữ, công bố kết quả)* được có hiệu ứng sân khấu. Engine MUST phát tín hiệu ngữ nghĩa nêu **nguồn** của mỗi lần điểm hoặc bàn cờ đổi; client MUST NOT suy hiệu ứng từ chênh lệch trạng thái (`QĐ-188`). Lệnh cấm này MUST áp cho **mọi phương tiện**, không riêng phương tiện nhìn: hệ thống MUST NOT phát **âm thanh** của một thao tác can thiệp tới màn khán giả hay lớp phủ — một khe âm thanh ra bản trộn phát sóng **là** một thông báo, chỉ đổi phương tiện từ mắt sang tai (`QĐ-120`). Khuyến nghị lượt MUST chỉ tới admin và MC.
 - **Actor**: ACTOR-005, ACTOR-006 · **Related epic**: EPIC-009 · **Related journey**: JOURNEY-005 · **Related game rules**: `GR-030`
 - **Priority**: P2 · **Rationale**: Người giải thích là **MC**, không phải giao diện. Đẩy khuyến nghị lượt xuống khán giả là lộ thứ tự sắp tới ⇒ trao một lợi thế mà luật không định trao.
 - **Acceptance intent**: Sau khi admin bỏ một vòng, kênh khán giả không có bản tin nào ngoài số điểm mới.
-- **Source**: `QĐ-076`, `QĐ-120` · `product-discovery.md` §6 · **Status**: CONFIRMED
+- **Source**: `QĐ-076`, `QĐ-120`, `QĐ-188` · `product-discovery.md` §6 · **Status**: CONFIRMED
 
 **PRD-REQ-078 — Chủ đề và âm thanh tuỳ chỉnh; khe trống là im lặng**
-- **Description**: Hệ thống MUST cho admin tải lên file âm thanh cho từng khe sự kiện, và danh sách khe MUST phủ **cả sự kiện điều khiển** — hoàn nguyên, bỏ vòng, chạy lại vòng, kết thúc sớm, ép qua cảnh báo, mở màn công bố. Mỗi khe MUST thuộc đúng **một** trong **hai nhóm**, phân định bằng *khán giả có được nghe không* (`QĐ-120`): nhóm **hướng khán giả** — các mốc thi đấu và khe *mở màn công bố*; nhóm **chỉ-admin** — năm thao tác sự cố còn lại, MUST NOT tới màn khán giả hay lớp phủ ở **mọi** cấu hình. **Nguồn phát** cho nhóm hướng khán giả MUST là cấu hình với đúng hai lựa chọn — **máy admin** hoặc **lớp phủ dựng stream** — mặc định **lớp phủ**, bật/tắt và đổi được; nó MUST chỉ áp cho nhóm hướng khán giả, và **màn khán giả MUST NOT bao giờ là nguồn phát**. Nguồn phát là lớp phủ mà không lớp phủ nào kết nối ⇒ hệ thống MUST NOT tự lui và MUST NOT báo lỗi. Khe trống MUST là im lặng; hệ thống MUST NOT có bộ âm thanh mặc định. Nhóm **hướng khán giả** MUST gồm **52 khe mốc thi đấu** — Khởi động `11`, Vượt chướng ngại vật `14`, Tăng tốc `8`, Về đích `15`, Câu hỏi phụ `4` — dẫn xuất từ `docs/source/fandom-olympia-26-am-thanh.md` sau khi loại biến thể ngoài O26 và khe truyền hình, cộng khe *mở màn công bố*; tổng danh sách **58 khe** và MUST là **tập đóng ở v1** (`QĐ-122`). Hệ thống MUST NOT tách khe theo **độ dài đồng hồ**: mỗi vòng có đúng **một** khe *đếm giờ*. Contest MUST cấu hình được **chủ đề hiển thị** gồm đúng **ba trục tĩnh** — bảng màu, logo giải, ảnh nền; chủ đề MUST NOT chứa tài sản động hay phông chữ, và MUST áp cho đúng **hai kênh public** — màn thí sinh, màn MC và màn admin MUST giữ nguyên bảng màu hệ thống (`QĐ-121`).
+- **Description**: Hệ thống MUST cho admin tải lên file âm thanh cho từng khe sự kiện, và danh sách khe MUST phủ **cả sự kiện điều khiển** — hoàn nguyên, bỏ vòng, chạy lại vòng, kết thúc sớm, ép qua cảnh báo, mở màn công bố. Mỗi khe MUST thuộc đúng **một** trong **hai nhóm**, phân định bằng *khán giả có được nghe không* (`QĐ-120`): nhóm **hướng khán giả** — các mốc thi đấu và khe *mở màn công bố*; nhóm **chỉ-admin** — năm thao tác sự cố còn lại, MUST NOT tới màn khán giả hay lớp phủ ở **mọi** cấu hình. **Nguồn phát** cho nhóm hướng khán giả MUST là cấu hình với đúng hai lựa chọn — **máy admin** hoặc **lớp phủ dựng stream** — mặc định **lớp phủ**, bật/tắt và đổi được; nó MUST chỉ áp cho nhóm hướng khán giả, và **màn khán giả MUST NOT bao giờ là nguồn phát**. Nguồn phát là lớp phủ mà không lớp phủ nào kết nối ⇒ hệ thống MUST NOT tự lui và MUST NOT báo lỗi. Khe trống MUST là im lặng; hệ thống MUST NOT có bộ âm thanh mặc định. Nhóm **hướng khán giả** MUST gồm **52 khe mốc thi đấu** — Khởi động `11`, Vượt chướng ngại vật `14`, Tăng tốc `8`, Về đích `15`, Câu hỏi phụ `4` — dẫn xuất từ `docs/source/fandom-olympia-26-am-thanh.md` sau khi loại biến thể ngoài O26 và khe truyền hình, cộng khe *mở màn công bố*; tổng danh sách **58 khe** và MUST là **tập đóng ở v1** (`QĐ-122`). Hệ thống MUST NOT tách khe theo **độ dài đồng hồ**: mỗi **loại** đồng hồ trong một vòng có đúng **một** khe *đếm giờ* — Về đích có hai loại, **suy nghĩ** và **thực hành** (`QĐ-175`). Contest MUST cấu hình được **chủ đề hiển thị** gồm đúng **ba trục tĩnh** — bảng màu, logo giải, ảnh nền; chủ đề MUST NOT chứa tài sản động hay phông chữ, và MUST áp cho đúng **hai kênh public** — màn thí sinh, màn MC và màn admin MUST giữ nguyên bảng màu hệ thống (`QĐ-121`).
 - **Actor**: ACTOR-001 · **Related epic**: EPIC-009, EPIC-004 · **Related journey**: JOURNEY-002 · **Related game rules**: —
 - **Priority**: P3 · **Rationale**: Engine chỉ phát tín hiệu ngữ nghĩa; ánh xạ tín hiệu sang âm thanh là cấu hình phía client, nên sửa luật không đụng âm thanh và ngược lại.
 - **Acceptance intent**: Bỏ một vòng phát đúng khe âm thanh đã gán; khe chưa gán không phát gì và không báo lỗi.
-- **Source**: `QĐ-079`, `QĐ-120`, `QĐ-121`, `QĐ-122` · `docs/source/fandom-olympia-26-am-thanh.md` · `AGENTS.md` §Quy ước code · **Status**: CONFIRMED
+- **Source**: `QĐ-079`, `QĐ-120`, `QĐ-121`, `QĐ-122`, `QĐ-175` · `docs/source/fandom-olympia-26-am-thanh.md` · `AGENTS.md` §Quy ước code · **Status**: CONFIRMED
 - **Ghi chú rủi ro**: xem `RISK-005` — không có bộ âm thanh mặc định nghĩa là sản phẩm ra mắt sẽ **hoàn toàn im lặng** nếu admin không chuẩn bị.
+
+**PRD-REQ-118 — Thẻ xem trước của URL phòng khán giả**
+- **Description**: HTML ban đầu của URL phòng khán giả MUST mang **thẻ xem trước** theo Open Graph và Twitter Card, với nội dung là **tên contest**. Thẻ MUST NOT chứa đề, đáp án hay điểm, ở **bất kỳ** thời điểm nào của trận. Khi cổng khán giả **đang khoá** (`PRD-REQ-086`), URL MUST vẫn trả **thẻ tĩnh** đó.
+- **Actor**: ACTOR-005 · **Related epic**: EPIC-009 · **Related journey**: JOURNEY-004 · **Related game rules**: `GR-037`
+- **Priority**: P3 · **Rationale**: Đường dẫn phòng được phát qua tin nhắn (`QĐ-096`). Bộ dựng thẻ của các nền tảng đọc HTML không cần phiên và không cần quyền, nên nội dung thẻ coi như đã công bố cho mọi người cầm link — vì thế thẻ chỉ mang tên contest.
+- **Acceptance intent**: Dán URL phòng vào một ứng dụng nhắn tin ⇒ thẻ hiện tên contest; HTML ban đầu của URL không chứa đề, đáp án hay điểm ở mọi trạng thái trận, kể cả khi cổng đang khoá.
+- **Source**: `QĐ-178` · `QĐ-096`, `QĐ-102` · **Status**: CONFIRMED
 
 ### EPIC-010 — Sau trận
 
@@ -1292,6 +1299,7 @@ Ca duy nhất còn phải dùng dòng lệnh tại chỗ: **bản cài trống v
 - **Actor**: ACTOR-001, ACTOR-002 · **Related epic**: EPIC-010 · **Related journey**: JOURNEY-007 · **Related game rules**: `GR-031`, `GR-026`, `GR-033`
 - **Priority**: P3 · **Rationale**: Không có vòng phản hồi này thì người ra đề không biết câu nào quá dễ hay quá khó — và chính rationale đó buộc nhóm trường thứ ba phải có, vì đếm số lần dùng không trả lời được câu ấy. Trận `bỏ dở` vẫn đóng góp vì câu đã lên sóng ở đó **bị đốt vĩnh viễn**; loại nó ra là tạo một lớp câu đã mất mà không có phản hồi nào. Tách hai bộ vì trận practice chạy trên câu đã lộ và không có áp lực sân khấu, nên tỉ lệ Đúng ở đó không so sánh được với trận thật. Số liệu là đại lượng dẫn xuất vì nó **có nguồn để tính lại** — khác cờ `usedInContest`, vốn là trạng thái được ghi và không có nguồn nào tính lại; dựng dấu chống trùng cho một đại lượng dẫn xuất là dựng luật ở chỗ cấu trúc đã đảm bảo (`QĐ-127`).
 - **Acceptance intent**: Câu đã dùng hiện đủ ba nhóm trường trong kho đề; câu đã rút mà **chưa hiển thị** không có số liệu nào; một câu được hỏi ở cả trận official lẫn trận practice hiện **hai bộ số riêng**, và tổng của hai bộ không xuất hiện ở bất kỳ đâu; tính lại số liệu nhiều lần trên cùng một tập trận cho cùng một kết quả mà không cần dấu chống trùng nào.
+- **Note**: Ở v1 mọi trận mang `matchPurpose = official` (`QĐ-169`), nên bộ `practice` luôn rỗng; vế kiểm hai bộ riêng áp từ khi v1.5 dựng đường chạy luyện tập.
 - **Note**: Chữ *"ghi ngược"* ở đây đọc là **thời điểm số liệu trở nên đúng**, không phải một thao tác được kích hoạt — với một đại lượng dẫn xuất thì không có bước ghi nào để bấm hay để hẹn giờ (`QĐ-127` vế 5).
 - **Source**: `product-discovery.md` §4 J-7, §5 E-10 · `QĐ-084`, `QĐ-127` · **Status**: CONFIRMED
 
@@ -1315,12 +1323,12 @@ Ca duy nhất còn phải dùng dòng lệnh tại chỗ: **bản cài trống v
 ### EPIC-011 — Dữ liệu cá nhân và quyền riêng tư
 
 **PRD-REQ-082 — Nhật ký mọi thao tác, mọi vai**
-- **Description**: Hệ thống MUST ghi một nhật ký chung, chỉ thêm, cho **mọi thao tác của mọi vai**: đăng nhập thành công và thất bại, đăng xuất, thao tác trên kho đề, quản lý contest, mọi sự kiện trong trận, khán giả **bị đuổi**, nhập và xuất, và **mỗi lần xem đáp án**. Mỗi dòng MUST có người thực hiện, hành động, đối tượng, thời điểm và địa chỉ nguồn. Vế **"mọi sự kiện trong trận"** MUST được thoả bằng **THAM CHIẾU** tới nhật ký sự kiện của trận; hệ thống MUST NOT nhân bản nội dung sự kiện sang bảng này, và nội dung của một sự kiện MUST có **đúng một** nguồn sự thật (`QĐ-132`). Hệ thống MUST NOT ghi dòng cho việc một **khán giả vào phòng** — kênh public không có tài khoản và không có vai (`PRD-REQ-001`), nên mọi lối giữ dòng đó đều phải bịa một chủ ngữ; MUST NOT sinh một định danh nào cho hai kênh public (`QĐ-134`). Mỗi **yêu cầu xem đáp án** MUST để lại **đúng một** dòng mang **kết quả** *(đã trả · bị từ chối)*, cùng một loại dòng, gồm cả yêu cầu rơi vào `GR-037` C3, C4, C6, C8, C8b, C10 (`QĐ-133`). Vế đó phủ **đường KÉO** — một phiên yêu cầu. **Đường ĐẨY** thì khác: cú **đẩy đáp án hàng loạt** của engine tại mốc câu khép — tới thí sinh, khán giả và lớp phủ khi cờ `revealAnswerAfterJudge` bật (`GR-037` C5, C7) — MUST sinh **một** sự kiện trong **nhật ký sự kiện của trận**, tra ra được qua đường tham chiếu; hệ thống MUST NOT sinh một dòng nhật ký thao tác riêng cho cú đẩy, MUST NOT sinh một dòng cho từng người nhận, và MUST NOT bịa một chủ ngữ *"hệ thống"* (`QĐ-145`). Khi một dòng trỏ tới một nhật ký sự kiện **đã bị bước dọn xoá**, dòng đó MUST vẫn hiện **đủ năm trường**, đường đi tiếp MUST bị **vô hiệu hoá**, và dòng MUST mang nhãn ***"nguồn đã hết hạn"*** — phân biệt được với ca *trận không có sự kiện nào*; ở trạng thái đó `NFR-17` MUST được coi là **không còn thoả** cho mốc ấy (`QĐ-137`). Vế *"chỉ thêm"* MUST được đọc là ràng buộc lên **bề mặt sản phẩm**: MUST NOT có đường sửa hay xoá một dòng cho bất kỳ vai nào; bước dọn theo **hạn lưu trữ riêng của nhật ký** (`PRD-REQ-083`) MUST là đường **duy nhất** một dòng rời hệ thống và MUST NOT đi qua một bề mặt nào (`QĐ-131`).
+- **Description**: Hệ thống MUST ghi một nhật ký chung, chỉ thêm, cho **mọi thao tác của mọi vai**: đăng nhập thành công và thất bại, đăng xuất, thao tác trên kho đề, quản lý contest, mọi sự kiện trong trận, khán giả **bị đuổi**, nhập và xuất, và **mỗi lần xem đáp án**. Mỗi dòng MUST có người thực hiện, hành động, đối tượng, thời điểm và địa chỉ nguồn. Vế **"mọi sự kiện trong trận"** MUST được thoả bằng **THAM CHIẾU** tới nhật ký sự kiện của trận; hệ thống MUST NOT nhân bản nội dung sự kiện sang bảng này, và nội dung của một sự kiện MUST có **đúng một** nguồn sự thật (`QĐ-132`). Hệ thống MUST NOT ghi dòng cho việc một **khán giả vào phòng** — kênh public không có tài khoản và không có vai (`PRD-REQ-001`), nên mọi lối giữ dòng đó đều phải bịa một chủ ngữ; MUST NOT sinh định danh nào cho hai kênh public **ngoài** mã phiên ẩn danh của màn khán giả, và mã đó MUST chỉ dùng làm *đối tượng* của dòng **đuổi** (`QĐ-134`, `QĐ-170`). Mỗi **yêu cầu xem đáp án** MUST để lại **đúng một** dòng mang **kết quả** *(đã trả · bị từ chối)*, cùng một loại dòng, gồm cả yêu cầu rơi vào `GR-037` C3, C4, C6, C8, C8b, C10 (`QĐ-133`). Vế đó phủ **đường KÉO** — một phiên yêu cầu. **Đường ĐẨY** thì khác: cú **đẩy đáp án hàng loạt** của engine tại mốc câu khép — tới thí sinh, khán giả và lớp phủ khi cờ `revealAnswerAfterJudge` bật (`GR-037` C5, C7) — MUST sinh **một** sự kiện trong **nhật ký sự kiện của trận**, tra ra được qua đường tham chiếu; hệ thống MUST NOT sinh một dòng nhật ký thao tác riêng cho cú đẩy, MUST NOT sinh một dòng cho từng người nhận, và MUST NOT bịa một chủ ngữ *"hệ thống"* (`QĐ-145`). Khi một dòng trỏ tới một nhật ký sự kiện **đã bị bước dọn xoá**, dòng đó MUST vẫn hiện **đủ năm trường**, đường đi tiếp MUST bị **vô hiệu hoá**, và dòng MUST mang nhãn ***"nguồn đã hết hạn"*** — phân biệt được với ca *trận không có sự kiện nào*; ở trạng thái đó `NFR-17` MUST được coi là **không còn thoả** cho mốc ấy (`QĐ-137`). Vế *"chỉ thêm"* MUST được đọc là ràng buộc lên **bề mặt sản phẩm**: MUST NOT có đường sửa hay xoá một dòng cho bất kỳ vai nào; bước dọn theo **hạn lưu trữ riêng của nhật ký** (`PRD-REQ-083`) MUST là đường **duy nhất** một dòng rời hệ thống và MUST NOT đi qua một bề mặt nào (`QĐ-131`).
 - **Actor**: mọi actor · **Related epic**: EPIC-011 · **Related journey**: mọi journey · **Related game rules**: `GR-037`
 - **Priority**: P1 · **Rationale**: Đây là điều kiện để phân xử khiếu nại và để chứng minh đáp án không rò. Vế thứ hai là lý do buộc phải ghi **cả yêu cầu bị từ chối**: một chuỗi yêu cầu xem đáp án bị từ chối liên tiếp từ một phiên là dấu hiệu **dò đề**, và nếu không ghi thì nó vô hình — tức chỉ chứng minh được nửa có phép của bức tranh.
 - **Acceptance intent**: Mỗi sự kiện bị khiếu nại có đủ thời điểm và chuỗi thao tác trong nhật ký. Một chuỗi mười yêu cầu xem đáp án bị từ chối liên tiếp hiện thành **mười** dòng, tra ra được liền mạch. **0** bản sao nội dung sự kiện trận tồn tại trong bảng này, và mọi dòng trỏ tới sự kiện đều đi tiếp được tới nhật ký sự kiện. **0** dòng nào được ghi cho việc khán giả vào phòng.
 - **Note**: Đây là bảng **cùng chủ** với màn đọc của `PRD-REQ-116` (`QĐ-130`). Thuật ngữ chuẩn tắc: `TERM-063`.
-- **Source**: `AGENTS.md` §Quy ước code · `QĐ-071`, `QĐ-074`, `QĐ-008`, `QĐ-065`, `QĐ-131`, `QĐ-132`, `QĐ-133`, `QĐ-134`, `QĐ-137`, `QĐ-145` · `TERM-063` · **Status**: CONFIRMED
+- **Source**: `AGENTS.md` §Quy ước code · `QĐ-071`, `QĐ-074`, `QĐ-008`, `QĐ-065`, `QĐ-131`, `QĐ-132`, `QĐ-133`, `QĐ-134`, `QĐ-137`, `QĐ-145`, `QĐ-170` · `TERM-063` · **Status**: CONFIRMED
 
 **PRD-REQ-083 — Hạn lưu trữ cấu hình được; HAI trục độc lập**
 - **Description**: Hạn lưu trữ MUST có **hai trục độc lập** và hệ thống MUST NOT trộn chúng. **Trục 1 — theo mục đích trận**: MUST đặt được bởi admin, riêng cho từng **mục đích trận**, áp cho **dữ liệu trận** và **media do người dùng tải lên**; mặc định MUST là **12 tháng** cho trận chính thức và **3 tháng** cho trận luyện tập. **Trục 2 — riêng của nhật ký thao tác**: MUST là **một** giá trị, mặc định **24 tháng**, và MUST NOT đi theo `matchPurpose`, vì phần lớn dòng của nhật ký **không thuộc trận nào** *(đăng nhập, kho đề, quản lý contest)* nên không tra ra được một giá trị `matchPurpose` (`QĐ-131`, `QĐ-136`). Hệ thống MUST **cảnh báo** khi admin đặt trục 2 **thấp hơn** hạn dài nhất của trục 1 và MUST nêu cái giá — chuỗi phân xử sẽ hết hạn trước dữ liệu mà nó mô tả — nhưng MUST NOT từ chối giá trị đó: **không** biên nào cưỡng chế quan hệ giữa hai trục (`QĐ-136`). Dòng nhật ký thuộc một trận MUST NOT bị dọn theo hạn của trận đó. Lớp dữ liệu nào không nằm ở một trong hai trục MUST NOT bị bước dọn đụng tới. **Cả hai trục MUST đặt ở phạm vi BẢN CÀI**; một contest MUST NOT ghi đè giá trị của bản cài — trách nhiệm pháp lý nằm ở cấp đơn vị, không ở cấp contest (`QĐ-140`). Bề mặt cấu hình MUST bày **đủ hai ô** của trục 1 **ngay từ v1**, và ô `practice` MUST đặt được dù chưa trận nào mang giá trị đó; hệ thống MUST NOT ẩn ô đó ở v1 rồi hiện lại ở v1.5 (`QĐ-140`). Mọi giá trị của cả hai trục MUST là mặc định cấu hình được, MUST NOT được viết cứng ở bất kỳ đâu, MUST NOT có biên trên và MUST NOT có biên dưới, và MUST NOT có rule hay chuyển tiếp nào đọc chúng.
@@ -1474,7 +1482,7 @@ Wikipedia bị loại làm căn cứ luật; chủ dự án chọn Fandom làm n
 | FS-01 | Xác thực; mỗi tài khoản đúng một vai; phép gán theo phạm vi | EPIC-001 | PRD-REQ-002, 003, 006 |
 | FS-02 | Một phiên giữ quyền điều khiển; chuyển giao hợp tác, và giành được khi holder mất kết nối | EPIC-001 | PRD-REQ-004, 108 |
 | FS-03 | Phân quyền theo vai, kiểm bằng permission; phép gán có phạm vi; vai tuỳ biến; permission riêng cho từng thao tác phá huỷ; quyền không co lại giữa trận | EPIC-001 | PRD-REQ-005, 109, 110, 111, 112 |
-| FS-04 | Truy cập public bằng mã phòng 6 số, read-only thi hành ở server | EPIC-001, EPIC-009 | PRD-REQ-001, 073 |
+| FS-04 | Truy cập public bằng mã phòng 6 số, read-only thi hành ở server; thẻ xem trước của URL phòng | EPIC-001, EPIC-009 | PRD-REQ-001, 073, 118 |
 | FS-05 | Soạn câu hỏi với metadata, media, một kiểu nhập, và kênh thực hành | EPIC-002 | PRD-REQ-007, 008, 009, 010 |
 | FS-06 | Vòng duyệt đề và tìm kiếm kho đề | EPIC-002 | PRD-REQ-011, 014 |
 | FS-07 | Cờ hiển thị dẫn xuất và hàng rào đề đã từng public | EPIC-002 | PRD-REQ-012, 013 |
@@ -1581,7 +1589,7 @@ Wikipedia bị loại làm căn cứ luật; chủ dự án chọn Fandom làm n
 | ID | Yêu cầu | Nguồn | Trạng thái |
 |---|---|---|---|
 | NFR-30 | Hồ sơ portable MUST hoạt động đầy đủ **không cần Internet** | `GOAL-010` | CONFIRMED |
-| NFR-31 | **Server sập là mất khả năng cứu** — đây là ranh giới **đã chấp nhận**, không phải chỗ thiếu đặc tả | `QĐ-070` | CONFIRMED |
+| NFR-31 | Server khởi động lại giữa trận MUST dựng lại trận từ nhật ký sự kiện. **Phần event chưa ghi bền lúc server sập là phần mất** — đây là ranh giới **đã chấp nhận**, không phải chỗ thiếu đặc tả | `QĐ-070`, `QĐ-177` | CONFIRMED |
 | NFR-32 | v1 MUST NOT có luồng nào chạy mà không có admin | `QĐ-009` | CONFIRMED |
 
 ### 15.7 Lưu trữ và vòng đời dữ liệu *(retention)*
@@ -1687,7 +1695,7 @@ Wikipedia bị loại làm căn cứ luật; chủ dự án chọn Fandom làm n
 | **RISK-007** | **Dữ liệu cá nhân của thí sinh lộ qua mã phòng công khai** | Cao — rủi ro pháp lý cho đơn vị tự host | Trung bình | PRD-REQ-086, PRD-REQ-107 | Giới hạn tần suất và nút khoá cổng phòng; khuyến nghị đặt tên hiển thị rút gọn trong tài liệu vận hành. **Tuỳ chọn biệt danh đã bỏ** (`QĐ-090`) — hướng giảm thiểu cũ vốn đã yếu vì khán giả tại chỗ nhìn thấy mặt và MC đọc tên bằng lời; bỏ nó không làm rủi ro nặng thêm, chỉ làm hồ sơ này **nói thật hơn** | §7 AS-5 · `QĐ-090` |
 | **RISK-010** | **Dữ liệu cá nhân lộ qua VẬT MANG** — gói contest kèm danh sách người tham gia đi trên USB, và ở lựa chọn *giữ mật khẩu hiện tại* nó mang cả dấu vết mật khẩu | Cao — cùng hạng pháp lý với `RISK-007` | Trung bình | PRD-REQ-104, NFR-24b, NFR-35b | Mã hoá **bắt buộc**, không phải tuỳ chọn; chìa khoá đi kênh khác; mặc định là *tạo mật khẩu mới*; tài khoản admin **không được** chọn giữ mật khẩu cũ; tài liệu vận hành nhắc xoá gói và thu hồi phiếu tài khoản sau ngày thi. **Điểm yếu còn lại là độ mạnh của cụm mật khẩu do người đặt** — không bù được bằng kỹ thuật | `QĐ-086`, `QĐ-087` |
 | **RISK-008** | **Phạm vi v1 quá rộng** — v1 hiện không phải MVP mà là một sản phẩm hoàn chỉnh, vẫn ôm cả bốn biến thể Khởi động, hai format Tăng tốc, nạp trước mã hoá, hai hồ sơ triển khai, chủ đề và bộ âm thanh đầy đủ | Cao — kéo dài thời gian tới trận thật đầu tiên | Cao | Toàn bộ epic v1 | Nếu cắt: **cắt biến thể, không cắt giai đoạn**; giữ một đường đi hoàn chỉnh từ soạn đề tới xuất kết quả. Bốn khoá cứng của v1 đã cắt sẵn một phần. **Nếu chỉ giữ được một thứ ngoài màn khán giả, giữ màn MC** | §8 |
-| **RISK-009** | **Server sập giữa trận** ⇒ mất khả năng cứu | Cao | *(không đủ căn cứ)* | NFR-31 | **Ranh giới đã chấp nhận có chủ đích**, không phải chỗ thiếu đặc tả. Hướng giảm thiểu thuộc vận hành, không thuộc sản phẩm | `QĐ-070` |
+| **RISK-009** | **Server sập giữa trận** ⇒ mất phần event chưa ghi bền | Cao | *(không đủ căn cứ)* | NFR-31 | Trận dựng lại từ nhật ký sự kiện khi server khởi động lại (`QĐ-177`). Phần event chưa ghi bền là **ranh giới đã chấp nhận có chủ đích**, không phải chỗ thiếu đặc tả; hướng giảm thiểu phần đó thuộc vận hành, không thuộc sản phẩm | `QĐ-070`, `QĐ-177` |
 
 ---
 
@@ -1779,15 +1787,15 @@ Thời gian admin bỏ ra để chọn từng ấy câu **là** `METRIC-005`, kh
 
 ### 20.2 Requirement thuộc MVP
 
-Tổng **111 yêu cầu**, phân bố theo độ ưu tiên. *(Dãy `099`-`103` thuộc `roadmap-post-v1.md`.)*
+Tổng **112 yêu cầu**, phân bố theo độ ưu tiên. *(Dãy `099`-`103` thuộc `roadmap-post-v1.md`.)*
 
 | Priority | Nghĩa | Số lượng | Danh sách `PRD-REQ-*` |
 |---|---|---|---|
 | **P1** | Không có thì không chạy được một trận | **72** | 001, 002, 003, 004, 007, 008, 009, 013, 014, 016, 017, 020, 021, 023, 024, 025, 026, 027, 028, 029, 030, 031, 032, 033, 035, 036, 037, 038, 039, 040, 041, 042, 043, 044, 045, 046, 047, 048, 049, 050, 051, 052, 054, 055, 056, 057, 058, 059, 062, 064, 065, 066, 067, 068, 069, 070, 073, 074, 082, 085, 088, 089, 092, 104, 105, 106, 107, 108, 109, 110, 112, 114 |
 | **P2** | Cần cho v1 nhưng trận vẫn chạy được nếu thiếu | **32** | 005, 006, 010, 011, 012, 015, 019, 034, 053, 060, 061, 063, 071, 072, 075, 076, 077, 079, 083, 086, 087, 090, 093, 094, 095, 096, 098, 111, 113, 115, 116, 117 |
-| **P3** | Phần cắt được của v1 | **7** | 018, 022, 078, 080, 081, 091, 097 |
+| **P3** | Phần cắt được của v1 | **8** | 018, 022, 078, 080, 081, 091, 097, 118 |
 
-**Toàn bộ 111 yêu cầu ở trạng thái `CONFIRMED`.** Không yêu cầu nào mang `NEEDS CLARIFICATION`, không yêu cầu nào ở trạng thái `CONFLICT`.
+**Toàn bộ 112 yêu cầu ở trạng thái `CONFIRMED`.** Không yêu cầu nào mang `NEEDS CLARIFICATION`, không yêu cầu nào ở trạng thái `CONFLICT`.
 
 ### 20.3 Lý do ưu tiên
 
@@ -1870,7 +1878,7 @@ Mục còn thiếu nguồn nằm ở §Open Questions của từng feature spec 
 | PRD-REQ-045 | GOAL-006 | EPIC-006 | J5 | AD, SV | `GR-032`, `GR-007`, `GR-009` | `QĐ-021` | CONFIRMED |
 | PRD-REQ-046 | GOAL-006 | EPIC-006, EPIC-008 | J5 | AD, TS | `GR-032`, `GR-007` · `INV-008` | `QĐ-022`, `TERM-027` | CONFIRMED |
 | PRD-REQ-113 | GOAL-007 | EPIC-006, EPIC-007 | J5, J6 | AD, SV | `GR-032` §Kích hoạt tay, `GR-009` C6b, `GR-037` C8b · `INV-006`, `INV-008` | `QĐ-104` | CONFIRMED |
-| PRD-REQ-114 | GOAL-002 | EPIC-005, EPIC-006, EPIC-004 | J2, J4, J5 | AD, SV | `GR-036` C5b, `GR-020` C6, `GR-022`, `GR-017` §Biên · `INV-014`, `INV-018` | `QĐ-105`, `QĐ-007` | CONFIRMED |
+| PRD-REQ-114 | GOAL-002 | EPIC-005, EPIC-006, EPIC-004 | J2, J4, J5 | AD, SV | `GR-036` C5b, `GR-020` C6, `GR-022`, `GR-017` §Biên · `INV-014`, `INV-018` | `QĐ-105`, `QĐ-173`, `QĐ-007` | CONFIRMED |
 | PRD-REQ-115 | GOAL-005 | EPIC-002, EPIC-006, EPIC-010 | J1, J7 | ST, AD | `GR-031` · `INV-001`, `INV-022` | `QĐ-107` | CONFIRMED |
 | PRD-REQ-116 | GOAL-007 | EPIC-011 | J7 | AD | `GR-037` | `QĐ-130`, `QĐ-132`, `QĐ-135`, `QĐ-137`, `QĐ-138`, `QĐ-139` · `PRD-REQ-082`, `PERM-015`, `PERM-062`, `NFR-17`, `NFR-11b` | CONFIRMED |
 | PRD-REQ-117 | GOAL-007 | EPIC-011 | J7 | AD | — | `QĐ-150` · `QĐ-091`, `QĐ-143` · `NFR-35`, `PERM-063` | CONFIRMED |
@@ -1904,12 +1912,13 @@ Mục còn thiếu nguồn nằm ở §Open Questions của từng feature spec 
 | PRD-REQ-074 | GOAL-008 | EPIC-009, EPIC-001 | J5, J6 | MC | `GR-037` | `QĐ-001`, `QĐ-093`, `QĐ-116` · `product-discovery.md` §8 | CONFIRMED |
 | PRD-REQ-075 | GOAL-008 | EPIC-009 | J5, J7 | AD, KG | `GR-028`, `GR-025` | `QĐ-049`, `QĐ-117`, `QĐ-123`, `STATE-033` | CONFIRMED |
 | PRD-REQ-076 | GOAL-008 | EPIC-009 | J6 | AD | `GR-035` · `INV-016`, `INV-021` | `QĐ-050`, `QĐ-116`, `QĐ-117`, `STATE-040` | CONFIRMED |
-| PRD-REQ-077 | GOAL-008 | EPIC-009 | J5 | KG, OV | `GR-030` | `QĐ-076`, `QĐ-120` | CONFIRMED |
-| PRD-REQ-078 | GOAL-008 | EPIC-009 | J2 | AD | — | `QĐ-079`, `QĐ-120`, `QĐ-121`, `QĐ-122` | CONFIRMED |
+| PRD-REQ-077 | GOAL-008 | EPIC-009 | J5 | KG, OV | `GR-030` | `QĐ-076`, `QĐ-120`, `QĐ-188` | CONFIRMED |
+| PRD-REQ-078 | GOAL-008 | EPIC-009 | J2 | AD | — | `QĐ-079`, `QĐ-120`, `QĐ-121`, `QĐ-122`, `QĐ-175` | CONFIRMED |
+| PRD-REQ-118 | GOAL-008 | EPIC-009 | J4 | KG | `GR-037` | `QĐ-178` · `QĐ-096`, `QĐ-102` | CONFIRMED |
 | PRD-REQ-079 | GOAL-007 | EPIC-010 | J7 | AD | `GR-028`, `GR-030` | `QĐ-077`, `QĐ-125`, `QĐ-129` | CONFIRMED |
 | PRD-REQ-080 | GOAL-007 | EPIC-010, EPIC-011 | J7 | AD | — | `QĐ-077`, `QĐ-040`, `QĐ-128` | CONFIRMED |
 | PRD-REQ-081 | GOAL-005 | EPIC-010 | J7 | AD, ST | `GR-031`, `GR-026`, `GR-033` | `product-discovery.md` §5 E-10 · `QĐ-127` | CONFIRMED |
-| PRD-REQ-082 | GOAL-007 | EPIC-011 | mọi J | mọi actor | `GR-037` | `AGENTS.md` §Quy ước code · `QĐ-074`, `QĐ-131`, `QĐ-132`, `QĐ-133`, `QĐ-134` · `TERM-063` | CONFIRMED |
+| PRD-REQ-082 | GOAL-007 | EPIC-011 | mọi J | mọi actor | `GR-037` | `AGENTS.md` §Quy ước code · `QĐ-074`, `QĐ-131`, `QĐ-132`, `QĐ-133`, `QĐ-134`, `QĐ-170` · `TERM-063` | CONFIRMED |
 | PRD-REQ-083 | GOAL-007 | EPIC-011 | J7 | AD | — | `QĐ-091`, `QĐ-040`, `QĐ-131`, `QĐ-136`, `QĐ-140` | CONFIRMED |
 | PRD-REQ-085 | GOAL-010 | EPIC-012 | J3, J4 | AD | — | `product-discovery.md` §3 G-10 | CONFIRMED |
 | PRD-REQ-086 | GOAL-008 | EPIC-012, EPIC-001 | J4 | AD | — | `AGENTS.md` §Kênh và mô hình truy cập | CONFIRMED |
@@ -1941,7 +1950,7 @@ Mục còn thiếu nguồn nằm ở §Open Questions của từng feature spec 
 | GOAL-005 | 002, 003, 007, 011, 012, 013, 014, 047, 049, 060, 081, 089, 107 |
 | GOAL-006 | 041, 042, 043, 044, 045, 046, 054, 064, 065, 066, 068, 069, 070 |
 | GOAL-007 | 004, 005, 006, 015, 028, 029, 030, 031, 032, 033, 034, 035, 036, 037, 038, 039, 040, 048, 050, 051, 052, 053, 055, 056, 057, 058, 059, 061, 062, 063, 079, 080, 082, 083 |
-| GOAL-008 | 001, 067, 071, 072, 073, 074, 075, 076, 077, 078, 086, 088 |
+| GOAL-008 | 001, 067, 071, 072, 073, 074, 075, 076, 077, 078, 086, 088, 118 |
 | GOAL-009 | 016, 017, 018, 104 |
 | GOAL-010 | 019, 085, 087, 106 |
 
@@ -1965,7 +1974,7 @@ Mục còn thiếu nguồn nằm ở §Open Questions của từng feature spec 
 | `GR-034` *(chuông chỉ nhận cú nhấn chuột)* | 064, 065, 068, 071, 072 |
 | `GR-035` *(server time)* | 042, 052, 076 |
 | `GR-036` *(mất kết nối, giữ ghế)* | 050, 061, 114 |
-| `GR-037` *(phạm vi hiển thị đáp án)* | 001, 002, 003, 028, 049, 057, 073, 074, 082, 107, 113 |
+| `GR-037` *(phạm vi hiển thị đáp án)* | 001, 002, 003, 028, 049, 057, 073, 074, 082, 107, 113, 118 |
 
 ---
 

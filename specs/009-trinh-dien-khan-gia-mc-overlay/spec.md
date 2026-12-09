@@ -8,7 +8,7 @@
 
 **Input**: EPIC-009 — Trình diễn: khán giả · lớp phủ · MC · chủ đề · âm thanh (`docs/PRD.md` §11 dòng 498-509, §12 mục EPIC-009)
 
-**Nguồn**: `docs/PRD.md` (EPIC-009 §11; PRD-REQ-073 → PRD-REQ-078 §12 mục EPIC-009; PRD-REQ-041, PRD-REQ-049, PRD-REQ-107 — ba requirement khai **Related epic** gồm EPIC-009; §9.1 → §9.5; JOURNEY-004, JOURNEY-005 §10; §14 FS-04, FS-19, FS-31, FS-32, FS-33; §15.1 NFR-06, §15.4 NFR-20, NFR-21, NFR-21b, §15.8 NFR-36 → NFR-39; §18 RISK-005; ma trận truy nguyên §22) · `docs/game-rules.md` (`GR-037` — rule mà epic khai trực tiếp; và các rule mà PRD-REQ của epic này tham chiếu: `GR-004`, `GR-016`, `GR-025`, `GR-028`, `GR-030`, `GR-035`; `GR-012` ở đúng vế **hiện Chướng ngại vật cho khán giả**) · `docs/game-state-machine.md` (§F Cấp LỚP PHỦ; `STATE-033`, `STATE-034`, `STATE-039`, `STATE-040`; `EVENT-032` → `EVENT-035`, `EVENT-051`; `T-087` → `T-090`, `T-092` → `T-095`; §Invalid transitions; `INV-016` → `INV-018`, `INV-021`) · `docs/decisions.md` (`QĐ-049`, `QĐ-050`, `QĐ-051`, `QĐ-062`, `QĐ-067`, `QĐ-076`, `QĐ-079`, `QĐ-080`, `QĐ-088`, `QĐ-093`, `QĐ-096`, `QĐ-102`, `QĐ-115`) · `docs/permissions.md` (`PERM-023`, `PERM-044`, `PERM-045`, `PERM-047`, `PERM-048`, `PERM-049`, `PERM-054`; §8 kênh public) · `docs/glossary.md` (`TERM-005`, `TERM-007`, `TERM-017`, `TERM-018`, `TERM-057`) · `docs/traceability.md` · `.specify/memory/constitution.md` bản 1.4.0 · `AGENTS.md` §UX, §Quy ước code.
+**Nguồn**: `docs/PRD.md` (EPIC-009 §11; PRD-REQ-073 → PRD-REQ-078 §12 mục EPIC-009; PRD-REQ-041, PRD-REQ-049, PRD-REQ-107 — ba requirement khai **Related epic** gồm EPIC-009; §9.1 → §9.5; JOURNEY-004, JOURNEY-005 §10; §14 FS-04, FS-19, FS-31, FS-32, FS-33; §15.1 NFR-06, §15.4 NFR-20, NFR-21, NFR-21b, §15.8 NFR-36 → NFR-39; §18 RISK-005; ma trận truy nguyên §22) · `docs/game-rules.md` (`GR-037` — rule mà epic khai trực tiếp; và các rule mà PRD-REQ của epic này tham chiếu: `GR-004`, `GR-016`, `GR-025`, `GR-028`, `GR-030`, `GR-035`; `GR-012` ở đúng vế **hiện Chướng ngại vật cho khán giả**) · `docs/game-state-machine.md` (§F Cấp LỚP PHỦ; `STATE-033`, `STATE-034`, `STATE-039`, `STATE-040`; `EVENT-032` → `EVENT-035`, `EVENT-051`; `T-087` → `T-090`, `T-092` → `T-095`; §Invalid transitions; `INV-016` → `INV-018`, `INV-021`) · `docs/decisions.md` (`QĐ-049`, `QĐ-050`, `QĐ-051`, `QĐ-062`, `QĐ-067`, `QĐ-076`, `QĐ-079`, `QĐ-080`, `QĐ-088`, `QĐ-093`, `QĐ-096`, `QĐ-102`, `QĐ-115`, `QĐ-170`, `QĐ-175`, `QĐ-178`, `QĐ-180`, `QĐ-185`, `QĐ-186`, `QĐ-187`, `QĐ-188`) · `docs/permissions.md` (`PERM-023`, `PERM-044`, `PERM-045`, `PERM-047`, `PERM-048`, `PERM-049`, `PERM-054`; `PERM-064` `viewer.kick` (`QĐ-170`); §8 kênh public) · `docs/glossary.md` (`TERM-005`, `TERM-007`, `TERM-017`, `TERM-018`, `TERM-057`) · `docs/traceability.md` · `.specify/memory/constitution.md` bản 1.4.0 · `AGENTS.md` §UX, §Quy ước code.
 
 **Quy ước truy nguyên của feature này** — bốn điểm cần biết trước khi đọc bảng truy nguyên:
 
@@ -19,7 +19,7 @@
 
 ## Phạm vi
 
-EPIC-009 phủ **toàn bộ bề mặt mà một người KHÔNG thi đấu nhìn thấy trong một trận đang chạy**: màn khán giả public vào bằng một URL, lớp phủ 1920×1080 nền trong suốt cho phần mềm dựng hình, màn MC chữ rất to có đáp án và read-only trừ đúng một prompt, lớp hiển thị công bố kết quả với thứ hạng do server tính, banner tạm dừng không chữ chặn toàn cục, chính sách *"khán giả không được báo về can thiệp của admin"*, và chủ đề cùng các khe âm thanh phủ cả sự kiện điều khiển.
+EPIC-009 phủ **toàn bộ bề mặt mà một người KHÔNG thi đấu nhìn thấy trong một trận đang chạy**: màn khán giả public vào bằng một URL, lớp phủ 1920×1080 nền trong suốt cho phần mềm dựng hình, màn MC chữ rất to có đáp án và read-only trừ đúng một prompt, lớp hiển thị công bố kết quả với thứ hạng do server tính, banner tạm dừng không chữ chặn toàn cục, chính sách *"khán giả không được báo về can thiệp của admin"* cùng nguyên tắc *"kênh public không thấy hậu trường"*, thao tác đuổi một kết nối khán giả, thẻ xem trước của đường dẫn phòng, và chủ đề cùng các khe âm thanh phủ cả sự kiện điều khiển.
 
 Actor chính: **ACTOR-005 khán giả** · **ACTOR-006 máy dựng stream** · **ACTOR-004 MC**. Journey: **JOURNEY-004 — Vào phòng**, **JOURNEY-005 — Thi đấu**.
 
@@ -121,15 +121,15 @@ Actor chính: **ACTOR-005 khán giả** · **ACTOR-006 máy dựng stream** · *
 
 ### US-007 — Khán giả KHÔNG được báo về can thiệp của admin (Priority: P2)
 
-- **Title**: Điểm đổi **đột ngột, không hiệu ứng, không giải thích** — và đó là hành vi ĐÚNG
+- **Title**: Điểm đổi **do can thiệp** thì **đột ngột, không hiệu ứng, không giải thích** — và đó là hành vi ĐÚNG
 - **Actor**: ACTOR-005 khán giả · ACTOR-006 máy dựng stream
 - **Intent**: Xem một **buổi thi**, không xem một **bảng điều khiển**.
 - **User value**: Trình diễn không bị vỡ bởi những dòng kiểu *"admin vừa bỏ vòng 2"*; và thứ tự lượt sắp tới không bị lộ ra ngoài.
 - **Priority**: P2
 - **Priority rationale**: Hai vế, hai mức hỏng khác nhau. Vế **không báo can thiệp** hỏng thì mất trình diễn. Vế **khuyến nghị lượt chỉ tới admin và MC** hỏng thì **trao một lợi thế mà luật không định trao** — thí sinh hoặc người ngoài đọc được thứ tự sắp tới. Vế thứ hai mới là lý do mục này không phải P3.
-- **Independent test**: Cho admin lần lượt bỏ một vòng, chạy lại một vòng, sửa danh sách đề và gỡ một lệnh cấm; sau mỗi thao tác, kiểm toàn bộ dữ liệu tới hai kênh public và xác nhận **không có** bản tin nào ngoài số điểm mới, và số điểm đổi **không kèm hiệu ứng chuyển tiếp**. Sau đó mở vòng Về đích và xác nhận khuyến nghị lượt có mặt trên màn admin và màn MC nhưng **không** có trên hai kênh public.
+- **Independent test**: Cho admin lần lượt bỏ một vòng, chạy lại một vòng, sửa danh sách đề và gỡ một lệnh cấm; sau mỗi thao tác, kiểm toàn bộ dữ liệu tới hai kênh public và xác nhận **không có** bản tin nào ngoài số điểm mới, và — vì điểm hoặc bàn cờ đổi **do một thao tác can thiệp** — số điểm đổi **không kèm hiệu ứng chuyển tiếp**. Đối chiếu với một cú chấm **Đúng** thường: đó là **diễn biến thi**, nên thay đổi điểm **được** có hiệu ứng sân khấu (`QĐ-188`). Sau đó mở vòng Về đích và xác nhận khuyến nghị lượt có mặt trên màn admin và màn MC nhưng **không** có trên hai kênh public.
 - **Related PRD requirements**: PRD-REQ-077
-- **Related game rules**: `GR-030` C1, C2, C3, §Ở phía viewer, `GR-016` C1 → C5 *(khuyến nghị lượt)*, `GR-028` C4 · `INV-020`
+- **Related game rules**: `GR-030` C1, C2, C3, §Ở phía viewer, `GR-016` C1 → C5 *(khuyến nghị lượt)*, `GR-028` C4 · `INV-020` · `QĐ-185`, `QĐ-187`, `QĐ-188`
 - **Related journey**: JOURNEY-005
 
 ---
@@ -234,6 +234,8 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 - **FR-008**: Số khán giả đang xem MUST NOT chạm tới thứ tự chuông, đồng hồ hay thứ hạng tốc độ. *(US-001 · PRD-REQ-107 · `QĐ-088`, `NFR-06` · AC-007)*
 - **FR-009**: Hệ thống MUST NOT tạo một **vai** *"khán giả"* hay *"lớp phủ"* trong catalog phân quyền — hai kênh này nằm **ngoài** hệ phân quyền. *(US-001, US-002 · PRD-REQ-107 · `QĐ-096` vế 2, `permissions.md` §8 · AC-003)*
 - **FR-010**: Màn khán giả MUST hiển thị được bàn cờ Vượt chướng ngại vật, gồm cả trạng thái **mở toàn bộ miếng ghép** khi admin bấm công bố Chướng ngại vật. Cú bấm đó thuộc EPIC-007; kênh này MUST chỉ **render** hệ quả. *(US-001 · PRD-REQ-073 · `GR-012` C2, C3 · AC-008)*
+- **FR-010a**: Hệ thống MUST cho **đuổi** một kết nối màn khán giả. Mỗi kết nối kênh public MUST mang một **mã phiên ẩn danh** — mã ngẫu nhiên cấp cho từng kết nối, **không** gắn với người nào; mã này MUST chỉ dùng làm **đối tượng** của dòng nhật ký ghi cú đuổi *(`specs/011` FR-008)*, và việc **vào phòng** MUST vẫn không sinh dòng nhật ký nào. Cú đuổi MUST chỉ đi được với phiên giữ `PERM-064` `viewer.kick` (`QĐ-170`); server MUST từ chối lệnh đến từ phiên không giữ nó. `PERM-064` MUST chỉ áp cho kết nối **màn khán giả**: kết nối **lớp phủ** là nguồn dựng hình của ban tổ chức và MUST NOT bị đuổi — server MUST từ chối lệnh đuổi nhắm vào nó (`QĐ-170`, `QĐ-102`). Khán giả bị đuổi MUST **vào lại được** — mở lại trang là một **phiên mới** với mã mới; muốn chặn hẳn thì admin dùng **khoá cổng**: người bị đuổi mở lại trang là một **lượt vào mới** nên bị cổng chặn. Mã phiên MUST NOT là tài khoản hay vai, nên FR-009 giữ nguyên; và cú đuổi là thao tác phía server, MUST NOT mở đường ghi nào từ kênh public (FR-002). *(US-001 · PRD-REQ-082 (vế khán giả bị đuổi), PRD-REQ-107 · `QĐ-170`, `QĐ-134`, `QĐ-088`, `QĐ-102` · AC-008a, AC-008c)*
+- **FR-010b**: HTML ban đầu của **đường dẫn phòng khán giả** MUST chứa **thẻ xem trước** theo chuẩn Open Graph và Twitter Card. Nội dung thẻ MUST là **tên contest**, và MUST NOT bao giờ chứa **đề**, **đáp án** hay **điểm**. Khi **cổng đang khoá**, đường dẫn MUST vẫn trả thẻ xem trước **tĩnh** đó. *(US-001 · `PRD-REQ-118` · `QĐ-178`, `QĐ-096`, `INV-017` · AC-008b)*
 
 #### Nhóm B — Lớp phủ dựng stream (US-002)
 
@@ -260,7 +262,7 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 - **FR-027**: Công bố MUST là **một chiều ở phía engine**: đã công bố thì engine MUST NOT tự thu lại. Mệnh đề này MUST chỉ nói về **engine**; nó MUST NOT được đọc thành *"cú đẩy của engine đè được lên phán quyết của người"*. *(US-003 · PRD-REQ-049 · `GR-037` §Bấm trùng · AC-024)*
 - **FR-027a**: Khi một cú **đóng hiển thị bằng tay** của người giữ `PERM-044` còn hiệu lực cho câu đang chạy, engine MUST NOT đẩy đáp án tới hai kênh public tại mốc câu khép — **cú đóng tay thắng**. Hiệu lực của nó MUST ở **phạm vi câu** và MUST chấm dứt bằng đúng **một** cách: người giữ `PERM-044` **tự mở lại**. Nó MUST NOT dính sang câu sau; sang câu mới, hành vi hiển thị MUST quay về mặc định do cờ cấp trận quyết định. *(US-003 · PRD-REQ-049 · `GR-037` §Không đổi gì, §Bấm trùng, `PERM-044`, `QĐ-048`, `QĐ-001` · `NFR-25` · AC-024a)*
 - **FR-028**: Cửa kiểm phạm vi đáp án MUST hỏi **permission**, MUST NOT hỏi **tên vai**. Hai kênh public không mang tài khoản nên không giữ permission nào; điều này MUST là hệ quả của cửa kiểm, MUST NOT là một danh sách chặn theo tên kênh. *(US-003, US-004 · PRD-REQ-049 · `GR-037` §Thứ tự đánh giá bước (2), `QĐ-094`, `INV-017` · AC-025)*
-- **FR-029**: Cờ *hiện đáp án sau khi chấm* MUST ở **cấp TRẬN**, MUST mặc định **BẬT** cho cả trận chính thức lẫn trận luyện tập, và MUST đổi được cho từng trận. Giá trị MUST được chụp vào trận lúc bắt đầu; sửa cấu hình contest sau đó MUST NOT đụng trận đã chạy. *(US-003 · PRD-REQ-049 · `GR-037` §Điều kiện, `QĐ-062`, `QĐ-080` vế 3 · AC-026)*
+- **FR-029**: Cờ *hiện đáp án sau khi chấm* MUST ở **cấp TRẬN**, MUST mặc định **BẬT**, và MUST đổi được cho từng trận. v1 chỉ có trận chính thức; trận luyện tập thuộc v1.5 (`QĐ-169`). Giá trị MUST được chụp vào trận lúc bắt đầu; sửa cấu hình contest sau đó MUST NOT đụng trận đã chạy. *(US-003 · PRD-REQ-049 · `GR-037` §Điều kiện, `QĐ-062`, `QĐ-080` vế 3, `QĐ-169` · AC-026)*
 - **FR-030**: Yêu cầu đọc đáp án **không được phép** MUST bị server **im lặng** từ chối — không trả đáp án, và MUST NOT trả một thông điệp tiết lộ sự tồn tại của nó. *(US-003 · PRD-REQ-049 · `GR-037` §Điều kiện · AC-027)*
 - **FR-031**: Ngoài đáp án chuẩn, hai loại thông tin còn lại MUST giữ **chế độ riêng** của chúng và MUST NOT bị siết theo chế độ của đáp án: **điểm số** công khai với mọi kênh **luôn luôn**; **bài làm của thí sinh** ẩn tạm thời khi câu còn mở và lộ khi admin bấm hiển thị. *(US-003, US-001 · PRD-REQ-049, PRD-REQ-041 · `GR-037` §bảng ba loại thông tin, `GR-008` §Điều kiện, `QĐ-015` · AC-028)*
 - **FR-032**: Xem đáp án MUST NOT sinh event điểm nào và MUST NOT đổi trạng thái trận. *(US-003, US-004 · PRD-REQ-049 · `GR-037` §Không đổi gì · AC-029)*
@@ -276,6 +278,8 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 - **FR-039**: Khi prompt duyệt giành quyền hiện trên màn MC, nó MUST NOT có nút đóng hay bỏ qua — MC phải quyết. *(US-004 · PRD-REQ-074, PRD-REQ-108 (vế màn MC) · `STATE-039` §Cấm, `QĐ-093` · AC-034)*
 - **FR-040**: Trong lúc prompt duyệt đang hiện, mọi thao tác của trạng thái bên dưới MUST vẫn chạy — hệ thống MUST NOT dừng đồng hồ và MUST NOT tạm dừng trận. *(US-004 · PRD-REQ-074, PRD-REQ-108 · `STATE-039` §Cho phép, `T-092`, `INV-016`, `INV-021` · AC-037)*
 - **FR-041**: **Khuyến nghị lượt** MUST hiện trên màn MC và màn admin. *(US-004, US-007 · PRD-REQ-077 · `QĐ-076`, `GR-016` §Điều kiện · AC-038)*
+- **FR-041a**: Màn MC MUST hiện **cờ mất kết nối** trên **bảng điểm của MC** cho mỗi ghế đang mất kết nối. Cờ MUST **chỉ đọc**: hệ thống MUST NOT thêm bề mặt quyền ghi nào cho MC từ cờ này — phán quyết với ghế mất kết nối vẫn thuộc admin, và FR-037 giữ nguyên (`QĐ-093`). *(US-004 · PRD-REQ-074 · `QĐ-180`, `QĐ-093`, `STATE-023` · AC-038a)*
+- **FR-041b**: Khi admin **điều chỉnh điểm thủ công**, màn MC MUST hiện một dòng **tĩnh**, ngay **dưới bảng điểm**, dưới tên **"Hệ thống"**: *"Hệ thống: điểm ghế n được điều chỉnh ±d"*. Dòng này MUST NOT kèm lý do và MUST NOT kèm người bấm. Phán quyết **Huỷ kết quả** MUST NOT sinh dòng này — nó không phải một điều chỉnh điểm. Điều chỉnh có lượng **bằng 0** MUST NOT sinh dòng này — không có thay đổi để báo *(`specs/007` FR-040, FR-045a)*. Hai kênh public MUST NOT nhận dòng này: ở đó chỉ thấy **số mới**, và FR-065 giữ nguyên. *(US-004, US-007 · PRD-REQ-074, PRD-REQ-077 · `QĐ-186` · AC-038b)*
 
 #### Nhóm E — Lớp hiển thị công bố kết quả (US-005)
 
@@ -312,12 +316,15 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 
 - **FR-065**: **Bỏ vòng · chạy lại vòng · sửa danh sách đề · gỡ lệnh cấm** MUST NOT sinh thông báo nào tới màn khán giả và lớp phủ dựng stream. *(US-007 · PRD-REQ-077 · `QĐ-076`, `GR-030` §Ở phía viewer · AC-060)*
 - **FR-065a**: Lệnh cấm của FR-065 MUST áp cho **mọi phương tiện**, không riêng phương tiện nhìn: hệ thống MUST NOT phát **âm thanh** của một thao tác can thiệp tới màn khán giả hay lớp phủ dựng stream. Một khe âm thanh ra bản trộn phát sóng **là** một thông báo, chỉ đổi phương tiện từ mắt sang tai. *(US-007, US-008 · PRD-REQ-077, PRD-REQ-078 · `QĐ-076`, `QĐ-079` · AC-069a)*
-- **FR-066**: Điểm và bàn cờ trên hai kênh public MUST đổi **đột ngột, không hiệu ứng chuyển tiếp, không giải thích**. *(US-007 · PRD-REQ-077 · `GR-030` §Ở phía viewer, `QĐ-076` · AC-061)*
+- **FR-066**: Khi điểm hoặc bàn cờ đổi **do một thao tác can thiệp** — bỏ vòng · chạy lại vòng · kết thúc sớm · hoàn nguyên · điều chỉnh điểm tay · sửa danh sách đề · gỡ lệnh cấm — điểm và bàn cờ trên hai kênh public MUST đổi **đột ngột, không hiệu ứng chuyển tiếp, không giải thích**. *(US-007 · PRD-REQ-077 · `GR-030` §Ở phía viewer, `QĐ-076`, `QĐ-188` · AC-061)*
+- **FR-066a**: **Diễn biến thi** — phán quyết · cộng điểm sau phán quyết · mở câu · lộ đáp án · mở ô chữ · công bố kết quả — MAY có **hiệu ứng sân khấu** trên màn khán giả và lớp phủ dựng stream, qua module animation độc lập của FR-085; hiệu ứng MUST tắt khi hệ điều hành bật cài đặt **giảm chuyển động**. Engine MUST phát **tín hiệu ngữ nghĩa** nêu **nguồn** của mỗi lần điểm hoặc bàn cờ đổi *(diễn biến thi hay thao tác can thiệp)*, và client MUST chọn có hay không hiệu ứng **theo tín hiệu đó**. Client MUST NOT suy hiệu ứng từ **chênh lệch trạng thái** — một cú hoàn nguyên và một phán quyết cho ra cùng dạng chênh lệch. *(US-007 · PRD-REQ-077 · `QĐ-188`, `QĐ-076`, `AGENTS.md` §Quy ước code · AC-061a)*
 - **FR-067**: Sau khi admin **bỏ** một vòng, kênh khán giả MUST NOT nhận bản tin nào ngoài **số điểm mới**. *(US-007 · PRD-REQ-077 · `GR-030` C1, `QĐ-076` · AC-062)*
 - **FR-068**: Sau khi admin **chạy lại** một vòng, kênh khán giả MUST NOT nhận thông báo nào; nó MUST chỉ thấy điểm đã hoàn nguyên và vòng mở lại. *(US-007 · PRD-REQ-077 · `GR-030` C2 · AC-063)*
 - **FR-069**: Sau khi admin **kết thúc sớm** một vòng, kênh khán giả MUST NOT nhận thông báo nào, và điểm MUST **giữ nguyên** — không có event đảo ngược nào để hiển thị. *(US-007 · PRD-REQ-077 · `GR-030` C3 · AC-064)*
 - **FR-070**: **Khuyến nghị lượt** MUST NOT được đẩy xuống màn khán giả và lớp phủ dựng stream. *(US-007 · PRD-REQ-077 · `QĐ-076`, `GR-016`, `INV-020` · AC-065)*
 - **FR-071**: Nhãn *"đã bỏ"* / *"đã chạy lại"* / *"kết thúc sớm"* của một lần chạy vòng MUST NOT xuất hiện trên hai kênh public. Chúng thuộc **biên bản trận** (EPIC-010). *(US-007 · PRD-REQ-077 · `GR-030` §Điều kiện, `QĐ-077` · AC-066)*
+- **FR-071a**: Màn khán giả và lớp phủ dựng stream MUST NOT hiện chữ nào nhắc tới **admin**, **ban tổ chức**, việc **"duyệt"** hay **người bấm**; trạng thái chờ, nếu hiện, MUST ghi trung tính *"Đang chờ xác nhận"*. Khi một **icon đủ nghĩa**, giao diện MUST bỏ chữ và MUST đưa tên đầy đủ vào **nhãn trợ năng** và **tooltip**; trạng thái MUST NOT chỉ truyền đạt bằng màu. *(US-007 · PRD-REQ-077 · `QĐ-185`, `QĐ-076` · AC-066a)*
+- **FR-071b**: Màn khán giả và lớp phủ dựng stream MUST NOT có **toast**, **popup** hay **thông báo** nào — **trừ lỗi**. Khi **lớp phủ** mất kết nối, nó MUST dùng một **chỉ báo tĩnh nhỏ**, và chỉ báo đó MUST **tự tắt** khi nối lại. *(US-007, US-002 · PRD-REQ-077, PRD-REQ-073 · `QĐ-187`, `QĐ-076` · AC-066b)*
 
 #### Nhóm H — Chủ đề và các khe âm thanh (US-008)
 
@@ -333,7 +340,7 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
   *(US-008, US-007 · PRD-REQ-078, PRD-REQ-077 · `QĐ-079`, `QĐ-076` · AC-069, AC-069a)*
 - **FR-074b**: **Nguồn phát** cho nhóm hướng khán giả MUST là một giá trị cấu hình được với đúng hai lựa chọn — **máy admin** hoặc **lớp phủ dựng stream** — mặc định **lớp phủ dựng stream**; admin MUST bật, tắt và đổi được giá trị này. Cấu hình này MUST chỉ áp cho **nhóm hướng khán giả**; nhóm chỉ-admin MUST NOT đi qua nó. **Màn khán giả MUST NOT bao giờ là nguồn phát.** *(US-008 · PRD-REQ-078 · `QĐ-079`, `QĐ-102` · AC-069b)*
 - **FR-074c**: Khi nguồn phát đang là **lớp phủ dựng stream** mà **không có lớp phủ nào kết nối**, hệ thống MUST NOT tự đổi nguồn phát sang máy admin và MUST NOT báo lỗi — trận chạy **im lặng** phía khán giả cho tới khi admin tự đổi cấu hình. *(US-008 · PRD-REQ-078 · `QĐ-079`, `QĐ-001` · AC-069c)*
-- **FR-074d**: Nhóm **mốc thi đấu** MUST gồm đúng **52 khe** dưới đây, chia theo vòng. Danh sách này dẫn xuất từ cột *Tên* của trang `Âm thanh` trên wiki Fandom — cùng nguồn với `docs/source/fandom-olympia-26-luat-choi.md` — sau khi loại **biến thể ngoài O26** và **khe truyền hình không ứng với sự kiện engine**. Mọi khe ở đây MUST thuộc nhóm **hướng khán giả** theo `FR-074a`. Hệ thống MUST NOT tách khe theo **độ dài đồng hồ**: mỗi vòng có đúng **một** khe *đếm giờ*, vì `timeSeconds` là metadata của **từng câu** và mọi timer là RuleConfig. *(US-008 · PRD-REQ-078 · `QĐ-079` · AC-069d)*
+- **FR-074d**: Nhóm **mốc thi đấu** MUST gồm đúng **52 khe** dưới đây, chia theo vòng. Danh sách này dẫn xuất từ cột *Tên* của trang `Âm thanh` trên wiki Fandom — cùng nguồn với `docs/source/fandom-olympia-26-luat-choi.md` — sau khi loại **biến thể ngoài O26** và **khe truyền hình không ứng với sự kiện engine**. Mọi khe ở đây MUST thuộc nhóm **hướng khán giả** theo `FR-074a`. Hệ thống MUST NOT tách khe theo **độ dài đồng hồ**: mỗi **loại đồng hồ** trong một vòng có đúng **một** khe *đếm giờ* — ví dụ Về đích có hai loại *(suy nghĩ, thực hành)* nên hai khe — vì `timeSeconds` là metadata của **từng câu** và mọi timer là RuleConfig. Về đích giữ đúng **15** khe và toàn danh sách tổng **58** khe (`QĐ-175`). *(US-008 · PRD-REQ-078 · `QĐ-079`, `QĐ-175` · AC-069d)*
 
   - **Khởi động (11)**: bắt đầu vòng · chuẩn bị sẵn sàng · mở câu hỏi · nhạc nền câu hỏi · đếm giờ · báo hiệu hết giờ · đếm ngược chờ tín hiệu · tín hiệu trả lời · đúng · sai · hoàn thành lượt
   - **Vượt chướng ngại vật (14)**: bắt đầu vòng · công bố có Chướng ngại vật · bày bàn cờ hàng ngang · mở một hàng ngang · mở câu hỏi hàng ngang · đếm giờ hàng ngang · hiện đáp án hàng ngang · đúng hàng ngang · sai hàng ngang · mở miếng ghép hình ảnh · tín hiệu trả lời Chướng ngại vật · đếm ngược chờ tín hiệu · mở toàn bộ hàng ngang · đúng Chướng ngại vật
@@ -367,7 +374,9 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 - **Cờ hiện đáp án sau khi chấm**: Cờ **cấp TRẬN**, mặc định **BẬT**, chụp vào trận lúc bắt đầu. Nó chỉ điều khiển nhánh **sau** mốc câu khép; nó **không** mở được đường nào trước mốc. *(`QĐ-062`, `QĐ-080`, `GR-037` C3, C4, C5)*
 - **Lớp hiển thị công bố kết quả**: Lớp phủ `STATE-033`, chứa tên · điểm · thứ hạng của mọi ghế. Ba ràng buộc nội dung: thứ hạng do **server** tính · hoà ⇒ **đồng hạng, hạng kế nhảy qua** · điểm là kết quả tính từ nhật ký sự kiện tại thời điểm mở, **âm hiển thị bình thường**. *(`STATE-033`, `QĐ-049`, `GR-028`)*
 - **Banner tạm dừng**: Lớp phủ `STATE-040`, **không chữ**, là lớp phủ **duy nhất** chặn thao tác mà không gắn với một thao tác cụ thể nào. **Loại trừ lẫn nhau với đồng hồ** theo cả hai chiều. Trên máy thí sinh nó **che toàn bộ màn**; trên hai kênh public nó là báo hiệu **thuần thị giác**. *(`STATE-040`, `QĐ-050`, `QĐ-115`)*
-- **Khe âm thanh**: Một điểm neo ngữ nghĩa mà admin gán một file vào. Khe **trống là im lặng**; **không** có bộ mặc định. Danh sách khe phủ **cả sự kiện điều khiển**, không chỉ mốc thi đấu: **58 khe** — `52` mốc thi đấu *(dẫn xuất từ trang `Âm thanh` của wiki Fandom, lọc biến thể ngoài O26 và khe truyền hình; xem `FR-074d`)* cộng `6` khe điều khiển. Mỗi vòng có đúng **một** khe *đếm giờ*; **không** khe nào mang con số giây trong tên. Mỗi khe thuộc đúng **một** trong hai nhóm — **hướng khán giả** *(mốc thi đấu + mở màn công bố)* hoặc **chỉ-admin** *(năm thao tác sự cố)* — và tiêu chí phân định là *khán giả có được nghe khe này không*. *(`QĐ-079`, `QĐ-076`, `RISK-005`)*
+- **Khe âm thanh**: Một điểm neo ngữ nghĩa mà admin gán một file vào. Khe **trống là im lặng**; **không** có bộ mặc định. Danh sách khe phủ **cả sự kiện điều khiển**, không chỉ mốc thi đấu: **58 khe** — `52` mốc thi đấu *(dẫn xuất từ trang `Âm thanh` của wiki Fandom, lọc biến thể ngoài O26 và khe truyền hình; xem `FR-074d`)* cộng `6` khe điều khiển. Mỗi **loại đồng hồ** trong một vòng có đúng **một** khe *đếm giờ* *(Về đích có hai: suy nghĩ, thực hành)*; **không** khe nào mang con số giây trong tên. Mỗi khe thuộc đúng **một** trong hai nhóm — **hướng khán giả** *(mốc thi đấu + mở màn công bố)* hoặc **chỉ-admin** *(năm thao tác sự cố)* — và tiêu chí phân định là *khán giả có được nghe khe này không*. *(`QĐ-079`, `QĐ-076`, `QĐ-175`, `RISK-005`)*
+- **Mã phiên ẩn danh**: Mã ngẫu nhiên cấp cho **từng kết nối** kênh public, **không** gắn với người nào. Chỉ dùng làm **đối tượng** của dòng nhật ký ghi cú đuổi khán giả; vào phòng **không** ghi. Không phải tài khoản, không phải vai. Mở lại trang là một phiên mới với mã mới. *(`QĐ-170`, `QĐ-134`)*
+- **Tín hiệu nguồn thay đổi**: Tín hiệu ngữ nghĩa engine phát kèm mỗi lần điểm hoặc bàn cờ đổi, nêu nguồn là **diễn biến thi** hay **thao tác can thiệp**. Client chọn có hay không hiệu ứng theo tín hiệu này, **không** theo chênh lệch trạng thái. *(`QĐ-188`, `QĐ-076`)*
 - **Nguồn phát**: Giá trị cấu hình với đúng hai lựa chọn — **máy admin** hoặc **lớp phủ dựng stream** — mặc định **lớp phủ**, bật/tắt và đổi được bởi admin. Chỉ áp cho **nhóm hướng khán giả**; nhóm chỉ-admin không đi qua nó. **Màn khán giả không bao giờ là nguồn phát.** Thiếu lớp phủ ⇒ im lặng, **không** lui tự động. *(`QĐ-102`, `QĐ-001` · FR-074b, FR-074c)*
 - **Chủ đề hiển thị**: Cấu hình cấp contest, đặt qua `PERM-023`, gồm đúng **ba trục tĩnh** — **bảng màu · logo giải · ảnh nền**. **Không** chứa tài sản động *(hình hiệu, clip, animation)* và **không** chứa phông chữ. Áp cho đúng **hai kênh public**; màn thí sinh, màn MC và màn admin nằm **ngoài** phạm vi chủ đề. *(`PRD-REQ-078`, `PERM-023`, `AGENTS.md` §Quy ước code)*
 
@@ -421,13 +430,13 @@ Không có.
 
 | User story | PRD requirement | Game rules | Functional requirements | Acceptance scenarios |
 |---|---|---|---|---|
-| US-001 | PRD-REQ-073, PRD-REQ-107, PRD-REQ-041 | `GR-037` §bảng ba loại thông tin, `GR-028` §Biên, `GR-004` C5, `GR-016` §Điều kiện, `GR-012` C2, C3 · `INV-018` · `NFR-06`, `NFR-20` | FR-001 → FR-010 | AC-001 → AC-008 |
+| US-001 | PRD-REQ-073, PRD-REQ-107, PRD-REQ-041, PRD-REQ-082 *(vế khán giả bị đuổi)*, `PRD-REQ-118` *(thẻ xem trước URL phòng)* | `GR-037` §bảng ba loại thông tin, `GR-028` §Biên, `GR-004` C5, `GR-016` §Điều kiện, `GR-012` C2, C3 · `INV-018` · `NFR-06`, `NFR-20` · `QĐ-170`, `QĐ-178` | FR-001 → FR-010 **+ FR-010a, FR-010b** | AC-001 → AC-008 **+ AC-008a, AC-008b, AC-008c** |
 | US-002 | PRD-REQ-073, PRD-REQ-107, PRD-REQ-049 | `GR-037` C4, C5, C9 · `INV-017` · `NFR-20`, `NFR-21` | FR-011 → FR-018 | AC-009 → AC-014 |
 | US-003 | PRD-REQ-049, PRD-REQ-073 | `GR-037` *(toàn bộ bảng + bảng §Mốc câu khép theo vòng)*, `GR-012` C2, `GR-008` §Điều kiện · `INV-017` · `TERM-057` | FR-019 → FR-032 **+ FR-015, FR-016, FR-054** | AC-015 → AC-029 **+ AC-012, AC-013, AC-049** |
-| US-004 | PRD-REQ-074, PRD-REQ-049, PRD-REQ-077 | `GR-037` C2, §Bấm trùng, §Không đổi gì · `STATE-039`, `EVENT-051`, `T-092` → `T-095` · `PERM-045`, `PERM-054` | FR-033 → FR-041 **+ FR-004, FR-028, FR-032** | AC-030 → AC-038 |
+| US-004 | PRD-REQ-074, PRD-REQ-049, PRD-REQ-077 | `GR-037` C2, §Bấm trùng, §Không đổi gì · `STATE-039`, `EVENT-051`, `T-092` → `T-095` · `PERM-045`, `PERM-054` · `QĐ-180`, `QĐ-186` | FR-033 → FR-041 **+ FR-041a, FR-041b, FR-004, FR-028, FR-032** | AC-030 → AC-038 **+ AC-038a, AC-038b** |
 | US-005 | PRD-REQ-075, PRD-REQ-041 | `GR-028` §Điều kiện, C4, C5, §Biên, `GR-025` C5, `GR-016` §Điều kiện · `STATE-033`, `EVENT-032`, `EVENT-033`, `T-087`, `T-088` · `INV-014`, `INV-018`, `INV-021` | FR-042 → FR-054 **+ FR-058a, FR-006, FR-007** | AC-039 → AC-049 **+ AC-058a, AC-005, AC-006** |
 | US-006 | PRD-REQ-076 | `GR-035` *(vế đồng hồ)* · `STATE-040`, `STATE-039` §Cho phép, `STATE-033` §Vào, `EVENT-034`, `EVENT-035`, `T-089`, `T-090`, §Invalid transitions · `INV-006`, `INV-014`, `INV-016`, `INV-021` | FR-055 → FR-064 **+ FR-055a, FR-058a, FR-052** | AC-050 → AC-059 **+ AC-050a, AC-058a** |
-| US-007 | PRD-REQ-077 | `GR-030` C1, C2, C3, §Ở phía viewer, `GR-016` C1 → C5, `GR-028` C4 · `INV-020` | FR-065 → FR-071 **+ FR-065a, FR-041** | AC-060 → AC-066 **+ AC-038, AC-069a** |
+| US-007 | PRD-REQ-077 | `GR-030` C1, C2, C3, §Ở phía viewer, `GR-016` C1 → C5, `GR-028` C4 · `INV-020` · `QĐ-185`, `QĐ-186`, `QĐ-187`, `QĐ-188` | FR-065 → FR-071 **+ FR-065a, FR-066a, FR-071a, FR-071b, FR-041, FR-041b** | AC-060 → AC-066 **+ AC-061a, AC-066a, AC-066b, AC-038, AC-038b, AC-069a** |
 | US-008 | PRD-REQ-078 | — *(requirement khai **Related game rules: —**)*; vế **không báo khán giả** kéo `GR-030` §Ở phía viewer vào qua FR-074a | FR-072 → FR-080 **+ FR-072a, FR-072b, FR-074a → FR-074e, FR-065a** | AC-067 → AC-075 **+ AC-067a, AC-069a → AC-069d** |
 | *(xuyên suốt)* | `NFR-36` → `NFR-39` · `AGENTS.md` §UX, §Quy ước code | — | FR-081 → FR-085 **+ FR-085a** | AC-076 → AC-079 **+ AC-079a** |
 
@@ -480,6 +489,10 @@ Không có.
 | `INV-006`, `INV-014`, `INV-016`, `INV-017`, `INV-018`, `INV-021` | tín hiệu luôn có outcome · **ba** chỗ chặn cứng, cặp loại trừ lớp phủ **không** là chỗ thứ tư · đồng hồ không đóng băng · đáp án chỉ rời server tới `PERM-045` · điểm được phép âm · lớp phủ không đổi trạng thái bên dưới; cặp *banner × lớp công bố* là **ngoại lệ duy nhất** được liệt kê, mọi tổ hợp lớp phủ khác vẫn bật cùng lúc được | AC-056 · AC-058a · AC-037 · AC-015, AC-025 · AC-005 · AC-047, AC-048, AC-058a, AC-059 |
 | `permissions.md` `PERM-044` vs `PERM-045` | đọc trên màn của chính mình ≠ công bố cho mọi màn; `PERM-044` **thắng cờ**, nên cú đóng tay **chặn** cú đẩy tại mốc câu khép | AC-036 · AC-024a |
 | `QĐ-088`, `QĐ-096`, `QĐ-102` | kênh một chiều · vào bằng một URL · khoá cổng không chặn lớp phủ | AC-002 · AC-001 · AC-011 |
+| `QĐ-170`, `QĐ-178` | đuổi khán giả theo mã phiên ẩn danh, vào lại được, khoá cổng chặn hẳn, lớp phủ không bị đuổi · thẻ xem trước URL phòng chỉ mang tên contest, cổng khoá vẫn trả | AC-008a · AC-008c · AC-008b |
+| `QĐ-175` | mỗi **loại** đồng hồ trong vòng một khe; Về đích `15` khe, tổng `58` | AC-069d |
+| `QĐ-180`, `QĐ-186` | MC thấy cờ ghế mất kết nối, chỉ đọc · dòng *"Hệ thống"* trên màn MC, không tới kênh public | AC-038a · AC-038b |
+| `QĐ-185`, `QĐ-187`, `QĐ-188` | kênh public không thấy hậu trường · không toast / popup / thông báo trừ lỗi, chỉ báo tĩnh khi lớp phủ mất kết nối · hiệu ứng theo **nguồn** thay đổi, can thiệp thì đột ngột | AC-066a · AC-066b · AC-061, AC-061a |
 | `NFR-36` → `NFR-39` | trạng thái đang xử lý · một khung nhìn · tiếng Việt và UTC+7 · bố cục theo vai | AC-076 · AC-077 · AC-078 · AC-079 |
 
 ### Acceptance Scenarios (chi tiết)
@@ -527,6 +540,21 @@ Không có.
 **Given** một vòng Vượt chướng ngại vật trong đó **cả bốn** thí sinh đã bị loại, bàn cờ còn hai hàng ngang ở trạng thái *chờ*, màn khán giả đang xem,
 **When** admin bấm **công bố** Chướng ngại vật,
 **Then** màn khán giả hiện **mọi** miếng ghép đã mở và hiện Chướng ngại vật; ở nhánh admin **không** bấm thì màn khán giả giữ nguyên bàn cờ và vòng **vẫn** kết thúc được — đây không phải trạng thái tắc; và điểm hàng ngang đã kiếm được của mọi ghế **không đổi** ở cả hai nhánh.
+
+**AC-008a** — *US*: US-001 · *FR*: FR-010a · `QĐ-170`, `QĐ-134`
+**Given** một trận đang chạy, hai máy đang xem màn khán giả, cổng phòng **chưa** khoá, một phiên admin giữ `PERM-064` `viewer.kick` và một phiên admin khác **không** giữ nó,
+**When** phiên không giữ permission gửi lệnh đuổi kết nối của máy thứ nhất, rồi phiên giữ permission gửi cùng lệnh đó, rồi người ở máy thứ nhất mở lại đường dẫn phòng,
+**Then** lệnh thứ nhất bị server **từ chối**; lệnh thứ hai ngắt kết nối của máy thứ nhất, máy thứ hai vẫn xem bình thường; nhật ký có đúng **một** dòng cho cú đuổi, mang **mã phiên ẩn danh** của kết nối bị đuổi ở trường *đối tượng*, và **0** dòng cho các lần vào phòng; lần mở lại vào được như một **phiên mới** với mã khác; **không** tài khoản hay vai nào được tạo cho phiên xem; và điểm cùng trạng thái trận **không đổi**.
+
+**AC-008c** — *US*: US-001 · *FR*: FR-010a · `QĐ-170`, `QĐ-102`
+**Given** cùng trận của AC-008a sau khi máy thứ nhất đã bị đuổi rồi vào lại, và một lớp phủ đang kết nối bằng cùng mã phòng,
+**When** phiên giữ `PERM-064` đuổi máy thứ nhất lần nữa, admin **khoá cổng**, rồi người ở máy thứ nhất mở lại đường dẫn phòng; sau đó phiên đó gửi lệnh đuổi nhắm vào kết nối **lớp phủ**,
+**Then** lần mở lại bị **cổng chặn** vì là một lượt vào mới; máy thứ hai vẫn xem bình thường; lệnh đuổi lớp phủ bị server **từ chối** và lớp phủ vẫn kết nối; và điểm cùng trạng thái trận **không đổi**.
+
+**AC-008b** — *US*: US-001 · *FR*: FR-010b · `QĐ-178`
+**Given** một contest có tên, một trận đang chạy với điểm `10 · 0 · 20 · −5` và một câu đang mở,
+**When** một công cụ đọc thẻ xem trước tải HTML ban đầu của đường dẫn phòng khán giả, rồi admin **khoá cổng** và công cụ tải lại,
+**Then** cả hai lần, HTML ban đầu đều chứa thẻ Open Graph và Twitter Card mang **tên contest**; **0** thẻ chứa nội dung câu hỏi, đáp án hay điểm; lần tải khi cổng khoá vẫn trả thẻ tĩnh đó dù khán giả mới không vào được phòng; và trạng thái trận **không đổi**.
 
 #### Nhóm B — Lớp phủ dựng stream (US-002)
 
@@ -689,6 +717,16 @@ Không có.
 **When** màn admin, màn MC, màn khán giả và lớp phủ cùng dựng nội dung,
 **Then** khuyến nghị lượt hiện trên màn admin **và** màn MC; nó **không** xuất hiện trên màn khán giả và lớp phủ; và cùng kết cục ở ca **hoà điểm** *(vị trí nhỏ hơn đi trước)*, ca **bảng tính lại sau mỗi lượt**, và ca **cả bốn cùng điểm** *(số vị trí nhỏ nhất đi trước)*.
 
+**AC-038a** — *US*: US-004 · *FR*: FR-041a, FR-037 · `QĐ-180`, `QĐ-093`
+**Given** một trận đang chạy, màn MC đang mở, màn khán giả đang xem, và ghế 3 vừa **mất kết nối**,
+**When** màn MC dựng bảng điểm, rồi phiên MC gửi thẳng tới server một lệnh **giữ** hay **gia hạn** cho ghế 3,
+**Then** bảng điểm của MC mang **cờ mất kết nối** ở ghế 3; cờ **không** kèm nút nào; lệnh của phiên MC bị server **từ chối** và để lại một dòng nhật ký; màn khán giả **không** mang cờ đó; và điểm cùng trạng thái trận **không đổi**.
+
+**AC-038b** — *US*: US-004, US-007 · *FR*: FR-041b · `QĐ-186`
+**Given** một trận đang chạy với điểm `40 · 30 · 20 · 10`, màn MC và màn khán giả đang mở,
+**When** admin **điều chỉnh điểm thủ công** ghế 4 bớt `5` kèm lý do, rồi ở một câu sau chấm **Huỷ kết quả** cho ghế 2,
+**Then** màn MC hiện ghế 4 là `5` và một dòng **tĩnh** ngay dưới bảng điểm: *"Hệ thống: điểm ghế 4 được điều chỉnh −5"* — **không** lý do, **không** tên người bấm; màn khán giả chỉ hiện số mới `5`, **không** có dòng nào; và cú **Huỷ kết quả** **không** sinh thêm dòng *"Hệ thống"* nào. Một điều chỉnh `0` sau đó cũng **không** sinh dòng *"Hệ thống"* nào.
+
 #### Nhóm E — Lớp hiển thị công bố kết quả (US-005)
 
 **AC-039** — *US*: US-005 · *FR*: FR-042, FR-043 · *GR*: `STATE-033` §Cho phép · `INV-021`
@@ -815,10 +853,15 @@ Không có.
 **When** admin lần lượt **sửa danh sách đề** và **gỡ một lệnh cấm**,
 **Then** hai kênh public **không** nhận bản tin nào về hai thao tác đó; banner *"đang kết nối lại"* của ghế mất kết nối chỉ hiện trên **máy ghế đó**, **không** trên hai kênh public; và bảng điểm trên hai kênh **không đổi** vì hai thao tác này không sinh event điểm.
 
-**AC-061** — *US*: US-007 · *FR*: FR-066 · *GR*: `GR-030` §Ở phía viewer
+**AC-061** — *US*: US-007 · *FR*: FR-066 · *GR*: `GR-030` §Ở phía viewer · `QĐ-188`
 **Given** điểm bốn ghế trên màn khán giả là `40 · 30 · 20 · 10`,
-**When** một thao tác của admin làm điểm ghế 1 tụt xuống `10`,
-**Then** ô điểm của ghế 1 đổi từ `40` sang `10` **đột ngột** — **không** hiệu ứng đếm ngược, **không** hiệu ứng chuyển tiếp, **không** dòng chữ giải thích; và cùng quy tắc áp cho bàn cờ Vượt chướng ngại vật.
+**When** một **thao tác can thiệp** của admin — **hoàn nguyên** một phán quyết đã cộng `30` cho ghế 1 — làm điểm ghế 1 tụt xuống `10`,
+**Then** vì điểm đổi **do một thao tác can thiệp**, ô điểm của ghế 1 đổi từ `40` sang `10` **đột ngột** — **không** hiệu ứng đếm ngược, **không** hiệu ứng chuyển tiếp, **không** dòng chữ giải thích; và cùng quy tắc áp cho bàn cờ Vượt chướng ngại vật khi nó đổi do một thao tác can thiệp.
+
+**AC-061a** — *US*: US-007 · *FR*: FR-066a, FR-085 · `QĐ-188`
+**Given** điểm bốn ghế trên màn khán giả là `40 · 30 · 20 · 10`, module animation phía client đã cấu hình hiệu ứng cho *cộng điểm sau phán quyết*, và hệ điều hành của máy xem **chưa** bật giảm chuyển động,
+**When** admin chấm **Đúng** cho ghế 2 một câu `10` điểm, rồi **hoàn nguyên** chính phán quyết đó, rồi lặp lại cú chấm trên một máy xem **đã** bật giảm chuyển động,
+**Then** ở cú chấm, ô điểm ghế 2 đổi `30 → 40` **có** hiệu ứng sân khấu; ở cú hoàn nguyên, ô điểm đổi `40 → 30` **đột ngột, không hiệu ứng**; hai lần đổi mang **tín hiệu nguồn** khác nhau từ engine *(diễn biến thi · thao tác can thiệp)* và client chọn hiệu ứng **theo tín hiệu**, **không** theo chênh lệch trạng thái; và trên máy đã bật giảm chuyển động, cú chấm **không** có hiệu ứng.
 
 **AC-062** — *US*: US-007 · *FR*: FR-067 · *GR*: `GR-030` **C1**, `GR-028` **C4**
 **Given** một trận trong đó vòng Khởi động đã cộng `30` điểm cho ghế 1, điểm hiện tại của ghế 1 là `40`, màn khán giả đang xem,
@@ -844,6 +887,16 @@ Không có.
 **Given** một trận có một vòng bị **bỏ** rồi **chạy lại**, nên biên bản sẽ có hai khối với hai nhãn khác nhau,
 **When** kiểm nội dung tới màn khán giả và lớp phủ trong suốt trận,
 **Then** **không** nhãn *"đã bỏ"*, *"đã chạy lại"*, *"kết thúc sớm"* hay *"hoàn thành"* nào xuất hiện trên hai kênh này; chúng chỉ tồn tại trong biên bản trận sau trận.
+
+**AC-066a** — *US*: US-007 · *FR*: FR-071a · `QĐ-185`
+**Given** một trận chạy trọn năm vòng, có tín hiệu Vượt chướng ngại vật chờ admin xác nhận, có Ngôi sao hy vọng được đặt, có một cú giành quyền điều khiển, màn khán giả và lớp phủ đang xem,
+**When** rà toàn bộ chữ hiển thị, nhãn trợ năng và tooltip trên hai kênh public suốt trận,
+**Then** **0** chuỗi nhắc tới *admin*, *ban tổ chức*, việc *duyệt* hay người bấm; trạng thái chờ, nếu hiện, ghi *"Đang chờ xác nhận"*; chỗ một icon đủ nghĩa — ví dụ Ngôi sao hy vọng — chỉ còn icon, tên đầy đủ có trong nhãn trợ năng và tooltip; và **0** trạng thái nào chỉ truyền đạt bằng màu.
+
+**AC-066b** — *US*: US-007, US-002 · *FR*: FR-071b · `QĐ-187`
+**Given** một trận đang chạy, màn khán giả và lớp phủ đang xem,
+**When** admin lần lượt chấm một câu, bỏ một vòng, mở và đóng lớp công bố; rồi lớp phủ mất mạng `5` giây và nối lại; rồi màn khán giả gặp một **lỗi** tải dữ liệu,
+**Then** **0** toast, popup hay thông báo nào xuất hiện trên hai kênh public cho ba thao tác đầu; trong lúc lớp phủ mất kết nối, nó hiện **một chỉ báo tĩnh nhỏ**, và chỉ báo **tự tắt** ngay khi nối lại mà không cần ai bấm; ca **lỗi** là ngoại lệ duy nhất được báo trên màn khán giả; và trạng thái trận **không đổi** ở mọi nhánh.
 
 #### Nhóm H — Chủ đề và các khe âm thanh (US-008)
 
@@ -882,10 +935,10 @@ Không có.
 **When** một mốc thi đấu thuộc nhóm hướng khán giả xảy ra,
 **Then** **không** có tiếng nào phát tới khán giả; hệ thống **không tự** đổi nguồn phát sang máy admin; **không** lỗi và **không** cảnh báo nào phát sinh; nhóm chỉ-admin **vẫn** phát trên máy admin; và tình trạng này chỉ chấm dứt khi **admin tự đổi** cấu hình — mọi luật và mọi con số của trận **không đổi** suốt thời gian đó.
 
-**AC-069d** — *US*: US-008 · *FR*: FR-074d, FR-074e · `QĐ-079`
+**AC-069d** — *US*: US-008 · *FR*: FR-074d, FR-074e · `QĐ-079`, `QĐ-175`
 **Given** một contest mới dựng, chưa gán file cho khe nào, danh sách khe âm thanh đang mở,
 **When** rà toàn bộ danh sách,
-**Then** nhóm **mốc thi đấu** có đúng **52** khe chia theo năm vòng — Khởi động `11` · Vượt chướng ngại vật `14` · Tăng tốc `8` · Về đích `15` · Câu hỏi phụ `4`; mỗi vòng có đúng **một** khe *đếm giờ* và **0** khe mang một con số giây trong tên; **0** khe của `Ô mạo hiểm` và **0** khe của cấu trúc *Bộ 8/12/16 câu hỏi* có mặt; **0** khe truyền hình ngoài trận *(nhạc hiệu mở đầu, giới thiệu cuộc thi, hình hiệu phần thi, trao giải…)* có mặt; toàn bộ `52` khe mang nhãn nhóm **hướng khán giả**; cộng `6` khe điều khiển ra tổng **58** khe; và danh sách **không đổi** khi đổi `timeSeconds` của bất kỳ câu hỏi nào.
+**Then** nhóm **mốc thi đấu** có đúng **52** khe chia theo năm vòng — Khởi động `11` · Vượt chướng ngại vật `14` · Tăng tốc `8` · Về đích `15` · Câu hỏi phụ `4`; mỗi **loại đồng hồ** trong một vòng có đúng **một** khe *đếm giờ* — Về đích có hai, *đếm giờ suy nghĩ* và *đếm giờ thực hành* — và **0** khe mang một con số giây trong tên; **0** khe của `Ô mạo hiểm` và **0** khe của cấu trúc *Bộ 8/12/16 câu hỏi* có mặt; **0** khe truyền hình ngoài trận *(nhạc hiệu mở đầu, giới thiệu cuộc thi, hình hiệu phần thi, trao giải…)* có mặt; toàn bộ `52` khe mang nhãn nhóm **hướng khán giả**; cộng `6` khe điều khiển ra tổng **58** khe; và danh sách **không đổi** khi đổi `timeSeconds` của bất kỳ câu hỏi nào.
 
 **AC-070** — *US*: US-008 · *FR*: FR-075
 **Given** một contest có khe *bỏ vòng* **đã gán** file và khe *chạy lại vòng* **để trống**, một trận đang chạy,

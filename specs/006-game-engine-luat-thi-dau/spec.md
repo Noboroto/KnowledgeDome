@@ -8,7 +8,7 @@
 
 **Input**: EPIC-006 — Game engine và luật thi đấu (`docs/PRD.md` §11 dòng 456-467, §12)
 
-**Nguồn**: `docs/PRD.md` (EPIC-006 §11; PRD-REQ-036→050, PRD-REQ-088→093 §12; Core Game Loop §8.1, §8.2; Game States §9; JOURNEY-005 §10; ma trận truy nguyên §18) · `docs/game-rules.md` (`GR-001`→`GR-037` toàn bộ, 23 nguyên tắc nền, 4 bảng dùng chung) · `docs/game-state-machine.md` (`STATE-017`→`STATE-021` cấp câu, `STATE-022`→`STATE-028` cấp ghế, `STATE-029`→`STATE-032` cấp tín hiệu, `STATE-041`→`STATE-043` ô chữ, `EVENT-009`→`EVENT-015`, `EVENT-037`→`EVENT-048`, `INV-001`→`INV-022`) · `docs/glossary.md` (`TERM-020`, `TERM-022`, `TERM-023`, `TERM-025`→`TERM-029`, `TERM-037`, `TERM-043`, `TERM-045`→`TERM-048`, `TERM-053`, `TERM-057`, `TERM-058`) · `docs/traceability.md`. `docs/reviews/**` và `plans/**` **không phải nguồn**.
+**Nguồn**: `docs/PRD.md` (EPIC-006 §11; PRD-REQ-036→050, PRD-REQ-088→093 §12; Core Game Loop §8.1, §8.2; Game States §9; JOURNEY-005 §10; ma trận truy nguyên §18) · `docs/game-rules.md` (`GR-001`→`GR-037` toàn bộ, 23 nguyên tắc nền, 4 bảng dùng chung) · `docs/game-state-machine.md` (`STATE-017`→`STATE-021` cấp câu, `STATE-022`→`STATE-028` cấp ghế, `STATE-029`→`STATE-032` cấp tín hiệu, `STATE-041`→`STATE-043` ô chữ, `EVENT-009`→`EVENT-015`, `EVENT-037`→`EVENT-048`, `INV-001`→`INV-022`) · `docs/glossary.md` (`TERM-020`, `TERM-022`, `TERM-023`, `TERM-025`→`TERM-029`, `TERM-037`, `TERM-043`, `TERM-045`→`TERM-048`, `TERM-053`, `TERM-057`, `TERM-058`) · `docs/traceability.md` · `docs/decisions.md` (`QĐ-173`, `QĐ-174`, `QĐ-176`, `QĐ-188`). `docs/reviews/**` và `plans/**` **không phải nguồn**.
 
 **Quy ước truy nguyên của feature này**: EPIC-006 khai *"Related game rules: `GR-001` → `GR-037` (toàn bộ)"* và *"Scope: Năm vòng và **luật từng vòng**"*. Luật số học của từng vòng (`GR-001`→`GR-025`) vì thế **thuộc phạm vi EPIC-006 qua chính khai báo epic**, dù PRD không sinh một `PRD-REQ-NNN` riêng cho mỗi con số. Ở những FR đó, cột PRD trỏ tới **neo PRD gần nhất còn hiệu lực** — `PRD §8.2` (Core Game Loop cấp câu, bảng *Số câu theo luật*), `PRD §9.2` (bảng trạng thái cấp trận, khai đủ mức điểm và thời gian từng vòng) và mục **EPIC-006 §11** — thay vì bịa một mã `PRD-REQ` không tồn tại. Đây **không phải** `NEEDS CLARIFICATION`: hành vi có nguồn chuẩn tắc đầy đủ ở `docs/game-rules.md`, chỉ là PRD chọn tham chiếu thay vì sao chép.
 
@@ -301,7 +301,7 @@ Actor chính: **ACTOR-007 server** *(thi hành)* và **ACTOR-001 admin** *(phán
 - **FR-005**: Số lựa chọn phán quyết MUST đổi theo vòng: hai lựa chọn **Đúng / Sai** ở vòng mà *Sai* trừ **0** điểm (Khởi động lượt riêng, câu hàng ngang VCNV, Tăng tốc, Câu hỏi phụ, Về đích người thi chính); ba lựa chọn **Đúng / Sai / Huỷ kết quả** ở vòng mà *Sai* kéo theo hình phạt (Khởi động lượt chung, Về đích người cướp quyền, Về đích câu có Ngôi sao hy vọng). *(US-001 · PRD-REQ-038 · GR-026, bảng §Phán quyết có hai hay ba lựa chọn · AC-007)*
 - **FR-006**: Lựa chọn **Huỷ kết quả** MUST luôn có mặt khi một câu **chỉ có bản gửi quá hạn**, kể cả ở vòng mà *Sai* trừ 0 điểm. Dù hai hay ba lựa chọn, vẫn MUST là **một** phán quyết cho một câu. *(US-001 · PRD-REQ-038 · bảng §Bản gửi quá hạn, bảng §Phán quyết · AC-008)*
 - **FR-007**: Khi một ghế có bản gửi **hợp lệ** và còn gửi thêm bản **quá hạn**, hệ thống MUST giữ **cả hai** và MUST đánh dấu bản quá hạn bằng màu đỏ; bản quá hạn MUST NOT tự ghi đè bản hợp lệ, và hệ thống MUST NOT tự loại bản quá hạn. Cả việc **hiển thị** lẫn việc **chấm** bản quá hạn MUST là thao tác bấm của admin. *(US-001 · PRD-REQ-036, PRD-REQ-038 · bảng §Bản gửi quá hạn, GR-035 C6 · AC-009, AC-030)*
-- **FR-008**: Phép chuẩn hoá bài làm MUST gồm ba bước **bắt buộc** — không phân biệt hoa thường, cắt khoảng trắng hai đầu, gộp khoảng trắng thừa — và một bước **tuỳ chọn** là bỏ dấu tiếng Việt, mặc định **TẮT**. Phép chuẩn hoá MUST là hàm thuần, tất định. Bài làm **gốc** MUST được lưu; kết quả chuẩn hoá MUST chỉ là dữ liệu tạm để hiển thị. Danh sách đáp án được chấp nhận MUST cố định từ lúc soạn câu và MUST NOT sửa được giữa trận. *(US-001 · PRD-REQ-036 · GR-027 · AC-010 → AC-014)*
+- **FR-008**: Phép chuẩn hoá bài làm MUST gồm ba bước **bắt buộc** — không phân biệt hoa thường, cắt khoảng trắng hai đầu, gộp khoảng trắng thừa — và một bước **tuỳ chọn** là bỏ dấu tiếng Việt, mặc định **TẮT**. Phép chuẩn hoá MUST là hàm thuần, tất định. Bài làm **gốc** MUST được lưu; kết quả chuẩn hoá MUST chỉ là dữ liệu tạm để hiển thị. Câu MUST mang **một** đáp án chuẩn, MUST NOT có danh sách đáp án tương đương; biến thể được chấp nhận ghi ở trường **giải thích đáp án** (`QĐ-182`). Đáp án chuẩn MUST cố định từ lúc soạn câu và MUST NOT sửa được giữa trận. *(US-001 · PRD-REQ-036 · GR-027 · `QĐ-182` · AC-010 → AC-014)*
 - **FR-009**: Ở **Tăng tốc** và **câu hàng ngang Vượt chướng ngại vật**, cú bấm *chốt câu* của admin MUST chính là phán quyết cho mọi ghế chưa được chấm, và những ghế đó MUST tính là **Sai**. Ở Tăng tốc, ghế đó MUST nhận 0 và MUST NOT giữ chỗ trong thang xếp hạng. Ở câu hàng ngang VCNV, ghế đó MUST nhận 0 và MUST NOT bị loại khỏi vòng. Hệ thống MUST NOT có bộ đếm tự chốt khi hết giờ. Quy tắc này MUST NOT áp lên tín hiệu *"Mở chướng ngại vật"* đang chờ duyệt. *(US-001, US-009, US-010 · PRD-REQ-036 · GR-026 C4, C5 · AC-004, AC-005)*
 - **FR-009a**: Ở **Tăng tốc** và **câu hàng ngang VCNV**, dấu Đúng/Sai của từng ghế MUST sửa lại được **không giới hạn số lần** cho tới mốc admin bấm *chốt câu*; hệ thống MUST NOT khoá dấu của một ghế ngay khi đặt. Sự kiện điểm MUST chỉ sinh tại **cú bấm *chốt câu***, và từ mốc đó MUST NOT còn đường đổi phán quyết của bất kỳ ghế nào trong câu — sửa sai MUST đi qua điều chỉnh điểm thủ công. Điều này khớp `GR-013` §Bấm trùng *("không có đường đổi phán quyết của một người **sau khi đã chốt câu**")* và `GR-008` §Thứ tự đánh giá *("chấm **toàn bộ** thí sinh → rồi mới đóng câu")*. *(US-001, US-009, US-010 · PRD-REQ-036, PRD-REQ-037 · GR-008 §Thứ tự đánh giá, GR-013 §Bấm trùng, GR-026 C4, INV-009 · AC-004a)*
 - **FR-010**: Thời điểm admin chấm được MUST phụ thuộc **kênh trả lời**, không phụ thuộc vòng: kênh **nói** (mode sân khấu) MUST không có nút gửi phía thí sinh và nút chấm MUST bấm được bất cứ lúc nào; kênh **gõ** (mode nhập liệu và các vòng luôn gõ máy) MUST giữ nút gửi sống tới **`hạn chót`** rồi tắt, và MUST khoá nút chấm tới **`hạn chót + padding`** — tức tới khi **cửa sổ giữ bản tới muộn** của FR-070a đã đóng, **không** chỉ tới `hạn chót`; riêng **Khởi động**, vốn không có biên trên, MUST mở nút chấm ngay tại `hạn chót`; kênh **thực hành** MUST để nút chấm sống suốt vì không có ô nhập nào để chờ. *(US-001, US-011 · PRD-REQ-036, PRD-REQ-038 · bảng §Kênh trả lời, GR-019 · AC-016)*
@@ -359,7 +359,7 @@ Actor chính: **ACTOR-007 server** *(thi hành)* và **ACTOR-001 admin** *(phán
 - **FR-042**: Phạm vi quy tắc không-lặp-câu MUST là **toàn contest, xuyên mọi trận**; cờ đã-dùng MUST NOT bị đặt lại kể cả khi bỏ vòng hay chạy lại vòng. *(US-006 · PRD-REQ-047 · GR-031 §Điều kiện, GR-030 · AC-053, AC-060)*
 - **FR-043**: Hệ thống MUST kiểm đủ câu tại cửa vào **từng vòng**, MUST NOT kiểm một lần lúc bắt đầu trận. Vòng thiếu câu MUST không mở được — đây là một trong đúng **ba** chỗ chặn cứng — trong khi các vòng khác MUST vẫn mở bình thường. *(US-006 · PRD-REQ-048 · GR-031 C3, INV-014 · AC-054)*
 - **FR-044**: Số câu của một vòng MUST là con số cố định của luật (lượt riêng **6** mỗi thí sinh · lượt chung **12** · VCNV **4** hàng ngang + **1** ô trung tâm · Tăng tốc **4** · Về đích **3** mỗi gói · Câu hỏi phụ **3**). Hệ thống MUST NOT tự sinh câu thứ N+1, và tình huống *"kho đề cạn giữa vòng"* MUST NOT tồn tại. *(US-006 · PRD-REQ-048 · bảng §Số câu theo luật, GR-031 C4, INV-012 · AC-057)*
-- **FR-045**: Đơn vị chọn tay và đơn vị rút của vòng Vượt chướng ngại vật MUST là một **bộ** gồm **1 Chướng ngại vật** *(từ khoá + hình ảnh 5 miếng ghép)*, **4 hàng ngang** và **1 câu ô trung tâm**. Bốn hàng ngang MUST mang số thứ tự cố định ứng với một miếng ghép ở một góc cố định, và MUST NOT hoán đổi được giữa các bộ. Một bộ MUST chỉ khả dụng khi **cả sáu thành phần đều chưa dùng**. *(US-006, US-009 · PRD-REQ-092 · GR-031 §Ngoại lệ, TERM-058 · AC-056)*
+- **FR-045**: Đơn vị chọn tay và đơn vị rút của vòng Vượt chướng ngại vật MUST là một **bộ** gồm **1 Chướng ngại vật** *(từ khoá + hình ảnh 5 miếng ghép)*, **4 hàng ngang** và **1 câu ô trung tâm**. Câu ô trung tâm **CHÍNH là gợi ý cuối** của Chướng ngại vật nên MUST là **một trường** nội dung — bộ MUST NOT mang một trường *gợi ý cuối* thứ hai tách khỏi câu đó; **từ khoá** và **hình ảnh** của Chướng ngại vật MUST lưu ở hai trường **riêng**, không gộp vào câu ô trung tâm (`QĐ-176`, luật gốc §Vượt chướng ngại vật *"1 miếng ghép ở ô trung tâm và cũng là gợi ý cuối cùng"*). Bốn hàng ngang MUST mang số thứ tự cố định ứng với một miếng ghép ở một góc cố định, và MUST NOT hoán đổi được giữa các bộ. Một bộ MUST chỉ khả dụng khi **cả sáu thành phần đều chưa dùng**. *(US-006, US-009 · PRD-REQ-092 · GR-031 §Ngoại lệ, TERM-058, `QĐ-176` · AC-056, AC-128a)*
 - **FR-046**: Phép kiểm kho của vòng Vượt chướng ngại vật MUST đếm **bộ nguyên vẹn**, MUST NOT đếm số câu; đủ số câu MUST NOT là điều kiện đủ để mở vòng. *(US-006, US-009 · PRD-REQ-092 · GR-031 C3b · AC-055)*
 - **FR-047**: Khi admin chỉ định một hàng ngang, câu ô trung tâm, hoặc Chướng ngại vật làm câu Câu hỏi phụ, hệ thống MUST cảnh báo rằng thao tác đó **làm vỡ một bộ** và MUST nêu rõ bộ nào. Thứ tự ưu tiên rút tự động của Câu hỏi phụ MUST xếp kho Vượt chướng ngại vật **cuối cùng**. *(US-006, US-012 · PRD-REQ-093 · GR-031 C3c, GR-023 §Nguồn đề · AC-058)*
 - **FR-048**: Trong một trận `practice` chạy bên trong một contest **thật**, phép lọc kho đề MUST đảo chiều: kho khả dụng MUST chỉ gồm những câu **đã dùng** ở các trận thật trước đó. Trận `practice` MUST NOT tiêu thêm câu nào và MUST NOT thấy được đề chưa thi. *(US-006 · PRD-REQ-047 · GR-031 C9 · AC-062)*
@@ -410,9 +410,9 @@ Actor chính: **ACTOR-007 server** *(thi hành)* và **ACTOR-001 admin** *(phán
 - **FR-080**: Ở vòng VCNV, điểm MUST chỉ đến từ đúng **ba** đường: câu hàng ngang được chấm Đúng · tín hiệu *Mở chướng ngại vật* được chấm Đúng · điều chỉnh điểm thủ công của admin. Thao tác mở/đóng bằng tay của admin MUST NOT tự sinh điểm cho ai. *(US-009 · PRD-REQ-058 · GR-009 §Không đổi gì, C15 · AC-124)*
 - **FR-081**: Chấm **Sai** một tín hiệu giải Chướng ngại vật MUST đặt cờ **bị loại khỏi vòng** cho ghế đó và MUST NOT trừ điểm. Phạm vi *"bị loại"* MUST là **một vòng** — ghế đó MUST vẫn thi các vòng sau và vẫn có thể thắng trận. Điểm hàng ngang đã kiếm được của ghế bị loại MUST giữ nguyên. *(US-009 · PRD §9.2, EPIC-006 §11 · GR-010 C1, C3, INV-019 · AC-125, AC-127)*
 - **FR-082**: Số lần đoán Chướng ngại vật của mỗi ghế MUST là **một**; hệ thống MUST NOT khoá quyền trả lời câu hàng ngang của ghế đó trong lúc tín hiệu còn **chờ duyệt**, vì khoá sớm nghiêm hơn luật và mâu thuẫn với quy tắc *"admin bấm No ⇒ không mất gì"*. *(US-009 · PRD-REQ-046 · GR-009 C14, GR-010 §Biên · AC-123)*
-- **FR-083**: Gợi ý cuối ở ô trung tâm MUST kích hoạt khi **cả 4 hàng ngang đã được HỎI** — điều kiện MUST đọc theo *hàng ngang đã hỏi*, MUST NOT đọc theo *miếng ghép đã mở*, nên giai đoạn này MUST luôn tới được. Câu ô trung tâm MUST cho **+10** và mở ô khi Đúng, và MUST NOT mở ô khi Sai; băng điểm MUST là **20** trong cả hai trường hợp, không phụ thuộc kết quả câu ô trung tâm. Thời gian suy nghĩ câu ô trung tâm MUST dùng giá trị **(a)** của FR-083a *(chung với câu hàng ngang)*, còn cửa sổ giải Chướng ngại vật sau gợi ý cuối MUST dùng giá trị **(b)** — một knob **riêng**, mặc định cũng **15 giây** — và cho **+20** khi đúng. *(US-009 · PRD §9.2, EPIC-006 §11 · GR-011 C1 → C4, C6 · AC-128 → AC-131)*
+- **FR-083**: Gợi ý cuối — **chính là câu ô trung tâm** (`QĐ-176`, FR-045) — MUST kích hoạt khi **cả 4 hàng ngang đã được HỎI** — điều kiện MUST đọc theo *hàng ngang đã hỏi*, MUST NOT đọc theo *miếng ghép đã mở*, nên giai đoạn này MUST luôn tới được. Câu ô trung tâm MUST cho **+10** và mở ô khi Đúng, và MUST NOT mở ô khi Sai; băng điểm MUST là **20** trong cả hai trường hợp, không phụ thuộc kết quả câu ô trung tâm. Thời gian suy nghĩ câu ô trung tâm MUST dùng giá trị **(a)** của FR-083a *(chung với câu hàng ngang)*, còn cửa sổ giải Chướng ngại vật sau gợi ý cuối MUST dùng giá trị **(b)** — một knob **riêng**, mặc định cũng **15 giây** — và cho **+20** khi đúng. *(US-009 · PRD §9.2, EPIC-006 §11 · GR-011 C1 → C4, C6, `QĐ-176` · AC-128 → AC-131 **+ AC-128a**)*
 - **FR-083a**: Vòng Vượt chướng ngại vật MUST có **đúng hai** giá trị cấu hình thời gian, cả hai ở **cấp vòng** và đổi **độc lập** với nhau: **(a)** *thời gian suy nghĩ mỗi câu* — dùng chung cho **câu hàng ngang** và **câu ô trung tâm**; **(b)** *cửa sổ giải Chướng ngại vật sau gợi ý cuối*. Preset `O26_DEFAULT@1` MUST đặt **15 giây** cho cả hai; đổi (a) MUST NOT làm đổi (b) và ngược lại. Câu VCNV MUST NOT khai thời lượng riêng — người soạn đề không nhập, và nếu dữ liệu có mang thì engine MUST bỏ qua. Hệ thống MUST NOT hard-code con số 15 ở đường xử lý nào. *(US-009 · **`QĐ-106`**, PRD-REQ-008 §Note ngoại lệ, PRD §9.2 `STATE-004`, EPIC-006 §11, GOAL-002 · GR-008 §Điều kiện, GR-011 §Điều kiện · luật gốc §VCNV *(hai mệnh đề 15 giây riêng biệt)* · `AGENTS.md` §Quy ước code · AC-131a)*
-- **FR-120**: Khi một trận bắt đầu với **dưới 4 ghế**, engine MUST áp **nguyên luật 4 ghế** và MUST coi các ghế thiếu người là **ghế bỏ thi** — vô hiệu hoá từ trước mốc đóng băng, điểm **luôn 0**, không phát được tín hiệu nào. Ghế bỏ thi MUST vào bảng điểm và bảng xếp hạng và MUST được xếp hạng **bình thường như một ghế 0đ**; phép tìm nhóm hoà cần phân định MUST **chỉ xét ghế hoạt động**. Ghế bỏ thi MUST vẫn được cấp lượt ở **Khởi động lượt riêng** và **Về đích**, và MUST chỉ đi tiếp bằng thao tác **bỏ qua của admin**; bỏ qua **trước** mốc hiển thị MUST trả câu về kho theo FR-041. Mọi phép kiểm kho đề MUST giữ mẫu số là **số ghế đã gán**. Engine MUST NOT có đường xử lý nào cho **trên 4 ghế** — hàng rào nằm ở cú bắt đầu trận, thuộc `specs/005` FR-035. *(US-009, US-011, US-012 · **PRD-REQ-114** · GR-036 C5b, GR-020 C6, GR-022, GR-016, GR-017 §Biên · `QĐ-105` · AC-209)*
+- **FR-120**: Khi một trận bắt đầu với **dưới 4 ghế**, engine MUST áp **nguyên luật 4 ghế** và MUST coi các ghế thiếu người là **ghế bỏ thi** — vô hiệu hoá từ trước mốc đóng băng, điểm **luôn 0**, không phát được tín hiệu nào. Ghế bỏ thi MUST vào bảng điểm nhưng MUST NOT được xếp hạng: cột hạng MUST ghi **"—"**, ghế MUST đứng **cuối bảng** sau mọi ghế thi, và MUST NOT **đồng hạng** với một ghế thi nào — kể cả khi ghế thi đó cùng `0` điểm hoặc điểm âm (`QĐ-173`, bổ sung `QĐ-105`); phép tìm nhóm hoà cần phân định MUST **chỉ xét ghế hoạt động**. Ghế bỏ thi MUST vẫn được cấp lượt ở **Khởi động lượt riêng** và **Về đích**, và MUST chỉ đi tiếp bằng thao tác **bỏ qua của admin**; bỏ qua **trước** mốc hiển thị MUST trả câu về kho theo FR-041. Mọi phép kiểm kho đề MUST giữ mẫu số là **số ghế đã gán**. Engine MUST NOT có đường xử lý nào cho **trên 4 ghế** — hàng rào nằm ở cú bắt đầu trận, thuộc `specs/005` FR-035. *(US-009, US-011, US-012 · **PRD-REQ-114** · GR-036 C5b, GR-020 C6, GR-022, GR-016, GR-017 §Biên · `QĐ-105`, `QĐ-173` · AC-209)*
 - **FR-084**: Câu ô trung tâm MUST mở cho **mọi thí sinh chưa bị loại**, MUST NOT theo lượt, và MUST luôn trả lời bằng máy bất kể mode contest. *(US-009 · PRD §9.2, EPIC-006 §11 · GR-011 C5 · AC-132)*
 - **FR-085**: Thứ tự ba mốc cuối vòng VCNV MUST tất định vì cả ba đều là cú bấm của admin và nút sau chỉ bật khi nút trước đã bấm: **(1)** chấm câu ô trung tâm → **(2)** mở ô trung tâm → **(3)** mở cửa sổ 15 giây. Cửa sổ MUST đóng đúng 15 giây sau mốc (3), chung cho mọi thí sinh còn quyền. *(US-009 · PRD §9.2, EPIC-006 §11 · GR-011 §Thứ tự đánh giá · AC-131)*
 - **FR-086**: Khi **thí sinh cuối cùng** chưa bị loại giải sai Chướng ngại vật, vòng MUST kết thúc và MUST NOT ai được điểm Chướng ngại vật. Việc mở toàn bộ miếng ghép và công bố Chướng ngại vật MUST là thao tác **thủ công và tuỳ chọn** của admin; không bấm công bố MUST NOT là trạng thái tắc. Hàng ngang **chưa được hỏi** MUST bị bỏ và câu của nó MUST **trả lại kho** vì chưa hiển thị cho ai. Điểm hàng ngang đã ghi của **mọi** thí sinh MUST giữ nguyên. *(US-009, US-006 · PRD §9.2, EPIC-006 §11 · GR-012 C1 → C4, C7, C8, INV-019 · AC-135 → AC-138)*
@@ -421,6 +421,9 @@ Actor chính: **ACTOR-007 server** *(thi hành)* và **ACTOR-001 admin** *(phán
 
 - **FR-087**: Ở **Tăng tốc**, số câu MUST là **4**, mọi câu MUST luôn gõ máy bất kể mode contest, và thang điểm MUST là **40 / 30 / 20 / 10** theo thứ hạng, tính **chỉ trên tập người được chấm ĐÚNG**. Người được chấm Sai MUST nhận **0** và MUST NOT giữ chỗ trong thang. *(US-010 · PRD §9.2 `STATE-005`, EPIC-006 §11 · GR-013 C1, C3, C4, C6 · AC-140, AC-141, AC-145)*
 - **FR-088**: Mốc xếp hạng Tăng tốc MUST là **server-received timestamp của bản cuối hợp lệ**. Thứ tự đánh giá MUST tất định: **(1)** ghi nhận tập người được chấm Đúng → **(2)** sắp theo mốc, độ phân giải mili-giây → **(3)** gộp người cùng mốc thành **một bậc** → **(4)** gán điểm theo bậc, bậc kế **nhảy qua** đúng số người trong nhóm hoà → **(5)** phát **một** sự kiện điểm cho cả bảng tại cú bấm chốt câu. *(US-010 · PRD-REQ-040, PRD-REQ-042 · GR-013 §Thứ tự đánh giá, GR-014 · AC-142, AC-143)*
+- **FR-088a**: Ở Tăng tốc, admin MUST chấm **Đúng** được một ghế **còn hoạt động** mà **không có bài** — ghế không gửi bản nào. Ghế được chấm Đúng mà **không có mốc** MUST đứng **cuối thang**, sau mọi ghế được chấm Đúng có mốc, ở bước (2) của FR-088. Quy tắc này MUST NOT áp cho ghế **bị vô hiệu hoá giữa câu**: ghế đó theo FR-115 và `GR-036` C7 — mặc định **Sai**, đường bù duy nhất là điều chỉnh điểm thủ công. *(US-010 · PRD-REQ-040 · GR-013, GR-036 C7, `QĐ-174`, `QĐ-047` · AC-150a, AC-203)*
+- **FR-088c**: Ở Tăng tốc, **từ hai** ghế trở lên được chấm Đúng mà cùng **không có mốc** MUST đứng **chung một bậc** ở cuối thang, sau mọi ghế được chấm Đúng có mốc, và MUST nhận **cùng mức điểm** — bậc đó đi qua bước (3) và (4) của FR-088 như một nhóm cùng mốc. Admin MUST vẫn đổi được thứ tự của các ghế đó theo FR-088b. *(US-010 · PRD-REQ-040 · GR-013 C8b, GR-014, `QĐ-174` · AC-150d)*
+- **FR-088b**: Ở Tăng tốc, admin MUST **đổi được thứ tự xếp hạng** của những ghế được chấm Đúng, kèm **lý do bắt buộc**. Hạng do admin đặt tay MUST **thay mốc thời gian** ở bước (2) của FR-088; các bước (3) → (5) giữ nguyên — ghế **cùng hạng** MUST nhận **cùng mức điểm**. Lý do trống sau khi cắt khoảng trắng hai đầu MUST bị server từ chối và MUST NOT đổi thứ tự. Hạng tay và lý do MUST đi vào **chính sự kiện điểm duy nhất** của câu (bước (5) của FR-088); hệ thống MUST NOT sinh một sự kiện điểm riêng cho thao tác đổi thứ tự. *(US-010 · PRD-REQ-040 · GR-013, GR-014, `QĐ-174` · AC-150b, AC-150c)*
 - **FR-089**: Ở Tăng tốc, hệ thống MUST NOT khoá ô nhập hay nút gửi sau lần trả lời đầu. Bản có nội dung **khác** bản trước MUST cập nhật cả nội dung lẫn mốc xếp hạng; bản có nội dung **y hệt** sau khi trim MUST NOT cập nhật mốc; bản **rỗng** sau khi trim MUST bị bỏ qua và MUST giữ bản hợp lệ trước đó. *(US-010 · PRD-REQ-066 · GR-015 C1 → C4 · AC-147 → AC-149)*
 - **FR-090**: Khi một ghế có bản hợp lệ **và** bản quá hạn, bản hợp lệ cuối MUST dùng cho xếp hạng và bản quá hạn MUST tô đỏ cho admin quyết. Khi một ghế **chỉ** có bản quá hạn và admin công nhận nó, **cả bảng xếp hạng của câu** MUST được tính lại. *(US-010 · PRD-REQ-066, PRD-REQ-038 · GR-015 C5, C6 · AC-150)*
 
@@ -453,7 +456,7 @@ Actor chính: **ACTOR-007 server** *(thi hành)* và **ACTOR-001 admin** *(phán
 #### Nhóm M — Mất kết nối và giữ ghế (US-013)
 
 - **FR-110**: Ghế mất kết nối MUST được giữ trong một ngưỡng chờ mặc định **120 giây**, đo bằng **đồng hồ server**, với biên **đóng** — đúng `120.000` giây vẫn trong ngưỡng. Ghế quay lại trong ngưỡng MUST được khôi phục trạng thái kèm thông báo đã kết nối lại. *(US-013 · PRD-REQ-050 · GR-036 C1, §Biên, TERM-043 · AC-196, AC-204)*
-- **FR-111**: Quá ngưỡng, hệ thống MUST **chỉ tô nổi bật** ghế đó trên màn admin kèm thời lượng đã mất kết nối. Hệ thống MUST NOT tự loại, MUST NOT tự xoá, và MUST NOT tự vô hiệu hoá ghế nào. Admin MUST có hai lựa chọn: **giữ** hoặc **gia hạn**. Admin MUST can thiệp được cả **trước** khi hết ngưỡng. *(US-013 · PRD-REQ-050 · GR-036 C2, C3, C9, NON-GOAL-010 · AC-197, AC-198, AC-204)*
+- **FR-111**: Quá ngưỡng, hệ thống MUST **chỉ tô nổi bật** ghế đó trên màn admin kèm thời lượng đã mất kết nối. Hệ thống MUST NOT tự loại, MUST NOT tự xoá, và MUST NOT tự vô hiệu hoá ghế nào. Admin MUST có hai lựa chọn với **hai hiệu lực khác nhau**: **giữ** ⇒ chờ **không hạn**, tắt tô nổi bật, ghế vẫn mang nhãn mất kết nối · **gia hạn** ⇒ hạn mới = **thời điểm bấm gia hạn** + `disconnectGraceMs` *(RuleConfig)*, tới hạn mà ghế chưa nối lại thì **cảnh báo lại**. Cả hai MUST NOT sinh sự kiện điểm. Admin MUST can thiệp được cả **trước** khi hết ngưỡng. Giao diện của hai lựa chọn thuộc `specs/007` FR-111. *(US-013 · PRD-REQ-050 · GR-036 C2, C3, C9, NON-GOAL-010 · `QĐ-181` · AC-197, AC-198, AC-204)*
 - **FR-112**: Mỗi lần mất kết nối MUST mở một cửa sổ chờ mới tính lại từ đầu — hệ thống MUST NOT cộng dồn thời gian các lần trước và MUST NOT giới hạn số lần. Hai ghế cùng mất kết nối MUST có hai cửa sổ **độc lập**. Mọi lần mất và nối lại MUST vào lịch sử và MUST NOT bị xoá. *(US-013 · PRD-REQ-050 · GR-036 C10, §Nối lại nhiều lần · AC-205)*
 - **FR-113**: Đồng hồ MUST NOT dừng vì một ghế mất kết nối; vòng MUST chạy tiếp bình thường. *(US-013 · PRD-REQ-050 · GR-036 C4, INV-016 · AC-199)*
 - **FR-114**: Gói khôi phục cho một ghế quay lại giữa câu MUST chứa: vòng và giai đoạn hiện tại · câu đang mở · **hạn chót theo server time** · bản gửi gần nhất **của chính ghế đó** · các cờ ghế còn hiệu lực · trạng thái chuông theo luật · bàn cờ VCNV · điểm công khai · lớp phủ đang bật. Gói khôi phục MUST NOT chứa đáp án chuẩn, MUST NOT chứa bài làm của ghế khác, và MUST NOT sinh sự kiện nào. Đồng hồ MUST NOT được đặt lại — mất kết nối MUST NOT mua thêm thời gian. *(US-013, US-007 · PRD-REQ-050, PRD-REQ-049 · GR-036 C8, INV-017 · AC-200, AC-207)*
@@ -467,17 +470,19 @@ Actor chính: **ACTOR-007 server** *(thi hành)* và **ACTOR-001 admin** *(phán
 - **FR-121**: Mỗi lần một câu được **hiển thị** cho thí sinh, nhật ký sự kiện của trận MUST ghi lại **phiên bản nào** của câu đã dùng *(tham chiếu tới bản do kho đề lưu — `PRD-REQ-115`, `specs/002` FR-004b)*, đủ để dựng lại và in lại trận đúng nội dung đã lên sóng kể cả khi câu bị sửa về sau. Việc sửa câu ở kho đề MUST NOT đổi nội dung mà một trận đã ghi. *(US-006 · **PRD-REQ-115**, PRD-REQ-047 · GR-031, INV-001, INV-022 · `QĐ-107` · AC-052)*
 - **FR-119**: Mọi bài làm dạng chữ MUST được cắt khoảng trắng hai đầu ở **cả** phía giao diện lẫn phía server trước khi lưu và trước khi đối chiếu. *(US-001, US-008, US-010 · `AGENTS.md` §Quy ước code · GR-006, GR-015, GR-027 · AC-010, AC-100)*
 
+- **FR-119a**: Mỗi lần **điểm** hoặc **bàn cờ VCNV** đổi, engine MUST phát một **tín hiệu ngữ nghĩa** nêu **nguồn** của lần đổi đó, thuộc đúng một trong hai lớp: **diễn biến thi** *(phán quyết, cộng điểm sau phán quyết, mở câu, lộ đáp án, mở ô chữ, công bố kết quả)* hoặc **thao tác can thiệp** *(bỏ vòng, chạy lại vòng, kết thúc sớm, hoàn nguyên, điều chỉnh điểm tay, sửa danh sách đề, gỡ lệnh cấm)*. Client MUST NOT suy nguồn của một lần đổi từ chênh lệch trạng thái trước–sau, vì một lần hoàn nguyên và một phán quyết làm điểm đổi giống hệt nhau. Engine MUST chỉ phát tín hiệu; việc tín hiệu nào được có hiệu ứng thuộc module animation phía client (`specs/009` FR-085, FR-066). *(mọi US · `QĐ-188`, `QĐ-076` · `AGENTS.md` §Quy ước code *(animation độc lập với engine)* · AC-209a)*
+
 ### Key Entities
 
-- **Sự kiện điểm**: Một bản ghi append-only mô tả một phán quyết hoặc một điều chỉnh làm đổi điểm. Ở mọi vòng trừ Tăng tốc, nó ứng với **một** thí sinh và chống trùng theo *(câu, thí sinh, loại phán quyết)*; ở Tăng tốc, nó ứng với **cả bảng** của một câu. *(TERM-022)*
+- **Sự kiện điểm**: Một bản ghi append-only mô tả một phán quyết hoặc một điều chỉnh làm đổi điểm. Ở mọi vòng trừ Tăng tốc, nó ứng với **một** thí sinh và chống trùng theo *(câu, thí sinh, loại phán quyết)*; ở Tăng tốc, nó ứng với **cả bảng** của một câu, và mang thêm **hạng tay cùng lý do** khi admin đã đổi thứ tự xếp hạng (`QĐ-174`). *(TERM-022)*
 - **Nhật ký sự kiện của trận**: Chuỗi linear, chỉ thêm, không bao giờ xoá — nguồn duy nhất để tính điểm và để dựng lại trạng thái trận tại bất kỳ mốc thời gian nào. *(INV-001, INV-002, INV-022)*
 - **Tín hiệu**: Một hành động của thí sinh đã tới server — bấm chuông, chọn hàng ngang, bấm *Mở chướng ngại vật*, gửi đáp án. Mang server timestamp, có đúng một outcome *(thực thi / bị từ chối / trơ)*, gắn với một **đích** *(lượt chọn · câu · vòng)*, và vào lịch sử vĩnh viễn. *(TERM-026, TERM-027, STATE-029 → STATE-032)*
 - **Hàng đợi đang hoạt động**: Tập tín hiệu còn hiệu lực với đích chưa đóng, xử lý FIFO thuần theo server timestamp; đặt lại khi đích đóng. Khác hẳn **lịch sử tín hiệu**, thứ không bao giờ bị xoá. *(TERM-026)*
 - **Câu khép**: Mốc mà không còn ai được trả lời câu đó nữa. Khởi động lượt riêng, câu hàng ngang và câu ô trung tâm VCNV, Tăng tốc: khép tại **cú bấm chấm**. Khởi động lượt chung: khép tại cú bấm chấm **hoặc** khi hết cửa sổ chuông 3 giây mà không ai bấm. Về đích: khép khi cửa sổ cướp quyền đã đóng **và** người cướp đã được chấm, hoặc hết 5 giây không ai bấm, hoặc người thi chính được chấm **Đúng**. Khi admin **kích hoạt tay** một tín hiệu sau phán quyết *Huỷ kết quả*, mốc khép **lùi** tới sau khi người được kích hoạt đã được chấm. *(TERM-057)*
-- **Bộ Vượt chướng ngại vật**: Đơn vị chọn và rút của vòng VCNV — 1 Chướng ngại vật + 4 hàng ngang mang số thứ tự cố định + 1 câu ô trung tâm; chỉ khả dụng khi cả sáu thành phần chưa dùng. *(TERM-058)*
+- **Bộ Vượt chướng ngại vật**: Đơn vị chọn và rút của vòng VCNV — 1 Chướng ngại vật *(từ khoá và hình ảnh, hai trường riêng)* + 4 hàng ngang mang số thứ tự cố định + 1 câu ô trung tâm, **chính là gợi ý cuối**, một trường; chỉ khả dụng khi cả sáu thành phần chưa dùng. *(TERM-058, `QĐ-176`)*
 - **Băng điểm Chướng ngại vật**: Giá trị hiện tại của Chướng ngại vật, là **hàm** đọc theo số hàng ngang không còn ở trạng thái chờ, không phải bộ đếm cộng dồn. *(TERM-053)*
 - **Cờ đã-dùng của câu**: Dấu vết phạm vi **contest**, đặt tại mốc câu **hiển thị cho thí sinh**, không bao giờ đặt lại. *(TERM-048)*
-- **Thứ hạng tốc độ**: Quan hệ thứ tự giữa những người được chấm Đúng của một câu Tăng tốc, tính trên mốc server nhận của bản cuối hợp lệ, với quy tắc gộp bậc và nhảy bậc. *(TERM-037)*
+- **Thứ hạng tốc độ**: Quan hệ thứ tự giữa những người được chấm Đúng của một câu Tăng tốc, tính trên mốc server nhận của bản cuối hợp lệ, với quy tắc gộp bậc và nhảy bậc. Ghế được chấm Đúng mà không có mốc đứng cuối; admin thay được mốc bằng **hạng tay** kèm lý do bắt buộc. *(TERM-037, `QĐ-174`)*
 - **Ngưỡng chờ kết nối**: Cửa sổ 120 giây mặc định mở tại thời điểm phát hiện một ghế mất kết nối; quá ngưỡng chỉ tô nổi bật, không sinh hệ quả nào. *(TERM-043)*
 
 ## Success Criteria *(mandatory)*
@@ -512,7 +517,7 @@ Actor chính: **ACTOR-007 server** *(thi hành)* và **ACTOR-001 admin** *(phán
 
 ## Open Questions
 
-> Hai mục dưới đây là **missing source behavior nằm ngoài phạm vi v1**, ghi lại để phiên bản sau không lấp bằng suy diễn. Không mục nào chặn v1.
+> OQ-004 và OQ-005 là **missing source behavior nằm ngoài phạm vi v1**, ghi lại để phiên bản sau không lấp bằng suy diễn; hai mục đó không chặn v1. Hai câu phát sinh từ `QĐ-174` đã chốt ở chính `QĐ-174`: nhiều ghế Đúng không có mốc chung một bậc (FR-088c); ghế bị vô hiệu hoá giữa câu vẫn mặc định Sai (FR-088a, FR-115).
 
 - **OQ-004 — ngoài phạm vi v1, đã có mặc định**: **Băng điểm Chướng ngại vật cho `rowCount` 5-8**. Băng là **mảng cấu hình bắt buộc** dài bằng `rowCount` (`GR-009` C11); mặc định của preset khi mở khoá là `băng(k) = max(30, 70 − 10k)`, tái tạo đúng 60·50·40·30 ở `rowCount = 4` và giữ **20 là sàn** sau gợi ý cuối (`QĐ-158`, `QĐ-163`). v1 khoá cứng `rowCount = 4` (`PRD-REQ-025`) nên mục này **không chặn v1**.
 
@@ -530,12 +535,12 @@ Actor chính: **ACTOR-007 server** *(thi hành)* và **ACTOR-001 admin** *(phán
 | US-006 | PRD-REQ-047, PRD-REQ-048, PRD-REQ-092, PRD-REQ-093, **PRD-REQ-115** | GR-031, GR-005, GR-012 C4, GR-023 §Nguồn đề, INV-011, INV-012, INV-014, INV-022 | FR-039 → FR-050 **+ FR-121** | AC-052 → AC-063 |
 | US-007 | PRD-REQ-049, PRD-REQ-088, PRD-REQ-089, **PRD-REQ-113** | GR-037 *(gồm C8b)*, GR-020 §Cấm, GR-008, GR-012, GR-019 §Bảo mật, INV-017 | FR-051 → FR-061 **+ FR-055a, FR-057a** | AC-064 → AC-076 **+ AC-071a** |
 | US-008 | PRD §8.2, PRD §9.2 (`STATE-002`, `STATE-003`), EPIC-006 §11 · PRD-REQ-036, PRD-REQ-038, PRD-REQ-041 | GR-001, GR-002, GR-003, GR-004, GR-005, GR-006 | FR-062 → FR-070 | AC-077 → AC-101 |
-| US-009 | PRD §8.2, PRD §9.2 (`STATE-004`), EPIC-006 §11 · PRD-REQ-045, PRD-REQ-046, PRD-REQ-058, PRD-REQ-069, PRD-REQ-092, **PRD-REQ-113**, **PRD-REQ-114** | GR-007, GR-008, GR-009, GR-010, GR-011, GR-012, GR-036 C5b, INV-019 | FR-071 → FR-086 **+ FR-083a, FR-120** | AC-102 → AC-139 **+ AC-131a, AC-209** |
-| US-010 | PRD §9.2 (`STATE-005`), EPIC-006 §11 · PRD-REQ-040, PRD-REQ-042, PRD-REQ-066 | GR-013, GR-014, GR-015, TERM-037 | FR-087 → FR-090 | AC-140 → AC-150 |
+| US-009 | PRD §8.2, PRD §9.2 (`STATE-004`), EPIC-006 §11 · PRD-REQ-045, PRD-REQ-046, PRD-REQ-058, PRD-REQ-069, PRD-REQ-092, **PRD-REQ-113**, **PRD-REQ-114** | GR-007, GR-008, GR-009, GR-010, GR-011, GR-012, GR-036 C5b, INV-019 · `QĐ-173`, `QĐ-176` | FR-071 → FR-086 **+ FR-083a, FR-120** | AC-102 → AC-139 **+ AC-128a, AC-131a, AC-209** |
+| US-010 | PRD §9.2 (`STATE-005`), EPIC-006 §11 · PRD-REQ-040, PRD-REQ-042, PRD-REQ-066 | GR-013, GR-014, GR-015, TERM-037 · `QĐ-174` | FR-087 → FR-090 **+ FR-088a, FR-088b, FR-088c** | AC-140 → AC-150 **+ AC-150a → AC-150d** |
 | US-011 | PRD §9.2 (`STATE-006`), EPIC-006 §11 · PRD-REQ-038, PRD-REQ-041, PRD-REQ-069, PRD-REQ-070, PRD-REQ-088 | GR-016, GR-017, GR-018, GR-019, GR-020, GR-021, INV-018 | FR-091 → FR-100 | AC-151 → AC-177 |
 | US-012 | PRD-REQ-090, PRD-REQ-093, PRD §8.1 bước 7a/7b | GR-023, GR-024, GR-025, GR-017 §Biên, GR-031 C9, GR-022 *(tiền đề)*, TERM-020 | FR-101 → FR-109 **+ FR-105a** | AC-178 → AC-195 **+ AC-190a** |
 | US-013 | PRD-REQ-050, PRD-REQ-049 | GR-036, INV-016, INV-017, TERM-043 | FR-110 → FR-116 | AC-196 → AC-208 |
-| *(xuyên suốt)* | `AGENTS.md` §Zero-trust, §Quy ước code | — | FR-117, FR-118, FR-119 | AC-006, AC-010, AC-050, AC-072, AC-100, AC-155, AC-172, AC-178 |
+| *(xuyên suốt)* | `AGENTS.md` §Zero-trust, §Quy ước code | `QĐ-188`, `QĐ-076` | FR-117, FR-118, FR-119 **+ FR-119a** | AC-006, AC-010, AC-050, AC-072, AC-100, AC-155, AC-172, AC-178 **+ AC-209a** |
 
 ### Bản đồ phủ bảng quyết định
 
@@ -581,6 +586,7 @@ Actor chính: **ACTOR-007 server** *(thi hành)* và **ACTOR-001 admin** *(phán
 | `GR-008`, `GR-013` *(sửa dấu)* | dấu từng ghế là lựa chọn tạm tới mốc chốt câu | AC-004a |
 | `GR-031` C9 × `GR-023` | giao của phép lọc đảo chiều và thứ tự ưu tiên ba kho | AC-190a |
 | `GR-008`, `GR-011` *(thời lượng)* | giá trị cấu hình dùng chung cho ba cửa sổ VCNV | AC-131a |
+| `GR-013`, `GR-014` *(`QĐ-174`)* | chấm Đúng ghế không có bài · đổi thứ tự xếp hạng kèm lý do · nhiều ghế không có mốc chung một bậc | AC-150a · AC-150b · AC-150c · AC-150d |
 | `GR-022` | *(tiền đề — đặc tả ở `specs/005-phong-thi-vong-doi-tran` FR-018 → FR-020)* | — |
 | `GR-029`, `GR-030` | *(thao tác của admin — đặc tả ở EPIC-005 / EPIC-007)* | AC-017, AC-018 *(chỉ hệ quả phía engine)* |
 
@@ -599,7 +605,7 @@ Actor chính: **ACTOR-007 server** *(thi hành)* và **ACTOR-001 admin** *(phán
 **Then** ở lượt riêng hệ thống sinh sự kiện điểm giá trị **0** và ghế A không bị trừ; ở lượt chung hệ thống sinh sự kiện điểm **−5** cho ghế B — hình phạt phụ thuộc vòng, không phụ thuộc nút.
 
 **AC-003** — *US*: US-001 · *FR*: FR-001, FR-002, FR-004 · *GR*: GR-026 C3
-**Given** ghế A đã gửi một bài làm **khớp tuyệt đối** với một phần tử trong danh sách đáp án được chấp nhận, đồng hồ câu đã hết giờ, admin chưa bấm nút phán quyết nào,
+**Given** ghế A đã gửi một bài làm **khớp tuyệt đối** với đáp án chuẩn, đồng hồ câu đã hết giờ, admin chưa bấm nút phán quyết nào,
 **When** một khoảng thời gian bất kỳ trôi qua,
 **Then** không sự kiện điểm nào được sinh, điểm của mọi ghế không đổi, nút *"Câu kế tiếp"* không hiện, và kết quả đối chiếu chỉ tồn tại dưới dạng gợi ý hiển thị cho admin.
 
@@ -639,7 +645,7 @@ Actor chính: **ACTOR-007 server** *(thi hành)* và **ACTOR-001 admin** *(phán
 **Then** cả hai bản đều hiển thị, bản `"Huế"` được tô **đỏ**, bản quá hạn **không** tự ghi đè bản hợp lệ, hệ thống **không** tự loại bản nào, và cả việc đưa bản quá hạn ra ngoài lẫn việc chấm đều chờ admin bấm.
 
 **AC-010** — *US*: US-001 · *FR*: FR-008, FR-119 · *GR*: GR-027 C1
-**Given** đáp án được chấp nhận là `"Huế"`, ghế A gửi `"  HUẾ  "`, tuỳ chọn bỏ dấu đang **TẮT**,
+**Given** đáp án chuẩn là `"Huế"`, ghế A gửi `"  HUẾ  "`, tuỳ chọn bỏ dấu đang **TẮT**,
 **When** hệ thống chuẩn hoá và đối chiếu để hiển thị,
 **Then** màn chấm hiện **không có khác biệt** nào được tô, bài làm **gốc** `"  HUẾ  "` vẫn được lưu nguyên, và không sự kiện điểm nào được sinh từ việc đối chiếu này.
 
@@ -666,7 +672,7 @@ Actor chính: **ACTOR-007 server** *(thi hành)* và **ACTOR-001 admin** *(phán
 **AC-015** — *US*: US-001 · *FR*: FR-002 · *GR*: GR-027 §Không đổi gì
 **Given** một loạt bài làm đã được chuẩn hoá và tô nổi bật ở nhiều câu khác nhau,
 **When** kiểm tra nhật ký sự kiện và kho dữ liệu bài làm,
-**Then** **không** sự kiện điểm nào truy nguyên về kết quả tô nổi bật, bài làm **gốc** của mọi ghế còn nguyên, và danh sách đáp án được chấp nhận không bị thay đổi bởi bất kỳ thao tác nào trong trận.
+**Then** **không** sự kiện điểm nào truy nguyên về kết quả tô nổi bật, bài làm **gốc** của mọi ghế còn nguyên, và đáp án chuẩn không bị thay đổi bởi bất kỳ thao tác nào trong trận.
 
 **AC-016** — *US*: US-001, US-011 · *FR*: FR-010 · *GR*: bảng §Kênh trả lời, GR-019
 **Given** ba câu ở ba kênh khác nhau — một câu Khởi động ở mode sân khấu *(nói)*, một câu Tăng tốc *(gõ, luôn gõ máy)*, và một câu thực hành Về đích, tất cả đều đang trong thời gian còn lại,
@@ -1304,6 +1310,11 @@ Actor chính: **ACTOR-007 server** *(thi hành)* và **ACTOR-001 admin** *(phán
 **When** admin đưa ra gợi ý cuối ở ô trung tâm,
 **Then** giai đoạn chuyển sang pha cuối và băng điểm hạ xuống **20**.
 
+**AC-128a** — *US*: US-009 · *FR*: FR-045, FR-083 · *GR*: GR-011 C1 · `QĐ-176`
+**Given** một bộ VCNV gồm từ khoá Chướng ngại vật, hình ảnh 5 miếng ghép, 4 hàng ngang đã được hỏi, và câu ô trung tâm có nội dung `X`,
+**When** admin đưa ra gợi ý cuối,
+**Then** thứ được hiển thị làm gợi ý cuối **chính là** câu ô trung tâm `X` — bộ **không** có trường *gợi ý cuối* thứ hai để engine đọc; từ khoá và hình ảnh vẫn là **hai trường riêng**, **không** nằm trong nội dung của `X`.
+
 **AC-129** — *US*: US-009 · *FR*: FR-083 · *GR*: GR-011 C2
 **Given** gợi ý cuối đã đưa ra, các ghế chưa bị loại đã gõ đáp án cho câu ô trung tâm,
 **When** admin chấm **Đúng** cho một ghế,
@@ -1419,7 +1430,27 @@ Actor chính: **ACTOR-007 server** *(thi hành)* và **ACTOR-001 admin** *(phán
 **AC-150** — *US*: US-010 · *FR*: FR-090, FR-063 · *GR*: GR-015 C5, C6, §Biên
 **Given** ba ghế: A có bản hợp lệ trước hạn và một bản sau hạn; B **chỉ** gửi sau hạn; C **không gửi gì**,
 **When** admin xử lý câu,
-**Then** A dùng bản hợp lệ cuối cho xếp hạng và bản quá hạn tô **đỏ** để admin quyết Đúng / Sai; B được tô đỏ và admin có thêm **Huỷ kết quả**, và nếu admin công nhận bản của B thì **cả bảng xếp hạng của câu tính lại**; C không có bản nào để chấm nên admin bấm **Sai** — *không trả lời* và *trả lời sai* là cùng một thao tác.
+**Then** A dùng bản hợp lệ cuối cho xếp hạng và bản quá hạn tô **đỏ** để admin quyết Đúng / Sai; B được tô đỏ và admin có thêm **Huỷ kết quả**, và nếu admin công nhận bản của B thì **cả bảng xếp hạng của câu tính lại**; C không gửi bản nào và admin bấm **Sai** — *không trả lời* và *trả lời sai* là cùng một thao tác *(admin vẫn chấm Đúng được C theo FR-088a — AC-150a)*.
+
+**AC-150a** — *US*: US-010 · *FR*: FR-088a · *GR*: GR-013 · `QĐ-174`
+**Given** một câu Tăng tốc với 4 ghế; bản cuối hợp lệ của A ở `100` ms, B ở `150` ms, C ở `200` ms; D **không gửi gì**,
+**When** admin chấm Đúng cả bốn ghế, kể cả D, rồi chốt câu,
+**Then** D **được** chấm Đúng dù không có bài; D đứng **cuối thang** vì không có mốc; kết quả là **A +40 · B +30 · C +20 · D +10** trong **một** sự kiện điểm cho cả bảng.
+
+**AC-150b** — *US*: US-010 · *FR*: FR-088b · *GR*: GR-013, GR-014 · `QĐ-174`
+**Given** một câu Tăng tốc với A ở `100` ms, B ở `150` ms, C ở `200` ms, cả ba được chấm Đúng, D bị chấm Sai,
+**When** admin đổi thứ tự xếp hạng thành **C hạng 1 · A hạng 2 · B hạng 2** kèm lý do *"máy ghế C ghi nhận trễ"* rồi chốt câu,
+**Then** hạng tay **thay** mốc thời gian: kết quả là **C +40 · A +30 · B +30 · D 0** — A và B cùng hạng nên cùng mức điểm, bậc kế nhảy qua; toàn bộ nằm trong **một** sự kiện điểm, và sự kiện đó **mang** hạng tay cùng lý do *"máy ghế C ghi nhận trễ"*; **không** sự kiện điểm riêng nào được sinh cho thao tác đổi thứ tự.
+
+**AC-150c** — *US*: US-010 · *FR*: FR-088b · *GR*: GR-013 · `QĐ-174`
+**Given** cùng câu của AC-150b,
+**When** admin đổi thứ tự xếp hạng với ô lý do **trống**, rồi thử lại với lý do chỉ gồm khoảng trắng, và gửi thẳng cả hai yêu cầu tới server,
+**Then** server **từ chối** cả hai; thứ tự xếp hạng vẫn theo mốc thời gian; và **không** sự kiện nào được sinh.
+
+**AC-150d** — *US*: US-010 · *FR*: FR-088c · *GR*: GR-013 C8b, GR-014 · `QĐ-174`
+**Given** một câu Tăng tốc với 4 ghế đều còn hoạt động; bản cuối hợp lệ của A ở `100` ms, B ở `150` ms; C và D **không gửi gì**,
+**When** admin chấm Đúng cả bốn ghế, không đổi thứ tự, rồi chốt câu,
+**Then** C và D **chung một bậc** ở cuối thang, sau A và B: kết quả là **A +40 · B +30 · C +20 · D +20** trong **một** sự kiện điểm cho cả bảng.
 
 #### Nhóm K — Vòng Về đích (US-011)
 
@@ -1667,10 +1698,10 @@ Actor chính: **ACTOR-007 server** *(thi hành)* và **ACTOR-001 admin** *(phán
 **When** thời gian tiếp tục trôi,
 **Then** ghế B được **tô nổi bật** trên màn admin kèm thời lượng đã mất kết nối; hệ thống **không** tự loại, **không** tự xoá, **không** tự vô hiệu hoá; ghế B giữ nguyên trong trận với nguyên điểm và nguyên vị trí.
 
-**AC-198** — *US*: US-013 · *FR*: FR-111 · *GR*: GR-036 C3
-**Given** ghế B đang ở trạng thái quá ngưỡng và được tô nổi bật,
-**When** admin xử lý,
-**Then** admin có đúng **hai** lựa chọn — **giữ** hoặc **gia hạn** — và cả hai đều không phá gì, chỉ nói *"chờ tiếp"*.
+**AC-198** — *US*: US-013 · *FR*: FR-111 · *GR*: GR-036 C3 · `QĐ-181`
+**Given** hai ghế B và C cùng mất kết nối lúc `t=0`, `disconnectGraceMs` là `120 000`, cả hai đã quá ngưỡng và đang được tô nổi bật,
+**When** tại `t=130` giây admin chọn **giữ** cho B và **gia hạn** cho C, rồi không ghế nào nối lại,
+**Then** admin có đúng **hai** lựa chọn và cả hai đều không phá gì, không sinh sự kiện điểm · B hết tô nổi bật và **không** bao giờ được cảnh báo lại, vẫn mang nhãn mất kết nối · C được **cảnh báo lại** đúng tại `t=250` giây — tính từ cú bấm gia hạn.
 
 **AC-199** — *US*: US-013, US-003 · *FR*: FR-113, FR-024 · *GR*: GR-036 C4 · INV-016
 **Given** một vòng đang chạy với một câu đang đếm giờ, ghế B quá ngưỡng chờ,
@@ -1695,7 +1726,7 @@ Actor chính: **ACTOR-007 server** *(thi hành)* và **ACTOR-001 admin** *(phán
 **AC-203** — *US*: US-013 · *FR*: FR-115 · *GR*: GR-036 C7
 **Given** một câu Tăng tốc đang mở và ghế C bị vô hiệu hoá giữa chừng,
 **When** admin bấm chốt câu,
-**Then** ghế C được xử **y như ghế không trả lời** — mặc định **Sai** — và nếu admin thấy bất công thì đường xử lý là **cộng tay** qua điều chỉnh điểm thủ công.
+**Then** ghế C được xử **y như ghế không trả lời** — mặc định **Sai** — và nếu admin thấy bất công thì đường xử lý là **cộng tay** qua điều chỉnh điểm thủ công; phép chấm Đúng ghế không có bài của FR-088a **không** áp cho C *(`QĐ-174`)*.
 
 **AC-204** — *US*: US-013 · *FR*: FR-110, FR-111 · *GR*: GR-036 C9, §Biên
 **Given** ghế B mất kết nối, đồng hồ chờ đang chạy,
@@ -1722,7 +1753,12 @@ Actor chính: **ACTOR-007 server** *(thi hành)* và **ACTOR-001 admin** *(phán
 **When** admin rà soát mọi thao tác khả dụng,
 **Then** **không** tồn tại thao tác kick nào ở v1; đường xử lý duy nhất là **vô hiệu hoá**, vốn đảo ngược được và giữ ghế lại trong trận.
 
-**AC-209** — *US*: US-009, US-011, US-012 · *FR*: FR-120 · *GR*: GR-036 C5b, GR-022, GR-016 · *PRD*: `PRD-REQ-114`
+**AC-209** — *US*: US-009, US-011, US-012 · *FR*: FR-120 · *GR*: GR-036 C5b, GR-022, GR-016 · `QĐ-173` · *PRD*: `PRD-REQ-114`
 **Given** một trận bắt đầu với **2 thí sinh thật** — C và D — nên hai ghế còn lại ở trạng thái **bỏ thi** *(0đ, vô hiệu hoá từ đầu)*,
 **When** trận chạy trọn bốn vòng rồi admin bấm Chốt trận,
-**Then** engine áp **nguyên luật 4 ghế** ở mọi vòng · ở **Tăng tốc**, thang `40/30/20/10` tính **chỉ trên tập người được chấm Đúng** nên hai ghế bỏ thi **không giữ chỗ** trong thang · ở **VCNV**, lượt chọn hàng ngang quay lại vị trí số 1 nên **cả 4 hàng ngang vẫn được hỏi hết** · ở **Khởi động lượt riêng** và **Về đích**, lượt của hai ghế bỏ thi **vẫn được cấp** và admin **bỏ qua bằng tay**; bỏ qua trước mốc hiển thị thì câu **trả lại kho** · pre-flight Về đích vẫn đòi `3 × 4` câu mỗi mức · bảng xếp hạng cuối ghi **đủ bốn ghế** với hai ghế bỏ thi 0đ · phép tìm nhóm hoà **chỉ xét C và D**.
+**Then** engine áp **nguyên luật 4 ghế** ở mọi vòng · ở **Tăng tốc**, thang `40/30/20/10` tính **chỉ trên tập người được chấm Đúng** nên hai ghế bỏ thi **không giữ chỗ** trong thang · ở **VCNV**, lượt chọn hàng ngang quay lại vị trí số 1 nên **cả 4 hàng ngang vẫn được hỏi hết** · ở **Khởi động lượt riêng** và **Về đích**, lượt của hai ghế bỏ thi **vẫn được cấp** và admin **bỏ qua bằng tay**; bỏ qua trước mốc hiển thị thì câu **trả lại kho** · pre-flight Về đích vẫn đòi `3 × 4` câu mỗi mức · bảng điểm cuối ghi **đủ bốn ghế** với hai ghế bỏ thi 0đ, hai ghế đó mang hạng **"—"**, đứng **cuối bảng** và **không** đồng hạng với C hay D kể cả khi C hoặc D cũng `0` điểm (`QĐ-173`) · phép tìm nhóm hoà **chỉ xét C và D**.
+
+**AC-209a** — *US*: mọi US · *FR*: FR-119a · *GR*: `QĐ-188`, `QĐ-076`
+**Given** một trận đang chạy, ghế A vào vòng Khởi động với `40` điểm,
+**When** A được chấm Đúng một câu lượt riêng *(`40 → 50`)*; rồi admin **bỏ vòng** Khởi động, hoàn nguyên điểm của vòng *(`50 → 40`)*; rồi admin điều chỉnh tay `+10` cho A kèm lý do *(`40 → 50`)*,
+**Then** mỗi lần trong ba lần đổi đi kèm **một** tín hiệu ngữ nghĩa nêu nguồn: lần đầu thuộc lớp **diễn biến thi**, hai lần sau thuộc lớp **thao tác can thiệp**; hai lần `40 → 50` *(phán quyết và điều chỉnh tay)* có **cùng** chênh lệch trạng thái nhưng **khác** lớp nguồn; và client chỉ đọc lớp nguồn từ tín hiệu, **không** từ chênh lệch trạng thái.

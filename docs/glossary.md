@@ -81,7 +81,8 @@
 - **Tên khác**: khán giả · người xem
 - **Đừng nhầm với**: **Overlay** — cùng mô hình truy cập nhưng là frame stream cho OBS, không phải màn người xem. Overlay **nhận đáp án cùng lúc và cùng điều kiện với viewer**, từ mốc **câu khép** theo cờ reveal (`QĐ-080`), **và cả đáp án Chướng ngại vật** khi nó lộ theo `GR-012` (`QĐ-118`) — đứng ngoài `GR-037` chỉ đổi **thời điểm**, không đổi **người nhận**
 - **Âm thanh**: viewer **không bao giờ là nguồn phát**; nguồn phát của nhóm khe hướng khán giả là **admin hoặc overlay**, mặc định **overlay** (`QĐ-120`)
-- **Nguồn**: `QĐ-015`, `QĐ-051`, `QĐ-080`, `QĐ-088`
+- **Bị đuổi**: admin đuổi theo **phiên** — mỗi kết nối mang một **mã phiên ngẫu nhiên**, không gắn với người, chỉ dùng làm *đối tượng* của dòng nhật ký đuổi. Mở lại trang là phiên mới nên **vào lại được**; chặn hẳn bằng khoá cổng (`QĐ-170`)
+- **Nguồn**: `QĐ-015`, `QĐ-051`, `QĐ-080`, `QĐ-088`, `QĐ-170`
 
 ### TERM-008 — User
 
@@ -259,7 +260,7 @@ Trong một **contest thật**, trận `practice` **chỉ được gán câu đ�
 
 ### TERM-063 — Nhật ký thao tác · AuditLog
 
-**Định nghĩa.** Bảng **chỉ thêm**, phạm vi **bản cài**, ghi dấu vết **mọi thao tác của mọi vai** — đăng nhập thành công và thất bại, đăng xuất, thao tác kho đề và bộ đề, quản lý contest, nhập và xuất, khán giả **bị đuổi**, và **mỗi lần xem đáp án**. Mỗi dòng mang **năm trường**: người thực hiện · hành động · đối tượng · thời điểm *(server time)* · địa chỉ nguồn.
+**Định nghĩa.** Bảng **chỉ thêm**, phạm vi **bản cài**, ghi dấu vết **mọi thao tác của mọi vai** — đăng nhập thành công và thất bại, đăng xuất, thao tác kho đề và bộ đề, quản lý contest, nhập và xuất, khán giả **bị đuổi** *(đối tượng là mã phiên ẩn danh — `QĐ-170`)*, và **mỗi lần xem đáp án**. Mỗi dòng mang **năm trường**: người thực hiện · hành động · đối tượng · thời điểm *(server time)* · địa chỉ nguồn.
 
 - **Tên khác**: audit log · nhật ký kiểm toán
 - **Mang thêm trường *kết quả*** *(thành công · bị từ chối · thất bại)* ở các thao tác mà `NFR-14` đòi, và ở **mọi** yêu cầu xem đáp án (`QĐ-133`)
@@ -430,8 +431,9 @@ Trong một **contest thật**, trận `practice` **chỉ được gán câu đ�
 
 - **Giá trị**: 40/30/20/10 cho 4 đơn vị điểm; độ phân giải đồng thời gian = **millisecond**
 - **Đừng nhầm với**: thứ hạng chỉ tính trên **tập người được chấm ĐÚNG** — người sai **không giữ chỗ** trong thang · **bản nội dung y hệt bản trước không cập nhật mốc**: cập nhật mốc cho một bản không đổi nội dung cho phép thí sinh **tự làm xấu** thứ hạng của mình
+- **Hạng tay**: admin **đổi được thứ tự** xếp hạng của câu, kèm **lý do bắt buộc** — hạng tay thay mốc, cùng hạng ⇒ cùng mức điểm. Ghế **còn hoạt động** được chấm Đúng mà **không có bài** thì **không có mốc** và đứng **cuối thang**; nhiều ghế như vậy thì **chung một bậc** (`QĐ-174`)
 - **Phạm vi**: thang cho số ghế **trên** 4 là `[v1.5]`; dưới 4 dùng chính thang này vì ghế bỏ thi **không giữ chỗ** *(chúng không bao giờ được chấm Đúng — `QĐ-105`)*
-- **Nguồn**: luật gốc §Tăng tốc · `QĐ-059`, `QĐ-105`
+- **Nguồn**: luật gốc §Tăng tốc · `QĐ-059`, `QĐ-105`, `QĐ-174`
 
 ### TERM-038 — Kết quả
 
@@ -512,6 +514,7 @@ Trong một **contest thật**, trận `practice` **chỉ được gán câu đ�
 
 - **Giá trị**: `displayId` · `fieldId` · `wordCount` · `explanation` · `note` · `timeSeconds?` · `value?` · `clues[]?` · `everPublic` · `isPractical`
 - **Nguồn**: luật gốc §Khởi động, §Tăng tốc, §Về đích · `QĐ-162`
+- **Đừng nhầm với**: câu **Chướng ngại vật không có `clues[]`** — gợi ý duy nhất của nó **chính là câu ô trung tâm** của bộ, lưu ở một trường (`QĐ-153`, `QĐ-176`)
 
 **Một kiểu NHẬP đáp án.** Mọi câu hỏi có ô nhập dùng **một** ô nhập chữ duy nhất. **Câu hỏi lựa chọn** và **câu hỏi sắp xếp** của luật gốc soạn như câu hỏi thường, và **phần đề tự nêu format** thí sinh phải theo — ví dụ *"chọn A, B, C hay D"* hoặc *"viết thứ tự, cách nhau bởi dấu phẩy"*. Không có trường danh sách phương án (`QĐ-162`).
 
@@ -625,8 +628,9 @@ Hàng rào gắn với **THAO TÁC, không gắn với mốc thời gian**: nó 
 
 **Định nghĩa.** Miếng ghép thứ 5 kèm một câu hỏi, đưa ra **sau khi cả 4 hàng ngang đã được hỏi mà chưa ai giải đúng Chướng ngại vật**. **Mọi thí sinh chưa bị loại** cùng trả lời, luôn gõ máy, **không theo lượt**. Đúng ⇒ **+10** và ô mở; sai ⇒ ô không mở. Sau đó còn **15 giây** để giải Chướng ngại vật, đúng chỉ được **20 điểm**.
 
+- **Lưu trữ**: câu ô trung tâm **chính là** gợi ý cuối ⇒ **một** trường; ảnh và từ khoá Chướng ngại vật lưu riêng (`QĐ-176`)
 - **Đừng nhầm với**: mốc **20 điểm** gắn với việc **gợi ý cuối đã được đưa ra**, **không** phụ thuộc câu ô trung tâm đúng hay sai
-- **Nguồn**: luật gốc §Vượt chướng ngại vật · `QĐ-052`, `QĐ-057`
+- **Nguồn**: luật gốc §Vượt chướng ngại vật · `QĐ-052`, `QĐ-057`, `QĐ-176`
 
 ---
 

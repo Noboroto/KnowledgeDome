@@ -8,7 +8,7 @@
 
 **Input**: EPIC-008 — Trải nghiệm thí sinh (`docs/PRD.md` §11 dòng 483-494, §12 mục EPIC-008)
 
-**Nguồn**: `docs/PRD.md` (EPIC-008 §11; PRD-REQ-064 → PRD-REQ-072 §12 mục EPIC-008; PRD-REQ-015, PRD-REQ-046, PRD-REQ-049, PRD-REQ-050 — các requirement khai **Related epic** gồm EPIC-008; §9.1 → §9.5; JOURNEY-004, JOURNEY-005, JOURNEY-006 §10; §14 FS-20, FS-28, FS-29, FS-30; §15.8 NFR-36 → NFR-39; ma trận truy nguyên §22) · `docs/game-rules.md` (`GR-034`, `GR-036`, `GR-006`, `GR-015` — dải EPIC-008 khai; và các rule mà PRD-REQ của epic này tham chiếu: `GR-003`, `GR-007`, `GR-008`, `GR-009`, `GR-013`, `GR-017`, `GR-020`, `GR-021`, `GR-027`, `GR-028`, `GR-032`, `GR-037`; bốn bảng dùng chung; 23 nguyên tắc nền) · `docs/game-state-machine.md` (`STATE-017` → `STATE-028`, `STATE-029` → `STATE-032`, `STATE-034`, `STATE-038`, `STATE-040`; `EVENT-037` → `EVENT-042`, `EVENT-045`, `EVENT-046`; §Invalid transitions; `INV-001` → `INV-022`) · `docs/decisions.md` (`QĐ-004`, `QĐ-005`, `QĐ-012`, `QĐ-015`, `QĐ-019`, `QĐ-023`, `QĐ-029`, `QĐ-045`, `QĐ-046`, `QĐ-059`, `QĐ-060`, `QĐ-072`, `QĐ-080`, `QĐ-105`, `QĐ-109`, `QĐ-110`) · `docs/glossary.md` (`TERM-001`, `TERM-025`, `TERM-027`, `TERM-037`, `TERM-043`, `TERM-053`) · `docs/traceability.md` · `.specify/memory/constitution.md` bản 1.4.0 · `AGENTS.md` §UX, §Quy ước code.
+**Nguồn**: `docs/PRD.md` (EPIC-008 §11; PRD-REQ-064 → PRD-REQ-072 §12 mục EPIC-008; PRD-REQ-015, PRD-REQ-046, PRD-REQ-049, PRD-REQ-050 — các requirement khai **Related epic** gồm EPIC-008; §9.1 → §9.5; JOURNEY-004, JOURNEY-005, JOURNEY-006 §10; §14 FS-20, FS-28, FS-29, FS-30; §15.8 NFR-36 → NFR-39; ma trận truy nguyên §22) · `docs/game-rules.md` (`GR-034`, `GR-036`, `GR-006`, `GR-015` — dải EPIC-008 khai; và các rule mà PRD-REQ của epic này tham chiếu: `GR-003`, `GR-007`, `GR-008`, `GR-009`, `GR-013`, `GR-017`, `GR-020`, `GR-021`, `GR-027`, `GR-028`, `GR-032`, `GR-037`; bốn bảng dùng chung; 23 nguyên tắc nền) · `docs/game-state-machine.md` (`STATE-017` → `STATE-028`, `STATE-029` → `STATE-032`, `STATE-034`, `STATE-038`, `STATE-040`; `EVENT-037` → `EVENT-042`, `EVENT-045`, `EVENT-046`; §Invalid transitions; `INV-001` → `INV-022`) · `docs/decisions.md` (`QĐ-004`, `QĐ-005`, `QĐ-012`, `QĐ-015`, `QĐ-019`, `QĐ-023`, `QĐ-029`, `QĐ-045`, `QĐ-046`, `QĐ-059`, `QĐ-060`, `QĐ-072`, `QĐ-080`, `QĐ-105`, `QĐ-109`, `QĐ-110`, `QĐ-185`, `QĐ-186`) · `docs/glossary.md` (`TERM-001`, `TERM-025`, `TERM-027`, `TERM-037`, `TERM-043`, `TERM-053`) · `docs/traceability.md` · `.specify/memory/constitution.md` bản 1.4.0 · `AGENTS.md` §UX, §Quy ước code.
 
 **Quy ước truy nguyên của feature này** — bốn điểm cần biết trước khi đọc bảng truy nguyên:
 
@@ -187,7 +187,7 @@ Actor chính: **ACTOR-003 thí sinh**. Journey: **JOURNEY-004 — Vào phòng**,
 - **User value**: Màn thi đấu không bày ra thứ gây hiểu nhầm, và không có đường nào rời trận bằng một cú gõ nhầm.
 - **Priority**: P2
 - **Priority rationale**: Đây là **quy ước giao diện xuyên suốt**, không phải một cơ chế luật — trận vẫn chạy đúng kết quả nếu cài sai, chỉ là thí sinh bị đánh lừa. Nhưng vế `Esc` có một hậu quả cụ thể: trình duyệt dùng `Esc` để thoát toàn màn hình, nên gán nó làm nút quay lại sẽ làm văng fullscreen giữa trận.
-- **Independent test**: Ở màn thi đấu mode sân khấu, nhấn `Esc` và xác nhận **không** đổi màn, **không** rời trận, **không** thoát khỏi trận đấu. Chuyển sang mode nhập liệu, gõ vào ô nhập rồi nhấn `Esc` và xác nhận ô nhập **bị xoá** mà màn hình **không** đổi. Đặt trận vào một trạng thái mà ghế chưa tới lượt và xác nhận control tương ứng **không được render** thay vì được render rồi làm mờ.
+- **Independent test**: Ở màn thi đấu mode sân khấu, nhấn `Esc` và xác nhận **không** đổi màn, **không** rời trận, **không** thoát khỏi trận đấu. Chuyển sang mode nhập liệu, gõ vào ô nhập rồi nhấn `Esc` và xác nhận ô nhập **bị xoá** mà màn hình **không** đổi. Đặt trận vào một trạng thái mà control **mất nghĩa ở pha hiện tại** *(ví dụ: ngoài cửa sổ chuông, ghế bị loại khỏi vòng)* và xác nhận control đó **không được render** thay vì được render rồi làm mờ. Sau đó, ở một trận mode nhập liệu đang ở Vượt chướng ngại vật, cho lượt chọn hàng ngang thuộc một ghế khác và xác nhận nút chọn của ghế **chưa tới lượt** vẫn **hiện**, **bị khoá** và ghi *"Chưa tới lượt"* — đây là **khoá theo luật chơi** của FR-086, không phải control mất nghĩa.
 - **Related PRD requirements**: PRD-REQ-071
 - **Related game rules**: `GR-034` §Điều kiện *(các hotkey khác)*, C6, `GR-032` §Điều kiện, `GR-007` §Thứ tự đánh giá · §Invalid transitions *(hạng **KHÔNG CÓ TÍN HIỆU**)* · NFR-39 · `QĐ-004`, `QĐ-072`
 - **Related journey**: JOURNEY-005
@@ -296,7 +296,7 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 - **FR-004a**: Số lần một ghế được **chấm** cho tín hiệu *"Mở chướng ngại vật"* trong một lần chạy vòng MUST là **tối đa một** phán quyết Đúng/Sai — cơ chế *"một lần đoán, sai thì loại"* của luật gốc MUST đếm theo **phán quyết**, MUST NOT đếm theo **cú bấm**. Hệ thống MUST NOT cần một khoá riêng để cưỡng chế điều này: chấm **Đúng** kết thúc vòng và chấm **Sai** đặt cờ *bị loại*, và cả hai đều đã làm nút biến mất. *(US-001 · PRD-REQ-064 · GR-009 C6, C9, C10, GR-010, STATE-022 · AC-009a, AC-011, AC-012)*
 - **FR-004b**: Một phán quyết **Huỷ kết quả** MUST tiêu **tín hiệu** *(tín hiệu chuyển sang đã xử lý và ở lại lịch sử)* nhưng MUST NOT tiêu **quyền của ghế**; hệ thống MUST NOT đặt cờ *bị loại* và MUST NOT sinh điểm cho ai. *(US-001, US-012 · PRD-REQ-064 · GR-009 C6b, GR-032 §Kích hoạt tay · INV-006, INV-019 · QĐ-061, QĐ-104 · AC-009b)*
 - **FR-005**: Ngoài cửa sổ hợp lệ của sự kiện, nút chuông MUST NOT được render và thao tác MUST không phản hồi, nên **không tín hiệu nào được tạo**. Đây MUST là hạng *không có tín hiệu*, MUST NOT hiện thực thành một cơ chế **drop** ở server. *(US-001, US-011 · PRD-REQ-064, PRD-REQ-071 · GR-034 C6, GR-003 C6, GR-032 §Điều kiện · INV-006 · AC-006)*
-- **FR-005a**: Khi một tín hiệu của ghế đã tới server và có **outcome**, hệ thống MUST báo outcome đó về **chính máy đã phát tín hiệu**, bằng **nhãn trên chính nút vừa bấm** theo nhóm *mờ kèm nhãn* của FR-086 — MUST NOT dùng một lớp phủ hay toast riêng. Nhãn MUST phân biệt được ít nhất ba kết cục: **đã giành quyền** · **thua tốc độ, tín hiệu trơ** · **tín hiệu đang chờ admin duyệt**. Việc báo này MUST NOT đổi trạng thái nào của luật — tín hiệu trơ vẫn MUST NOT đổi người giữ quyền và MUST NOT mở lại chuông. *(US-001, US-005, US-012 · PRD-REQ-064, PRD-REQ-068, PRD-REQ-072 · GR-003 C3, GR-032 §Điều kiện, STATE-029, STATE-032 · INV-006, INV-013 · AC-005a)*
+- **FR-005a**: Khi một tín hiệu của ghế đã tới server và có **outcome**, hệ thống MUST báo outcome đó về **chính máy đã phát tín hiệu**, bằng **nhãn trên chính nút vừa bấm** theo nhóm *mờ kèm nhãn* của FR-086 — MUST NOT dùng một lớp phủ hay toast riêng. Nhãn MUST phân biệt được ít nhất ba kết cục: **đã giành quyền** · **thua tốc độ, tín hiệu trơ** · **tín hiệu đang chờ xác nhận**. Nhãn của kết cục thứ ba MUST ghi trung tính *"Đang chờ xác nhận"* và MUST NOT nhắc tới admin hay việc duyệt *(FR-086a)*. Việc báo này MUST NOT đổi trạng thái nào của luật — tín hiệu trơ vẫn MUST NOT đổi người giữ quyền và MUST NOT mở lại chuông. *(US-001, US-005, US-012 · PRD-REQ-064, PRD-REQ-068, PRD-REQ-072 · GR-003 C3, GR-032 §Điều kiện, STATE-029, STATE-032 · INV-006, INV-013 · `QĐ-185` · AC-005a)*
 - **FR-006**: Biên của mọi cửa sổ chuông MUST là biên **đóng**: một click đúng mốc kết thúc MUST vẫn tạo tín hiệu. *(US-001 · PRD-REQ-064 · GR-034 §Biên, GR-032 §Biên · INV-005 · AC-007)*
 - **FR-007**: Ở **Câu hỏi phụ**, nút chuông MUST chưa sống trước mốc **start timer** của admin; server MUST cũng từ chối một tín hiệu chuông tới trước mốc đó. *(US-001, US-011 · PRD-REQ-064 · GR-034, GR-024, EVENT-037 §Không hợp lệ ở · AC-008)*
 - **FR-008**: Các phím tắt **khác** MUST giữ nguyên và MUST NOT bị gỡ theo: `Enter` gửi đáp án · `1`–`8` chọn hàng ngang · `Esc` xoá ô nhập. Gõ `Enter` trong lúc đang nhập đáp án MUST **gửi đáp án** và MUST NOT phát tín hiệu chuông. *(US-001, US-011 · PRD-REQ-064, PRD-REQ-071 · GR-034 §Điều kiện, C4 · AC-003)*
@@ -337,6 +337,7 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 - **FR-028**: Màn thí sinh MUST hiện điểm của **tất cả** các ghế trong trận, MUST NOT chỉ hiện điểm của ghế đang xem. *(US-004 · PRD-REQ-067 · GR-037 §bảng ba loại thông tin · QĐ-015 · AC-032)*
 - **FR-029**: Bảng điểm trên máy thí sinh MUST cập nhật **theo thời gian thực, cùng lúc và cùng nội dung với màn khán giả**. **Ngoại lệ tường minh và duy nhất**: trong lúc **banner tạm dừng** đang bật, banner MUST **che toàn bộ** màn thí sinh nên bảng điểm MUST NOT hiện — xem FR-076a. *(US-004 · PRD-REQ-067 · GR-028 §Thứ tự đánh giá, STATE-040 · QĐ-115 · AC-033, AC-090a)*
 - **FR-030**: Bảng điểm MUST phản ánh cả các thao tác làm **điểm tụt đột ngột** — hoàn nguyên, bỏ vòng, điều chỉnh điểm âm — vì điểm là **hàm của nhật ký sự kiện**, MUST NOT là một con số được sửa tại chỗ. *(US-004 · PRD-REQ-067 · GR-028 §Điều kiện, C4 · INV-002 · AC-034)*
+- **FR-030a**: Khi admin **điều chỉnh điểm thủ công**, màn thí sinh MUST hiện một dòng **tĩnh**, ngay **dưới bảng điểm**, dưới tên **"Hệ thống"**: *"Hệ thống: điểm ghế n được điều chỉnh ±d"*. Dòng này MUST NOT kèm lý do và MUST NOT kèm người bấm. Phán quyết **Huỷ kết quả** MUST NOT sinh dòng này — nó không phải một điều chỉnh điểm. Điều chỉnh có lượng **bằng 0** MUST NOT sinh dòng này — không có thay đổi để báo *(`specs/007` FR-040, FR-045a)*. Dòng này nằm **ngoài** bảng điểm, nên FR-029 vẫn giữ: con số trên bảng điểm thí sinh khớp màn khán giả, còn hai kênh public chỉ thấy **số mới** *(`specs/009` FR-065, FR-066)*. *(US-004 · PRD-REQ-067 · `QĐ-186`, `QĐ-185` · AC-034a)*
 - **FR-031**: **Điểm âm MUST hiện bình thường**; hệ thống MUST NOT kẹp giá trị hiển thị về 0 và MUST NOT có sàn. *(US-004 · PRD-REQ-067 · GR-028 §Biên · INV-018 · QĐ-012 · AC-035)*
 - **FR-032**: Ràng buộc phạm vi hiển thị MUST chỉ áp cho **đáp án chuẩn** và **bài làm của ghế khác**; nó MUST NOT áp cho **điểm**, vốn công khai với mọi vai ở mọi thời điểm. *(US-004, US-009 · PRD-REQ-067, PRD-REQ-049 · GR-037 §bảng ba loại thông tin, GR-008 §Điều kiện · INV-017 · AC-036)*
 
@@ -358,7 +359,7 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 - **FR-043**: Dialog xác nhận phía thí sinh MUST NOT thay thế bước admin duyệt — hai lớp MUST tồn tại đồng thời và phục vụ hai mục đích khác nhau *(chống bấm nhầm vs phán quyết)*. *(US-006 · PRD-REQ-069 · GR-007 §Ví dụ *không hợp lệ*, STATE-038 · AC-048)*
 - **FR-044**: Khi admin bấm **No**, nút chọn của ghế đó MUST **mở lại**, ghế MUST giữ nguyên lượt, và hệ thống MUST NOT để lại tác dụng phụ nào: ô chữ chưa đánh dấu · câu chưa tiêu · đồng hồ chưa chạy. *(US-006 · PRD-REQ-046, PRD-REQ-069 · GR-007 C2, GR-032 C3, TERM-027 · INV-008 · AC-046, AC-049)*
 - **FR-045**: Một hàng ngang **đã mở** MUST NOT còn là mục tiêu chọn được: nút MUST NOT render và thao tác MUST không phản hồi. *(US-006, US-011 · PRD-REQ-069 · GR-007 C5 · AC-050)*
-- **FR-046**: Bốn phép kiểm — đúng lượt · chưa bị loại · hàng ngang còn chưa mở · lượt chưa dùng — MUST là **điều kiện render** đánh giá tại thời điểm dựng màn thí sinh, MUST NOT là các bước validate xếp thứ tự sau khi tín hiệu đã phát. *(US-006, US-011 · PRD-REQ-069, PRD-REQ-071 · GR-007 §Thứ tự đánh giá, STATE-027 · AC-051)*
+- **FR-046**: Bốn phép kiểm — đúng lượt · chưa bị loại · hàng ngang còn chưa mở · lượt chưa dùng — MUST là **điều kiện render** đánh giá tại thời điểm dựng màn thí sinh, MUST NOT là các bước validate xếp thứ tự sau khi tín hiệu đã phát. Kết cục render MUST theo hai nhóm của FR-079: ghế **bị loại** và hàng ngang **đã mở** ⇒ không render; **chưa tới lượt** và **lượt đã dùng** ⇒ hiện, khoá, kèm nhãn theo FR-086. *(US-006, US-011 · PRD-REQ-069, PRD-REQ-071 · GR-007 §Thứ tự đánh giá, STATE-027 · AC-051)*
 - **FR-047**: Một ghế vừa bấm *"Mở chướng ngại vật"* và đang **chờ duyệt** MUST vẫn trả lời được câu hàng ngang bình thường — hệ thống MUST NOT khoá ghế đó sớm. *(US-006, US-005 · PRD-REQ-069 · GR-009 C14 · AC-052)*
 
 #### Nhóm G — Đặt Ngôi sao hy vọng theo mode (US-007)
@@ -426,7 +427,8 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 
 - **FR-084**: Nút hành động MUST chỉ hiện **trạng thái đang xử lý** và MUST NOT bị vô hiệu hoá để chống gửi trùng; người dùng MUST gửi lại được và server MUST nhận bản cuối cùng trước hạn. *(US-012 · PRD-REQ-072 · AGENTS.md §UX · QĐ-060 · AC-094)*
 - **FR-085**: Chống trùng và bảo đảm tính idempotent MUST là việc của **server** *(nhật ký sự kiện)*, MUST NOT là việc của giao diện. *(US-012 · PRD-REQ-072 · GR-028, GR-032 §Bấm trùng · INV-002 · AC-095)*
-- **FR-086**: Khoá **theo LUẬT CHƠI** MUST render nút ở trạng thái vô hiệu hoá **kèm nhãn nêu lý do**, MUST NOT ẩn nút, và MUST NOT để trạng thái đó lẫn với **trạng thái đang xử lý** của FR-084. Tập ca MUST gồm đúng sáu mục, mỗi mục một nhãn **khác nhau**: ghế **đã bấm chuông và bị chấm Sai** ở câu này · **Ngôi sao hy vọng đã dùng** · **lượt chọn hàng ngang đã dùng** · **chưa tới lượt** · tín hiệu **đang chờ admin duyệt** · tín hiệu **đã trơ vì thua tốc độ** *(FR-005a)*. *(US-012, US-011 · PRD-REQ-072 · GR-034 C5, PRD §9.4, STATE-026, STATE-027, STATE-028, STATE-029 · AC-096, AC-097)*
+- **FR-086**: Khoá **theo LUẬT CHƠI** MUST render nút ở trạng thái vô hiệu hoá **kèm nhãn nêu lý do**, MUST NOT ẩn nút, và MUST NOT để trạng thái đó lẫn với **trạng thái đang xử lý** của FR-084. Tập ca MUST gồm đúng sáu mục, mỗi mục một nhãn **khác nhau**: ghế **đã bấm chuông và bị chấm Sai** ở câu này · **Ngôi sao hy vọng đã dùng** · **lượt chọn hàng ngang đã dùng** · **chưa tới lượt** *(nhãn *"Chưa tới lượt"*)* · tín hiệu **đang chờ xác nhận** *(nhãn *"Đang chờ xác nhận"*)* · tín hiệu **đã trơ vì thua tốc độ** *(FR-005a)*. Chữ của mọi nhãn MUST theo FR-086a. *(US-012, US-011 · PRD-REQ-072 · GR-034 C5, PRD §9.4, STATE-026, STATE-027, STATE-028, STATE-029 · `QĐ-185` · AC-096, AC-097, AC-089a)*
+- **FR-086a**: Mọi chữ hiển thị trên máy thí sinh — nhãn nút, nhãn trạng thái, thông điệp — MUST NOT nhắc tới **admin**, **ban tổ chức**, việc **"duyệt"** hay **người bấm**; trạng thái chờ MUST ghi trung tính *"Đang chờ xác nhận"*. Khi một **icon đủ nghĩa**, giao diện MUST bỏ chữ và MUST đưa tên đầy đủ vào **nhãn trợ năng** và **tooltip** — ví dụ Ngôi sao hy vọng chỉ còn **huy hiệu ngôi sao**. Nguyên tắc này MUST NOT gỡ yêu cầu *phân biệt được* của FR-086 và FR-005a: mỗi lý do khoá và mỗi kết cục tín hiệu MUST vẫn mang một dấu hiệu riêng, và trạng thái MUST NOT chỉ truyền đạt bằng màu. *(US-011, US-012 · PRD-REQ-071, PRD-REQ-072 · `QĐ-185`, `QĐ-076` · AGENTS.md §UX · AC-097a)*
 - **FR-087**: Ranh giới giữa hai loại khoá MUST được ghi lại như một quy ước dùng chung của các nút một chiều phía thí sinh, để một lần rà quy tắc giao diện về sau MUST NOT gỡ nhầm khoá theo luật chơi. *(US-012 · PRD-REQ-072 · PRD-REQ-072 §Acceptance intent · AC-098)*
 
 #### Nhóm M — Ràng buộc xuyên suốt của màn thí sinh
@@ -449,7 +451,7 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 - **Mốc câu khép**: Thời điểm không còn ai được trả lời câu đó nữa — mốc **duy nhất** mà đáp án được phép rời server tới máy thí sinh. Trùng cú bấm chấm ở mọi vòng **trừ** Về đích và trừ các ca có kích hoạt tay. *(`GR-037`, `INV-017`)*
 - **Gói khôi phục**: Ảnh chụp **chỉ đọc** mà server gửi cho một ghế vừa nối lại. Ba ràng buộc: dựng đồng hồ từ `hạn chót` server · không chứa đáp án · không sinh sự kiện. *(`STATE-023`, `GR-036`, `QĐ-046`)*
 - **Ngưỡng chờ kết nối**: Cửa sổ mặc định **120 giây** giữ ghế, đo bằng đồng hồ server, tính lại từ đầu ở mỗi lần mất kết nối. *(TERM-043, `GR-036`)*
-- **Khoá theo luật chơi**: Trạng thái vô hiệu hoá **hợp lệ** của một nút **vẫn được render**, kèm nhãn nêu lý do, do trạng thái game gây ra. Đúng **sáu** ca, mỗi ca một nhãn khác nhau: đã bấm & bị chấm Sai · Ngôi sao hy vọng đã dùng · lượt chọn đã dùng · chưa tới lượt · đang chờ admin duyệt · tín hiệu đã trơ vì thua tốc độ. Khác hẳn **hai** thứ: disable nút để **chống gửi trùng** *(bị cấm)*, và **control mất nghĩa ở pha hiện tại** *(không render)*. *(`GR-034` C5, `PRD` §9.4, `QĐ-060`)*
+- **Khoá theo luật chơi**: Trạng thái vô hiệu hoá **hợp lệ** của một nút **vẫn được render**, kèm nhãn nêu lý do, do trạng thái game gây ra. Đúng **sáu** ca, mỗi ca một nhãn khác nhau: đã bấm & bị chấm Sai · Ngôi sao hy vọng đã dùng · lượt chọn đã dùng · chưa tới lượt · đang chờ xác nhận · tín hiệu đã trơ vì thua tốc độ. Chữ của nhãn không nhắc tới admin hay việc duyệt; icon đủ nghĩa thì thay chữ (`QĐ-185`). Khác hẳn **hai** thứ: disable nút để **chống gửi trùng** *(bị cấm)*, và **control mất nghĩa ở pha hiện tại** *(không render)*. *(`GR-034` C5, `PRD` §9.4, `QĐ-060`)*
 
 ## Success Criteria *(mandatory)*
 
@@ -470,7 +472,7 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 - **SC-012**: **0** sự kiện được sinh bởi thao tác khôi phục kết nối — đối chiếu nhật ký sự kiện trước và sau 20 lần ngắt-nối liên tiếp của cùng một ghế.
 - **SC-013**: **0** lần `Esc` ở màn thi đấu làm rời trận, đổi màn, hay thoát khỏi chế độ toàn màn hình — thử ở cả hai mode và ở cả năm vòng.
 - **SC-014**: **0** nút hành động phía thí sinh bị vô hiệu hoá vì lý do **chống gửi trùng**; **100%** số nút đang bị khoá **theo luật chơi** đều được render kèm nhãn phân biệt được với trạng thái đang xử lý; và **6/6** lý do khoá cho ra **sáu nhãn khác nhau**, phân biệt được bằng mắt — gồm hai nhãn phân định *đã giành quyền* với *thua tốc độ*.
-- **SC-018**: **100%** tín hiệu do một ghế phát ra đều có outcome **hiển thị trên chính máy ghế đó** trong vòng một nhịp cập nhật; **0** trường hợp thí sinh không phân biệt được ba kết cục *đã giành quyền* · *thua tốc độ* · *đang chờ duyệt* — đo bằng cách hỏi người thử nghiệm đọc trạng thái từ màn hình mà không xem nhật ký.
+- **SC-018**: **100%** tín hiệu do một ghế phát ra đều có outcome **hiển thị trên chính máy ghế đó** trong vòng một nhịp cập nhật; **0** trường hợp thí sinh không phân biệt được ba kết cục *đã giành quyền* · *thua tốc độ* · *đang chờ xác nhận* — đo bằng cách hỏi người thử nghiệm đọc trạng thái từ màn hình mà không xem nhật ký.
 - **SC-015**: **100%** số lần chọn gói câu không hợp lệ *(số mục ≠ 3, mức ngoài tập cấu hình)* đều bị từ chối ở **cả** giao diện lẫn server — xác minh cả qua giao diện lẫn qua yêu cầu gửi thẳng tới server.
 - **SC-016**: **0** tín hiệu tới từ máy thí sinh ở mode sân khấu cho ba thao tác chỉ-admin *(chọn hàng ngang, chọn gói, Ngôi sao hy vọng)* được server chấp nhận; **100%** số lần từ chối đều để lại một dòng nhật ký.
 - **SC-017**: Nội dung chính của màn thi đấu nằm trọn trong một khung nhìn tham chiếu, đo bằng **0** phần tử thao tác bắt buộc nằm dưới mép dưới khi trang vừa tải, ở cả hai mode và ở cả năm vòng.
@@ -497,15 +499,15 @@ Không có.
 | US-001 | PRD-REQ-064 | `GR-034` *(toàn bộ bảng)*, `GR-003` C5, C6, `GR-009` §Điều kiện, C6, C6b, C8, C9, C10, `GR-032` §Bấm trùng, §Biên, §Kích hoạt tay, `QĐ-023`, `QĐ-061`, `INV-005`, `INV-006`, `INV-019` | FR-001 → FR-010 **+ FR-004a, FR-004b** | AC-001 → AC-012 **+ AC-009a, AC-009b** |
 | US-002 | PRD-REQ-065, PRD-REQ-015 | `GR-006` *(toàn bộ bảng)*, `GR-034` §Bấm trùng, `GR-027` §Điều kiện, `GR-008` C8, `GR-018` §Điều kiện, `GR-020` §Điều kiện, C4, bảng §Kênh trả lời, `QĐ-029`, `QĐ-058`, `QĐ-109`, `QĐ-110`, `INV-001`, `INV-005` | FR-011 → FR-021 **+ FR-013a, FR-021a** | AC-013 → AC-024 **+ AC-024a** |
 | US-003 | PRD-REQ-066 | `GR-015` *(toàn bộ bảng)*, `GR-013` §Điều kiện, `GR-014` §Thứ tự đánh giá, `TERM-037` | FR-022 → FR-027 | AC-025 → AC-031 |
-| US-004 | PRD-REQ-067 | `GR-028` §Điều kiện, C4, §Biên, `GR-037` §bảng ba loại thông tin, `GR-008` §Điều kiện, `INV-002`, `INV-017`, `INV-018` | FR-028 → FR-032 | AC-032 → AC-036 |
+| US-004 | PRD-REQ-067 | `GR-028` §Điều kiện, C4, §Biên, `GR-037` §bảng ba loại thông tin, `GR-008` §Điều kiện, `INV-002`, `INV-017`, `INV-018`, `QĐ-186` | FR-028 → FR-032 **+ FR-030a** | AC-032 → AC-036 **+ AC-034a** |
 | US-005 | PRD-REQ-068 | `GR-034` §Điều kiện, C1, `GR-009` §Điều kiện, `GR-007` §Điều kiện, C7, `GR-032` §Mục đích, `TERM-001`, `INV-006` | FR-033 → FR-037 | AC-037 → AC-041 |
 | US-006 | PRD-REQ-069, PRD-REQ-046 | `GR-007` C2, C5, C6, C7, C8, §Thứ tự đánh giá, `GR-032` C1, C2, C3, `GR-009` C8, C14, `STATE-027`, `STATE-029`, `STATE-031`, `STATE-038`, `INV-008` | FR-038 → FR-047 | AC-042 → AC-052 |
 | US-007 | PRD-REQ-069 *(vế Ngôi sao hy vọng)* | `GR-021` C3, C6, C7, C8, §Thứ tự đánh giá, §Bấm trùng, `GR-020` §Điều kiện, `STATE-026`, `EVENT-042`, `INV-005` | FR-048 → FR-053 | AC-053 → AC-058 |
 | US-008 | PRD-REQ-070 | `GR-017` C1, C2, C3, C4, C5, C6, C7, C8, §Bấm trùng, §Khác `QĐ-019`, `STATE-012`, `EVENT-041` | FR-054 → FR-060 **+ FR-013a** | AC-059 → AC-066 |
 | US-009 | PRD-REQ-049 | `GR-037` C3 → C9, §Cấm, §bảng mốc câu khép, `GR-008` §Điều kiện, C9, `GR-020` §Cấm, `GR-032` §Kích hoạt tay, `INV-017` | FR-061 → FR-068 **+ FR-091** | AC-067 → AC-077, AC-102 |
 | US-010 | PRD-REQ-050 | `GR-036` C1, C2, C4, C8, C10, §Biên, §Nối lại nhiều lần, `STATE-023`, `STATE-024`, `STATE-034`, `INV-004`, `INV-016`, `QĐ-046` | FR-069 → FR-078 | AC-078 → AC-088 |
-| US-011 | PRD-REQ-071, PRD-REQ-072 | `GR-034` §Điều kiện, C5, C6, `GR-003` C5, `GR-007` §Thứ tự đánh giá, `GR-032` §Điều kiện, §Invalid transitions, `PRD` §9.4, `NFR-39`, `QĐ-004`, `QĐ-072` | FR-079 → FR-083 **+ FR-005, FR-046, FR-086** | AC-089 → AC-093 **+ AC-089a** |
-| US-012 | PRD-REQ-072 | `GR-034` C5, `GR-006` §Điều kiện, `GR-032` §Bấm trùng, `GR-028`, `PRD` §9.4, `STATE-026` → `STATE-029`, `QĐ-060` | FR-084 → FR-087 **+ FR-051, FR-060, FR-079** | AC-094 → AC-098 **+ AC-089a** |
+| US-011 | PRD-REQ-071, PRD-REQ-072 | `GR-034` §Điều kiện, C5, C6, `GR-003` C5, `GR-007` §Thứ tự đánh giá, `GR-032` §Điều kiện, §Invalid transitions, `PRD` §9.4, `NFR-39`, `QĐ-004`, `QĐ-072`, `QĐ-185` | FR-079 → FR-083 **+ FR-005, FR-046, FR-086, FR-086a** | AC-089 → AC-093 **+ AC-089a, AC-051, AC-097a** |
+| US-012 | PRD-REQ-072 | `GR-034` C5, `GR-006` §Điều kiện, `GR-032` §Bấm trùng, `GR-028`, `PRD` §9.4, `STATE-026` → `STATE-029`, `QĐ-060`, `QĐ-185` | FR-084 → FR-087 **+ FR-051, FR-060, FR-079, FR-086a** | AC-094 → AC-098 **+ AC-089a, AC-097a** |
 | *(xuyên suốt)* | PRD-REQ-067, 071 · `NFR-36` → `NFR-39` · `AGENTS.md` §UX, §Quy ước code | — | FR-088 → FR-091 | AC-099 → AC-102 |
 
 ### Bản đồ phủ bảng quyết định
@@ -554,6 +556,8 @@ Không có.
 | `EVENT-040` | người cướp quyền Về đích theo quy tắc **bản cuối** như mọi vai; **không** có ngoại lệ bản-đầu-tiên nào | AC-024a |
 | §*Invalid transitions* | các dòng thuộc sự kiện của thí sinh — hạng **KHÔNG CÓ TÍN HIỆU** | AC-006, AC-008, AC-011, AC-012, AC-042, AC-050, AC-053, AC-055, AC-061, AC-089, AC-090 |
 | `QĐ-109`, `QĐ-110` | nút gửi tắt đúng tại `hạn chót` · Khởi động không còn mốc cắt riêng | AC-014, AC-017 · AC-016 |
+| `QĐ-185` | máy thí sinh không thấy hậu trường: không chữ nhắc admin / duyệt / người bấm · trạng thái chờ ghi *"Đang chờ xác nhận"* · icon đủ nghĩa thì bỏ chữ, tên đầy đủ vào nhãn trợ năng và tooltip | AC-005a, AC-089a · AC-097a |
+| `QĐ-186` | dòng *"Hệ thống: điểm ghế n được điều chỉnh ±d"* tĩnh dưới bảng điểm · không lý do, không người bấm · Huỷ kết quả không sinh dòng | AC-034a |
 | `NFR-36` → `NFR-39` | trạng thái đang xử lý · một khung nhìn · tiếng Việt và UTC+7 · ngoại lệ nút quay lại | AC-099 · AC-100 · AC-101 · AC-091 |
 
 ### Acceptance Scenarios (chi tiết)
@@ -587,10 +591,10 @@ Không có.
 **When** server nhận yêu cầu đó,
 **Then** server **bỏ qua** nó; **0** tín hiệu mới được ghi vào hàng đợi đang hoạt động; người giữ quyền **không đổi**; và điểm **không đổi**.
 
-**AC-005a** — *US*: US-001, US-005, US-012 · *FR*: FR-005a, FR-086 · *GR*: `GR-003` C1, C3, `STATE-032` · `INV-006`, `INV-013`
+**AC-005a** — *US*: US-001, US-005, US-012 · *FR*: FR-005a, FR-086, FR-086a · *GR*: `GR-003` C1, C3, `STATE-032` · `INV-006`, `INV-013` · `QĐ-185`
 **Given** một câu Khởi động lượt chung đang mở cửa sổ chuông, chưa ai bấm,
 **When** ghế 1 click chuông tại `t=1,20s` và ghế 3 click tại `t=1,35s`,
-**Then** ghế 1 giành quyền và nút chuông của ghế 1 mang nhãn **"đã giành quyền"**; tín hiệu của ghế 3 thành **trơ** và nút chuông của ghế 3 mang nhãn **"đã có người giành quyền trước"** — hai nhãn **khác nhau**, đọc được ngay trên máy từng ghế; **không** lớp phủ hay toast nào được bật cho việc này; và về mặt luật **không gì đổi** — ghế 3 **không** thành người giữ quyền, chuông **không** mở lại, đồng hồ **không** bị gián đoạn, tín hiệu trơ **vẫn ở lại lịch sử**. Lặp lại ở Vượt chướng ngại vật với một tín hiệu **đang chờ admin duyệt** và **Then** nhãn là **"đang chờ duyệt"** — khác cả hai nhãn trên.
+**Then** ghế 1 giành quyền và nút chuông của ghế 1 mang nhãn **"đã giành quyền"**; tín hiệu của ghế 3 thành **trơ** và nút chuông của ghế 3 mang nhãn **"đã có người giành quyền trước"** — hai nhãn **khác nhau**, đọc được ngay trên máy từng ghế; **không** lớp phủ hay toast nào được bật cho việc này; và về mặt luật **không gì đổi** — ghế 3 **không** thành người giữ quyền, chuông **không** mở lại, đồng hồ **không** bị gián đoạn, tín hiệu trơ **vẫn ở lại lịch sử**. Lặp lại ở Vượt chướng ngại vật với một tín hiệu **chưa được admin xác nhận** và **Then** nhãn là **"Đang chờ xác nhận"** — khác cả hai nhãn trên, và **không** chữ nào nhắc tới admin hay việc duyệt.
 
 **AC-006** — *US*: US-001, US-011 · *FR*: FR-005, FR-079 · *GR*: `GR-034` C6, `GR-003` C6
 **Given** một câu Khởi động lượt chung mà cửa sổ chuông **đã đóng** vì đã quá `3` giây kể từ mốc start timer và không ai bấm,
@@ -758,6 +762,11 @@ Không có.
 **When** admin **bỏ vòng** Vượt chướng ngại vật,
 **Then** bảng điểm trên **máy thí sinh** hiện điểm **tụt** theo đúng các sự kiện đảo ngược vừa được thêm; **không** sự kiện cũ nào biến mất khỏi nhật ký; và giá trị mới bằng đúng `reduce` của nhật ký sau khi thêm các sự kiện đảo ngược.
 
+**AC-034a** — *US*: US-004 · *FR*: FR-030a, FR-029 · *GR*: `QĐ-186`, `QĐ-185`
+**Given** một trận đang chạy với điểm `10 · 0 · 20 · −5`, máy thí sinh ghế 1 và một màn khán giả cùng mở,
+**When** admin **điều chỉnh điểm thủ công** ghế 2 thêm `+5` kèm lý do, rồi ở một câu sau chấm **Huỷ kết quả** cho ghế 3,
+**Then** máy ghế 1 hiện ghế 2 là `5` và một dòng **tĩnh** ngay dưới bảng điểm: *"Hệ thống: điểm ghế 2 được điều chỉnh +5"* — **không** lý do, **không** tên người bấm, **không** toast; màn khán giả chỉ hiện số mới `5` và **không** có dòng nào; con số trên hai màn vẫn khớp nhau; và cú **Huỷ kết quả** **không** sinh thêm dòng *"Hệ thống"* nào. Một điều chỉnh `0` sau đó cũng **không** sinh dòng *"Hệ thống"* nào.
+
 **AC-035** — *US*: US-004 · *FR*: FR-031 · *GR*: `GR-028` §Biên · `INV-018`
 **Given** ghế 3 đang có `0` điểm ở Khởi động lượt chung,
 **When** admin chấm **Sai** cho ghế 3 ở một câu mang hình phạt `−5`, rồi chấm Sai thêm một câu nữa,
@@ -842,10 +851,10 @@ Không có.
 **When** thí sinh ghế 2 đưa chuột tới hàng ngang số 1 và click,
 **Then** hàng ngang số 1 **không được render** như một mục tiêu chọn được; thao tác **không phản hồi**; **0** tín hiệu được tạo; và các hàng chưa mở vẫn click được bình thường.
 
-**AC-051** — *US*: US-006, US-011 · *FR*: FR-046 · *GR*: `GR-007` §Thứ tự đánh giá, C8
+**AC-051** — *US*: US-006, US-011 · *FR*: FR-046, FR-086 · *GR*: `GR-007` §Thứ tự đánh giá, C8
 **Given** một trận mode nhập liệu ở Vượt chướng ngại vật, ghế 3 **chưa tới lượt** theo khuyến nghị của hệ thống,
 **When** máy ghế 3 được dựng,
-**Then** bốn phép kiểm — đúng lượt, chưa bị loại, hàng ngang còn chưa mở, lượt chưa dùng — được đánh giá **một lần tại thời điểm dựng màn** như **điều kiện render**; nút chọn của ghế 3 **không render** nên **không tín hiệu nào sinh ra để phải sắp thứ tự**; và nếu admin đã **ép lượt trái luật** ở khâu gán lượt trước đó thì phép kiểm chỉ đổi **giá trị**, không đổi cách đánh giá.
+**Then** bốn phép kiểm — đúng lượt, chưa bị loại, hàng ngang còn chưa mở, lượt chưa dùng — được đánh giá **một lần tại thời điểm dựng màn** như **điều kiện render**; nút chọn của ghế 3 **hiện, bị khoá** và ghi *"Chưa tới lượt"* — khoá theo luật chơi của FR-086 — nên **không tín hiệu nào sinh ra để phải sắp thứ tự**; và nếu admin đã **ép lượt trái luật** ở khâu gán lượt trước đó thì phép kiểm chỉ đổi **giá trị**, không đổi cách đánh giá.
 
 **AC-052** — *US*: US-006, US-005 · *FR*: FR-047 · *GR*: `GR-009` C14, C8
 **Given** một trận mode nhập liệu ở Vượt chướng ngại vật, ghế 2 vừa bấm *"Mở chướng ngại vật"* và tín hiệu đang **chờ duyệt**, một câu hàng ngang đang mở và đồng hồ đang chạy,
@@ -1047,10 +1056,10 @@ Không có.
 **When** thí sinh ghế 3 tìm nút chọn hàng ngang, và ở kịch bản hai thí sinh tìm nút chuông,
 **Then** cả hai control **không được render** — chúng **không có nghĩa ở pha hiện tại**; thao tác **không phản hồi**; **0** sự kiện được tạo; và đây là hạng *không có tín hiệu*, **không** phải một tín hiệu bị server drop.
 
-**AC-089a** — *US*: US-011, US-012 · *FR*: FR-079, FR-086 · *GR*: `GR-034` C5, C6, `PRD` §9.4
-**Given** một trận mode nhập liệu ở Vượt chướng ngại vật với bốn ghế; ghế 3 **chưa tới lượt** chọn hàng ngang, ghế 2 **đã dùng** lượt chọn của mình, ghế 1 có tín hiệu **đang chờ admin duyệt**, và ghế 4 **bị loại khỏi vòng**,
+**AC-089a** — *US*: US-011, US-012 · *FR*: FR-079, FR-086, FR-086a · *GR*: `GR-034` C5, C6, `PRD` §9.4 · `QĐ-185`
+**Given** một trận mode nhập liệu ở Vượt chướng ngại vật với bốn ghế; ghế 3 **chưa tới lượt** chọn hàng ngang, ghế 2 **đã dùng** lượt chọn của mình, ghế 1 có tín hiệu **chưa được admin xác nhận**, và ghế 4 **bị loại khỏi vòng**,
 **When** dựng màn thi đấu của cả bốn ghế,
-**Then** ghế 3, ghế 2 và ghế 1 đều **thấy** nút chọn ở trạng thái vô hiệu hoá **kèm nhãn nêu lý do**, và ba nhãn **khác nhau** — *chưa tới lượt* · *đã dùng lượt chọn* · *đang chờ duyệt*; ghế 4 **không thấy** nút nào vì cờ *bị loại* làm control mất nghĩa ở pha này; **0** tín hiệu được tạo ở cả bốn máy; và **0** nhãn nào bị nhầm với trạng thái **đang xử lý**.
+**Then** ghế 3, ghế 2 và ghế 1 đều **thấy** nút chọn ở trạng thái vô hiệu hoá **kèm nhãn nêu lý do**, và ba nhãn **khác nhau** — *Chưa tới lượt* · *đã dùng lượt chọn* · *Đang chờ xác nhận*; ghế 4 **không thấy** nút nào vì cờ *bị loại* làm control mất nghĩa ở pha này; **0** tín hiệu được tạo ở cả bốn máy; và **0** nhãn nào bị nhầm với trạng thái **đang xử lý**.
 
 **AC-090** — *US*: US-011 · *FR*: FR-080 · *GR*: §Invalid transitions, `STATE-025`, `STATE-040`
 **Given** ghế 2 đang bị **vô hiệu hoá**, và ở một kịch bản thứ hai **banner tạm dừng đang bật** cho cả trận,
@@ -1098,6 +1107,11 @@ Không có.
 **Given** ghế 2 đã dùng Ngôi sao hy vọng, và ghế 3 đã dùng lượt chọn hàng ngang của mình,
 **When** hai thí sinh nhìn hai nút tương ứng,
 **Then** cả hai nút ở trạng thái vô hiệu hoá kèm dấu hiệu **khoá theo luật chơi**; hai lý do khoá phân biệt được với nhau qua nội dung chữ; và không nút nào bị nhầm thành trạng thái đang xử lý.
+
+**AC-097a** — *US*: US-011, US-012 · *FR*: FR-086a, FR-086, FR-005a · *GR*: `QĐ-185`
+**Given** màn thi đấu của thí sinh ở **cả hai** mode và **cả năm** vòng, gồm mọi nhãn khoá theo luật chơi, mọi nhãn báo kết cục tín hiệu và mọi thông điệp,
+**When** rà toàn bộ chữ hiển thị, nhãn trợ năng và tooltip,
+**Then** **0** chuỗi nhắc tới *admin*, *ban tổ chức*, việc *duyệt* hay người bấm; trạng thái chờ ghi *"Đang chờ xác nhận"*; ở chỗ một icon đủ nghĩa — ví dụ Ngôi sao hy vọng chỉ còn huy hiệu ngôi sao — giao diện chỉ còn icon, và tên đầy đủ có trong **cả** nhãn trợ năng **lẫn** tooltip; sáu lý do khoá của FR-086 vẫn phân biệt được với nhau và với trạng thái đang xử lý; và **0** trạng thái nào chỉ truyền đạt bằng màu.
 
 **AC-098** — *US*: US-012 · *FR*: FR-087 · *GR*: `PRD-REQ-072` §Acceptance intent
 **Given** toàn bộ các nút một chiều phía thí sinh — chuông, *"Mở chướng ngại vật"*, xác nhận chọn hàng ngang, Ngôi sao hy vọng,

@@ -112,22 +112,22 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-041`…`QĐ-044`, `QĐ-063`, `Q�
 - **Related game rules**: `GR-031`
 - **Related journey**: `JOURNEY-001`
 
-**Acceptance Scenarios**: AC-011, AC-012, AC-013, AC-014, AC-014b, AC-014c, AC-014d
+**Acceptance Scenarios**: AC-011, AC-012, AC-013, AC-013a, AC-014, AC-014b, AC-014c, AC-014d
 
 ---
 
 ### US-005 — Bộ đề, cờ hiển thị dẫn xuất, và hàng rào đề đã từng public (Priority: P1)
 
 - **Actor**: `ACTOR-002` setter *(gom câu vào bộ đề)* · `ACTOR-001` admin *(xác nhận hàng rào)*
-- **Intent**: Làm một câu thành public bằng cách đưa nó vào một bộ đề public — không có nút "đặt public" nào khác — và biết chắc câu đã từng lộ không bao giờ lọt vào một trận chính thức mà không ai hay biết.
+- **Intent**: Làm một câu thành public bằng cách đưa nó vào một bộ đề public — không có nút "đặt public" nào khác — và biết chắc câu đã từng lộ không bao giờ lọt vào một trận chính thức mà không ai hay biết. Ở v1, *public* nghĩa là **công khai trong bản cài**: setter khác thấy và dùng lại được bộ đề; **share-link ra ngoài bản cài** để v1.5 (`QĐ-183`).
 - **User value**: Giải `PS-6` — đây là hàng rào chống rò đề cốt lõi: nếu ai cũng gỡ được nhãn public khỏi một câu đã lộ, hàng rào vô nghĩa; nếu câu đã lộ lọt vào trận thật một cách âm thầm, đề không còn kín.
 - **Why this priority**: `PRD-REQ-013` là P1 — đây là cơ chế bảo mật, không phải tiện ích.
-- **Independent Test**: Đưa một câu vào một bộ đề đang public — cờ hiển thị của câu chuyển PUBLIC ngay, và dấu vết "đã từng public" bật, không bao giờ tắt lại dù gỡ câu khỏi mọi bộ đề public sau đó. Thử thêm câu đó vào danh sách của một trận `official` — hệ thống chặn, đòi xác nhận hai bước, ghi nhật ký. Thử lại với trận `practice` — không chặn.
+- **Independent Test**: Đưa một câu vào một bộ đề đang public — cờ hiển thị của câu chuyển PUBLIC ngay, và dấu vết "đã từng public" bật, không bao giờ tắt lại dù gỡ câu khỏi mọi bộ đề public sau đó. Thử thêm câu đó vào danh sách của một trận `official` — hệ thống chặn, đòi xác nhận hai bước, ghi nhật ký. Ở v1 không có trận `practice` để thử nhánh miễn trừ — nhánh đó dời sang v1.5 (`QĐ-169`). Một setter khác trong cùng bản cài thấy và dùng lại được bộ đề public đó, nhưng không có đường nào mở bộ đề từ ngoài bản cài (`QĐ-183`).
 - **Related PRD requirements**: `PRD-REQ-012`, `PRD-REQ-013`
 - **Related game rules**: `GR-031`
 - **Related journey**: `JOURNEY-001`, `JOURNEY-002`, `JOURNEY-003`
 
-**Acceptance Scenarios**: AC-015 → AC-021
+**Acceptance Scenarios**: AC-015 → AC-021, AC-015a, AC-015b
 
 ---
 
@@ -172,7 +172,7 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-041`…`QĐ-044`, `QĐ-063`, `Q�
 - **Related game rules**: `GR-031`
 - **Related journey**: `JOURNEY-001`, `JOURNEY-002`
 
-**Acceptance Scenarios**: AC-024 → AC-028
+**Acceptance Scenarios**: AC-024 → AC-028, AC-024a
 
 ---
 
@@ -284,6 +284,12 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-041`…`QĐ-044`, `QĐ-063`, `Q�
 - **When** admin bấm Trả về kèm ghi chú lý do
 - **Then** câu vẫn `DRAFT` · ghi chú lưu và hiển thị lại cho setter · mọi trường khác của câu **không đổi**
 
+**AC-013a — Happy path/no-change: dashboard setter hiện "Câu của tôi" kèm trạng thái duyệt, chỉ đọc**
+- **US**: US-004 · **FR**: FR-011a · `QĐ-184`
+- **Given** setter A có ba câu đã soạn — một câu `ACTIVE`, một câu `DRAFT` chờ duyệt, một câu `DRAFT` vừa bị trả về kèm ghi chú; setter B có câu riêng của mình
+- **When** setter A mở dashboard
+- **Then** khối **"Câu của tôi"** liệt kê đúng ba câu của A, mỗi câu kèm trạng thái duyệt của nó · câu của B **không** có trong khối · khối **không** có thao tác ghi nào · trạng thái và nội dung của mọi câu **không đổi** vì lần xem này
+
 **AC-014 — Repeated action: duyệt lặp lại một câu đã ACTIVE**
 - **US**: US-004 · **FR**: FR-013
 - **Given** một câu đã `ACTIVE` từ trước
@@ -322,6 +328,18 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-041`…`QĐ-044`, `QĐ-063`, `Q�
 - **When** setter gỡ câu khỏi bộ đề public đó, và câu không thuộc bộ đề public nào khác
 - **Then** `visibility` chuyển về `PRIVATE` · dấu vết "đã từng public" của câu **không đổi** — vẫn giữ nguyên như trước thao tác gỡ
 
+**AC-015a — Happy path: bộ đề public thấy và dùng lại được trong cùng bản cài**
+- **US**: US-005 · **FR**: FR-014a · `QĐ-183`
+- **Given** setter A đã đặt bộ đề S thành public *(`PERM-010`)*; setter B đăng nhập vào **cùng bản cài**
+- **When** setter B mở danh sách bộ đề
+- **Then** B thấy S cùng các câu trong S và dùng lại được chúng · `visibility`, `everPublic` và thành viên của S **không đổi** vì lần xem này
+
+**AC-015b — Invalid state: không có share-link ra ngoài bản cài ở v1**
+- **US**: US-005 · **FR**: FR-014a · `QĐ-183`
+- **Given** bộ đề S đang public trong bản cài
+- **When** setter A tìm cách tạo một đường dẫn chia sẻ để người **ngoài** bản cài mở S, hoặc gọi thẳng một yêu cầu như vậy tới server
+- **Then** **không tồn tại** thao tác nào làm được việc đó · server từ chối yêu cầu gửi thẳng · S và các câu của nó **không đổi**
+
 **AC-017 — Invalid state: không có đường đặt trực tiếp visibility**
 - **US**: US-005 · **FR**: FR-015b
 - **Given** một vai bất kỳ đang xem chi tiết một câu hỏi
@@ -346,11 +364,12 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-041`…`QĐ-044`, `QĐ-063`, `Q�
 - **When** admin thực hiện nhập gói
 - **Then** cùng hàng rào chặn + xác nhận hai bước + ghi nhật ký được áp — không có đường nhập lách qua hàng rào so với thêm thủ công ở `LOBBY`
 
-**AC-021 — No-change guarantee: hàng rào không áp cho trận practice**
-- **US**: US-005 · **FR**: FR-018
-- **Given** một trận `practice`, danh sách câu gán gồm một câu `everPublic = true`
-- **When** admin thêm câu này vào danh sách của trận practice
-- **Then** hệ thống thêm câu bình thường · không cảnh báo · không đòi xác nhận hai bước · không ghi nhật ký dạng "ép qua hàng rào"
+**AC-021 — No-change guarantee: v1 không có nhánh miễn trừ `practice`**
+- **US**: US-005 · **FR**: FR-017, FR-018 · `QĐ-169`
+- **Given** một trận v1 bất kỳ; một câu `everPublic = true`
+- **When** admin thêm câu này vào danh sách của trận, kể cả bằng một yêu cầu gửi thẳng tới server mang mục đích trận `practice`
+- **Then** hàng rào áp **y hệt** AC-019 — chặn, đòi xác nhận hai bước, ghi nhật ký · **không** có giá trị mục đích trận nào làm câu đi qua mà không bị chặn · danh sách câu **không đổi** cho tới khi đủ hai bước xác nhận
+- *Ghi chú*: hành vi cũ của AC này — trận `practice` thêm câu không bị chặn — dời sang v1.5 cùng đường chạy `practice` (`QĐ-169`).
 
 ### US-006 — Tìm kiếm kho đề
 
@@ -382,6 +401,12 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-041`…`QĐ-044`, `QĐ-063`, `Q�
 - **When** setter hoặc admin thử đổi số thứ tự của hàng ngang 2 thành 3 trong cùng bộ, hoặc gán hàng ngang số 1 của bộ này sang một bộ khác
 - **Then** hệ thống từ chối cả hai thao tác · số thứ tự và bộ sở hữu của mỗi hàng ngang **không đổi**
 
+**AC-024a — Invariant: câu ô trung tâm chính là gợi ý cuối, một trường**
+- **US**: US-008 · **FR**: FR-022a, FR-027 · **GR**: `GR-011` · `QĐ-176`
+- **Given** setter đang soạn một bộ VCNV mới
+- **When** setter nhập câu ô trung tâm, từ khoá Chướng ngại vật và hình ảnh, lưu, rồi sửa nội dung câu ô trung tâm và lưu lần nữa
+- **Then** màn soạn có **đúng một** ô cho nội dung này — **không** có ô *gợi ý cuối* thứ hai · gợi ý của Chướng ngại vật đọc ra **đúng** nội dung câu ô trung tâm sau cả hai lần lưu · từ khoá và hình ảnh lưu ở trường riêng và **không đổi** khi sửa câu ô trung tâm
+
 **AC-026 — Boundary: bộ nguyên vẹn khả dụng khi đủ sáu thành phần chưa dùng**
 - **US**: US-008 · **FR**: FR-024 · **GR**: `GR-031`
 - **Given** một bộ VCNV có cả sáu thành phần đều chưa đánh dấu đã dùng (`usedInContest = false`) cho contest đang xét
@@ -401,11 +426,11 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-041`…`QĐ-044`, `QĐ-063`, `Q�
 - **Then** kết quả kiểm là **0 bộ nguyên vẹn khả dụng**, dù tổng số câu rời cộng lại đủ 4 hàng ngang + 1 Chướng ngại vật — phép kiểm không quy đổi số câu rời thành một bộ
 
 ---
-**AC-029 — Câu Chướng ngại vật: đúng một gợi ý, không phương án**
-- **US**: US-008 · **FR**: FR-027 · **GR**: `GR-009`, `GR-011`
-- **Given** người ra đề đang soạn một câu Chướng ngại vật,
-- **When** lần lượt thử lưu với **0** gợi ý, với **2** gợi ý, rồi với **đúng 1** gợi ý,
-- **Then** hai lần đầu bị **từ chối** kèm lý do nêu rõ ràng buộc *(0 gợi ý · từ 2 gợi ý trở lên)* · bản có **đúng 1** gợi ý lưu được · **0** dữ liệu nào đổi ở hai lần bị từ chối
+**AC-029 — Câu Chướng ngại vật: không trường gợi ý riêng, không phương án**
+- **US**: US-008 · **FR**: FR-027 · **GR**: `GR-009`, `GR-011` · `QĐ-153`, `QĐ-176`
+- **Given** người ra đề đang soạn câu Chướng ngại vật của một bộ VCNV đã có câu ô trung tâm,
+- **When** người đó mở màn soạn câu Chướng ngại vật và lưu; rồi một lệnh lưu gửi thẳng tới server kèm dữ liệu gợi ý riêng cho câu Chướng ngại vật đó,
+- **Then** màn soạn câu Chướng ngại vật **không** có ô gợi ý và **không** có ô phương án · gợi ý duy nhất của Chướng ngại vật đọc ra **đúng** nội dung câu ô trung tâm *(AC-024a)* · lệnh kèm gợi ý riêng bị **từ chối** kèm lý do · **0** dữ liệu nào đổi ở lần bị từ chối
 
 **AC-030 — Xoá mềm là một chiều và gỡ tư cách thành viên**
 - **US**: US-004, US-008 · **FR**: FR-028, FR-029 · **GR**: `GR-031` C3b, C3c · `INV-022`
@@ -434,6 +459,7 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-041`…`QĐ-044`, `QĐ-063`, `Q�
 
 - **FR-001**: Hệ thống MUST cho phép người ra đề tạo và lưu câu hỏi với các trường: mã hiển thị, lĩnh vực, số chữ đáp án, giải thích, ghi chú, thời lượng suy nghĩ *(tuỳ chọn)*, mức điểm *(tuỳ chọn)*, danh sách gợi ý *(tuỳ chọn)*, và media. · US-001 · `PRD-REQ-007` · `GR-031` · AC-001, AC-002
 - **FR-001b**: Mã hiển thị (`displayId`) của một câu hỏi MUST **duy nhất trên toàn hệ thống**; hệ thống MUST từ chối lưu một câu mới hoặc một bản sửa mang mã hiển thị đã tồn tại ở một câu khác. Mã hiển thị MUST mang một tiền tố ngắn chỉ loại câu. Câu MUST mang thêm một **định danh nội bộ ổn định**, tách khỏi `displayId` và không đổi khi `displayId` bị sửa; định danh nội bộ MUST là thứ đi trong gói xuất/nhập. · US-001 · **`PRD-REQ-115`**, `PRD-REQ-007` · `QĐ-107` · AC-001c
+- **FR-001c**: Nội dung câu, giải thích, gợi ý và ghi chú MUST nhận nội dung **có định dạng**, lưu dưới dạng **Markdown** với đúng bộ cú pháp `QĐ-168` liệt kê *(đậm, nghiêng, gạch, danh sách, xuống dòng, bảng, mã ngắn, chỉ số dưới/trên, công thức toán và hoá học)*. HTML thô, liên kết, ảnh nhúng và tiêu đề MUST NOT được dựng. Đáp án chuẩn và từ khoá Chướng ngại vật MUST giữ là chuỗi thuần. Mọi chỗ hiển thị MUST dựng nội dung qua một bộ dựng chung và lọc HTML theo whitelist trước khi hiển thị; danh sách và tìm kiếm MUST dùng chữ đã bỏ cú pháp. Màn soạn MUST có thanh công cụ định dạng và xem trước trực tiếp. · US-001 · `QĐ-168` · `GR-027`
 - **FR-002**: Câu hỏi đã lưu và mở lại MUST giữ nguyên toàn bộ giá trị của mọi trường đã nhập, kể cả khi các trường tuỳ chọn để trống. · US-001 · `PRD-REQ-007` · — · AC-002
 - **FR-002b**: Mỗi lần một câu hỏi bị sửa, hệ thống MUST ghi một dòng nhật ký nêu **nội dung đã đổi** (dạng khác biệt giữa bản cũ và bản mới, cho từng trường) và **ai đã sửa**. · US-001 · `PRD-REQ-007` · — · AC-002b
 - **FR-003**: Thời lượng suy nghĩ của một câu hỏi MUST là thuộc tính lưu riêng cho câu đó; hệ thống MUST NOT suy thời lượng từ mức điểm của câu. Hệ thống chọn câu theo mức điểm, MUST lấy thời lượng theo từng câu. · US-001 · `PRD-REQ-008` · `GR-018`, `GR-013` · AC-003
@@ -459,6 +485,7 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-041`…`QĐ-044`, `QĐ-063`, `Q�
   - **Trả về kèm ghi chú lý do** ⇒ câu **giữ nguyên** `DRAFT`, ghi chú được lưu và hiển thị lại cho setter, mọi trường khác của câu **không đổi**, và câu **vẫn** ở hàng chờ.
 
   Hàng chờ chỉ chứa câu `DRAFT`, nên cả hai thao tác đều chỉ tác động lên câu ở trạng thái đó; nguồn không quy định đường đưa một câu `ACTIVE` ngược về `DRAFT`, và spec này không tự tạo ra đường đó. · US-004 · `PRD-REQ-011` · — · AC-012, AC-013
+- **FR-011a**: Dashboard của người ra đề MUST có khối **"Câu của tôi"** liệt kê các câu do **chính** người đó soạn, mỗi câu kèm **trạng thái duyệt** của nó. Khối này MUST chỉ **đọc** dữ liệu sẵn có của kho đề; MUST NOT thêm thao tác ghi, trạng thái hay luật nghiệp vụ mới nào, và MUST NOT hiện câu của người ra đề khác. · US-004 · `PRD-REQ-011` · `QĐ-184` · AC-013a
 - **FR-012**: Thao tác duyệt MUST chỉ thực hiện được bởi vai admin; hệ thống MUST NOT có vai riêng cho việc duyệt câu hỏi. · US-004 · `PRD-REQ-011` · — · AC-012
 - **FR-013**: Bấm Duyệt trên một câu đã `ACTIVE` MUST là **không tác dụng** — trạng thái câu giữ `ACTIVE`, nội dung không đổi, và MUST NOT sinh thêm bản ghi duyệt mang ý nghĩa nghiệp vụ khác. · US-004 · `PRD-REQ-011` · — · AC-014
 - **FR-013b**: Khi hai phiên admin cùng gửi Duyệt và Trả về trên cùng một câu đang `DRAFT` trong một cửa sổ rất ngắn, server MUST phân xử theo **server timestamp**: quyết định tới **trước** có hiệu lực và quyết định tới **sau** MUST bị từ chối, MUST NOT lật kết quả đã phân giải. Quyết định bị từ chối MUST vẫn được ghi vào nhật ký kèm trạng thái bị từ chối, và MUST NOT đổi trạng thái hay nội dung của câu. · US-004 · `PRD-REQ-011` · — · AC-014b
@@ -468,11 +495,12 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-041`…`QĐ-044`, `QĐ-063`, `Q�
 ### Nhóm E — Bộ đề, cờ hiển thị dẫn xuất, hàng rào `everPublic`
 
 - **FR-014**: **Bộ đề** MUST là một entity riêng, độc lập với kho đề toàn hệ thống, mang quan hệ thành viên **nhiều-nhiều** với câu hỏi — một câu thuộc được nhiều bộ đề, một bộ đề chứa nhiều câu; mỗi bộ đề MUST tự mang thuộc tính `public`/`private` của chính nó. · US-005 · `PRD-REQ-012` · `GR-031` · AC-015, AC-016
+- **FR-014a**: Ở v1, một bộ đề `public` MUST là **công khai trong bản cài**: người ra đề khác trên cùng bản cài MUST thấy và dùng lại được bộ đề đó cùng các câu của nó; quyền đặt bộ đề thành public là `PERM-010`. Hệ thống MUST NOT có **share-link** hay đường nào khác mở bộ đề cho người ngoài bản cài — giao diện hay server; share-link ra ngoài thuộc v1.5. · US-005 · `PRD-REQ-012` · `QĐ-183`, `QĐ-063` · AC-015a, AC-015b
 - **FR-015**: Cờ hiển thị (`visibility`) của một câu hỏi MUST là giá trị dẫn xuất, đúng bằng `PUBLIC` khi và chỉ khi câu đang thuộc ít nhất một bộ đề `public` (theo FR-014), ngược lại `PRIVATE`; giá trị này MUST cập nhật ngay khi quan hệ thành viên với bộ đề đổi. · US-005 · `PRD-REQ-012` · `GR-031` · AC-015, AC-016
 - **FR-015b**: Hệ thống MUST NOT cung cấp bất kỳ đường nào — giao diện hay server — để đặt trực tiếp cờ hiển thị của một câu hỏi; vai người ra đề chỉ đổi cờ này bằng cách thêm hoặc gỡ câu khỏi một bộ đề. · US-005 · `PRD-REQ-012` · `GR-031` · AC-017
 - **FR-016**: Ngay tại lần đầu tiên một câu hỏi trở thành thành viên của một bộ đề đang `public`, hệ thống MUST đặt dấu vết **"đã từng public"** cho câu đó. Dấu vết này MUST một chiều và vĩnh viễn: gỡ câu khỏi bộ đề public, đặt bộ đề đó về `private`, xoá bộ đề, xoá mềm câu, hay xuất/nhập câu sang bản cài khác đều MUST NOT đưa dấu vết về trạng thái ban đầu, và hệ thống MUST NOT có thao tác nào — giao diện hay server — làm việc đó. Lặp lại chu trình thêm–gỡ nhiều lần MUST NOT đổi kết quả: dấu vết chỉ bật một lần rồi giữ nguyên. · US-005 · `PRD-REQ-013` · — · AC-018
-- **FR-017**: Khi một câu được thêm vào danh sách câu đã gán của một trận, hệ thống MUST đánh giá theo thứ tự: **(1)** trận này là `official` hay `practice` — `practice` ⇒ thêm bình thường theo FR-018; **(2)** câu có mang dấu vết "đã từng public" không — không ⇒ thêm bình thường; **(3)** cả hai đúng ⇒ **chặn mặc định** và cảnh báo, **(4)** admin đi qua **hai bước xác nhận riêng biệt** thì câu vẫn thêm được, **(5)** mọi diễn biến — lần chặn, các bước xác nhận, và kết quả cuối *(thêm thành công hay bỏ)* — MUST được ghi vào nhật ký. Không hoàn tất đủ hai bước xác nhận ⇒ câu **không** vào danh sách và dữ liệu **không đổi**. Hàng rào này MUST áp **y hệt nhau** ở cả ba cửa vào — bước kiểm trước trận, sửa danh sách tại `LOBBY`, và nhập gói contest — MUST NOT có cửa nào lách qua được. · US-005 · `PRD-REQ-013` · — · AC-019, AC-020
-- **FR-018**: Hàng rào ở FR-017 MUST NOT áp dụng cho trận `practice`. · US-005 · `PRD-REQ-013` · — · AC-021
+- **FR-017**: Khi một câu được thêm vào danh sách câu đã gán của một trận, hệ thống MUST đánh giá theo thứ tự: **(1)** câu có mang dấu vết "đã từng public" không — không ⇒ thêm bình thường; **(2)** có ⇒ **chặn mặc định** và cảnh báo — ở v1 mọi trận đều chịu bước này vì v1 không có trận `practice` (FR-018); **(3)** admin đi qua **hai bước xác nhận riêng biệt** thì câu vẫn thêm được, **(4)** mọi diễn biến — lần chặn, các bước xác nhận, và kết quả cuối *(thêm thành công hay bỏ)* — MUST được ghi vào nhật ký. Không hoàn tất đủ hai bước xác nhận ⇒ câu **không** vào danh sách và dữ liệu **không đổi**. Hàng rào này MUST áp **y hệt nhau** ở cả ba cửa vào — bước kiểm trước trận, sửa danh sách tại `LOBBY`, và nhập gói contest — MUST NOT có cửa nào lách qua được. · US-005 · `PRD-REQ-013` · `QĐ-169` · AC-019, AC-020, AC-021
+- **FR-018**: Ở v1, đường chạy `practice` MUST NOT tồn tại — trường mục đích trận (`matchPurpose`) vẫn có trong schema nhưng v1 không dựng đường chạy `practice` (`QĐ-169`; `specs/004` FR-001a). Vì vậy hàng rào ở FR-017 MUST áp cho **mọi** trận v1, và MUST NOT có giá trị mục đích trận nào — kể cả `practice` gửi thẳng tới server — làm câu đi qua mà không bị chặn. Miễn trừ hàng rào cho trận `practice` của `PRD-REQ-013` dời sang v1.5 cùng đường chạy `practice`. · US-005 · `PRD-REQ-013` · `QĐ-169` · AC-021
 - **FR-019**: Dấu vết "đã từng public" MUST đi theo câu hỏi qua các thao tác nhập/xuất kho đề. · US-005 · `PRD-REQ-013` · — · *(kiểm ở EPIC-003, xem §8)*
 
 ### Nhóm F — Tìm kiếm kho đề
@@ -486,13 +514,14 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-041`…`QĐ-044`, `QĐ-063`, `Q�
 ### Nhóm H — Bộ VCNV
 
 - **FR-022**: Đơn vị soạn và đơn vị chọn/rút của vòng VCNV MUST là một bộ gồm đúng 1 Chướng ngại vật, 4 hàng ngang, và 1 câu ô trung tâm; hệ thống MUST NOT cho soạn hoặc lưu một hàng ngang như một câu độc lập ngoài một bộ. · US-008 · `PRD-REQ-092` · `GR-031` · AC-024
+- **FR-022a**: Câu ô trung tâm của một bộ VCNV MUST **chính là** gợi ý cuối của Chướng ngại vật — tức gợi ý duy nhất ở FR-027 — và MUST lưu ở **đúng một trường**. Hệ thống MUST NOT có hai trường riêng cho *gợi ý cuối* và *câu ô trung tâm*, và MUST NOT bắt người ra đề soạn cùng một nội dung hai lần. Từ khoá và hình ảnh của Chướng ngại vật MUST lưu ở các trường **riêng**, tách khỏi trường đó. · US-008 · `PRD-REQ-092` · `QĐ-176`, `QĐ-153` · `GR-011` · AC-024a
 - **FR-023**: Bốn hàng ngang trong một bộ VCNV MUST mang số thứ tự cố định 1 đến 4, mỗi số ứng với một miếng ghép ở một góc cố định; hệ thống MUST NOT cho hoán đổi số thứ tự giữa các hàng ngang, dù trong cùng bộ hay giữa các bộ khác nhau. · US-008 · `PRD-REQ-092` · `GR-031` · AC-025
 - **FR-024**: Hệ thống MUST tính một bộ VCNV là khả dụng cho vòng VCNV khi và chỉ khi cả sáu thành phần của bộ đều chưa được đánh dấu đã dùng; mất một thành phần MUST làm toàn bộ bộ đó không khả dụng cho vòng VCNV, dù năm thành phần còn lại chưa dùng. · US-008 · `PRD-REQ-092` · `GR-031` · AC-026, AC-027
 - **FR-025**: Phép kiểm kho cho vòng VCNV MUST đếm số bộ nguyên vẹn khả dụng; MUST NOT đếm số câu hàng ngang hay số câu ô trung tâm rời rạc như điều kiện đủ. · US-008 · `PRD-REQ-092` · `GR-031` · AC-028
 - **FR-026**: Nhập và xuất kho đề MUST giữ nguyên cấu trúc bộ VCNV — một bộ MUST luôn nhập/xuất trọn vẹn cùng nhau với đủ sáu thành phần, MUST NOT tách rời một phần của bộ sang một thao tác nhập/xuất khác. · US-008 · `PRD-REQ-092` · `GR-031` · *(kiểm ở EPIC-003, xem §8)*
 
 ---
-- **FR-027**: Câu Chướng ngại vật MUST mang **đúng một** gợi ý — `clues[]` có **đúng 1** phần tử. Hệ thống MUST từ chối một câu Chướng ngại vật có **0** hoặc từ **2** gợi ý trở lên, và MUST NOT đổi dữ liệu nào khi từ chối. *(US-008 · `QĐ-153` · `GR-009`, `GR-011` · AC-029)*
+- **FR-027**: Chướng ngại vật MUST mang **đúng một** gợi ý, và gợi ý đó MUST **chính là** câu ô trung tâm của bộ, lưu ở một trường (FR-022a). Câu Chướng ngại vật MUST NOT có trường gợi ý tách riêng (`clues[]`); hệ thống MUST từ chối một câu Chướng ngại vật mang dữ liệu gợi ý riêng, và MUST NOT đổi dữ liệu nào khi từ chối. *(US-008 · `QĐ-153`, `QĐ-176` · `GR-009`, `GR-011` · AC-029, AC-024a)*
 - **FR-028**: Xoá mềm một câu hỏi MUST là thao tác **một chiều**: hệ thống MUST NOT có đường phục hồi một câu đã xoá mềm, trên bất kỳ bề mặt nào và kể cả khi gửi thẳng lệnh tới server. Dữ liệu lịch sử của các trận đã chạy MUST giữ nguyên và vẫn tra ra được nội dung câu đã lên sóng. *(US-004 · `QĐ-154` · `INV-022` · AC-030)*
 - **FR-029**: Xoá mềm một câu hỏi MUST **gỡ tư cách thành viên** của câu đó khỏi mọi bộ đề và mọi bộ Chướng ngại vật đang chứa nó. Một bộ Chướng ngại vật mất thành phần vì xoá mềm MUST được coi là **vỡ** và MUST NOT dùng được cho vòng VCNV. Trước khi xoá mềm một câu đang là thành phần của một bộ, hệ thống MUST cảnh báo và MUST nêu rõ **bộ nào** sẽ vỡ. *(US-004, US-008 · `QĐ-154` · `GR-031` C3b, C3c · AC-030, AC-031)*
 - **FR-030**: Khi việc tải media lên **thất bại giữa chừng** lúc lưu một câu, hệ thống MUST **vẫn lưu câu** ở dạng thiếu media và MUST hiện **cảnh báo** nêu rõ tệp nào chưa lên được. Hệ thống MUST NOT tự thử lại và MUST NOT chặn cú lưu. Câu đó MUST ở `DRAFT` và MUST đi qua cửa duyệt như mọi câu khác. *(US-001 · `QĐ-155` · `PRD-REQ-019` · AC-032)*
@@ -501,8 +530,8 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-041`…`QĐ-044`, `QĐ-063`, `Q�
 
 - **Câu hỏi** (`Question`, `TERM-044`): đơn vị đề thi. Trường cốt lõi — mã hiển thị *(`displayId`, duy nhất toàn hệ thống, mang tiền tố chỉ loại câu)*, lĩnh vực, số chữ đáp án, giải thích, ghi chú, thời lượng suy nghĩ *(tuỳ chọn)*, mức điểm *(tuỳ chọn)*, gợi ý *(tuỳ chọn)*, media, đáp án chuẩn *(luôn là chuỗi)*, trạng thái `DRAFT`/`ACTIVE`, `visibility` *(dẫn xuất)*, `everPublic` *(một chiều)*. Năm trường thực hành *(`isPractical`, `practiceSeconds`, `stealPracticeSeconds`, `equipmentNote`, `acceptanceCriteria`)* chỉ hợp lệ khi câu thuộc kho Về đích. Ngoài `displayId`, câu còn mang một **định danh nội bộ ổn định**, riêng biệt với `displayId`, dùng để tham chiếu xuyên hệ thống — không đổi kể cả khi `displayId` bị sửa. Câu còn mang một cờ **xoá mềm**, đặt được ở cả `DRAFT` lẫn `ACTIVE`; câu đã xoá mềm ẩn khỏi tìm kiếm và khỏi danh sách chọn cho contest nhưng không mất dữ liệu *(FR-013c, FR-013d)*.
 - **Phiên bản câu hỏi** *(`PRD-REQ-115`)*: mỗi cú bấm **Save** sinh một bản ghi **bất biến** mang nội dung câu tại thời điểm đó, người sửa và mốc thời gian. Phạm vi v1 gồm **lưu và xem lại nội dung từng bản**; trận tham chiếu tới **bản đã hiển thị** *(tham chiếu do EPIC-006 ghi vào nhật ký sự kiện)*. So sánh diff và quay về bản cũ **ngoài phạm vi v1**.
-- **Bộ đề**: entity riêng, độc lập với kho đề toàn hệ thống. Mang quan hệ **nhiều-nhiều** với câu hỏi — một câu thuộc được nhiều bộ đề, một bộ đề chứa nhiều câu. Mỗi bộ đề tự mang thuộc tính `public`/`private` của chính nó; `visibility` của một câu là **OR** trên tập bộ đề nó thuộc (FR-014, FR-015).
-- **Bộ VCNV** (`obstacleSet`, `TERM-058`): đơn vị soạn/chọn/rút của vòng Vượt chướng ngại vật — 1 Chướng ngại vật *(từ khoá ẩn + hình ảnh 5 miếng ghép)* + 4 hàng ngang *(số thứ tự cố định 1-4)* + 1 câu ô trung tâm. Khả dụng cho vòng VCNV **khi và chỉ khi** cả sáu thành phần đều chưa đánh dấu đã dùng.
+- **Bộ đề**: entity riêng, độc lập với kho đề toàn hệ thống. Mang quan hệ **nhiều-nhiều** với câu hỏi — một câu thuộc được nhiều bộ đề, một bộ đề chứa nhiều câu. Mỗi bộ đề tự mang thuộc tính `public`/`private` của chính nó; `visibility` của một câu là **OR** trên tập bộ đề nó thuộc (FR-014, FR-015). Ở v1, `public` nghĩa là **công khai trong bản cài** — không có share-link ra ngoài (FR-014a, `QĐ-183`).
+- **Bộ VCNV** (`obstacleSet`, `TERM-058`): đơn vị soạn/chọn/rút của vòng Vượt chướng ngại vật — 1 Chướng ngại vật *(từ khoá ẩn + hình ảnh 5 miếng ghép, mỗi thứ một trường riêng)* + 4 hàng ngang *(số thứ tự cố định 1-4)* + 1 câu ô trung tâm *(chính là gợi ý cuối của Chướng ngại vật, một trường — FR-022a, `QĐ-176`)*. Khả dụng cho vòng VCNV **khi và chỉ khi** cả sáu thành phần đều chưa đánh dấu đã dùng.
 - **Cờ `usedInContest`** (`TERM-048`): đánh dấu một câu đã hiển thị cho thí sinh trong một contest cụ thể; phạm vi **(câu, contest)**, không đặt lại kể cả khi vòng bị bỏ. Feature này chỉ sở hữu việc câu **mang** được cờ này; việc **đặt/đọc** cờ lúc rút đề và hiển thị thuộc EPIC-006 *(xem §8)*.
 - **Kho đề · Pool** (`TERM-046`): tập câu hỏi khả dụng ở phạm vi toàn hệ thống, phân biệt với **pool đã gán cho một contest** *(snapshot chọn trước khi start — thuộc EPIC-004)* và **pool còn lại sau no-repeat** *(thuộc EPIC-006)*.
 
@@ -565,6 +594,8 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-041`…`QĐ-044`, `QĐ-063`, `Q�
 **Non-goal của chính EPIC-002** *(`docs/PRD.md` §11, §20.1)*
 - Màn **so sánh diff** giữa hai phiên bản của một câu, và thao tác **quay về bản cũ** — ngoài phạm vi v1. Thuộc phạm vi v1: mỗi cú Save sinh một phiên bản bất biến và xem lại được nội dung từng bản *(FR-004b)*.
 - Chặn sao chép đề — NON-GOAL-007.
+- **Share-link** mở bộ đề cho người ngoài bản cài — v1.5 (`QĐ-183`). Thuộc phạm vi v1: bộ đề public trong bản cài *(FR-014a)*.
+- **Đường chạy trận `practice`**, kèm nhánh miễn trừ hàng rào `everPublic` cho trận `practice` — v1.5 (`QĐ-169`). v1 giữ trường mục đích trận trong schema *(FR-018)*.
 
 ---
 
@@ -579,11 +610,11 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-041`…`QĐ-044`, `QĐ-063`, `Q�
 | **US-001** — Soạn câu hỏi, thời lượng độc lập theo câu | `PRD-REQ-007`, `PRD-REQ-008`, `PRD-REQ-115` | `GR-031`, `GR-018`, `GR-013`, `INV-022` | FR-001, FR-001b → FR-004, FR-002b, FR-004b | AC-001, AC-001c → AC-004, AC-002b, AC-004b |
 | **US-002** — Một kiểu nhập đáp án, đáp án luôn là chuỗi | `PRD-REQ-009` | `GR-027` | FR-005, FR-006 | AC-005, AC-006 |
 | **US-003** — Câu hỏi thực hành | `PRD-REQ-010` | `GR-019` | FR-007 → FR-009 | AC-007 → AC-010 |
-| **US-004** — Duyệt đề `DRAFT` → `ACTIVE` | `PRD-REQ-011`, `PRD-REQ-115` | `GR-031` | FR-010 → FR-013, FR-013b → FR-013d | AC-011 → AC-014, AC-014b → AC-014d |
-| **US-005** — Bộ đề, visibility dẫn xuất, `everPublic` | `PRD-REQ-012`, `PRD-REQ-013` | `GR-031` | FR-014, FR-015, FR-015b → FR-019 | AC-015 → AC-021 |
+| **US-004** — Duyệt đề `DRAFT` → `ACTIVE` | `PRD-REQ-011`, `PRD-REQ-115` *(dashboard setter: `QĐ-184`)* | `GR-031` | FR-010 → FR-013, FR-011a, FR-013b → FR-013d | AC-011 → AC-014, AC-013a, AC-014b → AC-014d |
+| **US-005** — Bộ đề, visibility dẫn xuất, `everPublic` | `PRD-REQ-012`, `PRD-REQ-013` *(`QĐ-169`, `QĐ-183`)* | `GR-031` | FR-014, FR-014a, FR-015, FR-015b → FR-019 | AC-015 → AC-021, AC-015a, AC-015b |
 | **US-006** — Tìm kiếm kho đề | `PRD-REQ-014` | `GR-031` | FR-020 | AC-022 |
 | **US-007** — Trim khoảng trắng | `PRD-REQ-015` | `GR-027`, `GR-006` | FR-021 | AC-023 |
-| **US-008** — Bộ VCNV nguyên vẹn | `PRD-REQ-092` | `GR-031` | FR-022 → FR-026 | AC-024 → AC-028 |
+| **US-008** — Bộ VCNV nguyên vẹn | `PRD-REQ-092` *(`QĐ-176`)* | `GR-031`, `GR-011` | FR-022 → FR-026, FR-022a | AC-024 → AC-028, AC-024a |
 
 ### Phủ bảng quyết định của game rule (phần thuộc EPIC-002)
 

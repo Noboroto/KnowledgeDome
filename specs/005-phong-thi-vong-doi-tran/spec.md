@@ -14,7 +14,7 @@
 
 EPIC-005 phủ **vòng đời của một trận** — từ lúc trận được tạo trong một contest đã dựng xong (EPIC-004), qua trạng thái nghỉ `LOBBY` là cửa vào/ra duy nhất của mọi vòng, bốn cửa ra chủ động của một vòng đang chạy, cú chốt trận và nhánh Câu hỏi phụ, cho tới khi trận đóng sổ **niêm phong** hoặc bị huỷ với nhãn *bỏ dở*, và việc tạo một trận mới trong cùng contest. Bao gồm việc sửa danh sách câu đã gán và đặt chỗ câu Câu hỏi phụ tại `LOBBY`. Đây là các JOURNEY-004 (Vào phòng), JOURNEY-005 (Thi đấu — phần vòng đời cấp trận), JOURNEY-006 (Xử lý sự cố) và JOURNEY-007 (Sau trận) trong PRD.
 
-**Không thuộc phạm vi feature này** (thuộc epic khác, xem §Out of Scope): tạo contest, áp preset luật, cấu hình từng vòng, mode trả lời, gán ghế/vị trí, chọn danh sách câu **ban đầu**, chủ đề và âm thanh (EPIC-004); soạn câu hỏi và bộ đề (EPIC-002); nhập/xuất gói contest (EPIC-003); thực thi luật bên trong một vòng đang chạy — chấm điểm, hàng đợi tín hiệu, mốc thời gian, rút đề theo bộ VCNV, thể thức ba câu Câu hỏi phụ (EPIC-006); các mốc bấm và màn chấm chi tiết của admin (EPIC-007); xác thực và phân quyền (EPIC-001).
+**Không thuộc phạm vi feature này** (thuộc epic khác, xem §Out of Scope): tạo contest, áp preset luật, cấu hình từng vòng, mode trả lời, gán ghế/vị trí **mặc định ở cấp contest**, chọn danh sách câu **ban đầu**, chủ đề và âm thanh (EPIC-004) — việc **đổi phép gán ghế của một trận ở phòng chờ** và chụp nó vào trận thì **thuộc** feature này (FR-004a, `QĐ-172`); soạn câu hỏi và bộ đề (EPIC-002); nhập/xuất gói contest (EPIC-003); thực thi luật bên trong một vòng đang chạy — chấm điểm, hàng đợi tín hiệu, mốc thời gian, rút đề theo bộ VCNV, thể thức ba câu Câu hỏi phụ (EPIC-006); các mốc bấm và màn chấm chi tiết của admin (EPIC-007); xác thực và phân quyền (EPIC-001).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -37,7 +37,7 @@ EPIC-005 phủ **vòng đời của một trận** — từ lúc trận được
 
 - **Title**: Cú bấm bắt đầu trận là mốc đóng băng cấu hình
 - **Actor**: ACTOR-001 admin
-- **Intent**: Bấm bắt đầu trận để khoá vào trận đó cấu hình luật, mode trả lời, danh sách câu đã gán và cờ hiện đáp án — sao cho sửa contest sau đó không đụng trận đang chạy.
+- **Intent**: Bấm bắt đầu trận để khoá vào trận đó cấu hình luật, mode trả lời, danh sách câu đã gán, phép gán ghế và cờ hiện đáp án — sao cho sửa contest sau đó không đụng trận đang chạy.
 - **User value**: Giải `PS-7` — nhật ký sự kiện của một trận luôn dựng lại được đúng những gì đã xảy ra, vì luật áp dụng cho trận đó không đổi giữa chừng.
 - **Priority**: P1
 - **Priority rationale**: Nếu cấu hình có thể đổi giữa trận, biên bản trận mất giá trị phân xử và các con số trong nhật ký sự kiện không còn giải thích được.
@@ -171,9 +171,10 @@ EPIC-005 phủ **vòng đời của một trận** — từ lúc trận được
 ### Functional Requirements
 
 - **FR-001**: Hệ thống MUST cho một contest chứa được nhiều trận, và MUST đảm bảo tại một thời điểm chỉ có đúng **một** trận của contest đó ở trạng thái đang chạy. "Đang chạy" MUST được hiểu là **mọi trận chưa `FINISHED`**, kể cả một trận vừa tạo còn ở `LOBBY` và chưa bấm bắt đầu vòng nào — hệ thống MUST NOT cho tạo trận thứ hai trong cùng contest khi trận hiện tại chưa `FINISHED`. *(US-001 · PRD-REQ-027 · GR-031 · AC-001, AC-032)*
-- **FR-002**: Hệ thống MUST giữ ở cấp **contest**: mã phòng **6 số** *(giữ nguyên xuyên mọi trận của contest, không cấp lại theo trận)*, kho đề đã gán, cấu hình gốc, và phạm vi không-lặp-câu; và MUST giữ ở cấp **trận**: điểm, nhật ký sự kiện, ghế đã gán, biên bản, cấu hình đã đóng băng. *(US-001 · PRD-REQ-027 · AC-001, AC-002)*
+- **FR-002**: Hệ thống MUST giữ ở cấp **contest**: mã phòng **6 số** *(giữ nguyên xuyên mọi trận của contest, không cấp lại theo trận)*, kho đề đã gán, cấu hình gốc, phép gán ghế **mặc định**, và phạm vi không-lặp-câu; và MUST giữ ở cấp **trận**: điểm, nhật ký sự kiện, phép gán ghế **đã chụp** vào trận (FR-004a), biên bản, cấu hình đã đóng băng. *(US-001 · PRD-REQ-027 · `QĐ-172` · AC-001, AC-002)*
 - **FR-003**: Không-lặp-câu MUST NOT được triển khai như một cờ cấu hình bật/tắt được — nó là hệ quả cấu trúc của phạm vi contest, không phải một lựa chọn. *(US-001 · PRD-REQ-027 · AC-002)*
-- **FR-004**: Cú bấm bắt đầu trận MUST đóng băng vào trận đó: cấu hình luật (RuleConfig), mode trả lời, danh sách câu đã gán, và cờ hiện đáp án sau khi chấm (`revealAnswerAfterJudge`). Việc đóng băng MUST xảy ra đúng **một lần** cho cả đời trận. *(US-002 · PRD-REQ-028 · GR-031, GR-037 · AC-003)*
+- **FR-004**: Cú bấm bắt đầu trận MUST đóng băng vào trận đó: cấu hình luật (RuleConfig), mode trả lời, danh sách câu đã gán, phép gán ghế và vị trí của trận (FR-004a), và cờ hiện đáp án sau khi chấm (`revealAnswerAfterJudge`). Việc đóng băng MUST xảy ra đúng **một lần** cho cả đời trận. *(US-002 · PRD-REQ-028 · GR-031, GR-037 · `QĐ-172` · AC-003)*
+- **FR-004a**: Một trận MUST nhận phép gán ghế và vị trí **mặc định** của contest (`specs/004` FR-012). Ở **phòng chờ** — `LOBBY` của trận **trước** cú bấm bắt đầu trận — admin MUST đổi được phép gán ghế và vị trí **của trận đó**; thay đổi này MUST **chỉ áp cho trận đó** và MUST NOT ghi ngược về phép gán mặc định của contest. Cú đổi đầu tiên ở phòng chờ MUST tách trận khỏi phép gán mặc định: sau đó sửa phép gán mặc định ở contest MUST NOT đè thay đổi của trận. Cú bấm bắt đầu trận MUST **chụp** phép gán đang hiệu lực của trận vào trận cùng các cấu hình ở FR-004, và phép kiểm số ghế cùng việc bù ghế bỏ thi ở FR-035 MUST chạy trên đúng phép gán được chụp. Sau mốc đó, phép gán của trận MUST NOT đổi. Mọi chặn ở đây MUST thi hành ở server (FR-034). *(US-002 · PRD-REQ-028, PRD-REQ-026 · `QĐ-172` · AC-003, AC-003a)*
 - **FR-005**: Sửa cấu hình ở cấp contest sau khi một trận đã bắt đầu MUST NOT làm đổi hành vi của trận đó; thay đổi chỉ MUST áp dụng cho trận **kế tiếp** được tạo trong contest đó. *(US-002 · PRD-REQ-028 · AC-004)*
 - **FR-006**: Trạng thái nghỉ của trận (`LOBBY`) MUST có đúng **một** giá trị, dùng chung cho cả trước vòng đầu tiên lẫn giữa hai vòng bất kỳ. *(US-003 · PRD-REQ-029 · TERM-019 · AC-005)*
 - **FR-007**: Mọi vòng MUST vào và ra qua `LOBBY`; hệ thống MUST NOT cung cấp một đường chuyển tiếp đi thẳng từ vòng này sang vòng khác. *(US-003 · PRD-REQ-029 · GR-030 C4 · AC-006)*
@@ -203,14 +204,14 @@ EPIC-005 phủ **vòng đời của một trận** — từ lúc trận được
 - **FR-031**: Chỉ định một câu làm Câu hỏi phụ MUST là một **đặt chỗ có hiệu lực từ thời điểm chỉ định**: câu đó MUST bị loại khỏi phép rút của các vòng mở **sau đó**, và pre-flight của các vòng đó MUST phản ánh đúng chi phí câu bị giữ chỗ. Chỉ định ở `LOBBY` **trước** một vòng nguồn còn phải chạy MUST làm tăng số câu vòng đó cần; chỉ định ở `LOBBY` **cuối** (sau khi mọi vòng nguồn đã chạy) MUST không tốn thêm câu nào từ kho gốc. *(US-009 · PRD-REQ-091 · GR-023 · AC-027, AC-029)*
 - **FR-032**: Chỉ định **ít hơn 3 câu** cho Câu hỏi phụ MUST được hệ thống tự bù phần thiếu theo thứ tự ưu tiên rút của `GR-023` (Về đích → Khởi động → VCNV) tại thời điểm vòng Câu hỏi phụ mở, và MUST NOT chặn cứng vì lý do chỉ định chưa đủ 3 câu. Không chỉ định gì MUST khiến hệ thống rút hoàn toàn theo thứ tự ưu tiên đó. Hệ thống MUST NOT áp giới hạn trên cho số câu chỉ định — chỉ định **nhiều hơn 3 câu** MUST được chấp nhận, và khi vòng Câu hỏi phụ mở, hệ thống MUST chỉ dùng **3 câu đầu tiên** theo thứ tự đã chỉ định, phần dư MUST giữ nguyên chỉ định (không tự gỡ, không báo lỗi). *(US-009 · PRD-REQ-091 · GR-023 · AC-030, AC-034)*
 - **FR-033**: Hệ thống MUST NOT cho chỉ định làm Câu hỏi phụ một câu **đã hiển thị** — cùng ranh giới "đã hiển thị" dùng cho quy tắc không-lặp-câu (`GR-031`). *(US-009 · PRD-REQ-091 · GR-031 C6 · AC-031)*
-- **FR-034**: Mọi validate và chặn/khoá mô tả ở các FR của feature này (bốn cửa ra, chốt trận, đóng sổ terminal, huỷ trận, sửa danh sách câu, đặt chỗ Câu hỏi phụ, kiểm số ghế ở cú bấm bắt đầu trận) MUST được **server thực thi**, bất kể yêu cầu đến từ giao diện admin hay gọi thẳng API/socket; giao diện MUST chỉ là lớp tăng cường UX (ẩn nút, disable, báo lỗi nhanh), MUST NOT là hàng rào duy nhất. *(US-004 → US-009 · `AGENTS.md` §Zero-trust · AC-019, AC-025)*
-- **FR-035**: Cú bấm **bắt đầu trận** MUST kiểm số ghế đã gán trước khi đóng băng cấu hình (FR-004). Số ghế **lớn hơn 4** MUST bị **chặn cứng, không ép được**, kèm thông điệp nêu rõ v1 chưa có thang điểm cho số ghế đó; phép gán ghế MUST giữ nguyên khi cú bắt đầu bị chặn. Số ghế **từ 1 đến 4** MUST bắt đầu được, và hệ thống MUST bù các ghế thiếu thành **ghế bỏ thi**: đặt trạng thái vô hiệu hoá ngay **trước** mốc đóng băng, điểm **luôn 0**, không thao tác được gì, giữ nguyên **vị trí**. Trận đó MUST áp **nguyên luật 4 ghế**. Hàng rào này MUST áp như nhau cho trận `official` lẫn `practice`, và MUST thi hành ở server theo FR-034. Chặn ở đây thuộc hạng **giới hạn phiên bản** của `PRD §9.4`, MUST NOT được đọc là chỗ chặn cứng thứ tư của `INV-014`. *(US-002 · PRD-REQ-114, PRD-REQ-028 · GR-036 C5b, GR-020 C6 · `QĐ-105` · AC-035, AC-036)*
-- **FR-036**: Ghế bỏ thi MUST xuất hiện trên bảng điểm, bảng xếp hạng và biên bản, và MUST được **xếp hạng bình thường như một ghế 0đ**. Phép tìm nhóm hoà của FR-018 MUST **chỉ xét ghế hoạt động** — ghế bỏ thi MUST NOT là ứng viên phân định. Ghế bỏ thi MUST **vẫn được cấp lượt** ở Khởi động lượt riêng và Về đích, và admin MUST bỏ qua lượt đó **bằng tay**; mọi phép kiểm kho đề MUST giữ nguyên mẫu số là **số ghế đã gán** (`GR-017` §Biên). *(US-002, US-005 · PRD-REQ-114 · GR-022, GR-016, GR-017 §Biên, GR-036 C5b · `QĐ-105` · AC-037)*
+- **FR-034**: Mọi validate và chặn/khoá mô tả ở các FR của feature này (bốn cửa ra, chốt trận, đóng sổ terminal, huỷ trận, sửa danh sách câu, đặt chỗ Câu hỏi phụ, đổi phép gán ghế ở phòng chờ, kiểm số ghế ở cú bấm bắt đầu trận) MUST được **server thực thi**, bất kể yêu cầu đến từ giao diện admin hay gọi thẳng API/socket; giao diện MUST chỉ là lớp tăng cường UX (ẩn nút, disable, báo lỗi nhanh), MUST NOT là hàng rào duy nhất. *(US-004 → US-009 · `AGENTS.md` §Zero-trust · AC-019, AC-025)*
+- **FR-035**: Cú bấm **bắt đầu trận** MUST kiểm số ghế đã gán trước khi đóng băng cấu hình (FR-004). Số ghế **lớn hơn 4** MUST bị **chặn cứng, không ép được**, kèm thông điệp nêu rõ v1 chưa có thang điểm cho số ghế đó; phép gán ghế MUST giữ nguyên khi cú bắt đầu bị chặn. Số ghế **từ 1 đến 4** MUST bắt đầu được, và hệ thống MUST bù các ghế thiếu thành **ghế bỏ thi**: đặt trạng thái vô hiệu hoá ngay **trước** mốc đóng băng, điểm **luôn 0**, không thao tác được gì, giữ nguyên **vị trí**. Trận đó MUST áp **nguyên luật 4 ghế**. Hàng rào này MUST thi hành ở server theo FR-034. *(v1 không có trận `practice` — `QĐ-169`; khi đường chạy `practice` mở ở v1.5, hàng rào áp y hệt.)* Chặn ở đây thuộc hạng **giới hạn phiên bản** của `PRD §9.4`, MUST NOT được đọc là chỗ chặn cứng thứ tư của `INV-014`. *(US-002 · PRD-REQ-114, PRD-REQ-028 · GR-036 C5b, GR-020 C6 · `QĐ-105`, `QĐ-169` · AC-035, AC-036)*
+- **FR-036**: Ghế bỏ thi MUST xuất hiện trên bảng điểm, bảng xếp hạng và biên bản, nhưng MUST **không nhận thứ hạng**: cột hạng MUST ghi **"—"**, ghế bỏ thi MUST đứng **cuối bảng**, và MUST NOT đồng hạng với một ghế có người thi — kể cả ghế 0đ hay ghế âm điểm. Thứ hạng của người thi MUST tính trên tập ghế có người. Phép tìm nhóm hoà của FR-018 MUST **chỉ xét ghế hoạt động** — ghế bỏ thi MUST NOT là ứng viên phân định. Ghế bỏ thi MUST **vẫn được cấp lượt** ở Khởi động lượt riêng và Về đích, và admin MUST bỏ qua lượt đó **bằng tay**; mọi phép kiểm kho đề MUST giữ nguyên mẫu số là **số ghế đã gán** (`GR-017` §Biên). *(US-002, US-005 · PRD-REQ-114 · GR-022, GR-016, GR-017 §Biên, GR-036 C5b · `QĐ-105`, `QĐ-173` · AC-037)*
 
 ### Key Entities
 
-- **Contest**: Bản thiết kế bao trùm nhiều trận — giữ mã phòng 6 số, kho đề đã gán, cấu hình gốc (RuleConfig, mode trả lời), và phạm vi của quy tắc không-lặp-câu. *(TERM-010)*
-- **Trận (Match)**: Một lần chạy của contest — giữ điểm, nhật ký sự kiện, ghế đã gán, biên bản, và bản sao cấu hình đã đóng băng tại thời điểm bắt đầu. Có đúng một trận đang chạy trên mỗi contest tại một thời điểm. *(TERM-011)*
+- **Contest**: Bản thiết kế bao trùm nhiều trận — giữ mã phòng 6 số, kho đề đã gán, cấu hình gốc (RuleConfig, mode trả lời), phép gán ghế **mặc định**, và phạm vi của quy tắc không-lặp-câu. *(TERM-010, `QĐ-172`)*
+- **Trận (Match)**: Một lần chạy của contest — giữ điểm, nhật ký sự kiện, phép gán ghế của trận *(nhận từ mặc định của contest, đổi được ở phòng chờ, chụp lúc bắt đầu — `QĐ-172`)*, biên bản, và bản sao cấu hình đã đóng băng tại thời điểm bắt đầu. Có đúng một trận đang chạy trên mỗi contest tại một thời điểm. *(TERM-011)*
 - **`LOBBY`**: Trạng thái nghỉ cấp trận — cửa vào và cửa ra duy nhất của mọi vòng, dùng cả trước vòng đầu tiên lẫn giữa hai vòng, và là nơi trận đợi ở giữa lúc `TIE_BREAK` phân định xong và cú Chốt trận lần hai. *(TERM-019, STATE-001)*
 - **`TIE_BREAK` (Câu hỏi phụ)**: Vòng phân định thí sinh hoà điểm ở vị trí Nhất, không cộng/trừ điểm — chỉ đổi thứ hạng. *(TERM-020, STATE-007)*
 - **`FINISHED`**: Trạng thái đóng sổ, niêm phong, chỉ đọc, terminal — mang nhãn `matchClosedReason` là `hoàn thành` hoặc `bỏ dở`. *(STATE-008)*
@@ -225,7 +226,7 @@ EPIC-005 phủ **vòng đời của một trận** — từ lúc trận được
 - **SC-002**: 100% thao tác "bỏ vòng" / "chạy lại vòng" / "kết thúc khẩn cấp" đều để lại đúng nhãn tương ứng trong biên bản trận và đều đi kèm lý do đã nhập, kiểm tra được ngay sau khi xuất biên bản.
 - **SC-003**: Không có thao tác sửa điểm, sửa phán quyết, hay chạy lại/bỏ vòng nào thực hiện được trên một trận đã `FINISHED`, xác minh bằng cách thử cả qua giao diện lẫn gọi thẳng API cho 100% các loại thao tác liệt kê ở FR-021.
 - **SC-004**: 100% thông điệp báo một vòng bị chặn vì thiếu câu có đường dẫn trực tiếp sang màn sửa danh sách câu — admin xử lý được (bổ sung câu, quay lại mở vòng) mà không cần rời `LOBBY` sang một màn hình khác để tự tìm đường sửa.
-- **SC-005**: 100% số lần tạo trận mới trong một contest đã có trận `FINISHED` đều khởi đầu với điểm, nhật ký sự kiện, và ghế đã gán trống — không kế thừa dữ liệu của trận trước.
+- **SC-005**: 100% số lần tạo trận mới trong một contest đã có trận `FINISHED` đều khởi đầu với điểm và nhật ký sự kiện trống, và với phép gán ghế lấy từ phép gán **mặc định hiện hành** của contest (`QĐ-172`) — không kế thừa dữ liệu của trận trước.
 
 ## Edge Cases
 
@@ -233,12 +234,13 @@ EPIC-005 phủ **vòng đời của một trận** — từ lúc trận được
 
 ## Out of Scope
 
-- Tạo contest, áp preset luật `O26_DEFAULT@1`, cấu hình từng vòng, chọn mode trả lời cấp contest, gán ghế và vị trí, chọn danh sách câu hỏi **ban đầu**, cấu hình chủ đề và âm thanh — tất cả thuộc EPIC-004 (`specs/004-contest-builder-luat`).
+- Tạo contest, áp preset luật `O26_DEFAULT@1`, cấu hình từng vòng, chọn mode trả lời cấp contest, gán ghế và vị trí **mặc định ở cấp contest** *(đổi phép gán của một trận ở phòng chờ thì thuộc feature này — FR-004a)*, chọn danh sách câu hỏi **ban đầu**, cấu hình chủ đề và âm thanh — tất cả thuộc EPIC-004 (`specs/004-contest-builder-luat`).
 - Soạn câu hỏi, bộ đề, vòng duyệt `DRAFT` → `ACTIVE` — thuộc EPIC-002 (`specs/002-kho-de-bo-de`).
 - Nhập/xuất gói contest, chuyển sang bản portable — thuộc EPIC-003 (`specs/003-nhap-xuat-goi-contest`).
 - Cơ chế rút đề theo bộ của VCNV, thể thức ba câu và chuông của Câu hỏi phụ, chấm điểm, hàng đợi tín hiệu, **kích hoạt tay một tín hiệu sau một cú *Huỷ kết quả*** (`PRD-REQ-113`, `QĐ-104`), mốc thời gian trong một câu, mất kết nối và giữ ghế (`GR-036` chi tiết), server time — thuộc EPIC-006 (`specs/006-game-engine-luat-thi-dau`).
 - Bốn mốc bấm của một câu, màn chấm chi tiết với tô khác biệt ký tự, duyệt/từ chối tín hiệu, **bề mặt giao diện của kích hoạt tay**, ba hạng cảnh báo giao diện — thuộc EPIC-007 (Điều khiển và can thiệp của admin), chưa có spec riêng tại thời điểm viết tài liệu này.
 - Xác thực, phân quyền, một phiên giữ quyền điều khiển, giành quyền điều khiển khi mất kết nối — thuộc EPIC-001 (`specs/001-xac-thuc-phan-quyen`).
+- **Đường chạy trận `practice`** — v1.5 (`QĐ-169`; `specs/004` FR-001a). v1 chỉ giữ trường mục đích trận trong schema.
 - Luật cho số ghế **trên 4** (`NON-GOAL-012`) và playlist tuỳ ý (`NON-GOAL-011`) — không thuộc v1 dưới bất kỳ epic nào. *(Trận **dưới** 4 ghế thì **thuộc** feature này qua FR-035, FR-036 — xem `PRD-REQ-114`, `QĐ-105`.)*
 
 - **Dựng danh sách câu gán khi contest chưa có trận nào đang chạy** — EPIC-004, `specs/004` FR-018 → FR-020. Feature này sở hữu việc sửa danh sách của một **trận đang tồn tại, tại `LOBBY` giữa các vòng** (`QĐ-161`).
@@ -251,8 +253,8 @@ Không có.
 
 | User story | PRD requirement | Game rules | Functional requirements | Acceptance scenarios |
 |---|---|---|---|---|
-| US-001 | PRD-REQ-027 | GR-031 | FR-001, FR-002, FR-003 | AC-001, AC-002, AC-032 |
-| US-002 | PRD-REQ-028, PRD-REQ-114 | GR-031, GR-037, GR-036 C5b, GR-020 C6 | FR-004, FR-005, FR-035, FR-036 | AC-003, AC-004, AC-035, AC-036, AC-037 |
+| US-001 | PRD-REQ-027 *(`QĐ-172`)* | GR-031 | FR-001, FR-002, FR-003 | AC-001, AC-002, AC-032 |
+| US-002 | PRD-REQ-028, PRD-REQ-114 *(gán ghế: `QĐ-172`)* | GR-031, GR-037, GR-036 C5b, GR-020 C6 | FR-004, FR-004a, FR-005, FR-035, FR-036 | AC-003, AC-003a, AC-004, AC-035, AC-036, AC-037 |
 | US-003 | PRD-REQ-029, PRD-REQ-030 | GR-030 C4, INV-020 | FR-006, FR-007, FR-008 | AC-005, AC-006, AC-007 |
 | US-004 | PRD-REQ-031 | GR-030 (C1–C5) | FR-009, FR-010, FR-011, FR-012, FR-013, FR-014 | AC-008, AC-009, AC-010, AC-011 |
 | US-005 | PRD-REQ-032, PRD-REQ-105 | GR-022 (C1–C8) | FR-015, FR-016, FR-017, FR-018, FR-019, FR-020 | AC-012, AC-013, AC-014, AC-015, AC-016, AC-017, AC-018, AC-032 |
@@ -272,12 +274,17 @@ Không có.
 **AC-002** — *Related user story*: US-001 · *Related FR*: FR-002, FR-003 · *Related game rules*: GR-031
 **Given** trận A của một contest đã chạy xong vài vòng và bị Chốt trận thành `FINISHED`,
 **When** admin tạo trận B mới trong cùng contest đó,
-**Then** trận B khởi đầu với điểm và nhật ký sự kiện trống, ghế được gán lại từ đầu, **nhưng** cờ `usedInContest` của các câu đã hiển thị ở trận A vẫn được trận B tôn trọng — dữ liệu không thay đổi ở phía contest (không có cờ nào bị đặt lại chỉ vì tạo trận mới).
+**Then** trận B khởi đầu với điểm và nhật ký sự kiện trống, phép gán ghế của trận B lấy từ phép gán **mặc định hiện hành** của contest *(`QĐ-172`, FR-004a)*, **nhưng** cờ `usedInContest` của các câu đã hiển thị ở trận A vẫn được trận B tôn trọng — dữ liệu không thay đổi ở phía contest (không có cờ nào bị đặt lại chỉ vì tạo trận mới).
 
 **AC-003** — *Related user story*: US-002 · *Related FR*: FR-004
 **Given** một trận vừa được tạo, còn ở `LOBBY`, chưa từng bấm bắt đầu trận,
 **When** admin bấm nút bắt đầu trận lần đầu tiên,
-**Then** hệ thống chụp (snapshot) RuleConfig, mode trả lời, danh sách câu đã gán, và cờ `revealAnswerAfterJudge` hiện tại của contest vào trận đó, và không có đường thao tác nào lặp lại bước đóng băng này lần thứ hai cho cùng trận.
+**Then** hệ thống chụp (snapshot) RuleConfig, mode trả lời, danh sách câu đã gán, phép gán ghế đang hiệu lực của trận *(FR-004a)*, và cờ `revealAnswerAfterJudge` hiện tại của contest vào trận đó, và không có đường thao tác nào lặp lại bước đóng băng này lần thứ hai cho cùng trận.
+
+**AC-003a** — *Related user story*: US-002 · *Related FR*: FR-004a, FR-034 · `QĐ-172`
+**Given** contest có phép gán ghế mặc định A→vị trí 1, B→2, C→3, D→4; một trận vừa tạo, còn ở phòng chờ (`LOBBY`, chưa bấm bắt đầu trận) và đã nhận phép gán đó,
+**When** admin đổi ở phòng chờ cho A sang vị trí 2 và B sang vị trí 1, rồi bấm bắt đầu trận,
+**Then** trận bắt đầu và chạy với A ở vị trí 2, B ở vị trí 1 · phép gán **mặc định** của contest vẫn là A→1, B→2, C→3, D→4 — thay đổi ở phòng chờ **không** ghi ngược · phép gán của trận được chụp vào trận cùng các cấu hình ở FR-004 · sau mốc bắt đầu, một yêu cầu đổi phép gán của trận — qua giao diện hay gửi thẳng tới server — **bị từ chối** và phép gán đã chụp **không đổi**.
 
 **AC-004** — *Related user story*: US-002 · *Related FR*: FR-005
 **Given** một trận đã bắt đầu (đã đóng băng cấu hình) và đang chạy vòng VCNV,
@@ -437,17 +444,17 @@ Không có.
 **AC-035** — *Related user story*: US-002 · *Related FR*: FR-035 · *PRD*: `PRD-REQ-114`
 **Given** một contest đã gán **5 ghế** *(giao diện gán ghế cho phép tới 12 — `specs/004` FR-030)*, kho đề đủ cho mọi vòng,
 **When** admin bấm **bắt đầu trận**, kể cả khi yêu cầu được gửi thẳng tới API,
-**Then** server **từ chối, không có đường ép qua** kèm thông điệp nêu rõ v1 chưa có thang điểm cho hơn 4 đơn vị điểm · cấu hình **chưa** bị đóng băng · **phép gán 5 ghế giữ nguyên**, không ghế nào bị xoá · hành vi **y hệt** với contest `practice`.
+**Then** server **từ chối, không có đường ép qua** kèm thông điệp nêu rõ v1 chưa có thang điểm cho hơn 4 đơn vị điểm · cấu hình **chưa** bị đóng băng · **phép gán 5 ghế giữ nguyên**, không ghế nào bị xoá. *(v1 không có contest/trận `practice` — `QĐ-169`.)*
 
 **AC-036** — *Related user story*: US-002 · *Related FR*: FR-035 · *PRD*: `PRD-REQ-114`
 **Given** một contest chỉ gán **2 thí sinh** vào ghế, kho đề đủ,
 **When** admin bấm **bắt đầu trận**,
 **Then** trận bắt đầu bình thường · hai ghế còn lại tồn tại ở trạng thái **bỏ thi** *(vô hiệu hoá, 0đ, giữ vị trí)* ngay từ trước mốc đóng băng cấu hình · trận chạy trọn bốn vòng theo **nguyên luật 4 ghế** · hai ghế bỏ thi **không** phát được tín hiệu nào.
 
-**AC-037** — *Related user story*: US-002, US-005 · *Related FR*: FR-036 · *PRD*: `PRD-REQ-114`
+**AC-037** — *Related user story*: US-002, US-005 · *Related FR*: FR-036 · *PRD*: `PRD-REQ-114` · `QĐ-173`
 **Given** trận hai thí sinh thật ở AC-036 đã chạy xong, A được 90đ, B được 40đ, hai ghế bỏ thi 0đ,
 **When** admin bấm **Chốt trận**,
-**Then** bảng xếp hạng ghi đủ **bốn** ghế theo điểm — A hạng nhất, B hạng nhì, hai ghế bỏ thi **đồng hạng ba** với 0đ · phép tìm nhóm hoà **chỉ xét A và B** nên nhóm hai ghế bỏ thi **không** kích hoạt `TIE_BREAK` · biên bản in đủ bốn ghế kèm nhãn *bỏ thi*.
+**Then** bảng xếp hạng ghi đủ **bốn** ghế — A hạng nhất, B hạng nhì; hai ghế bỏ thi hiện điểm 0, cột hạng ghi **"—"**, đứng **cuối bảng**, **không** đồng hạng với nhau hay với ai · phép tìm nhóm hoà **chỉ xét A và B** nên nhóm hai ghế bỏ thi **không** kích hoạt `TIE_BREAK` · biên bản in đủ bốn ghế kèm nhãn *bỏ thi*.
 
 ## Assumptions
 

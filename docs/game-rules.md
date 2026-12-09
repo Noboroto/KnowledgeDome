@@ -686,6 +686,8 @@ Bốn bảng dưới đây nhiều rule cùng đọc, nên đặt ở đây thay
 - Thang điểm **40 / 30 / 20 / 10** theo thứ hạng, **chỉ tính trên tập người được chấm ĐÚNG**.
 - **Người sai không giữ chỗ trong thang** — thang tụt bậc khi có người **đúng**, không phải khi có người trả lời.
 - Mốc xếp hạng là **server-received timestamp của bản cuối hợp lệ** (`GR-015`).
+- Admin chấm **Đúng** được cả ghế **còn hoạt động** mà **không có bài gửi**; ghế đó **không có mốc** nên đứng **cuối thang** trong tập người Đúng. Nhiều ghế như vậy thì **chung một bậc** ở cuối thang, sau mọi ghế Đúng có mốc (`QĐ-174`). Ghế **bị vô hiệu hoá giữa câu** không thuộc ca này — theo `GR-036` C7.
+- Admin **đổi được thứ tự xếp hạng** của câu, kèm **lý do bắt buộc**, trước cú bấm **chốt câu**: **hạng tay thay cho mốc**, các ghế đặt **cùng hạng** nhận **cùng mức điểm**, và lý do đi vào event điểm của câu (`QĐ-174`).
 - Một câu = **MỘT** event điểm cho **toàn bộ** bảng.
 
 **Bảng quyết định**
@@ -698,10 +700,13 @@ Bốn bảng dưới đây nhiều rule cùng đọc, nên đặt ở đây thay
 | C4 | **0** người đúng | Không ai cộng điểm | Không sinh event điểm |
 | C6 | Admin bấm **Sai** | **0** điểm; **không tính** trong xếp hạng, và **không giữ chỗ** trong thang | Nằm trong event điểm chung của câu |
 | C7 | Câu thuộc **vòng đã bị bỏ** | **Toast**, không thực hiện được | Không đổi |
+| C8 | Admin chấm **Đúng** một ghế **còn hoạt động**, **không có bài gửi** | Ghế vào tập người Đúng, **không có mốc**, đứng **cuối thang** | Nằm trong event điểm chung của câu |
+| C8b | Admin chấm **Đúng** **từ hai** ghế không có bài gửi | Các ghế đó **chung một bậc** ở cuối thang, sau mọi ghế Đúng có mốc; **cùng mức điểm**. Admin vẫn đổi thứ tự được theo C9 | Nằm trong event điểm chung của câu |
+| C9 | Admin **đổi thứ tự** xếp hạng trước chốt câu | **Bắt nhập lý do**. Thang gán theo **hạng tay**, không theo mốc; cùng hạng ⇒ cùng mức điểm | Lý do nằm trong event điểm chung của câu |
 
 **Không đổi gì.** Timestamp bản gửi của người khác · các câu trước — tính điểm **độc lập theo từng câu** · các vòng khác.
 
-**Thứ tự đánh giá.** **(1)** ghi nhận tập người được chấm Đúng → **(2)** sắp theo timestamp bản cuối, độ phân giải **millisecond** → **(3)** gộp người cùng mốc thành **một bậc** → **(4)** gán điểm theo bậc, bậc kế **nhảy qua** số người hoà → **(5)** phát **một** event điểm cho cả bảng tại cú bấm **chốt câu**.
+**Thứ tự đánh giá.** **(1)** ghi nhận tập người được chấm Đúng → **(2)** sắp theo timestamp bản cuối, độ phân giải **millisecond**, ghế không có mốc xếp cuối — hoặc theo **hạng tay** nếu admin đã đổi thứ tự → **(3)** gộp người cùng mốc thành **một bậc**; mọi ghế không có mốc cũng gộp thành **một bậc** → **(4)** gán điểm theo bậc, bậc kế **nhảy qua** số người hoà → **(5)** phát **một** event điểm cho cả bảng tại cú bấm **chốt câu**.
 
 **Biên.** **1** ghế: người đó nhận **40** nếu được chấm Đúng. **2-4** ghế: thang O26 gốc. Trận **trên 4 ghế không tồn tại** — cú bấm bắt đầu trận bị chặn cứng (`GR-020` C6b).
 
@@ -713,7 +718,7 @@ Bốn bảng dưới đây nhiều rule cùng đọc, nên đặt ở đây thay
 - A và B **cùng 100 ms**, C **150 ms**, cả ba đúng ⇒ **A +40 · B +40 · C +20**. Hai người ở bậc 1 nên bậc kế là **bậc 3**, tức **20 điểm** — không phải 10.
 - Một mình thi, trả lời đúng ⇒ **+40**.
 
-**Nguồn**: luật gốc §Tăng tốc · `QĐ-013`, `QĐ-014`, `QĐ-059`
+**Nguồn**: luật gốc §Tăng tốc · `QĐ-013`, `QĐ-014`, `QĐ-059`, `QĐ-174`
 
 ---
 
@@ -792,7 +797,7 @@ Bốn bảng dưới đây nhiều rule cùng đọc, nên đặt ở đây thay
 
 **Thứ tự đánh giá.** **(1)** server ghi nhận mọi lần gửi → **(2)** hết giờ → **(3)** admin chấm; server lấy **bản cuối hợp lệ**, bỏ qua bản rỗng → **(4)** tính điểm theo `GR-013` → **(5)** mốc xếp hạng theo quy tắc *y hệt thì không cập nhật* ở trên.
 
-**Biên.** **0** lần gửi: không có bản nào để chấm ⇒ admin bấm **Sai** — *không trả lời* và *trả lời sai* là **cùng một thao tác**. Gửi lại **trong cùng một mili-giây**: nội dung khác ⇒ cập nhật; y hệt ⇒ không.
+**Biên.** **0** lần gửi: không có bản nào để đối chiếu ⇒ admin thường bấm **Sai** — *không trả lời* và *trả lời sai* là **cùng một thao tác**. Admin vẫn chấm **Đúng** được ghế đó; nó không có mốc nên đứng cuối thang (`GR-013` C8, `QĐ-174`). Gửi lại **trong cùng một mili-giây**: nội dung khác ⇒ cập nhật; y hệt ⇒ không.
 
 **Đồng thời.** Không có tranh chấp giữa *gửi* và *chấm*: Tăng tốc **luôn gõ máy**, nên nút gửi tắt tại **`hạn chót`** và **nút chấm cùng nút *chốt câu* chỉ mở từ `hạn chót + padding`** — tức khi **cửa sổ giữ bản tới muộn** đã đóng (`QĐ-109`). Hai điều đó cộng lại làm mọi bản **chấm được** luôn tới **trước** cú bấm *chốt câu*, nên tình huống *"bản quá hạn tới sau khi đã chốt bảng"* là **bất khả thi về cấu trúc** — không cần một nhánh xử lý, và `INV-009` không cần ngoại lệ.
 
@@ -800,9 +805,9 @@ Bốn bảng dưới đây nhiều rule cùng đọc, nên đặt ở đây thay
 
 - `"Paris"` @100 → `"London"` @150 → `"Paris"` @200 ⇒ bản cuối `"Paris"`, mốc **100**.
 - `"Paris"` @100 → `"London"` @150 → `"Berlin"` @200 ⇒ bản cuối `"Berlin"`, mốc **200**.
-- Không gửi gì ⇒ admin bấm **Sai**; không tham gia xếp hạng và **không giữ chỗ** trong thang.
+- Không gửi gì, admin bấm **Sai** ⇒ không tham gia xếp hạng và **không giữ chỗ** trong thang.
 
-**Nguồn**: luật gốc §Tăng tốc · `QĐ-029`, `QĐ-030`, `QĐ-056`, `QĐ-059`
+**Nguồn**: luật gốc §Tăng tốc · `QĐ-029`, `QĐ-030`, `QĐ-056`, `QĐ-059`, `QĐ-174`
 
 ---
 
@@ -1121,7 +1126,7 @@ Thiếu ⇒ **không mở được vòng Về đích**.
 - Hết vòng Về đích, trận **về `LOBBY`** — **chưa** đóng sổ, **chưa** tính hoà, **chưa** có thứ hạng. Admin vẫn sửa điểm được ở đây.
 - Phép phân định hoà chạy **tại cú bấm Chốt trận**, trên bảng điểm **ở đúng mốc đó** ⇒ điểm admin vừa sửa **được tính vào**.
 - Có hoà **trong `tieBreakPositions`** ⇒ `TIE_BREAK`; không thì `FINISHED`. **v1 khoá cứng `tieBreakPositions = [1]`** — chỉ phân định vị trí **NHẤT**, cửa tạo contest không cho chọn giá trị khác (`QĐ-085`). Cấu hình vẫn **nhận** danh sách nhiều vị trí mà không lỗi cấu trúc, nhưng **không có đường xử lý** cho chúng ⇒ ở v1, mọi ca dưới đây đọc `tieBreakPositions` như tập một phần tử.
-- Nhóm hoà phải có **≥ 2** người, và phép tìm nhóm hoà **chỉ xét ghế HOẠT ĐỘNG** — ghế **bỏ thi** *(0đ, vô hiệu hoá từ đầu — `QĐ-105`, `GR-036` C5b)* vẫn nằm trên bảng xếp hạng nhưng **không** là ứng viên phân định. Nếu không, hai ghế bỏ thi cùng 0đ có thể thành nhóm dẫn đầu ở một trận mà mọi thí sinh thật đều âm điểm (`INV-018` cho phép), và trận **kẹt** vì không ai bấm chuông được. Chủ dự án đánh giá ca này không xảy ra trên thực tế; mệnh đề tồn tại chỉ để loại ngõ cụt.
+- Nhóm hoà phải có **≥ 2** người, và phép tìm nhóm hoà **chỉ xét ghế HOẠT ĐỘNG** — ghế **bỏ thi** *(0đ, vô hiệu hoá từ đầu — `QĐ-105`, `GR-036` C5b)* vẫn hiện trên bảng nhưng **không nhận thứ hạng** *(cột hạng "—", đứng cuối — `QĐ-173`)* và **không** là ứng viên phân định. Nếu không, hai ghế bỏ thi cùng 0đ có thể thành nhóm dẫn đầu ở một trận mà mọi thí sinh thật đều âm điểm (`INV-018` cho phép), và trận **kẹt** vì không ai bấm chuông được. Chủ dự án đánh giá ca này không xảy ra trên thực tế; mệnh đề tồn tại chỉ để loại ngõ cụt.
 - Phải có đủ **3 câu khả dụng** cho vòng này, kiểm ở **cửa vào vòng**. **Không có kho Câu hỏi phụ riêng** — đề rút từ ba kho nguồn *(Về đích · Khởi động · VCNV)*, xem `GR-023` và `QĐ-081`.
 
 **Bảng quyết định**
@@ -1157,7 +1162,7 @@ Thiếu ⇒ **không mở được vòng Về đích**.
 - Như trên nhưng admin sửa **A 100→110** ở `LOBBY` ⇒ **C8**: nhóm {A,B} tan, event mất đối tượng ⇒ `FINISHED`, A nhất **theo điểm**.
 - Như trên nhưng admin sửa **C 90→100** ⇒ **C8**: nhóm mới {A,B,C} ≠ {A,B} ⇒ vào `TIE_BREAK` **lần hai**, tiêu thêm 3 câu.
 
-**Nguồn**: luật gốc §Câu hỏi phụ *"các thí sinh có cùng số điểm sẽ bước vào phần thi Câu hỏi phụ"* · `QĐ-036`, `QĐ-037`, `QĐ-038`, `QĐ-042`, `QĐ-083`
+**Nguồn**: luật gốc §Câu hỏi phụ *"các thí sinh có cùng số điểm sẽ bước vào phần thi Câu hỏi phụ"* · `QĐ-036`, `QĐ-037`, `QĐ-038`, `QĐ-042`, `QĐ-083`, `QĐ-173`
 
 ---
 
@@ -1355,7 +1360,7 @@ Thiếu ⇒ **không mở được vòng Về đích**.
 - **Tuỳ chọn**: bỏ dấu tiếng Việt (`stripDiacritics`, mặc định **TẮT**).
 - Chuẩn hoá là **hàm thuần, tất định** — cùng đầu vào cho cùng kết quả.
 - Bài làm **gốc** được lưu; kết quả chuẩn hoá là **tạm thời**, chỉ để hiển thị.
-- `acceptedAnswers` cố định từ lúc soạn câu, **không sửa giữa trận**.
+- Câu mang **một** đáp án chuẩn, **không** có danh sách đáp án tương đương; biến thể được chấp nhận ghi ở trường **giải thích đáp án** (`QĐ-182`). Đáp án chuẩn cố định từ lúc soạn câu, **không sửa giữa trận**.
 
 **Bảng quyết định**
 
@@ -1369,9 +1374,9 @@ Thiếu ⇒ **không mở được vòng Về đích**.
 
 > **`stripDiacritics` không hề chỏi với luật gốc.** Nguồn nói *"bất kỳ sai sót về kí tự, dấu câu, ngữ pháp → không được công nhận"* — đó là câu về **PHÁN QUYẾT**. `stripDiacritics` chỉ đổi **CÁCH TÔ MÀU**. Vì máy không phán quyết, hai phát biểu **không cùng đối tượng**: bật nó nghĩa là *"đừng tô đỏ chỗ khác dấu"*, **không** nghĩa là *"công nhận đúng"*. Admin vẫn chấm Sai nếu muốn.
 
-**Không đổi gì.** Bài làm gốc · `acceptedAnswers` · phán quyết — tô màu **không bao giờ** sinh điểm.
+**Không đổi gì.** Bài làm gốc · đáp án chuẩn · phán quyết — tô màu **không bao giờ** sinh điểm.
 
-**Thứ tự đánh giá.** **(1)** hạ hoa thường → **(2)** cắt đầu cuối → **(3)** gộp khoảng trắng → **(4)** bỏ dấu nếu bật → **(5)** so với từng phần tử `acceptedAnswers` đã chuẩn hoá → **(6)** tính khác biệt **theo ký tự** → **(7)** hiển thị bài làm cạnh đáp án kèm tô nổi bật.
+**Thứ tự đánh giá.** **(1)** hạ hoa thường → **(2)** cắt đầu cuối → **(3)** gộp khoảng trắng → **(4)** bỏ dấu nếu bật → **(5)** so với đáp án chuẩn đã chuẩn hoá → **(6)** tính khác biệt **theo ký tự** → **(7)** hiển thị bài làm cạnh đáp án kèm tô nổi bật.
 
 **Biên.** `"Huế"` = `"huế"` = `"HUẾ"` = `"  Huế  "` = `"Huế   Huế"` gộp về một dấu cách. Ngoại lệ *"ý nghĩa tương đồng"* **không mã hoá được** — admin tự đánh giá.
 
@@ -1383,7 +1388,7 @@ Thiếu ⇒ **không mở được vòng Về đích**.
 - `"Hue"` vs `"Huế"`, bỏ dấu TẮT ⇒ tô ký tự khác; admin nghe MC rồi quyết.
 - `"Thành phố Huế"` vs `"Huế"` ⇒ tô hai từ thừa; admin quyết theo yêu cầu của câu.
 
-**Nguồn**: luật gốc §VCNV *"bất kỳ sai sót về kí tự, dấu câu, ngữ pháp → không được công nhận"* · §Tăng tốc *"đúng chính tả; ý nghĩa tương đồng được chấp nhận"* · `QĐ-010`, `QĐ-016`
+**Nguồn**: luật gốc §VCNV *"bất kỳ sai sót về kí tự, dấu câu, ngữ pháp → không được công nhận"* · §Tăng tốc *"đúng chính tả; ý nghĩa tương đồng được chấp nhận"* · `QĐ-010`, `QĐ-016`, `QĐ-182`
 
 ---
 
@@ -1799,7 +1804,7 @@ Thiếu ⇒ **không mở được vòng Về đích**.
 
 **Điều kiện.**
 
-- Ngưỡng chờ mặc định **120 giây**, đo bằng **đồng hồ server**. Đây là **cấu hình duy nhất** còn lại ở rule này.
+- Ngưỡng chờ `disconnectGraceMs` *(RuleConfig)*, mặc định **120 giây**, đo bằng **đồng hồ server**. Đây là **cấu hình duy nhất** còn lại ở rule này.
 - **Quá ngưỡng: KHÔNG có chính sách tự động nào** — không tự loại, không tự xoá ghế. Ghế được **tô nổi bật trên màn admin** kèm thời lượng đã mất kết nối; admin chọn **giữ** hoặc **gia hạn**.
 - **v1 KHÔNG có kick.** Thay bằng **vô hiệu hoá / kích hoạt lại**: **đảo ngược được**, dùng **mọi lúc** kể cả giữa một câu đang mở, ghế **ở lại trong trận** với nguyên điểm và nguyên vị trí, chỉ mất quyền thao tác.
 - **Vô hiệu hoá là quyết định RIÊNG**, không phải hệ quả của mất kết nối — hai chuyện độc lập, hai nút khác nhau.
@@ -1813,10 +1818,10 @@ Thiếu ⇒ **không mở được vòng Về đích**.
 |---|---|---|
 | C1 | Quay lại **trong** ngưỡng | Ghế khôi phục trạng thái; banner *đã kết nối lại* |
 | C2 | **Quá** ngưỡng, admin chưa làm gì | Ghế **tô nổi bật** kèm thời lượng. **Không tự loại, không tự xoá**; ghế giữ nguyên trong trận |
-| C3 | Admin phán quyết sau khi quá ngưỡng | **Hai** lựa chọn: **giữ** · **gia hạn**. Cả hai đều không phá gì, chỉ nói *"chờ tiếp"* |
+| C3 | Admin phán quyết sau khi quá ngưỡng | **Hai** lựa chọn, hai hiệu lực (`QĐ-181`): **giữ** ⇒ chờ **không hạn**, tắt cảnh báo nổi bật, ghế **vẫn mang nhãn mất kết nối** · **gia hạn** ⇒ hạn mới = **thời điểm bấm gia hạn + `disconnectGraceMs`**, tới hạn mà ghế chưa nối lại thì **cảnh báo lại**. Cả hai không phá gì và **không sinh event điểm** |
 | C4 | Quá ngưỡng **giữa một vòng đang chạy** | Vòng **chạy tiếp bình thường** — hệ thống không dừng vì một ghế mất kết nối |
 | C5 | Admin **vô hiệu hoá** một ghế | Ghế **mất quyền thao tác** nhưng **ở lại trong trận**: nguyên điểm, nguyên vị trí, vẫn trên bảng điểm và bảng xếp hạng. Tín hiệu lỡ tới vào lịch sử nhưng **TRƠ**. Qua dialog Yes/No + lý do, vào audit |
-| C5b | Trận có **dưới 4** thí sinh thật | Ghế thiếu người được đặt **bỏ thi** — chính là C5 nhưng bật **từ trước cú bấm bắt đầu trận**, và điểm **luôn 0**. Ghế bỏ thi **vẫn được cấp lượt** ở Khởi động lượt riêng và Về đích; **admin bỏ qua bằng tay** *(bỏ qua trước mốc hiển thị ⇒ câu chưa tiêu, trả lại kho — `GR-031` C7)*. Xếp hạng bình thường như một ghế 0đ, **nhưng không** là ứng viên của phép tìm nhóm hoà cần phân định (`QĐ-105`, `GR-022`) |
+| C5b | Trận có **dưới 4** thí sinh thật | Ghế thiếu người được đặt **bỏ thi** — chính là C5 nhưng bật **từ trước cú bấm bắt đầu trận**, và điểm **luôn 0**. Ghế bỏ thi **vẫn được cấp lượt** ở Khởi động lượt riêng và Về đích; **admin bỏ qua bằng tay** *(bỏ qua trước mốc hiển thị ⇒ câu chưa tiêu, trả lại kho — `GR-031` C7)*. **Không nhận thứ hạng**: cột hạng ghi **"—"**, đứng **cuối bảng**, **không bao giờ đồng hạng** với người thi (`QĐ-173`); **không** là ứng viên của phép tìm nhóm hoà cần phân định (`QĐ-105`, `GR-022`) |
 | C6 | Admin **kích hoạt lại** | Thi tiếp bình thường. **KHÔNG hoàn nguyên gì** — điểm ghi trong lúc bị vô hiệu hoá giữ nguyên |
 | C7 | Ghế bị vô hiệu hoá **giữa một câu đang mở** | Xử **y như ghế không trả lời**: mặc định **SAI** khi admin chốt câu. Thấy bất công ⇒ admin **cộng tay** (`GR-029`) |
 | C8 | Quay lại **giữa một câu, đồng hồ đang chạy** | Client dựng lại **đúng màn đang thi**: câu đang mở · **hạn chót theo server time** · bản gửi gần nhất **của chính ghế đó** · các cờ ghế còn hiệu lực · bàn cờ VCNV · điểm công khai · lớp phủ đang bật. **Đồng hồ KHÔNG đặt lại** — mất kết nối **không mua thêm thời gian**. Gói khôi phục **không chứa đáp án** và **không chứa bài của ghế khác** |
@@ -1838,7 +1843,7 @@ Thiếu ⇒ **không mở được vòng Về đích**.
 - B quá ngưỡng giữa vòng ⇒ ghế tô nổi bật, vòng chạy tiếp; admin **giữ** hoặc **gia hạn**, và nếu muốn chặn hẳn B thao tác thì **vô hiệu hoá** — được phép ngay giữa vòng. B quay lại, admin đổi ý ⇒ **kích hoạt lại**, điểm không đổi.
 - Câu VCNV mở lúc `0 s`, hạn `15 s`. E mất kết nối ở `4 s`, quay lại ở `9 s` ⇒ server đẩy **hạn chót `15 s`**, không phải *"còn 15 giây"* ⇒ E thấy còn **6 giây**. Bản E gửi lúc `3 s` còn nguyên; ký tự gõ dở lúc `4 s` chưa gửi thì **mất** — nó chưa từng tới server.
 
-**Nguồn**: `QĐ-001`, `QĐ-030`, `QĐ-045`, `QĐ-046`, `QĐ-047`, `QĐ-053`
+**Nguồn**: `QĐ-001`, `QĐ-030`, `QĐ-045`, `QĐ-046`, `QĐ-047`, `QĐ-053`, `QĐ-173`, `QĐ-181`
 
 ---
 

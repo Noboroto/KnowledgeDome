@@ -213,11 +213,11 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-008`, `QĐ-051`, `QĐ-060`, `QĐ
 - **When** người xem mở đúng đường dẫn đó
 - **Then** thấy phòng **ngay**, **không** màn đăng nhập, **không** bước nhập mã, **không** chờ duyệt · nhận được ảnh chụp trạng thái trận lúc vào · trạng thái trận **không đổi**
 
-**AC-007 — Happy path: lớp phủ vào cùng đường dẫn, cùng mô hình truy cập**
-- **US**: US-002 · **FR**: FR-005, FR-006
+**AC-007 — Happy path: lớp phủ vào bằng cùng mã phòng, qua đường dẫn riêng, không token**
+- **US**: US-002 · **FR**: FR-005, FR-005a, FR-006 · `QĐ-179`
 - **Given** cùng trận như AC-006; máy dựng stream chưa kết nối; phần mềm dựng hình chỉ nhận được **một URL**, không có chỗ nhập gì thêm
-- **When** máy dựng stream mở đường dẫn lớp phủ
-- **Then** vào được, không tài khoản và không vai · nhận cập nhật một chiều · trạng thái trận **không đổi**
+- **When** máy dựng stream mở **đường dẫn lớp phủ** *(`/overlay`)* mang **cùng mã phòng** với đường dẫn của màn khán giả
+- **Then** vào được, không tài khoản, không vai, **không token** hay mã nào khác ngoài mã phòng · nhận cập nhật một chiều · trạng thái trận **không đổi**
 
 **AC-008 — No-change guarantee: kênh công khai không có đường ghi**
 - **US**: US-002 · **FR**: FR-006, FR-007 · **GR**: `GR-037`
@@ -540,7 +540,7 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-008`, `QĐ-051`, `QĐ-060`, `QĐ
 - **Then** cổng áp ngưỡng Y ở lần vào tiếp theo · **không** có rule, transition hay đặc tả nào của trận đọc con số này *(`PRD-REQ-087`)*
 
 **AC-059 — Boundary: khoá cổng không chạm lớp phủ**
-- **US**: US-006 · **FR**: FR-035
+- **US**: US-006 · **FR**: FR-035, FR-005a · `QĐ-179`
 - **Given** một trận đang chạy; cổng khán giả **đang khoá**; một máy dựng stream đang hiển thị lớp phủ
 - **When** lớp phủ **mất kết nối rồi mở lại** đúng đường dẫn của nó, và song song đó một phiên khán giả mới thử vào
 - **Then** lớp phủ **vào lại được** và tiếp tục nhận cập nhật · phiên khán giả mới **bị từ chối** · trạng thái trận **không đổi** · không thao tác mở cổng nào phải thực hiện để lớp phủ vào lại
@@ -595,6 +595,7 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-008`, `QĐ-051`, `QĐ-060`, `QĐ
 ### Nhóm B — Truy cập công khai và phạm vi hiển thị đáp án
 
 - **FR-005**: Khán giả và máy dựng stream MUST vào được phòng bằng **đúng một URL**, với mã phòng nằm trong URL — không tài khoản, không vai, không bước nhập mã, không bước chờ duyệt. · US-002 · `PRD-REQ-001` · `GR-037` · AC-006, AC-007
+- **FR-005a**: Lớp phủ MUST vào bằng **cùng mã phòng** với màn khán giả, qua một **đường dẫn riêng** *(`/overlay`)* khác đường dẫn của màn khán giả. Hệ thống MUST NOT cấp hay đòi token, mã hay bước xác thực riêng nào cho lớp phủ — lớp phủ chỉ đọc đúng dữ liệu công khai của màn khán giả, nên một token không bảo vệ thêm gì. Đường dẫn riêng là thứ để cửa khoá cổng ở FR-035 tách lớp phủ khỏi màn khán giả. · US-002, US-006 · `PRD-REQ-001` · `QĐ-179`, `QĐ-088` · AC-007, AC-059
 - **FR-006**: Màn khán giả và lớp phủ MUST nhận cập nhật qua kênh **một chiều server → client**, cộng một lời gọi đọc để lấy ảnh chụp trạng thái lúc vào phòng; hai kênh này MUST NOT có đường gửi sự kiện lên server. · US-002 · `PRD-REQ-107` · `GR-037` · AC-007, AC-008
 - **FR-007**: Kênh hai chiều MUST chỉ dành cho vai đã xác thực — admin, thí sinh, MC. · US-002 · `PRD-REQ-107` · `GR-037` · AC-008, AC-009
 - **FR-008**: Đáp án chuẩn của một câu MUST rời server **chỉ** theo bảng quyết định dưới đây. Cửa kiểm MUST hỏi **permission đọc đáp án của câu đang chạy** *(`PERM-045`)* và MUST NOT hỏi tên vai, MUST NOT hỏi việc phiên đó có đang giữ quyền điều khiển hay không. Thứ tự đánh giá:
@@ -630,7 +631,7 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-008`, `QĐ-051`, `QĐ-060`, `QĐ
 - **FR-010**: Mỗi tài khoản MUST mang **đúng một** vai; mọi phép gán của một tài khoản MUST mang **cùng một vai**. Hệ thống MUST NOT có đường nào dựng được một tài khoản giữ hai vai. · US-003 · `PRD-REQ-003` · `GR-037` · AC-018, AC-022
 - **FR-011**: Tổ hợp *ngồi ghế thí sinh* và *giữ vai admin / MC / người ra đề* MUST là bất khả thi **do cấu trúc** — hệ quả trực tiếp của FR-010, không phải một phép kiểm riêng ở cửa gán. Điều này MUST đúng theo **cả hai chiều** và ở **mọi phạm vi**. · US-003 · `PRD-REQ-003` · `GR-037` · AC-019
 - **FR-012**: Một tài khoản MUST gán được vai của mình ở **nhiều phạm vi** — cùng một MC dẫn được nhiều contest. · US-003 · `PRD-REQ-003`, `PRD-REQ-110` · — · AC-020
-- **FR-013**: **MC**, **người phụ trách luyện tập** và **host** MUST là quyền gán theo từng contest, MUST NOT là vai seed của hệ thống; quyền gán ở contest A MUST NOT có hiệu lực ở contest B. · US-003 · `PRD-REQ-006` · — · AC-021, AC-022
+- **FR-013**: **MC** và **host** MUST là quyền gán theo từng contest, MUST NOT là vai seed của hệ thống; quyền gán ở contest A MUST NOT có hiệu lực ở contest B. **Người phụ trách luyện tập** cùng khuôn này nhưng thuộc **v1.5**, cùng đường chạy luyện tập. · US-003 · `PRD-REQ-006` · `QĐ-169` · AC-021, AC-022
 
 ### Nhóm D — Phiên giữ quyền điều khiển
 
@@ -665,7 +666,7 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-008`, `QĐ-051`, `QĐ-060`, `QĐ
 ### Nhóm F — Cổng khán giả
 
 - **FR-034**: Cổng vào của khán giả MUST có giới hạn tần suất **cấu hình được ở mức triển khai**; MUST NOT có rule, transition hay đặc tả nào của trận đọc con số này. · US-006 · `PRD-REQ-086` · — · AC-051
-- **FR-035**: Admin MUST có thao tác **khoá cổng** phòng; khi cổng bị khoá, phiên khán giả **mới** MUST không vào được và phiên **đang xem** MUST NOT bị ngắt. Khoá cổng MUST áp **chỉ cho màn khán giả**; **lớp phủ** MUST vào được kể cả khi cổng đang khoá, và một lần lớp phủ kết nối lại giữa buổi phát sóng MUST NOT bị khoá cổng chặn. · US-006 · `PRD-REQ-086`, `QĐ-102` · — · AC-049, AC-050, AC-059
+- **FR-035**: Admin MUST có thao tác **khoá cổng** phòng; khi cổng bị khoá, phiên khán giả **mới** MUST không vào được và phiên **đang xem** MUST NOT bị ngắt. Khoá cổng MUST áp **chỉ cho màn khán giả**; **lớp phủ** MUST vào được kể cả khi cổng đang khoá, và một lần lớp phủ kết nối lại giữa buổi phát sóng MUST NOT bị khoá cổng chặn. Cửa khoá cổng MUST nhận ra lớp phủ bằng **đường dẫn riêng** của nó (FR-005a), MUST NOT bằng token. · US-006 · `PRD-REQ-086`, `QĐ-102`, `QĐ-179` · — · AC-049, AC-050, AC-059
 
 ### Nhóm G — Tài khoản admin đầu tiên
 
@@ -733,7 +734,7 @@ Ngoài ra đã đọc `docs/decisions.md` (`QĐ-008`, `QĐ-051`, `QĐ-060`, `QĐ
 **Hỏng một phần**
 - Nhập gói contest có kèm danh sách nhưng sai cụm mật khẩu hoặc gói bị sửa: **từ chối toàn bộ**, không tạo bản ghi tài khoản nào — không có trạng thái nhập nửa vời *(`NFR-24b`)*.
 - Trùng tên đăng nhập ở bản đích: hệ thống **hỏi**, không tự nối *(`QĐ-086` vế 6)* — luồng chi tiết thuộc EPIC-003, xem §8.
-- Server sập: **mất khả năng cứu** — đây là ranh giới đã chấp nhận *(`NFR-31`)*, không phải chỗ thiếu đặc tả.
+- Server sập: trận được **dựng lại từ nhật ký sự kiện** khi server khởi động lại; phần mất chỉ là **event chưa ghi bền** — đây là ranh giới đã chấp nhận *(`NFR-31`, `QĐ-070`, `QĐ-177`)*, không phải chỗ thiếu đặc tả.
 
 **Hành vi nguồn không quy định** — spec này **không** tự điền **mã lỗi** cho từng ca từ chối; nguồn không định nghĩa mã lỗi nào, và spec không tạo mới.
 
@@ -778,11 +779,11 @@ Không có. Hai chi tiết cố ý để ngoài spec — **mã lỗi** cho từn
 | User story | PRD requirement | Game rules | Functional requirements | Acceptance scenarios |
 |---|---|---|---|---|
 | **US-001** — Đăng nhập và kiểm quyền ở server | `PRD-REQ-002` | `GR-037` | FR-001 → FR-004 | AC-001 → AC-005 |
-| **US-002** — Vào phòng công khai bằng URL, không đường ghi | `PRD-REQ-001`, `PRD-REQ-107`, `PRD-REQ-113` *(vế mốc câu khép lùi)* | `GR-037` | FR-005 → FR-009 | AC-006 → AC-017, AC-017a, AC-017b |
+| **US-002** — Vào phòng công khai bằng URL, không đường ghi | `PRD-REQ-001`, `PRD-REQ-107`, `PRD-REQ-113` *(vế mốc câu khép lùi)* | `GR-037` | FR-005 → FR-009 *(gồm FR-005a)* | AC-006 → AC-017, AC-017a, AC-017b |
 | **US-003** — Mỗi tài khoản một vai, gán theo phạm vi | `PRD-REQ-003`, `PRD-REQ-006` | `GR-037` | FR-010 → FR-013, FR-028 | AC-018 → AC-022, AC-041 |
 | **US-004** — Một phiên giữ quyền; chuyển giao và giành lại được | `PRD-REQ-004`, `PRD-REQ-108`, **`PRD-REQ-074`** *(mệnh đề quyền ghi)* | `GR-026`, `GR-036` | FR-014 → FR-023 *(gồm FR-020b, FR-021a, FR-021b)*, FR-033 | AC-023 → AC-034, AC-048, AC-056, AC-057, AC-060 → AC-062 |
 | **US-005** — Phân quyền theo vai và permission cho thao tác phá huỷ | `PRD-REQ-005`, `109`, `110`, `111`, `112`, **`074`** *(mệnh đề quyền ghi)* | `GR-026`, `GR-029`, `GR-030`, `GR-032` | FR-024 → FR-033 *(gồm FR-030b)* | AC-035 → AC-048, AC-058 |
-| **US-006** — Cổng khán giả | `PRD-REQ-086` | — | FR-034, FR-035 | AC-049 → AC-051, AC-059 |
+| **US-006** — Cổng khán giả | `PRD-REQ-086` | — | FR-034, FR-035, FR-005a | AC-049 → AC-051, AC-059 |
 | **US-007** — Tài khoản admin đầu tiên | `PRD-REQ-106` | — | FR-036 → FR-039 | AC-052 → AC-055 |
 
 ### Phủ bảng quyết định của game rule

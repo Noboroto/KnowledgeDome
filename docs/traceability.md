@@ -54,14 +54,14 @@ Mỗi phát biểu trong `game-rules.md` và `decisions.md` mang **đúng một*
 | `GR-008` trả lời hàng ngang và mở miếng ghép | *"trả lời đúng từ hàng ngang → miếng ghép mở"* · *"bất kỳ sai sót về kí tự, dấu câu, ngữ pháp → không được công nhận"* | `QĐ-010` `QĐ-018` `QĐ-052` `QĐ-057` |
 | `GR-009` bấm chuông giải Chướng ngại vật | §VCNV — băng điểm theo số hàng đã mở. **Lựa chọn phán quyết thứ ba (*Huỷ kết quả*) KHÔNG có trong luật gốc** — xem §Bổ sung ngoài O26 | `QĐ-021` `QĐ-057` `QĐ-104` |
 | `GR-010` trả lời sai Chướng ngại vật | §VCNV — sai thì bị loại khỏi vòng | `QĐ-057` |
-| `GR-011` ô trung tâm và gợi ý cuối | *"sau 4 hàng ngang, chưa ai giải được Chướng ngại vật"* | `QĐ-048` `QĐ-057` |
+| `GR-011` ô trung tâm và gợi ý cuối | *"sau 4 hàng ngang, chưa ai giải được Chướng ngại vật"* · *"1 miếng ghép ở ô trung tâm và cũng là gợi ý cuối cùng"* | `QĐ-048` `QĐ-057` `QĐ-176` |
 | `GR-012` toàn bộ thí sinh bị loại | Nguồn im lặng — suy ra từ luật loại người | `QĐ-044` `QĐ-057` |
 
 ## Tăng tốc
 
 | Rule | Luật gốc | Quyết định liên quan |
 |---|---|---|
-| `GR-013` xếp hạng tốc độ | §Tăng tốc — thang **40/30/20/10** theo thứ hạng tốc độ | `QĐ-013` `QĐ-059` |
+| `GR-013` xếp hạng tốc độ | §Tăng tốc — thang **40/30/20/10** theo thứ hạng tốc độ. **Hạng tay** của admin và ghế Đúng không có mốc thì nguồn im lặng — quyết định sản phẩm | `QĐ-013` `QĐ-059` `QĐ-174` |
 | `GR-014` đồng thời gian | Nguồn im lặng về **độ phân giải** | `QĐ-025` `QĐ-059` |
 | `GR-015` ghi nhận bản cuối | Nguồn im lặng — quyết định sản phẩm | `QĐ-018` `QĐ-029` |
 
@@ -80,7 +80,7 @@ Mỗi phát biểu trong `game-rules.md` và `decisions.md` mang **đúng một*
 
 | Rule | Luật gốc | Quyết định liên quan |
 |---|---|---|
-| `GR-022` điều kiện kích hoạt | *"Sau phần thi Về đích, các thí sinh có cùng số điểm sẽ bước vào phần thi Câu hỏi phụ"* | `QĐ-036` `QĐ-037` `QĐ-038` |
+| `GR-022` điều kiện kích hoạt | *"Sau phần thi Về đích, các thí sinh có cùng số điểm sẽ bước vào phần thi Câu hỏi phụ"* | `QĐ-036` `QĐ-037` `QĐ-038` `QĐ-173` |
 | `GR-023` thể thức ba câu | *"Các thí sinh trả lời 3 câu hỏi. Thời gian suy nghĩ cho mỗi câu hỏi là 15 giây… Nếu trả lời sai, các thí sinh sẽ bước sang câu hỏi tiếp theo"* | `QĐ-031` `QĐ-055` |
 | `GR-024` chuông không sống trước hiệu lệnh | *"nếu có thí sinh bấm chuông trả lời trước khi có hiệu lệnh… thí sinh đó sẽ bị mất quyền trả lời câu hỏi"* | `QĐ-054` |
 | `GR-025` hết câu chưa phân định | *"Sau 3 câu hỏi, nếu không tìm được thí sinh thắng cuộc, các thí sinh sẽ phải bốc thăm"* | `QĐ-011` `QĐ-055` |
@@ -101,7 +101,7 @@ Bảy rule dưới đây **không** đến từ luật gốc. Chúng tồn tại
 | `GR-033` mốc thời gian do admin bấm | Máy không quan sát được sân khấu ⇒ **admin là cảm biến** | `QĐ-006` `QĐ-027` `QĐ-028` |
 | `GR-034` chuông chỉ nhận cú nhấn chuột | Chống bấm nhầm khi đang gõ · thứ tự đo phản xạ, không đo thời gian giữ nút | `QĐ-023`, `QĐ-164` |
 | `GR-035` server time | Công bằng và dựng lại được | `QĐ-006` `QĐ-029` |
-| `GR-036` mất kết nối và giữ ghế | Rủi ro của mạng, không có ở trường quay | `QĐ-045` `QĐ-046` `QĐ-047` |
+| `GR-036` mất kết nối và giữ ghế | Rủi ro của mạng, không có ở trường quay | `QĐ-045` `QĐ-046` `QĐ-047` `QĐ-173` `QĐ-181` |
 | `GR-037` phạm vi hiển thị đáp án | Bảo mật đề — luật gốc không cần vì đáp án nằm trên giấy của MC. **Mốc công bố** thì có gốc ở luật: cửa sổ cướp quyền Về đích buộc mốc phải là *câu khép*, không phải *đã chấm*. Mốc còn **lùi thêm** khi có kích hoạt tay. **Bước (6) ghi audit** không có gốc ở luật chút nào — nó là yêu cầu **kiểm toán** của sản phẩm (`QĐ-133`), và vì thế nó không đổi kết cục của một ca nào. **§Kéo và đẩy** cũng thuần kiểm toán, không có gốc ở luật: nó chỉ nói dấu vết của C5 và C7 nằm bảng nào (`QĐ-145`) | `QĐ-048` `QĐ-051` `QĐ-062` `QĐ-080` `QĐ-104` `QĐ-133` `QĐ-145` |
 
 ---

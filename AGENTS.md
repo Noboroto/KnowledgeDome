@@ -8,7 +8,7 @@ Nền tảng web tổ chức thi đấu gameshow kiến thức tuỳ biến, mô
 
 ## 1. Nguồn sự thật
 
-**`docs/` là nguồn sự thật DUY NHẤT.** Bản đồ tài liệu: `docs/README.md`. Sổ quyết định: `docs/decisions.md` (`QĐ-001` → `QĐ-167`) — đây là nơi duy nhất ghi *vì sao*. Stack: `docs/tech-stack.md`.
+**`docs/` là nguồn sự thật DUY NHẤT.** Bản đồ tài liệu: `docs/README.md`. Sổ quyết định: `docs/decisions.md` (`QĐ-001` → `QĐ-188`) — đây là nơi duy nhất ghi *vì sao*. Stack: `docs/tech-stack.md`.
 
 ### Thứ bậc nguồn
 
@@ -50,12 +50,12 @@ Tầng dưới phải truy nguyên được về tầng trên.
 | Phiên bản | Nội dung |
 |---|---|
 | **v1 — Solo contest** | Contest chính thức, thí sinh **cá nhân**, đủ loại vòng và biến thể, kho đề, màn viewer / overlay / MC / admin, hai hồ sơ triển khai *(compose và portable Windows)* |
-| **v1.5 — Practice + luật đa ghế** | `matchPurpose: practice`, bộ đề public + share-link, giao diện luyện tập solo, vai trainer, retention riêng theo `matchPurpose` *(giá trị mặc định ở `QĐ-091`)* · **luật cho 1-12 thí sinh** — chỉ ship luật và sửa controller, **không** migrate schema |
+| **v1.5 — Practice + luật đa ghế** | `matchPurpose: practice` *(`QĐ-169`)*, share-link bộ đề ra ngoài bản cài *(bộ đề công khai **trong** bản cài có ở v1 — `QĐ-183`)*, giao diện luyện tập solo, vai trainer, retention riêng theo `matchPurpose` *(giá trị mặc định ở `QĐ-091`)* · **luật cho 1-12 thí sinh** — chỉ ship luật và sửa controller, **không** migrate schema |
 | **v2 — Teams** | Thi đội: bấm chuông cá nhân, điểm về đội |
 
 **Luật v1 đặc tả cho TỐI ĐA 4 THÍ SINH** (`QĐ-007`, `QĐ-105`). Luật gốc O26 viết cho đúng 4 người; **không phát minh luật cho số ghế lớn hơn**.
 
-Trận **dưới 4 thí sinh vẫn chạy được ở v1**: ghế thiếu người thành **ghế bỏ thi** — vô hiệu hoá từ đầu trận, điểm luôn 0, xếp hạng bình thường nhưng không tham gia phép phân định hoà — và trận áp **nguyên luật 4 ghế** (`QĐ-105`). Trận **trên 4 ghế** bị **chặn cứng ở cú bấm bắt đầu trận**, vì thang điểm Tăng tốc chỉ định nghĩa cho 4 đơn vị điểm.
+Trận **dưới 4 thí sinh vẫn chạy được ở v1**: ghế thiếu người thành **ghế bỏ thi** — vô hiệu hoá từ đầu trận, điểm luôn 0, **không xếp hạng** *(cột hạng "—", đứng cuối, không đồng hạng với người thi — `QĐ-173`)* và không tham gia phép phân định hoà — và trận áp **nguyên luật 4 ghế** (`QĐ-105`). Trận **trên 4 ghế** bị **chặn cứng ở cú bấm bắt đầu trận**, vì thang điểm Tăng tốc chỉ định nghĩa cho 4 đơn vị điểm.
 
 Nhưng **lưu trữ dữ liệu và giao diện vẫn làm cho 1-12 người ngay từ v1** — schema, seat model, `scoringUnit`, RuleConfig dạng mảng và toàn bộ UI. Chỉ **thang điểm** cho hơn 4 ghế là chưa có.
 
@@ -151,7 +151,7 @@ Kênh public **không có đường ghi**, nên read-only ở đó là tính ch�
 
 - **Trước mốc CÂU KHÉP**, đáp án chỉ rời server tới phiên giữ permission `PERM-045` `match.readAnswer` *(có xác thực, có audit)* — ở bốn vai dựng sẵn là **Quản trị** và **MC**. Thí sinh, khán giả và overlay **không** nhận.
 - **Cửa kiểm hỏi PERMISSION, không hỏi tên vai** (`QĐ-094`).
-- **Từ mốc câu khép**, server đẩy đáp án tới thí sinh, khán giả và overlay nếu cờ `revealAnswerAfterJudge` bật — cờ **cấp TRẬN**, mặc định **bật** cho cả trận chính thức lẫn luyện tập, đổi được từng trận (`QĐ-062`, `QĐ-080`).
+- **Từ mốc câu khép**, server đẩy đáp án tới thí sinh, khán giả và overlay nếu cờ `revealAnswerAfterJudge` bật — cờ **cấp TRẬN**, mặc định **bật**, đổi được từng trận (`QĐ-062`, `QĐ-080`). v1 chỉ có trận chính thức; trận luyện tập thuộc v1.5 (`QĐ-169`).
 - **Câu khép ≠ "đã chấm".** Ở Về đích, cú bấm chấm Sai **mở** cửa sổ cướp quyền 5 giây; câu chỉ khép sau khi cửa sổ đóng **và** người cướp đã được chấm. Công bố sớm là xoá sổ cơ chế cướp quyền.
 - Ba ca biên: câu **bị bỏ qua** vẫn công bố · phán quyết **Huỷ kết quả** không tự công bố · đáp án **Chướng ngại vật** theo `GR-012`, nằm ngoài cơ chế này.
 - **CẤM đẩy đáp án xuống client trước mốc rồi ẩn bằng một cờ hiển thị.** Đây đúng là lỗi của hệ thống tiền lệ Athena.
@@ -162,12 +162,12 @@ Timer, điểm và chuông **chỉ tính ở server**; client chỉ render. **Se
 
 ### Nhật ký thao tác
 
-**Nhật ký thao tác mọi thao tác, mọi vai** (`TERM-063`): đăng nhập / đăng xuất / đăng nhập hỏng, CRUD kho đề và bộ đề, quản lý contest, mọi event trong trận, khán giả **bị kick**, xuất/nhập, và **xem đáp án**. Bảng chung, append-only, gồm actor · action · target · timestamp · IP.
+**Nhật ký thao tác mọi thao tác, mọi vai** (`TERM-063`): đăng nhập / đăng xuất / đăng nhập hỏng, CRUD kho đề và bộ đề, quản lý contest, mọi event trong trận, khán giả **bị đuổi**, xuất/nhập, và **xem đáp án**. Bảng chung, append-only, gồm actor · action · target · timestamp · IP.
 
 Bốn ranh giới, đừng đọc sai:
 
 - **Event trong trận vào bằng THAM CHIẾU, không nhân bản** (`QĐ-132`). `MatchEvent` là bảng riêng và là **nguồn để tính điểm**; nhật ký thao tác trỏ tới nó, **không** chép nội dung sang. Nội dung một event có **đúng một** nguồn sự thật.
-- **Khán giả VÀO phòng không ghi** (`QĐ-134`). Kênh public cố ý không có định danh, nên mọi lối giữ dòng đó đều phải bịa một chủ ngữ. Cú **kick** thì ghi — đó là phán quyết của admin, có người bấm.
+- **Khán giả VÀO phòng không ghi** (`QĐ-134`). Kênh public cố ý không có định danh người, nên mọi lối giữ dòng đó đều phải bịa một chủ ngữ. Cú **đuổi** thì ghi — đó là phán quyết của admin, có người bấm; đối tượng của dòng là **mã phiên ẩn danh** của kết nối, không phải một người (`QĐ-170`).
 - **Mỗi YÊU CẦU xem đáp án để lại một dòng mang KẾT QUẢ** *(đã trả · bị từ chối)*, gồm cả lần bị từ chối (`QĐ-133`). Chuỗi yêu cầu bị từ chối liên tiếp là dấu hiệu **dò đề**; không ghi thì nó vô hình.
 - **Bảng này có hạn lưu trữ RIÊNG** (`QĐ-131`), không theo `matchPurpose`. *"Append-only"* là ràng buộc lên **bề mặt sản phẩm** — không đường sửa, không đường xoá cho bất kỳ vai nào; bước dọn theo hạn riêng là đường **duy nhất** một dòng rời hệ thống.
 

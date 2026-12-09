@@ -131,7 +131,7 @@ Actor chính: **ACTOR-001 admin** *(và người cài đặt — `docs/PRD.md` �
 - **FR-005**: Hồ sơ triển khai MUST NOT đổi kết cục của bất kỳ phép quyết định nào của luật chơi: cùng một chuỗi thao tác trên cùng một cấu hình MUST cho cùng một bảng điểm và cùng một thứ hạng ở cả hai hồ sơ. *(US-001 · `PRD-REQ-085` · `NFR-28` · AC-003, AC-005)*
 - **FR-006**: `v1` MUST NOT có luồng nào chạy mà không có admin, ở **cả hai** hồ sơ — hồ sơ portable MUST NOT được coi là ca miễn trừ. *(US-001 · `PRD-REQ-085` · `NFR-32` · AC-006)*
 - **FR-007**: Một bản cài MUST phục vụ **một** tổ chức; hệ thống MUST NOT có bề mặt nào cho nhiều tổ chức trên cùng một bản cài, ở cả hai hồ sơ. *(US-001 · `PRD-REQ-085` *(NON-GOAL-006)* · — · AC-007)*
-- **FR-008**: Ranh giới **server sập là mất khả năng cứu** MUST được coi là ranh giới **đã chấp nhận** ở cả hai hồ sơ; hệ thống MUST NOT khai một cơ chế cứu ở hồ sơ này mà không có ở hồ sơ kia. *(US-001 · `PRD-REQ-085` · `NFR-31`, `RISK-009` · AC-008)*
+- **FR-008**: Server khởi động lại giữa trận MUST dựng lại trận từ nhật ký sự kiện ở **cả hai** hồ sơ; ranh giới **mất phần event chưa ghi bền lúc server sập** MUST được coi là ranh giới **đã chấp nhận** ở cả hai hồ sơ. Hệ thống MUST NOT khai một cơ chế cứu ở hồ sơ này mà không có ở hồ sơ kia. *(US-001 · `PRD-REQ-085` · `NFR-31`, `RISK-009` · `QĐ-070`, `QĐ-177` · AC-008)*
 
 #### Nhóm B — Ngày thi trên bản portable (US-002)
 
@@ -243,8 +243,8 @@ Actor chính: **ACTOR-001 admin** *(và người cài đặt — `docs/PRD.md` �
 **AC-008 — Ranh giới đã chấp nhận: server sập, hai hồ sơ như nhau**
 - *US*: US-001 · *FR*: FR-008 · *PRD*: `PRD-REQ-085` · *GR*: —
 - **Given** một trận đang chạy giữa vòng, trên **mỗi** hồ sơ một lần
-- **When** máy chủ dừng đột ngột
-- **Then** kết cục **giống nhau** ở hai hồ sơ · **0** cơ chế cứu nào có ở hồ sơ này mà thiếu ở hồ sơ kia · đây được ghi nhận là ranh giới **đã chấp nhận**, không phải một nhánh lỗi phải đặc tả thêm
+- **When** máy chủ dừng đột ngột rồi khởi động lại
+- **Then** trận được **dựng lại từ nhật ký sự kiện** ở cả hai hồ sơ · kết cục **giống nhau** ở hai hồ sơ · phần mất chỉ là các event **chưa ghi bền** lúc dừng, và đây được ghi nhận là ranh giới **đã chấp nhận**, không phải một nhánh lỗi phải đặc tả thêm · **0** cơ chế cứu nào có ở hồ sơ này mà thiếu ở hồ sơ kia *(`QĐ-177`)*
 
 **AC-009 — Happy path: nhập gói có danh sách là dùng được ngay**
 - *US*: US-002 · *FR*: FR-009 · *PRD*: `PRD-REQ-106` · *GR*: —
