@@ -224,7 +224,7 @@ window.KD_ADMIN = (function () {
   var matches = [
     { id: "m-01", contestId: "ct-01", runNo: 1, status: "FINISHED", closedReason: "hoan-thanh", revealAnswerAfterJudge: true,
       startedAt: "2026-12-01T08:30:00+07:00", closedAt: "2026-12-01T10:05:00+07:00", seats: seatsCt1,
-      final: [{ no: 1, score: 210, rank: 1 }, { no: 2, score: 185, rank: 2 }, { no: 3, score: -15, rank: 4 }, { no: 4, score: 0, rank: 3 }] },
+      final: [{ no: 1, score: 210, rank: 1 }, { no: 2, score: 185, rank: 2 }, { no: 3, score: -15, rank: 3 }, { no: 4, score: 0, rank: null }] },
     { id: "m-02", contestId: "ct-01", runNo: 2, status: "RUNNING", closedReason: null, revealAnswerAfterJudge: true,
       startedAt: "2026-12-08T09:15:00+07:00", closedAt: null, seats: seatsCt1, round: "khoi-dong", controllerId: "u-02" },
 

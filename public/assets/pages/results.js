@@ -28,7 +28,7 @@
     readOnly: "Trận đã đóng sổ — chỉ xem",
     closedLabel: "Kết thúc", closedBy: "Người đóng sổ", closedAt: "Thời điểm đóng sổ", reason: "Lý do", purpose: "Mục đích trận", mode: "Chế độ trả lời", started: "Bắt đầu",
     cRank: "Hạng", cSeat: "Ghế", cName: "Thí sinh", cSchool: "Trường", cScore: "Điểm", cScoreAtClose: "Điểm tại mốc đóng",
-    seatN: "Ghế {n}", winner: "Thắng", tieRank: "Đồng hạng {n}", tieBreak: "Phân định bằng Câu hỏi phụ",
+    seatN: "Ghế {n}", winner: "Thắng", tieRank: "Đồng hạng {n}", tieBreak: "Phân định bằng Câu hỏi phụ", noRank: "Ghế bỏ thi — không xếp hạng",
     abandonedNote: "Trận bỏ dở: không xếp hạng, không có người thắng.",
     tieDemo: "Dữ liệu minh hoạ đồng hạng: ghế 2 và ghế 3 cùng điểm, hạng kế nhảy qua.",
     notClosed: "Trận chưa đóng sổ — chưa có kết quả cuối",
@@ -142,6 +142,7 @@
     var r = KD.tieBreak.rank(scores, seatList, events);
     final.forEach(function (f) { f.rank = r.ranks[f.no]; f.tieBreak = r.group.indexOf(f.no) >= 0; });
   }
+  function isForfeit(m, no) { return m.seats.some(function (s) { return s.no === no && s.forfeit; }); }
   function finalRows(m) {
     var final = m.final.map(function (f) { return { no: f.no, score: f.score, rank: f.rank, tieBreak: f.tieBreak }; });
     if (st.demo === "dong-hang" && m.id === "m-01") {
@@ -150,21 +151,22 @@
     }
     return final.map(function (f) {
       var seat = m.seats.filter(function (s) { return s.no === f.no; })[0];
-      var tie = f.rank && final.filter(function (x) { return x.rank === f.rank; }).length > 1;
-      return { no: f.no, name: seat.name, school: seat.school, forfeit: !!seat.forfeit, score: f.score, rank: f.rank, tie: tie, tieBreak: !!f.tieBreak };
+      var tie = f.rank && final.filter(function (x) { return x.rank === f.rank && !isForfeit(m, x.no); }).length > 1;
+      var rank = seat.forfeit ? null : f.rank;
+      return { no: f.no, name: seat.name, school: seat.school, forfeit: !!seat.forfeit, score: f.score, rank: rank, tie: rank != null && tie, tieBreak: !!f.tieBreak };
     });
   }
   function scoreTable(m) {
     var done = m.closedReason === "hoan-thanh";
     var rows = finalRows(m);
-    if (done) rows.sort(function (a, b) { return a.rank - b.rank || a.no - b.no; });
+    if (done) rows.sort(function (a, b) { return (a.rank == null ? 99 : a.rank) - (b.rank == null ? 99 : b.rank) || a.no - b.no; });
     var cols = (done ? [{ label: S.cRank, w: "120px" }] : []).concat([{ label: S.cSeat, w: "96px" }, { label: S.cName }, { label: S.cSchool, cls: "kd-col-optional" }, { label: done ? S.cScore : S.cScoreAtClose, w: "150px" }]);
     return table(cols, rows.map(function (r) {
       var nameHtml = esc(r.name) + (r.forfeit ? ' <span class="kd-pill">' + KD.icon("stop") + esc(VI.seat.forfeit) + "</span>" : "") +
         (done && r.rank === 1 ? ' <span class="kd-pill" data-tone="ok">' + KD.icon("trophy") + esc(S.winner) + "</span>" : "") +
         (done && r.tieBreak ? ' <span class="kd-pill" data-tone="info">' + KD.icon("star") + esc(S.tieBreak) + "</span>" : "");
       var cells = [esc(VI.fmt(S.seatN, { n: r.no })), nameHtml, esc(r.school), '<strong class="kd-num">' + esc(KD.fmtScore(r.score)) + "</strong>"];
-      if (done) cells.unshift('<strong class="kd-num">' + esc(r.tie ? VI.fmt(S.tieRank, { n: r.rank }) : String(r.rank)) + "</strong>");
+      if (done) cells.unshift('<strong class="kd-num">' + (r.rank == null ? '<span title="' + esc(S.noRank) + '" aria-label="' + esc(S.noRank) + '">—</span>' : esc(r.tie ? VI.fmt(S.tieRank, { n: r.rank }) : String(r.rank))) + "</strong>");
       return cells;
     }), { caption: S.finalTitle });
   }

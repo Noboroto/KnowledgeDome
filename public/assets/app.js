@@ -85,13 +85,13 @@ window.KD = (function () {
       act.filter(function (s) { return (scores[s.no] || 0) === top; }).length === tb.tieBreak.seats.length;
   }
   /* Đồng điểm ⇒ đồng hạng, hạng kế nhảy qua. Nhóm phân định còn hiệu lực xếp theo
-     thứ tự thắng; ghế khác cùng điểm (vd. ghế bỏ thi) xếp sau nhóm, đồng hạng với
-     người cuối nhóm. */
+     thứ tự thắng. Ghế bỏ thi KHÔNG xếp hạng (rank null, hiện "—", đứng cuối bảng) —
+     không bao giờ đồng hạng với người thi. */
   function tbRank(scores, seats, events) {
     var tb = tbLatest(events), ok = tbValid(scores, seats, tb);
     var grp = ok ? tb.tieBreak.seats : [];
     function pos(no) { var i = grp.indexOf(no); return i < 0 ? 99 : no === tb.tieBreak.winnerSeat ? 0 : 1 + i; }
-    var list = seats.map(function (s) { return { no: s.no, score: scores[s.no] || 0 }; });
+    var list = seats.filter(function (s) { return !s.forfeit; }).map(function (s) { return { no: s.no, score: scores[s.no] || 0 }; });
     list.sort(function (a, b) { return b.score - a.score || pos(a.no) - pos(b.no) || a.no - b.no; });
     var ranks = {};
     list.forEach(function (x, i) {
@@ -100,6 +100,7 @@ window.KD = (function () {
       x.rank = prev && prev.score === x.score && !split ? prev.rank : i + 1;
       ranks[x.no] = x.rank;
     });
+    seats.forEach(function (s) { if (s.forfeit) ranks[s.no] = null; });
     return { ranks: ranks, tb: tb, valid: ok, group: grp };
   }
   KD.tieBreak = { latest: tbLatest, valid: tbValid, rank: tbRank };

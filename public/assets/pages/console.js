@@ -303,6 +303,15 @@
     gUnmarked: "Chưa đánh dấu",
     gRankTitle: "Xếp hạng tốc độ tạm tính (các ghế đang đánh dấu Đúng)",
     gRankNone: "Chưa ghế nào được đánh dấu Đúng.",
+    gNoSubRank: "không có bài",
+    gReorder: "Đổi thứ tự…",
+    gReorderTitle: "Đổi thứ tự xếp hạng Tăng tốc",
+    gReorderBody: "Chọn hạng cho từng ghế đang chấm Đúng. Hai ghế cùng hạng nhận cùng mức điểm.",
+    gReorderOk: "Lưu thứ tự",
+    gReorderReason: "Lý do đổi thứ tự (ghi vào nhật ký)",
+    gReorderPos: "Hạng {n}",
+    gReordered: "Thứ tự đã đổi tay — {reason}",
+    gReorderDone: "Đã lưu thứ tự mới",
     gEliminated: "Bị loại khỏi vòng — không chấm",
     gJudgedFrom: "Phán quyết đã ghi vào lịch sử điểm",
     gDiffLegend: "Ký tự tô vàng gạch sóng khác đáp án chuẩn · ‸ chỗ thiếu ký tự",
@@ -1193,24 +1202,46 @@
     if (b.t === "tang-toc") {
       var ok = ttOrder(b, marks);
       rank = '<div class="cs-box"><div class="cs-box__title">' + KD.icon("bar-chart") + esc(S.gRankTitle) + "</div>" +
-        (ok.length ? '<ol class="cs-dlg-list">' + ok.map(function (r) { return "<li>" + esc(seatLabel(r.no)) + " · " + esc(isFinite(r.t) ? secs(r.t) : "—") + "</li>"; }).join("") + "</ol>"
+        (ok.length ? '<ol class="cs-dlg-list">' + ok.map(function (r) { return "<li>" + esc(seatLabel(r.no)) + " · " + esc(isFinite(r.t) ? secs(r.t) : S.gNoSubRank) + "</li>"; }).join("") + "</ol>" +
+          (ttOverride() ? reasonLine(fmt(S.gReordered, { reason: ttOverride().reason }), "edit") : "") +
+          (ok.length > 1 && !b.closed ? '<div class="cs-btns">' + B({ act: "tt-reorder", icon: "edit", label: S.gReorder }) + "</div>" : "")
           : '<p class="cs-note">' + esc(S.gRankNone) + "</p>") + "</div>";
     }
     return head + '<div class="cs-ggrid">' + cards.concat(elim).join("") + "</div>" + rank;
   }
   /* Thứ tự Tăng tốc (GR-015): bài Đúng xếp theo mốc xếp hạng của bài cuối — gửi lại y hệt giữ mốc
-     cũ (rankTMs). Cùng mốc ⇒ cùng bậc (GR-014: 40 · 40 · 20). Màn chấm và cú chốt câu dùng chung. */
+     cũ (rankTMs). Cùng mốc ⇒ cùng bậc (GR-014: 40 · 40 · 20). Ghế chấm Đúng mà không có bài
+     đứng cuối. Admin đổi được thứ tự kèm lý do; khi đó hạng tay thay mốc. Màn chấm và cú chốt
+     câu dùng chung. */
+  function ttOverride() { var qq = q(); return qq && L.ttOverride && L.ttOverride.q === qq.id ? L.ttOverride : null; }
   function ttOrder(b, marks) {
-    var subs = O.submissions || [];
+    var subs = O.submissions || [], ov = ttOverride();
     return b.seats.filter(function (no) { return marks[no] && marks[no].v === "dung"; }).map(function (no) {
-      var mk = marks[no], s = mk.idx >= 0 ? subs[mk.idx] : subs.filter(function (x) { return x.seat === no && x.recorded; })[0];
-      return { no: no, t: s ? (s.rankTMs != null ? s.rankTMs : s.tMs) : Infinity };
-    }).sort(function (x, y) { return x.t - y.t || x.no - y.no; });
+      var mk = marks[no], s = mk.idx >= 0 ? subs[mk.idx] : mk.idx === -2 ? null : subs.filter(function (x) { return x.seat === no && x.recorded; })[0];
+      var t = s ? (s.rankTMs != null ? s.rankTMs : s.tMs) : Infinity;
+      return { no: no, t: t, key: ov && ov.pos[no] != null ? ov.pos[no] : (ov ? 99 : t) };
+    }).sort(function (x, y) { return x.key - y.key || x.no - y.no; });
+  }
+  function ttReorder() {
+    var b = batch(), order = ttOrder(b, marksOf(b)), pick = {};
+    order.forEach(function (r, i) { pick[r.no] = i + 1; });
+    var opts = function (cur) { return order.map(function (r, i) { return '<option value="' + (i + 1) + '"' + (cur === i + 1 ? " selected" : "") + ">" + esc(fmt(S.gReorderPos, { n: i + 1 })) + "</option>"; }).join(""); };
+    var node = nodeOf(paras([S.gReorderBody]) + '<div class="kd-stack kd-stack--tight">' + order.map(function (r) {
+      return '<label class="kd-row kd-row--between"><span>' + esc(seatLabel(r.no)) + " · " + esc(isFinite(r.t) ? secs(r.t) : S.gNoSubRank) + "</span>" +
+        '<select class="ant-select" data-seat="' + r.no + '">' + opts(pick[r.no]) + "</select></label>";
+    }).join("") + "</div>");
+    node.addEventListener("change", function (e) { if (e.target.dataset.seat) pick[+e.target.dataset.seat] = +e.target.value; });
+    openDialog("score", { title: S.gReorderTitle, okText: S.gReorderOk, body: node, reason: { label: S.gReorderReason } }).then(function (reason) {
+      if (reason == null) return;
+      L.ttOverride = { q: q().id, pos: pick, reason: reason };
+      KD.toast(S.gReorderDone, "success");
+      render();
+    });
   }
   function ttDeltas(order) {
     var scale = rule().tangTocScale, d = {};
     order.forEach(function (r, i) {
-      var tier = order.findIndex(function (x) { return x.t === r.t; });
+      var tier = order.findIndex(function (x) { return x.key === r.key; });
       d[r.no] = scale[tier] || 0;
     });
     return d;
@@ -1481,6 +1512,7 @@
       var again = doc.querySelector('[data-act="mark"][data-seat="' + no + '"][data-v="' + d.v + '"][data-idx="' + idx + '"]');
       if (again) again.focus();
     },
+    "tt-reorder": function () { ttReorder(); },
     "close-batch": function (b) {
       var bb = batch(), marks = L.marks;
       var unmarked = bb.seats.filter(function (no) { return !marks[no]; });
@@ -1496,7 +1528,8 @@
           var d = {};
           if (bb.t === "vcnv") bb.seats.forEach(function (no) { if (L.marks[no].v === "dung") d[no] = rule().vcnvRowCorrect; });
           else d = ttDeltas(ttOrder(bb, L.marks));
-          pushJudge(d, null, fmt(S.judgeBatchLabel, { r: SC.round.label, q: bb.label }), bb.t === "vcnv" ? { obstacle: { row: q().obstacle.row } } : null);
+          var ov = bb.t === "tang-toc" ? ttOverride() : null;
+          pushJudge(d, null, fmt(S.judgeBatchLabel, { r: SC.round.label, q: bb.label }), bb.t === "vcnv" ? { obstacle: { row: q().obstacle.row } } : ov ? { reason: ov.reason } : null);
           L.batchClosed = true;
           closeQuestion(true);
           if (bb.t === "vcnv" && bb.seats.some(function (no) { return L.marks[no].v === "dung"; })) L.cells[q().obstacle.row] = "mo";
