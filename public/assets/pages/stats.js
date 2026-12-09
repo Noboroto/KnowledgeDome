@@ -17,18 +17,18 @@
   var S = {
     crumb: "Thống kê kho đề",
     states: { data: "Có dữ liệu", loading: "Đang tải", empty: "Rỗng", error: "Lỗi đọc" },
-    mUsed: "Câu đã dùng", mShown: "Lượt hiển thị — chính thức", mMatches: "Trận đã đóng sổ được tính",
+    mUsed: "Câu đã dùng", mShown: "Lượt hiện ở trận chính thức", mMatches: "Trận đã kết thúc được tính",
     official: "Chính thức", practice: "Luyện tập",
-    searchPh: "Tìm theo mã hoặc đề", searchLabel: "Tìm câu",
+    searchPh: "Tìm theo nội dung câu", searchLabel: "Tìm câu",
     scope: "Phạm vi câu", fUsed: "Đã dùng", fAll: "Mọi câu đã duyệt",
-    sortLabel: "Sắp xếp", sortShown: "Hiển thị nhiều nhất", sortLast: "Dùng gần nhất", sortId: "Mã câu",
-    cId: "Mã", cPrompt: "Đề", cState: "Trạng thái",
-    shown: "Hiển thị", last: "Gần nhất", verdicts: "Đúng · Sai · Huỷ / tổng",
-    shownN: "{n} lần", none: "Chưa có", verdictFmt: "{c} · {w} · {v} / {t}",
-    runLabel: "{contest} · lần chạy {n}",
-    pending: "Đã hiển thị ở trận chưa đóng sổ — số liệu tính khi trận đóng sổ", pendingShort: "Chờ đóng sổ",
+    sortLabel: "Sắp xếp", sortShown: "Hiện nhiều nhất", sortLast: "Dùng gần nhất", sortId: "Theo vòng",
+    cRound: "Vòng", cPrompt: "Câu hỏi", cState: "Trạng thái",
+    shown: "Số lần hiện", last: "Lần gần nhất", verdicts: "Đúng · Sai · Huỷ",
+    shownN: "{n} lần", none: "Chưa có", verdictAria: "Đúng {c}, Sai {w}, Huỷ kết quả {v} — tổng {t} lượt",
+    runLabel: "{contest} · trận {n}",
+    pending: "Đã hiện ở trận chưa kết thúc — số liệu được tính khi trận kết thúc", pendingShort: "Chờ hết trận",
     used: "Đã dùng", unused: "Chưa dùng",
-    emptyUsed: "Chưa có câu nào được dùng trong trận đã đóng sổ", emptyAction: "Mở kho đề",
+    emptyUsed: "Chưa có câu nào được dùng ở trận đã kết thúc", emptyAction: "Mở kho đề",
     noMatch: "Không có câu khớp bộ lọc",
     loading: "Đang tính số liệu…"
   };
@@ -59,22 +59,27 @@
   var PAGE = 10;
 
   /* Một bộ số = ba ô (hiển thị · gần nhất · Đúng/Sai/Huỷ trên tổng); bộ rỗng vẫn đủ ba ô */
-  function setCells(s) {
-    s = s || { shown: 0, last: null, c: 0, w: 0, v: 0 };
+  /* Bộ chưa có số liệu (gồm cả bộ Luyện tập ở v1) vẫn đủ ba ô, ghi "—" thay vì hàng số 0 */
+  var DASH = '<span class="kd-subtle" title="' + esc(S.none) + '" aria-label="' + esc(S.none) + '">—</span>';
+  function verdictCell(s) {
     var t = s.c + s.w + s.v;
-    var last = s.last
-      ? '<span class="stx-last"><span class="kd-num">' + esc(KD.fmtTime(s.last[0], "dd/MM/yyyy HH:mm")) + '</span><a href="results.html?match=' + s.last[1] + '&amp;tab=bien-ban" class="stx-ellipsis" title="' + esc(matchLabel(s.last[1])) + '">' + esc(matchLabel(s.last[1])) + "</a></span>"
-      : '<span class="kd-subtle">' + esc(S.none) + "</span>";
-    return ['<span class="kd-num">' + esc(VI.fmt(S.shownN, { n: s.shown })) + "</span>", last,
-      '<span class="kd-num">' + esc(VI.fmt(S.verdictFmt, { c: s.c, w: s.w, v: s.v, t: t })) + "</span>"];
+    function n(tone, icon, v) { return '<span class="kd-status" data-tone="' + tone + '">' + KD.icon(icon) + '<span class="kd-num">' + v + "</span></span>"; }
+    return '<span class="stx-verdicts" role="img" aria-label="' + esc(VI.fmt(S.verdictAria, { c: s.c, w: s.w, v: s.v, t: t })) + '" title="' + esc(VI.fmt(S.verdictAria, { c: s.c, w: s.w, v: s.v, t: t })) + '">' +
+      n("ok", "check-circle", s.c) + n("err", "close-circle", s.w) + n("", "stop", s.v) + "</span>";
   }
+  function setCells(s) {
+    if (!s || !s.shown) return [DASH, DASH, DASH];
+    var last = '<span class="stx-last"><span class="kd-num">' + esc(KD.fmtTime(s.last[0], "dd/MM/yyyy HH:mm")) + '</span><a href="results.html?match=' + s.last[1] + '&amp;tab=bien-ban" class="stx-ellipsis" title="' + esc(matchLabel(s.last[1])) + '">' + esc(matchLabel(s.last[1])) + "</a></span>";
+    return ['<span class="kd-num">' + esc(VI.fmt(S.shownN, { n: s.shown })) + "</span>", last, verdictCell(s)];
+  }
+  var ROUND_OF = { KD: "khoi-dong", TT: "tang-toc", VD: "ve-dich" };
 
   function rowsData() {
     if (st.demo === "rong") return [];
-    var q = st.q.toLowerCase();
+    var q = KD.fold(st.q.trim());
     var list = D.questions.filter(function (x) { return !x.softDeleted && x.status === "ACTIVE"; })
       .filter(function (x) { return st.scope === "all" || x.used; })
-      .filter(function (x) { return !q || x.id.toLowerCase().indexOf(q) >= 0 || x.prompt.toLowerCase().indexOf(q) >= 0; });
+      .filter(function (x) { return !q || KD.fold(KD.mdPlain(x.prompt)).indexOf(q) >= 0; });
     list.sort(function (a, b) {
       var A = OFFICIAL[a.id], B = OFFICIAL[b.id];
       if (st.sort === "shown") return ((B && B.shown) || 0) - ((A && A.shown) || 0) || (a.id < b.id ? -1 : 1);
@@ -102,10 +107,10 @@
         [["shown", S.sortShown], ["last", S.sortLast], ["id", S.sortId]].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === st.sort ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") +
       "</select></label></div>";
     function setCols(set, w) {
-      return [{ label: set + " — " + S.shown, html: esc(S.shown), w: "6%" }, { label: set + " — " + S.last, html: esc(S.last), w: w },
+      return [{ label: set + " — " + S.shown, html: esc(S.shown), w: "8%" }, { label: set + " — " + S.last, html: esc(S.last), w: w },
         { label: set + " — " + S.verdicts, html: esc(S.verdicts), w: "11%" }];
     }
-    var cols = [{ label: S.cId, w: "7%" }, { label: S.cPrompt }, { label: S.cState, w: "12%" }].concat(setCols(S.official, "15%"), setCols(S.practice, "8%"));
+    var cols = [{ label: S.cRound, w: "9%" }, { label: S.cPrompt }, { label: S.cState, w: "11%" }].concat(setCols(S.official, "16%"), setCols(S.practice, "9%"));
     var groups = [{ label: "", span: 3 },
       { html: '<span class="kd-status" data-tone="info">' + KD.icon("trophy") + "<span>" + esc(S.official) + "</span></span>", span: 3 },
       { html: '<span class="kd-status">' + KD.icon("history") + "<span>" + esc(S.practice) + "</span></span>", span: 3 }];
@@ -118,9 +123,10 @@
       if (st.page > pages) st.page = pages;
       var rows = list.slice((st.page - 1) * PAGE, st.page * PAGE).map(function (x) {
         var pend = x.used && !OFFICIAL[x.id];
+        /* Đã dùng là trạng thái bình thường ⇒ chỉ icon (nhãn ở title/aria-label); chờ trận kết thúc ⇒ icon + chữ */
         var stateTag = pend ? '<span class="kd-pill" data-tone="warn" title="' + esc(S.pending) + '">' + KD.icon("clock-circle") + esc(S.pendingShort) + "</span>"
-          : x.used ? '<span class="kd-pill" data-tone="info">' + KD.icon("check") + esc(S.used) + "</span>" : '<span class="kd-pill">' + esc(S.unused) + "</span>";
-        return ['<span class="kd-mono">' + esc(x.id) + "</span>", '<span class="stx-ellipsis" title="' + esc(x.prompt) + '">' + esc(x.prompt) + "</span>", stateTag]
+          : x.used ? '<span class="kd-status" data-tone="ok" title="' + esc(S.used) + '">' + KD.icon("check-circle", { label: S.used }) + "</span>" : '<span class="kd-subtle">' + esc(S.unused) + "</span>";
+        return [esc(VI.rounds[ROUND_OF[x.kind]] || ""), '<span class="stx-ellipsis" title="' + esc(KD.mdPlain(x.prompt)) + '">' + esc(KD.mdPlain(x.prompt)) + "</span>", stateTag]
           .concat(setCells(OFFICIAL[x.id]), setCells(null));
       });
       var emptyHtml = st.q ? emptyBox("filter", S.noMatch, btn(VI.actions.clearFilter, { attrs: ' data-act="clear"' }))

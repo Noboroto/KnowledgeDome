@@ -3,6 +3,8 @@
 .cb-head h1 { font-size: var(--kd-fs-xl); margin: 0; }
 .cb-head__meta { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; color: var(--kd-text-2); font-size: var(--kd-fs-sm); }
 .cb-head__actions { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: var(--kd-sp-2); align-items: center; }
+.cb-room { display: inline-flex; align-items: center; gap: 4px; }
+.cb-room > strong { color: var(--kd-text); font-size: var(--kd-fs-md); letter-spacing: 0.08em; }
 .cb-tabs { margin-block-end: var(--kd-sp-3); }
 #cb-banner:not(:empty) { display: grid; gap: var(--kd-sp-2); margin-block-end: var(--kd-sp-3); }
 .cb-panel-bar { display: flex; flex-wrap: wrap; gap: var(--kd-sp-2) var(--kd-sp-3); align-items: center; margin-block-end: var(--kd-sp-3); }
@@ -13,9 +15,13 @@
 .cb-card-title .cb-end { margin-inline-start: auto; font-weight: 400; display: flex; gap: var(--kd-sp-2); align-items: center; }
 
 /* Luật & vòng */
-.cb-playlist { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.cb-playlist__arrow { color: var(--kd-text-3); }
-.cb-fields { display: grid; gap: var(--kd-sp-3) var(--kd-sp-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+/* Bộ chọn vòng (segmented, đúng thứ tự cố định) + ghi chú "cố định" cùng một hàng */
+.cb-roundbar { display: flex; flex-wrap: wrap; gap: var(--kd-sp-2) var(--kd-sp-3); align-items: center; }
+.cb-roundbar__note { display: inline-flex; align-items: center; gap: 4px; }
+/* Ô số chỉ rộng theo giá trị thực tế (vài chữ số, có dấu âm) — không giãn hết cột */
+.cb-fields { display: flex; flex-wrap: wrap; gap: var(--kd-sp-3) var(--kd-sp-6, 32px); }
+.cb-fields > .cb-field { flex: 0 0 auto; min-inline-size: 150px; }
+
 .cb-field { display: grid; gap: 4px; align-content: start; }
 .cb-field > label, .cb-field > .cb-field__label { font-size: var(--kd-fs-sm); color: var(--kd-text-2); }
 .cb-field__note { font-size: var(--kd-fs-xs); color: var(--kd-text-3); }
@@ -69,6 +75,10 @@
 @media (width < 1024px) { .cb-two { grid-template-columns: minmax(0, 1fr); } }
 @media (width < 600px) {
   .cb-head__actions, .cb-panel-bar__end { margin-inline-start: 0; }
+  /* Điện thoại: nút Lưu của mỗi tab chiếm cả hàng, đứng trước nút phụ */
+  .cb-panel-bar__end { inline-size: 100%; }
+  .cb-panel-bar__end > * { flex: 1 1 auto; }
+  .cb-panel-bar__end > [data-act^="save"] { order: -1; flex-basis: 100%; }
   .cb-slots > li { grid-template-columns: minmax(0, 1fr); }
   .cb-slots__actions { justify-content: flex-start; }
 }

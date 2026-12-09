@@ -2,7 +2,10 @@
 .bank-filters { gap: var(--kd-sp-2) var(--kd-sp-4); }
 .bank-filter { display: inline-flex; align-items: center; gap: var(--kd-sp-2); white-space: nowrap; }
 .bank-filter > select { inline-size: auto; min-inline-size: 7.5rem; }
+/* Từ 600px bộ lọc luôn mở (JS đặt open) nên ẩn dòng tóm tắt */
+.bank-filters-sum { display: none; }
 .bank-table .bank-prompt { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bank-table .bank-sub { display: block; }
 .bank-table td { vertical-align: top; }
 .bank-tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .bank-answer {
@@ -13,9 +16,22 @@
 .bank-answer strong { color: var(--kd-text); }
 .bank-actions { display: flex; gap: 4px; justify-content: flex-end; align-items: center; }
 .bank-pager { margin-block-start: var(--kd-sp-3); }
+
+/* Điện thoại: nút Soạn câu lên đầu, dải chỉ số ẩn (tổng đã có ở dòng phân trang),
+   bộ lọc thu vào một dòng "Lọc và sắp xếp", thẻ câu bắt đầu bằng đề không nhãn */
 @media (width < 600px) {
+  #bank-metrics { display: none; }
+  .kd-toolbar > .kd-toolbar__actions { order: -1; }
+  .kd-toolbar > .kd-toolbar__actions > .ant-btn { flex: 1 1 auto; }
+  .bank-filters-sum {
+    display: flex; align-items: center; gap: var(--kd-sp-2); cursor: pointer;
+    min-block-size: var(--kd-touch-min); padding-inline: var(--kd-sp-3); margin-block-end: var(--kd-sp-2);
+    border: 1px solid var(--kd-border-2); border-radius: var(--kd-r-md); background: var(--kd-surface); font-weight: 600;
+  }
   .bank-filter { flex: 1 1 100%; }
   .bank-filter > select { flex: 1 1 auto; }
   .bank-actions { justify-content: flex-start; }
-  .bank-table .bank-prompt { white-space: normal; }
+  .bank-table .bank-prompt { white-space: normal; font-weight: 600; }
+  .bank-table .ant-table-tbody > tr > td.bank-cell-prompt { display: block; }
+  .bank-table .ant-table-tbody > tr > td.bank-cell-prompt::before { content: none; }
 }

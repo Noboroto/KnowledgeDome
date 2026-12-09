@@ -5,7 +5,8 @@ window.KD_SCENARIO = {
   id: "kd-chung-khep",
   label: "Khởi động chung — câu khép",
   at: "2026-12-08T09:38:26+07:00",
-  match: { id: "m-02", contestName: "Olympia tuần 3 — tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "RUNNING", closedReason: null, paused: false, gateLocked: false },
+  scoreCause: { kind: "judge", after: "kd-chung-gianh-quyen" },   // phán quyết đưa "kd-chung-gianh-quyen" tới đây ⇒ điểm/bàn cờ được hiệu ứng (FR-066 chỉ cấm khi can thiệp)
+  match: { id: "m-02", contestName: "Đấu trường tri thức — tuần 3, tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "RUNNING", closedReason: null, paused: false, gateLocked: false },
   round: { type: "khoi-dong", phase: "chung", label: "Khởi động — lượt chung", turnSeat: null },
   seats: [
     { no: 1, name: "Vũ Bình An", school: "THPT Chu Văn An, Hà Nội", score: 60, status: "active" },

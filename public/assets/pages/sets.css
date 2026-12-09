@@ -21,6 +21,7 @@
 .sets-head__actions { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: var(--kd-sp-2); align-items: center; }
 .sets-public { display: inline-flex; gap: var(--kd-sp-2); align-items: center; }
 .sets-table td { vertical-align: top; }
+.sets-table .sets-prompt { display: block; }
 .sets-tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .sets-pager { margin-block-start: var(--kd-sp-2); }
 .sets-picker__bar { display: flex; flex-wrap: wrap; gap: var(--kd-sp-2); margin-block-end: var(--kd-sp-2); }
@@ -33,4 +34,10 @@
   .sets-split { grid-template-columns: minmax(0, 1fr); }
   .sets-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
 }
-@media (width < 600px) { .sets-head__actions { margin-inline-start: 0; } }
+@media (width < 600px) {
+  .sets-head__actions { margin-inline-start: 0; }
+  /* Điện thoại: thẻ câu mở đầu bằng đề (không nhãn), đề xuống dòng thay vì cắt */
+  .sets-table .ant-table-tbody > tr > td.sets-cell-prompt { display: block; }
+  .sets-table .ant-table-tbody > tr > td.sets-cell-prompt::before { content: none; }
+  .sets-table .sets-prompt { white-space: normal; font-weight: 600; }
+}

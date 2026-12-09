@@ -10,8 +10,9 @@
   <link rel="stylesheet" href="assets/base.css">
   <script src="assets/vi.js"></script>
   <script src="assets/app.js"></script>
+  <script src="assets/admin-ui.js"></script>
   <style>
-    /* Riêng hub: lưới thẻ theo vai và bảng theo vòng */
+    /* Riêng hub: chọn vai trước, rồi chỉ hiện màn của vai đó (thẻ + cột theo vòng) */
     .hub-top {
       position: sticky; top: 0; z-index: var(--kd-z-header);
       display: flex; align-items: center; gap: var(--kd-sp-3);
@@ -19,37 +20,37 @@
       background: var(--kd-surface); border-block-end: 1px solid var(--kd-border-2);
     }
     .hub-top h1 { font-size: var(--kd-fs-lg); display: flex; align-items: center; gap: var(--kd-sp-2); }
-    .hub-main { max-inline-size: var(--kd-content-max); margin-inline: auto; padding: var(--kd-sp-5); display: grid; gap: var(--kd-sp-5); }
-    .hub-intro { color: var(--kd-text-2); max-inline-size: 90ch; }
+    .hub-main { max-inline-size: var(--kd-content-max); margin-inline: auto; padding: var(--kd-sp-5); display: grid; gap: var(--kd-sp-4); }
+    .hub-pick { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kd-sp-2) var(--kd-sp-3); }
+    .hub-pick > span { font-weight: 600; }
     .hub-layout { display: grid; gap: var(--kd-sp-5); grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+    .hub-layout.is-single { grid-template-columns: minmax(0, 1fr); }
     @media (width < 1280px) { .hub-layout { grid-template-columns: minmax(0, 1fr); } }
-    .hub-roles { display: grid; gap: var(--kd-sp-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
-    .hub-role { display: grid; gap: var(--kd-sp-2); align-content: start; }
-    .hub-role > h3 { display: flex; align-items: center; gap: var(--kd-sp-2); font-size: var(--kd-fs-md); }
-    .hub-role > h3 .kd-subtle { font-weight: 500; }
-    .hub-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .hub-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--kd-sp-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
     .hub-card {
       display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--kd-sp-2);
-      min-block-size: 44px; padding: 6px var(--kd-sp-3);
+      block-size: 100%; min-block-size: 44px; padding: 6px var(--kd-sp-3);
       background: var(--kd-surface); border: 1px solid var(--kd-border-2); border-radius: var(--kd-r-md);
       color: var(--kd-text); text-decoration: none;
       transition: border-color var(--kd-dur-fast);
     }
-    a.hub-card:hover { border-color: var(--kd-primary-text); }
+    .hub-card:hover { border-color: var(--kd-primary-text); }
     .hub-card .hub-title { font-weight: 600; }
     .hub-card .hub-desc { display: block; font-size: var(--kd-fs-xs); color: var(--kd-text-2); font-weight: 400; }
-    .hub-card[aria-disabled="true"] { background: var(--kd-surface-2); border-style: dashed; color: var(--kd-text-2); }
     .hub-rounds { inline-size: 100%; border-collapse: collapse; background: var(--kd-surface); border-radius: var(--kd-r-lg); overflow: hidden; border: 1px solid var(--kd-border-2); }
-    .hub-rounds th, .hub-rounds td { padding: 8px 10px; border-block-end: 1px solid var(--kd-border-2); text-align: start; vertical-align: middle; }
+    .hub-rounds th, .hub-rounds td { padding: 6px 10px; border-block-end: 1px solid var(--kd-border-2); text-align: start; vertical-align: middle; }
     .hub-rounds th[scope="col"] { font-size: var(--kd-fs-xs); color: var(--kd-text-2); font-weight: 600; background: var(--kd-surface-2); }
-    .hub-rounds td a { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; min-block-size: 32px; min-inline-size: 32px; padding-inline: 6px; border-radius: var(--kd-r-sm); text-decoration: none; font-weight: 600; }
+    .hub-rounds th[scope="row"] { font-weight: 500; }
+    .hub-rounds td a { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; min-block-size: 32px; min-inline-size: 44px; padding-inline: 6px; border-radius: var(--kd-r-sm); text-decoration: none; font-weight: 600; }
     .hub-rounds td a:hover { background: var(--kd-primary-soft); }
-    .hub-out { border: 1px dashed var(--kd-border); border-radius: var(--kd-r-lg); padding: var(--kd-sp-4); display: grid; gap: var(--kd-sp-2); background: var(--kd-surface-2); }
+    @media (pointer: coarse) { .hub-rounds td a { min-block-size: 44px; } }
+    .hub-out { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kd-sp-2) var(--kd-sp-3); color: var(--kd-text-2); }
     @media (width < 600px) {
       .hub-main { padding: var(--kd-sp-3); }
       .hub-top { padding-inline: var(--kd-sp-3); }
       .hub-top .hub-note { display: none; }
-      .hub-top .hub-kit-label { display: none; }
+      .hub-top .hub-kit-label, .hub-top .hub-wide { display: none; }
+      .hub-top h1 { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
       .hub-rounds th, .hub-rounds td { padding: 6px 4px; }
       .hub-rounds .hub-col-opt { display: none; }
     }
@@ -58,126 +59,144 @@
 <body class="kd-fam-admin" data-no-back>
   <header class="hub-top">
     <h1><span data-kd-logo hidden></span><span>KnowledgeDome</span></h1>
-    <span class="ant-tag ant-tag-filled ant-tag-default hub-note">Mockup tĩnh v1 — dữ liệu giả</span>
+    <span class="ant-tag ant-tag-filled ant-tag-default hub-note">Mockup tĩnh — dữ liệu giả</span>
     <span class="kd-spacer"></span>
+    <a class="ant-btn ant-btn-primary ant-btn-color-primary ant-btn-variant-solid" href="gioi-thieu.html" aria-label="Giới thiệu sản phẩm">Giới thiệu<span class="hub-wide"> sản phẩm</span></a>
     <a class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined" href="kit.html" aria-label="Bộ thành phần"><span class="ant-btn-icon" id="kit-icon"></span><span class="hub-kit-label">Bộ thành phần</span></a>
     <span id="theme-slot"></span>
   </header>
 
   <main class="hub-main" id="kd-main">
-    <p class="hub-intro">Chọn màn theo <strong>vai</strong> hoặc theo <strong>vòng thi</strong>; thanh demo ở mép dưới mỗi màn chỉ có trong mockup.</p>
+    <div class="hub-pick" id="pick"></div>
 
-    <div class="hub-layout">
+    <div class="hub-layout" id="layout">
       <section aria-labelledby="by-role">
-        <h2 id="by-role" class="kd-section-title">Theo vai</h2>
-        <div class="hub-roles" id="roles"></div>
+        <h2 id="by-role" class="kd-section-title"></h2>
+        <ul class="hub-cards" id="cards"></ul>
       </section>
 
-      <div class="kd-stack kd-stack--loose">
-        <section aria-labelledby="by-round">
-          <h2 id="by-round" class="kd-section-title">Theo vòng</h2>
-          <table class="hub-rounds">
-            <caption class="kd-sr-only">Mở từng màn ở đúng trạng thái của vòng</caption>
-            <thead><tr>
-              <th scope="col">Vòng · mốc</th>
-              <th scope="col">Điều khiển</th>
-              <th scope="col" class="hub-col-opt">MC</th>
-              <th scope="col">Thí sinh</th>
-              <th scope="col">Khán giả</th>
-              <th scope="col" class="hub-col-opt">Overlay</th>
-            </tr></thead>
-            <tbody id="rounds"></tbody>
-          </table>
-        </section>
-
-        <section class="hub-out" aria-labelledby="out-v1">
-          <h2 id="out-v1" class="kd-row"><span class="ant-tag ant-tag-filled ant-tag-warning">Ngoài v1</span><span>Hạng mục sau v1</span></h2>
-          <p class="kd-muted">Luyện tập, bộ đề công khai, luật cho nhiều ghế, thi đội…</p>
-          <p><a class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined" href="out-of-v1.html">Xem khu ngoài v1</a></p>
-        </section>
-      </div>
+      <section aria-labelledby="by-round" id="rounds-sec">
+        <h2 id="by-round" class="kd-section-title"></h2>
+        <table class="hub-rounds">
+          <caption class="kd-sr-only" id="rounds-cap"></caption>
+          <thead><tr id="rounds-head"></tr></thead>
+          <tbody id="rounds"></tbody>
+        </table>
+      </section>
     </div>
+
+    <p class="hub-out" id="out"></p>
   </main>
 
   <script>
     (function () {
       "use strict";
-      /* Chuỗi riêng của hub. Cột đầu mỗi thẻ là mã màn trong bản kê màn hình — chỉ để
-         người bảo trì tra, không hiển thị (mã tài liệu không lên giao diện). */
+      var S = {
+        pick: "Xem với vai", byRole: "Màn của {role}", byRound: "Mở theo vòng thi", roundsCap: "Mở từng màn ở đúng trạng thái của vòng",
+        cRound: "Vòng", open: "Mở",
+        out: "Để dành cho bản sau: luyện tập, bộ đề công khai, luật nhiều ghế, thi đội.", outBtn: "Xem"
+      };
+      /* Mỗi vai chỉ thấy màn của chính mình (thẻ) và cột màn của mình ở bảng theo vòng.
+         Mã màn trong bản kê màn hình (S-xx) cố ý không lên giao diện. */
       var ROLES = [
-        { role: VI.roles.admin, note: "Họ Quản trị", cards: [
-          ["S-06", "dashboard.html", VI.nav.dashboard, "Trận đang chạy + hàng chờ duyệt"],
-          ["S-07", "bank.html", VI.nav.bank, "Tìm, lọc, trạng thái duyệt, đã dùng"],
-          ["S-11", "review-queue.html", VI.nav.reviewQueue, "Duyệt câu, trả về"],
-          ["S-09", "sets.html", VI.nav.sets, "Bộ đề, câu từng công khai"],
-          ["S-12", "contests.html", VI.nav.contests, "Chờ, đang chạy, đã xong, bỏ dở"],
-          ["S-13–16", "contest-builder.html", VI.nav.contestBuilder, "Luật 2026, chế độ trả lời, ghế, chọn câu, âm thanh"],
-          ["S-28–29", "results.html", VI.nav.results, "Theo lần chạy, xuất kết quả"],
-          ["S-30", "stats.html", VI.nav.stats, "Chính thức / luyện tập"],
-          ["S-31", "users.html", VI.nav.users, "Vai theo phạm vi"],
-          ["S-33–34", "package.html", VI.nav.package, "Gói mã hoá, đánh dấu đã dùng"],
-          ["S-35", "audit.html", VI.nav.audit, "Lọc theo người, hành động, đối tượng, thời gian"],
-          ["S-36", "retention.html", VI.nav.retention, "Đặt hạn, dọn dữ liệu quá hạn"],
-          ["S-37", null, "Cài đặt lần đầu", "Chỉ dòng lệnh — không có màn trên trình duyệt"]
+        { id: "admin", name: VI.roles.admin, screens: ["console", "mc", "contestant", "viewer", "overlay"], cards: [
+          ["dashboard.html", VI.nav.dashboard, "Trận đang chạy, câu chờ duyệt"],
+          ["bank.html", VI.nav.bank, "Tìm, lọc, xem câu đã dùng"],
+          ["review-queue.html", VI.nav.reviewQueue, "Duyệt hoặc trả câu về"],
+          ["sets.html", VI.nav.sets, "Gom câu thành bộ"],
+          ["contests.html", VI.nav.contests, "Tạo contest, xem các trận"],
+          ["contest-builder.html", VI.nav.contestBuilder, "Luật, ghế, chọn câu, âm thanh"],
+          ["results.html", VI.nav.results, "Bảng điểm, biên bản, xuất file"],
+          ["stats.html", VI.nav.stats, "Câu nào ra nhiều, đúng sai bao nhiêu"],
+          ["users.html", VI.nav.users, "Tạo tài khoản, gán vai"],
+          ["package.html", VI.nav.package, "Chuyển contest sang máy khác"],
+          ["audit.html", VI.nav.audit, "Ai đã làm gì, lúc nào"],
+          ["retention.html", VI.nav.retention, "Giữ dữ liệu bao lâu, dọn dữ liệu cũ"]
         ] },
-        { role: VI.roles.setter, note: "Họ Quản trị", cards: [
-          ["S-06", "dashboard.html?role=setter", VI.nav.dashboard, "Câu của tôi + trạng thái duyệt"],
-          ["S-07", "bank.html?role=setter", VI.nav.bank, "Kho đề"],
-          ["S-08", "question-edit.html?role=setter", VI.nav.questionEdit, "Một ô nhập, phiên bản, media"],
-          ["S-09", "sets.html?role=setter", VI.nav.sets, "Bộ đề"],
-          ["S-10", "vcnv-sets.html?role=setter", VI.nav.vcnvSets, "Bộ nguyên vẹn / bộ vỡ"]
+        { id: "setter", name: VI.roles.setter, screens: [], cards: [
+          ["dashboard.html?role=setter", VI.nav.dashboard, "Câu của tôi, trạng thái duyệt"],
+          ["bank.html?role=setter", VI.nav.bank, ""],
+          ["question-edit.html?role=setter", VI.nav.questionEdit, "Nội dung, đáp án, ảnh/video"],
+          ["sets.html?role=setter", VI.nav.sets, ""],
+          ["vcnv-sets.html?role=setter", VI.nav.vcnvSets, "Hàng ngang và ô trung tâm"],
+          ["package.html?role=setter", VI.nav.package, "Xuất, nhập phần đề của tôi"]
         ] },
-        { role: VI.roles.operator, note: "Họ Vận hành trận", cards: [
-          ["S-17–18", "match-lobby.html", VI.nav.matchLobby, "Vào vòng, khuyến nghị, kiểm đủ câu"],
-          ["S-19–27", "console.html", VI.nav.console, "Câu, phán quyết, hàng đợi, chướng ngại vật, điểm, ghế"],
-          ["S-32", "console.html#gate", "Khoá cổng khán giả", "Trên bàn điều khiển"]
+        { id: "operator", name: VI.roles.operator, screens: ["console"], cards: [
+          ["match-lobby.html", VI.nav.matchLobby, "Kiểm đủ câu, vào vòng"],
+          ["console.html", VI.nav.console, "Hiện câu, chấm, duyệt hàng chờ, điểm, khoá cổng khán giả"]
         ] },
-        { role: VI.roles.mc, note: "Họ Vận hành trận", cards: [
-          ["S-04", "mc.html", "Màn MC", "Câu + đáp án chữ to, chỉ xem"],
-          ["S-26", "mc.html?state=gianh-quyen", "Duyệt giành quyền điều khiển", "Thao tác duy nhất MC được bấm"]
+        { id: "mc", name: VI.roles.mc, screens: ["mc"], cards: [
+          ["mc.html", "Màn MC", "Câu hỏi và đáp án chữ to"],
+          ["mc.html?state=gianh-quyen", "Duyệt giành quyền điều khiển", "Việc duy nhất MC bấm"]
         ] },
-        { role: VI.roles.contestant, note: "Họ Thi đấu", cards: [
-          ["S-01", "login.html", "Đăng nhập", "Mọi vai có tài khoản"],
-          ["S-05", "contestant.html", "Màn thi đấu", "Chuông, gửi đáp án, chọn hàng ngang"]
+        { id: "contestant", name: VI.roles.contestant, screens: ["contestant"], cards: [
+          ["login.html", "Đăng nhập", ""],
+          ["contestant.html", "Màn thi đấu", "Chuông, gửi đáp án, chọn hàng ngang"]
         ] },
-        { role: VI.roles.viewer + " · " + VI.roles.overlay, note: "Họ Trình chiếu", cards: [
-          ["S-02", "viewer.html", "Màn khán giả", "Mã phòng 6 số, điện thoại dùng tốt"],
-          ["S-03", "overlay.html", "Overlay 1920×1080", "Nền trong suốt"]
+        { id: "viewer", name: VI.roles.viewer, screens: ["viewer", "overlay"], cards: [
+          ["viewer.html", "Màn khán giả", "Vào bằng mã phòng 6 số"],
+          ["overlay.html", "Lớp phủ phát sóng", "Khung 1920×1080, nền trong suốt"]
         ] }
       ];
       var ROUNDS = [
         ["Phòng chờ", "lobby"],
-        ["Khởi động riêng · câu mở", "kd-rieng-mo"],
-        ["Khởi động riêng · câu khép", "kd-rieng-khep"],
-        ["Khởi động chung · câu mở", "kd-chung-mo"],
-        ["Vượt chướng ngại vật · chọn hàng ngang", "vcnv-chon-hang"],
-        ["Tăng tốc · câu mở", "tang-toc-mo"],
-        ["Về đích · câu mở", "ve-dich-mo"],
-        ["Câu hỏi phụ · câu mở", "cau-phu-mo"],
+        ["Khởi động riêng — đang hỏi", "kd-rieng-mo"],
+        ["Khởi động riêng — đã khép câu", "kd-rieng-khep"],
+        ["Khởi động chung — đang hỏi", "kd-chung-mo"],
+        ["Vượt chướng ngại vật — chọn hàng ngang", "vcnv-chon-hang"],
+        ["Tăng tốc — đang hỏi", "tang-toc-mo"],
+        ["Về đích — đang hỏi", "ve-dich-mo"],
+        ["Câu hỏi phụ — đang hỏi", "cau-phu-mo"],
         ["Kết quả", "ket-qua"]
       ];
-      var SCREENS = [["console.html", "Điều khiển"], ["mc.html", "MC", "hub-col-opt"], ["contestant.html", "Thí sinh"], ["viewer.html", "Khán giả"], ["overlay.html", "Overlay", "hub-col-opt"]];
-      var OPEN = "Mở";
+      /* MC và lớp phủ là cột phụ: ẩn dưới 600px khi bảng có đủ năm cột */
+      var SCREENS = {
+        console: ["console.html", "Điều khiển", true], mc: ["mc.html", "MC"], contestant: ["contestant.html", "Thí sinh", true],
+        viewer: ["viewer.html", "Khán giả", true], overlay: ["overlay.html", "Lớp phủ"]
+      };
+      var esc = KD.esc, $ = function (s) { return document.getElementById(s); };
+      var cur = KD.param("vai");
+      if (!ROLES.some(function (r) { return r.id === cur; })) cur = "admin";
 
-      document.getElementById("kit-icon").innerHTML = KD.icon("appstore");
-      document.getElementById("theme-slot").outerHTML = KD.theme.button();
+      $("kit-icon").innerHTML = KD.icon("appstore");
+      $("theme-slot").outerHTML = KD.theme.button();
+      $("pick").innerHTML = "<span>" + esc(S.pick) + "</span>" +
+        KD_UI.segmented("hub-role", ROLES.map(function (r) { return { id: r.id, label: r.name }; }), cur, S.pick);
+      $("out").innerHTML = esc(S.out) + ' <a class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined ant-btn-sm" href="out-of-v1.html">' + esc(S.outBtn) + "</a>";
+      $("by-round").textContent = S.byRound;
+      $("rounds-cap").textContent = S.roundsCap;
 
-      document.getElementById("roles").innerHTML = ROLES.map(function (g) {
-        return '<div class="hub-role"><h3>' + KD.esc(g.role) + ' <span class="kd-subtle">· ' + KD.esc(g.note) + '</span></h3><ul class="hub-cards">' +
-          g.cards.map(function (c) {
-            var inner = '<span class="hub-title">' + KD.esc(c[2]) +
-              '<span class="hub-desc">' + KD.esc(c[3]) + "</span></span>" + (c[1] ? KD.icon("right") : "");
-            return "<li>" + (c[1] ? '<a class="hub-card" href="' + c[1] + '">' + inner + "</a>"
-              : '<div class="hub-card" aria-disabled="true">' + inner + "</div>") + "</li>";
-          }).join("") + "</ul></div>";
-      }).join("");
-
-      document.getElementById("rounds").innerHTML = ROUNDS.map(function (r) {
-        return '<tr><th scope="row">' + KD.esc(r[0]) + "</th>" + SCREENS.map(function (s) {
-          return '<td' + (s[2] ? ' class="' + s[2] + '"' : "") + '><a href="' + s[0] + "?state=" + r[1] + '" aria-label="' +
-            KD.esc(r[0] + " — " + s[1]) + '">' + KD.esc(OPEN) + "</a></td>";
-        }).join("") + "</tr>";
-      }).join("");
+      function render() {
+        var role = ROLES.filter(function (r) { return r.id === cur; })[0];
+        $("by-role").textContent = VI.fmt(S.byRole, { role: role.name });
+        $("cards").innerHTML = role.cards.map(function (c) {
+          return '<li><a class="hub-card" href="' + c[0] + '"><span class="hub-title">' + esc(c[1]) +
+            (c[2] ? '<span class="hub-desc">' + esc(c[2]) + "</span>" : "") + "</span>" + KD.icon("right") + "</a></li>";
+        }).join("");
+        var cols = role.screens.map(function (id) { return SCREENS[id]; });
+        var many = cols.length > 2;
+        $("rounds-sec").hidden = !cols.length;
+        $("layout").classList.toggle("is-single", !cols.length);
+        $("rounds-head").innerHTML = '<th scope="col">' + esc(S.cRound) + "</th>" + cols.map(function (s) {
+          return '<th scope="col"' + (many && !s[2] ? ' class="hub-col-opt"' : "") + ">" + esc(s[1]) + "</th>";
+        }).join("");
+        $("rounds").innerHTML = ROUNDS.map(function (r) {
+          return '<tr><th scope="row">' + esc(r[0]) + "</th>" + cols.map(function (s) {
+            return "<td" + (many && !s[2] ? ' class="hub-col-opt"' : "") + '><a href="' + s[0] + "?state=" + r[1] + '" aria-label="' +
+              esc(r[0] + " — " + s[1]) + '">' + esc(S.open) + "</a></td>";
+          }).join("") + "</tr>";
+        }).join("");
+      }
+      document.getElementById("pick").addEventListener("change", function (e) {
+        if (e.target.name !== "hub-role") return;
+        cur = e.target.value;
+        KD_UI.setUrl("index.html?vai=" + cur);
+        Array.prototype.forEach.call(document.querySelectorAll("#pick .ant-segmented-item"), function (l) {
+          l.classList.toggle("ant-segmented-item-selected", l.querySelector("input").checked);
+        });
+        render();
+      });
+      render();
     })();
   </script>
 </body>

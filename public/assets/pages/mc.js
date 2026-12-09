@@ -23,10 +23,11 @@
     title: "Màn MC",
     readOnly: "Chỉ đọc",
     paused: "Đang tạm dừng",
-    ansPrivate: "Đáp án — chỉ MC và admin thấy",
+    /* Trước mốc câu khép (tuyệt đối không đọc) và sau mốc mà không công bố là HAI nhãn khác nhau */
+    ansPrivate: "Đáp án — chỉ bạn thấy",
     ansPublished: "Đáp án — đã công bố",
-    ansNotPublished: "Đáp án — chưa công bố",
-    cnvPrivate: "Chướng ngại vật — chỉ MC và admin thấy",
+    ansNotPublished: "Đáp án — không công bố",
+    cnvPrivate: "Chướng ngại vật — chỉ bạn thấy",
     cnvPublished: "Chướng ngại vật — đã công bố",
     noAnswer: "Không tra được đáp án của câu này trong kho đề",
     auditNote: "Lần xem đáp án này được ghi vào nhật ký thao tác",
@@ -37,35 +38,40 @@
     online: "Đang kết nối",
     offlineSince: "Mất kết nối từ {t}",
     noHolder: "Chưa phiên admin nào giữ quyền",
-    takeoverHist: "Cú giành gần nhất: {name} lúc {t} — {s}",
+    takeoverHist: "Lần giành quyền gần nhất: {name} lúc {t} — {s}",
     takeoverStatus: { "da-duyet": "MC đã duyệt", "tu-choi": "MC đã từ chối", "cho-mc-duyet": "Chờ MC duyệt" },
     rec: "Khuyến nghị lượt",
     recNone: "Không có khuyến nghị ở mốc này.",
     recBasis: "Căn cứ: {list}",
     recBasisItem: "ghế {seat} {score} điểm",
     score: "Bảng điểm",
-    queue: "Hàng đợi tín hiệu",
-    queuePending: "{n} chờ admin duyệt",
+    notice: VI.scoreNotice,
+    noticeAria: VI.scoreNotice.aria,
+    queue: "Hàng đợi",
+    queuePending: "{n} chờ ban tổ chức duyệt",
     queueActive: "Đang hoạt động ({n})",
     queueHistory: "Lịch sử ({n})",
-    queueEmpty: "Không có tín hiệu đang hoạt động.",
-    historyEmpty: "Chưa có tín hiệu nào.",
-    queueRecent: "{shown}/{n} tín hiệu gần nhất",
+    queueEmpty: "Hàng đợi đang trống.",
+    historyEmpty: "Chưa có lượt bấm nào.",
     queueAll: "Xem toàn bộ ({n})",
-    queueAllAria: "Xem toàn bộ {n} tín hiệu trong ngăn bên phải",
-    drawerTitle: "Hàng đợi tín hiệu — toàn bộ",
+    queueAllAria: "Xem toàn bộ {n} lượt bấm trong ngăn bên phải",
+    drawerTitle: "Hàng đợi — toàn bộ",
+    first: "Bấm đầu tiên · {t}",
+    later: "Thứ {n} · chậm hơn {gap}",
+    gapS: "{s} giây",
+    gapM: "{m} phút {s} giây",
     drawerClose: "Đóng",
     sigType: { chuong: "Chuông", "chon-hang": "Chọn hàng ngang", "mo-cnv": "Mở chướng ngại vật", cuop: "Cướp quyền" },
     sigOutcome: {
       "thuc-thi": ["Thực thi", "check-circle", "ok"], "bi-tu-choi": ["Bị từ chối", "close-circle", "err"],
-      "tro": ["Trơ — có người giành trước", "stop", null], "cho-duyet": ["Chờ admin duyệt", "clock-circle", "warn"]
+      "tro": ["Không tính — đã có người giành trước", "stop", null], "cho-duyet": ["Chờ ban tổ chức duyệt", "clock-circle", "warn"]
     },
     sigRow: "hàng {n}",
-    sigByAdmin: "admin chọn theo lời thí sinh",
+    sigByAdmin: "ban tổ chức chọn theo lời thí sinh",
     opsMissing: "Không tải được dữ liệu điều phối.",
     /* Prompt giành quyền — STATE-039 */
     tkTag: "Cần MC quyết",
-    tkTitle: "Duyệt cú giành quyền điều khiển?",
+    tkTitle: "Duyệt yêu cầu giành quyền điều khiển?",
     tkWho: "{by} xin nhận quyền điều khiển trận lúc {t}.",
     tkWhy: "Phiên đang giữ quyền — {holder} — mất kết nối từ {since}.",
     tkApproveEffect: "Duyệt: quyền chuyển sang {by} ngay.",
@@ -75,7 +81,7 @@
     tkSending: "Đang gửi quyết định…",
     tkApproved: "Đã duyệt — quyền điều khiển chuyển cho {by}",
     tkRejected: "Đã từ chối — quyền điều khiển giữ ở {holder}",
-    tkAlready: "Cú giành này đã có quyết định — lần bấm sau bị bỏ qua"
+    tkAlready: "Yêu cầu này đã có quyết định — lần bấm sau không có tác dụng"
   };
 
   var mcUser = A.users.filter(function (u) { return u.roles.indexOf("mc") >= 0; })[0];
@@ -99,9 +105,9 @@
     var q = sc.question;
     var ans = lookupAnswer(q);
     if (ans == null) return '<p class="kd-status" data-tone="err">' + KD.icon("warning") + esc(S.noAnswer) + "</p>";
-    if (q.phase !== "closed") return ST.answerBox(S.ansPrivate, ans, " data-private");
+    if (q.phase !== "closed") return ST.answerBox(S.ansPrivate, ans, " data-private", "lock");
     /* Câu khép: ảnh chụp public mang đáp án ⇔ đã công bố (cờ bật, không Huỷ kết quả, không đóng tay) */
-    return q.answer != null ? ST.answerBox(S.ansPublished, ans) : ST.answerBox(S.ansNotPublished, ans, " data-private");
+    return q.answer != null ? ST.answerBox(S.ansPublished, ans, "", "eye") : ST.answerBox(S.ansNotPublished, ans, " data-private", "stop");
   }
   function obstacleAnswerHtml(sc, ops) {
     if (!sc.vcnv) return "";
@@ -109,7 +115,38 @@
     var set = A.obstacleSets.filter(function (s) { return s.id === setId; })[0];
     if (!set) return "";
     var open = sc.vcnv.obstacle && sc.vcnv.obstacle.state === "mo";
-    return ST.answerBox(open ? S.cnvPublished : S.cnvPrivate, set.keyword, open ? "" : " data-private");
+    return ST.answerBox(open ? S.cnvPublished : S.cnvPrivate, set.keyword, open ? "" : " data-private", open ? "eye" : "lock");
+  }
+  /* Màn có THẬT SỰ trả đáp án ra không — quyết định icon "lần xem được ghi nhật ký" */
+  function answerShown(sc, ops) {
+    if (sc.match.status === "FINISHED") return false;
+    if (sc.question && lookupAnswer(sc.question) != null) return true;
+    return obstacleAnswerHtml(sc, ops) !== "";
+  }
+
+  /* Điều chỉnh điểm (chỉnh tay, hoàn nguyên) xảy ra từ ảnh chụp liền trước tới mốc này —
+     đọc từ nhật ký event điểm, không nhân bản số liệu */
+  var CORRECTION = { SCORE_ADJUST: "adjust", REVERT: "revert" };
+  function correctionsAt(id) {
+    var cur = OPS && OPS[id];
+    if (!cur) return [];
+    var t = Date.parse(cur.at), prevT = -Infinity;
+    Object.keys(OPS).forEach(function (k) { var x = Date.parse(OPS[k].at); if (x < t && x > prevT) prevT = x; });
+    var out = [];
+    cur.events.forEach(function (e) {
+      var at = Date.parse(e.at);
+      if (!CORRECTION[e.kind] || at <= prevT || at > t) return;
+      Object.keys(e.deltas).forEach(function (no) { out.push({ at: e.at, seat: +no, delta: e.deltas[no], kind: CORRECTION[e.kind] }); });
+    });
+    return out;
+  }
+  function noticesHtml(list) {
+    if (!list.length) return "";
+    return '<ul class="mc-notices" aria-label="' + esc(S.noticeAria) + '">' + list.map(function (c) {
+      var d = c.delta > 0 ? "+" + c.delta : KD.fmtScore(c.delta);
+      return "<li>" + KD.icon("info-circle") + "<span>" + esc(fmt(S.notice[c.kind], { n: c.seat, d: d })) + "</span>" +
+        '<time class="kd-subtle" datetime="' + esc(c.at) + '">' + KD.fmtTime(c.at) + "</time></li>";
+    }).join("") + "</ul>";
   }
 
   /* ---------- các khối bên phải ---------- */
@@ -144,36 +181,65 @@
       (basis ? '<p class="kd-subtle">' + esc(fmt(S.recBasis, { list: basis })) + "</p>" : "");
   }
 
-  function signalHtml(sig) {
+  /* Thứ tự bấm của cú đua tốc độ (chuông, cướp quyền) trong cùng một câu: người đầu hiện giờ,
+     người sau hiện chênh lệch so với người đầu — không hiện mốc mili-giây thô.
+     Cùng cách tính với bàn điều khiển (console.js sigOrder). */
+  var RACE = { chuong: true, cuop: true };
+  function sigOrder(sig, ops) {
+    var t = KD.fmtTime(sig.at, "HH:mm:ss");
+    if (!RACE[sig.type]) return t;
+    var group = ops.queue.history.filter(function (x) { return x.target === sig.target && x.type === sig.type; })
+      .sort(function (a, b) { return Date.parse(a.at) - Date.parse(b.at); });
+    var i = group.map(function (x) { return x.id; }).indexOf(sig.id);
+    if (group.length < 2 || i < 0) return t;
+    if (i === 0) return fmt(S.first, { t: t });
+    var s = (Date.parse(sig.at) - Date.parse(group[0].at)) / 1000;
+    var gap = s < 60 ? fmt(S.gapS, { s: s.toFixed(s < 10 ? 2 : 1).replace(".", ",") }) : fmt(S.gapM, { m: Math.floor(s / 60), s: Math.round(s % 60) });
+    return fmt(S.later, { n: i + 1, gap: gap });
+  }
+  /* Đích ghi bằng mã câu (VD-0004) thì đọc ra tên câu theo nhãn event điểm; mã không hiện */
+  function sigTarget(sig, ops) {
+    if (!/^[A-Za-z]{2,}-\d+$/.test(sig.target)) return sig.target;
+    var sc = KD.scenario;
+    if (sc && sc.question && sc.question.id === sig.target) return "";
+    var e = ops.events.filter(function (x) { return x.questionId === sig.target && x.label; })[0];
+    return e ? e.label.replace(/ — .*$/, "").replace(/ \(.*$/, "").replace(/ · ghế \d+.*$/, "") : "";
+  }
+  function signalHtml(sig, ops) {
     var o = S.sigOutcome[sig.outcome] || [sig.outcome, "info-circle", null];
-    var target = sig.target + (sig.row ? " · " + fmt(S.sigRow, { n: sig.row }) : "") + (sig.by === "admin" ? " · " + S.sigByAdmin : "");
-    return "<li" + (sig.outcome === "cho-duyet" ? " data-pending" : "") + '><span class="kd-queue__time">' + KD.fmtTime(sig.at, "HH:mm:ss.SSS") + "</span>" +
-      '<span class="kd-ellipsis">' + ST.mark(sig.seat) + " " + esc(fmt(ST.S.seatN, { n: sig.seat }) + " · " + (S.sigType[sig.type] || sig.type)) +
-      '<br><span class="kd-subtle">' + esc(target) + "</span></span>" +
-      (sig.outcome === "thuc-thi"
-        ? '<span class="kd-status" data-tone="ok" title="' + esc(o[0]) + '">' + KD.icon(o[1], { label: o[0] }) + "</span>"
-        : '<span class="kd-status"' + (o[2] ? ' data-tone="' + o[2] + '"' : "") + ">" + KD.icon(o[1]) + esc(o[0]) + "</span>") +
+    var where = sigTarget(sig, ops);
+    var line = [sigOrder(sig, ops)].concat(where ? [where] : [], sig.row ? [fmt(S.sigRow, { n: sig.row })] : [], sig.by === "admin" ? [S.sigByAdmin] : []).join(" · ");
+    var ok = sig.outcome === "thuc-thi";
+    return "<li" + (sig.outcome === "cho-duyet" ? " data-pending" : "") + (sig.outcome === "tro" ? " data-muted" : "") + ">" + ST.mark(sig.seat) +
+      '<span class="mc-sig"><strong>' + esc(fmt(ST.S.seatN, { n: sig.seat }) + " · " + (S.sigType[sig.type] || sig.type)) + "</strong>" +
+      '<span class="kd-queue__time">' + esc(line) + "</span></span>" +
+      (ok ? '<span class="kd-status" data-tone="ok" title="' + esc(o[0]) + '">' + KD.icon(o[1], { label: o[0] }) + "</span>"
+        : '<span class="mc-sig__state"><span class="kd-status"' + (o[2] ? ' data-tone="' + o[2] + '"' : "") + ">" + KD.icon(o[1]) + esc(o[0]) + "</span></span>") +
       (sig.verdict ? '<span class="kd-queue__actions">' + ST.verdictPill(sig.verdict, null) + "</span>" : "") + "</li>";
   }
   /* Màn MC đọc từ xa: khối hàng đợi chỉ giữ vài tín hiệu mới nhất (đang hoạt động đứng
      trước), phần còn lại xem trong ngăn kéo — nội dung chính không phải cuộn */
   var QUEUE_SHOWN = 3;
+  /* history đã gồm cả tín hiệu đang hoạt động (mock/ops-data.js queueAt) ⇒ tổng là history,
+     và danh sách gần nhất phải lọc trùng theo id */
   function recentSignals(ops) {
-    return ops.queue.active.slice().reverse().concat(ops.queue.history.slice().reverse()).slice(0, QUEUE_SHOWN);
+    var seen = {};
+    return ops.queue.active.slice().reverse().concat(ops.queue.history.slice().reverse())
+      .filter(function (s) { if (seen[s.id]) return false; seen[s.id] = 1; return true; }).slice(0, QUEUE_SHOWN);
   }
-  function queueTotal(ops) { return ops.queue.active.length + ops.queue.history.length; }
+  function queueTotal(ops) { return ops.queue.history.length; }
+  function sigList(list, ops) { return '<ul class="kd-queue">' + list.map(function (s) { return signalHtml(s, ops); }).join("") + "</ul>"; }
   function queueBriefHtml(ops) {
-    var list = recentSignals(ops), n = queueTotal(ops);
+    var list = recentSignals(ops);
     if (!list.length) return '<p class="kd-muted">' + esc(S.historyEmpty) + "</p>";
-    return '<p class="kd-subtle">' + esc(fmt(S.queueRecent, { shown: list.length, n: n })) + "</p>" +
-      '<ul class="kd-queue">' + list.map(signalHtml).join("") + "</ul>";
+    return sigList(list, ops);
   }
   function queueHtml(ops) {
     var active = ops.queue.active.slice().reverse(), history = ops.queue.history.slice().reverse();
     return '<h3 class="mc-subhead">' + esc(fmt(S.queueActive, { n: active.length })) + "</h3>" +
-      (active.length ? '<ul class="kd-queue">' + active.map(signalHtml).join("") + "</ul>" : '<p class="kd-muted">' + esc(S.queueEmpty) + "</p>") +
+      (active.length ? sigList(active, ops) : '<p class="kd-muted">' + esc(S.queueEmpty) + "</p>") +
       '<h3 class="mc-subhead">' + esc(fmt(S.queueHistory, { n: history.length })) + "</h3>" +
-      (history.length ? '<ul class="kd-queue">' + history.map(signalHtml).join("") + "</ul>" : '<p class="kd-muted">' + esc(S.historyEmpty) + "</p>");
+      (history.length ? sigList(history, ops) : '<p class="kd-muted">' + esc(S.historyEmpty) + "</p>");
   }
 
   /* Bảng điểm MC: cờ mất kết nối lấy từ KD_OPS (dữ liệu vận hành, không có trên kênh public) */
@@ -204,7 +270,7 @@
   }
 
   /* ---------- dựng màn ---------- */
-  function renderBar(sc) {
+  function renderBar(sc, shown) {
     var m = sc.match;
     bar.innerHTML =
       '<button type="button" class="ant-btn ant-btn-text ant-btn-color-default ant-btn-variant-text ant-btn-icon-only" data-back aria-label="' + esc(VI.nav.back) + '" title="' + esc(VI.nav.back) + ' (Esc)"><span class="ant-btn-icon">' + KD.icon("arrow-left") + "</span></button>" +
@@ -213,6 +279,7 @@
       '<span class="ant-tag ant-tag-filled ant-tag-default">' + KD.icon("eye") + "<span>" + esc(S.readOnly) + "</span></span>" +
       '<span class="ant-tag ant-tag-filled ant-tag-processing"><span>' + esc(VI.matchStatus[m.status] || m.status) + "</span></span>" +
       (m.paused ? '<span class="ant-tag ant-tag-filled ant-tag-warning">' + KD.icon("pause-circle") + "<span>" + esc(S.paused) + "</span></span>" : "") +
+      (shown ? '<span class="mc-audit" title="' + esc(S.auditNote) + '">' + KD.icon("safety", { label: S.auditNote }) + "</span>" : "") +
       '<span class="kd-spacer"></span>' + KD.theme.button() +
       '<span class="mc-bar__user"><span class="ant-tag ant-tag-filled ant-tag-processing">' + esc(VI.roles.mc) + "</span>" +
       '<span class="kd-ellipsis">' + esc(mcUser ? mcUser.displayName : "") + "</span></span>";
@@ -221,7 +288,7 @@
   function render(sc) {
     if (clockH) { clockH.stop(); clockH = null; }
     var ops = OPS && OPS[sc.id];
-    renderBar(sc);
+    renderBar(sc, answerShown(sc, ops));
     var finished = sc.match.status === "FINISHED";
 
     var left;
@@ -235,21 +302,21 @@
         '<div class="mc-qstatus"><div class="st-status">' + ST.statusPills(sc) + "</div>" + (sc.clock ? ST.clockHtml() : "") + "</div>" +
         '<div class="mc-round">' + ST.roundPanelHtml(sc, { obstacle: false }) + "</div>";
     }
-    var audit = !finished && (sc.question || sc.vcnv)
-      ? '<span class="kd-spacer"></span><span class="mc-audit" title="' + esc(S.auditNote) + '">' + KD.icon("safety", { label: S.auditNote }) + "</span>" : "";
     var total = ops ? queueTotal(ops) : 0;
 
     main.innerHTML = '<div class="mc-grid"><div class="mc-left">' +
         (ops ? takeoverHtml(ops) : "") +
-        '<section class="kd-panel mc-q" aria-label="' + esc(ST.headline(sc)) + '"><div class="kd-panel__head">' + esc(ST.headline(sc)) + audit + "</div>" +
+        /* tên vòng đã ở thanh trên và dòng meta của câu ⇒ khối câu hỏi không cần đầu panel */
+        '<section class="kd-panel mc-q" aria-label="' + esc(ST.headline(sc)) + '">' +
           '<div class="kd-panel__body">' + left + "</div></section></div>" +
+        /* MC cần điểm trước, rồi khuyến nghị lượt để nói, rồi phiên điều khiển; hàng đợi chỉ để tham khảo */
         '<aside class="mc-side">' +
+          '<section class="kd-panel mc-score"><div class="kd-panel__head">' + KD.icon("trophy") + esc(S.score) + '</div><div class="kd-panel__body"><ol id="mc-score"></ol>' + noticesHtml(correctionsAt(sc.id)) + "</div></section>" +
           (ops
-            ? '<section class="kd-panel"><div class="kd-panel__head">' + KD.icon("user") + esc(S.coord) + '</div><div class="kd-panel__body mc-coord">' +
-                '<div><h3 class="mc-subhead">' + esc(S.control) + '</h3><div id="mc-control">' + controlHtml(ops) + "</div></div>" +
-                '<div><h3 class="mc-subhead">' + esc(S.rec) + "</h3>" + recHtml(ops) + "</div></div></section>"
+            ? '<section class="kd-panel mc-coord-panel"><div class="kd-panel__head">' + KD.icon("user") + esc(S.coord) + '</div><div class="kd-panel__body mc-coord">' +
+                '<div><h3 class="mc-subhead">' + esc(S.rec) + "</h3>" + recHtml(ops) + "</div>" +
+                '<div><h3 class="mc-subhead">' + esc(S.control) + '</h3><div id="mc-control">' + controlHtml(ops) + "</div></div></div></section>"
             : '<p class="kd-status" data-tone="err">' + KD.icon("warning") + esc(S.opsMissing) + "</p>") +
-          '<section class="kd-panel"><div class="kd-panel__head">' + KD.icon("trophy") + esc(S.score) + '</div><div class="kd-panel__body"><ol id="mc-score"></ol></div></section>' +
           (ops ? '<section class="kd-panel mc-queue"><div class="kd-panel__head">' + KD.icon("history") + esc(S.queue) + '<span class="kd-spacer"></span>' +
             (pendingCount(ops) ? '<span class="ant-tag ant-tag-filled ant-tag-warning">' + esc(fmt(S.queuePending, { n: pendingCount(ops) })) + "</span>" : "") +
             (total > QUEUE_SHOWN ? '<button type="button" class="ant-btn ant-btn-link ant-btn-color-link ant-btn-variant-link ant-btn-sm" data-queue-all aria-haspopup="dialog" aria-label="' +

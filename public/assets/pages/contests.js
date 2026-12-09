@@ -14,7 +14,6 @@
   var S = {
     create: "Tạo contest",
     createTitle: "Tạo contest mới",
-    createBody: "Sau khi tạo, bạn cấu hình luật, ghế và danh sách câu.",
     createLabel: "Tên contest",
     created: "Đã tạo contest \"{name}\" — đang mở trang cấu hình…",
     searchPh: "Tìm tên contest hoặc mã phòng",
@@ -38,31 +37,32 @@
     gateLocked: "Cổng khán giả đang khoá",
     gateOpen: "Cổng khán giả mở",
     staff: "Vận hành",
-    staffFmt: "Admin: {admins} · MC: {mcs}",
+    staffFmt: "Quản trị: {admins} · MC: {mcs}",
     none: "—",
     builder: "Cấu hình contest",
     viewer: "Mở màn khán giả",
     matches: "Các trận của contest",
     matchesNone: "Contest chưa có trận nào.",
     newMatch: "Tạo trận mới",
-    newMatchBlocked: "Trận lần {n} chưa đóng sổ",
-    newMatchDone: "Đã tạo trận lần {n} ở phòng chờ",
-    cRun: "Lần", cStatus: "Trạng thái", cStart: "Bắt đầu", cClose: "Đóng sổ", cNote: "Ghi chú", cAction: "Thao tác",
+    newMatchBlocked: "Đóng sổ trận {n} rồi mới tạo được trận mới",
+    newMatchDone: "Đã tạo trận {n} — đang ở phòng chờ",
+    cRun: "Trận", cStatus: "Trạng thái", cTime: "Thời gian", cNote: "Ghi chú", cAction: "Thao tác",
+    timeFmt: "{start} → {end}",
     notStarted: "Chưa bắt đầu",
     reasonFmt: "Lý do: {r}",
     controller: "Đang điều khiển: {name}",
     toLobby: "Mở phòng chờ",
     toConsole: "Mở bàn điều khiển",
-    toResults: "Xem kết quả và biên bản",
+    toResults: "Xem kết quả",
     emptyAll: "Chưa có contest nào.",
     emptyFilter: "Không có contest nào khớp bộ lọc.",
     clearFilter: "Xoá bộ lọc",
     demo: { ok: "Có dữ liệu", loading: "Đang tải", empty: "Chưa có contest", error: "Lỗi đọc" }
   };
 
-  /* Contest đang soạn, chưa có trận — cùng tên với fixture của màn Nhập/xuất gói */
+  /* Contest đang soạn, chưa có trận — cùng contest với fixture của màn Nhập/xuất gói và builder */
   var EXTRA_CONTESTS = [
-    { id: "ct-03", name: "Vòng loại khối 10 — đang soạn", roomCode: "617204", mode: "stage", seatCount: 3, preset: "O26_DEFAULT@1",
+    { id: "ct-03", name: "Vòng loại khối 10", roomCode: "617204", mode: "stage", seatCount: 3, preset: "O26_DEFAULT@1",
       matchPurpose: "official", gateLocked: false, createdAt: "2026-12-07T15:30:00+07:00", adminIds: ["u-01"], mcIds: [] }
   ];
 
@@ -82,6 +82,13 @@
   function userName(id) { var u = A.users.filter(function (x) { return x.id === id; })[0]; return u ? u.displayName : id; }
   var fold = KD.fold;
   function fmt(v) { return v ? KD.fmtTime(v, "dd/MM/yyyy HH:mm") : S.none; }
+  /* Cùng ngày thì vế sau chỉ ghi giờ */
+  function span(m) {
+    if (!m.startedAt) return S.notStarted;
+    if (!m.closedAt) return fmt(m.startedAt);
+    var same = KD.fmtTime(m.startedAt, "dd/MM/yyyy") === KD.fmtTime(m.closedAt, "dd/MM/yyyy");
+    return VI.fmt(S.timeFmt, { start: fmt(m.startedAt), end: same ? KD.fmtTime(m.closedAt, "HH:mm") : fmt(m.closedAt) });
+  }
   var emptyBlock = UI.emptyBox;
 
   var contests = A.contests.concat(EXTRA_CONTESTS).map(function (c) { return Object.assign({}, c); });
@@ -114,7 +121,7 @@
   }
   function matchLink(m) {
     if (m.status === "LOBBY") return '<a class="' + BTN.normal + ' ant-btn-sm" href="match-lobby.html"><span>' + esc(S.toLobby) + "</span></a>";
-    if (m.status === "FINISHED") return '<a class="' + BTN.text + ' ant-btn-sm" href="results.html?match=' + esc(m.id) + '"><span>' + esc(S.toResults) + "</span></a>";
+    if (m.status === "FINISHED") return '<a class="' + BTN.normal + ' ant-btn-sm" href="results.html?match=' + esc(m.id) + '"><span>' + esc(S.toResults) + "</span></a>";
     return '<a class="' + BTN.primary + ' ant-btn-sm" href="console.html"><span>' + esc(S.toConsole) + "</span></a>";
   }
   function contestState(c) {
@@ -184,7 +191,7 @@
     var list = matchesOf(c), open = openMatch(c);
     var fact = function (label, v) { return '<div class="ct-fact"><span class="ct-fact__label">' + esc(label) + "</span><span>" + v + "</span></div>"; };
     var staff = VI.fmt(S.staffFmt, { admins: c.adminIds.map(userName).join(", ") || S.none, mcs: c.mcIds.map(userName).join(", ") || S.none });
-    var head = '<div class="ct-head"><h2 id="ct-detail-h">' + esc(c.name) + "</h2>" + contestState(c) +
+    var head = '<div class="ct-head"><h2 id="ct-detail-h">' + esc(c.name) + "</h2>" +   /* trạng thái trận đang mở đã ở bảng trận ngay dưới */
       '<div class="ct-head__actions"><a class="' + BTN.normal + '" href="viewer.html?room=' + esc(c.roomCode) + '"><span class="ant-btn-icon">' + KD.icon("desktop") + "</span><span>" + esc(S.viewer) + "</span></a>" +
       '<a class="' + BTN.primary + '" href="contest-builder.html?contest=' + esc(c.id) + '"><span class="ant-btn-icon">' + KD.icon("setting") + "</span><span>" + esc(S.builder) + "</span></a></div></div>";
     var facts = '<div class="ct-facts">' +
@@ -194,18 +201,17 @@
       fact(S.gate, c.gateLocked ? '<span class="kd-status" data-tone="warn">' + KD.icon("lock") + esc(S.gateLocked) + "</span>" : '<span class="kd-status" title="' + esc(S.gateOpen) + '">' + KD.icon("unlock", { label: S.gateOpen }) + "</span>") +
       fact(S.staff, esc(staff)) + "</div>";
     var newBox = open
-      ? '<span class="kd-subtle">' + esc(VI.fmt(S.newMatchBlocked, { n: open.runNo })) + '</span><button type="button" class="' + BTN.normal + '" disabled aria-disabled="true"><span class="ant-btn-icon">' + KD.icon("plus") + "</span><span>" + esc(S.newMatch) + "</span></button>"
+      ? '<span class="kd-subtle">' + KD.icon("info-circle") + " " + esc(VI.fmt(S.newMatchBlocked, { n: open.runNo })) + "</span>" /* FR-001: chưa tạo được thì không đặt nút khoá */
       : '<button type="button" class="' + BTN.normal + '" data-act="new-match"><span class="ant-btn-icon">' + KD.icon("plus") + "</span><span>" + esc(S.newMatch) + "</span></button>";
     var table = list.length ? '<div class="ant-table-wrapper ant-table-css-var kd-table-cards ct-table"><div class="ant-table ant-table-small ant-table-css-var"><div class="ant-table-container"><div class="ant-table-content"><table style="table-layout:fixed">' +
-      '<colgroup><col style="width:64px"><col style="width:230px"><col class="kd-col-optional-md" style="width:136px"><col class="kd-col-optional-md" style="width:136px"><col><col style="width:200px"></colgroup>' +
-      '<thead class="ant-table-thead"><tr>' + [[S.cRun], [S.cStatus], [S.cStart, "kd-col-optional-md"], [S.cClose, "kd-col-optional-md"], [S.cNote], [S.cAction]].map(function (h) {
+      '<colgroup><col style="width:64px"><col style="width:190px"><col class="kd-col-optional-md" style="width:180px"><col><col style="width:180px"></colgroup>' +
+      '<thead class="ant-table-thead"><tr>' + [[S.cRun], [S.cStatus], [S.cTime, "kd-col-optional-md"], [S.cNote], [S.cAction]].map(function (h) {
         return '<th class="ant-table-cell' + (h[1] ? " " + h[1] : "") + '" scope="col">' + esc(h[0]) + "</th>";
       }).join("") + '</tr></thead><tbody class="ant-table-tbody">' + list.map(function (m) {
         var note = m.closedReason === "bo-do" && m.reason ? VI.fmt(S.reasonFmt, { r: m.reason }) : m.controllerId ? VI.fmt(S.controller, { name: userName(m.controllerId) }) : "";
         return '<tr class="ant-table-row"><td class="ant-table-cell kd-num" data-label="' + esc(S.cRun) + '">' + m.runNo + "</td>" +
           '<td class="ant-table-cell" data-label="' + esc(S.cStatus) + '">' + statusTag(m) + "</td>" +
-          '<td class="ant-table-cell kd-col-optional-md" data-label="' + esc(S.cStart) + '">' + esc(m.startedAt ? fmt(m.startedAt) : S.notStarted) + "</td>" +
-          '<td class="ant-table-cell kd-col-optional-md" data-label="' + esc(S.cClose) + '">' + esc(fmt(m.closedAt)) + "</td>" +
+          '<td class="ant-table-cell kd-col-optional-md kd-num" data-label="' + esc(S.cTime) + '">' + esc(span(m)) + "</td>" +
           '<td class="ant-table-cell" data-label="' + esc(S.cNote) + '">' + (note ? esc(note) : S.none) + "</td>" +
           '<td class="ant-table-cell" data-label="' + esc(S.cAction) + '">' + matchLink(m) + "</td></tr>";
       }).join("") + "</tbody></table></div></div></div></div>"
@@ -215,7 +221,7 @@
 
   /* ------------------------------------------------------------ hành động -- */
   function createContest(btn) {
-    KD.prompt({ title: S.createTitle, body: S.createBody, label: S.createLabel, okText: S.create, cancelText: VI.actions.cancel }).then(function (name) {
+    KD.prompt({ title: S.createTitle, label: S.createLabel, okText: S.create, cancelText: VI.actions.cancel }).then(function (name) {
       if (!name) return;
       KD.mockAsync({ btn: btn, loading: VI.toast.saving, success: VI.fmt(S.created, { name: name }) }).then(function (ok) {
         if (ok) setTimeout(function () { location.href = "contest-builder.html?contest=new&name=" + encodeURIComponent(name); }, 700);

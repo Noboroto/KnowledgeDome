@@ -13,29 +13,25 @@
   "use strict";
 
   var S = {
-    create: "Tạo bộ VCNV",
+    create: "Tạo bộ ô chữ",
     searchPh: "Tìm tên bộ hoặc từ khoá",
     stateLabel: "Lọc theo tình trạng bộ",
     all: "Tất cả",
-    intact: "Nguyên vẹn",
-    broken: "Vỡ",
+    intact: "Dùng được",
+    broken: "Không dùng được",
     mTotal: "Tổng bộ",
-    mIntact: "Bộ nguyên vẹn",
-    mBroken: "Bộ vỡ",
+    mIntact: "Dùng được",
+    mBroken: "Không dùng được",
     usedScope: "\"Đã dùng\" tính theo contest {name}",
-    listLabel: "Danh sách bộ VCNV",
-    partCnv: "CNV",
-    partRow: "H{n}",
-    partCenter: "Ô TT",
+    listLabel: "Danh sách bộ ô chữ",
     partCnvFull: "Chướng ngại vật",
     partCenterFull: "Ô trung tâm",
-    partState: { fresh: "chưa dùng", used: "đã dùng", deleted: "đã xoá mềm" },
     reasonUsed: "{parts} đã dùng",
-    reasonDeleted: "{parts} đã xoá mềm",
+    reasonDeleted: "{parts} đã xoá",
     reasonIncomplete: "Chưa đủ sáu thành phần",
-    intactHint: "Nguyên vẹn — dùng được cho vòng VCNV",
-    brokenNote: "Bộ vỡ — không dùng được cho vòng VCNV.",
-    newTitle: "Bộ VCNV mới",
+    intactHint: "Dùng được cho vòng Vượt chướng ngại vật",
+    brokenNote: "Bộ này không dùng được cho vòng Vượt chướng ngại vật nữa.",
+    newTitle: "Bộ ô chữ mới",
     lName: "Tên bộ",
     cnv: "Chướng ngại vật",
     cnvHint: "Ảnh chia 5 miếng: 4 góc ứng với hàng ngang 1-4, miếng giữa ứng với ô trung tâm.",
@@ -57,24 +53,24 @@
     center: "Ô trung tâm — gợi ý cuối",
     rowsTitle: "Hàng ngang và ô trung tâm", cPart: "Thành phần", centerShort: "Ô trung tâm",
     centerHint: "Gợi ý cuối, hỏi sau cả 4 hàng ngang",
-    pill: { fresh: "Chưa dùng", used: "Đã dùng", deleted: "Đã xoá mềm" },
+    pill: { fresh: "Chưa dùng", used: "Đã dùng", deleted: "Đã xoá" },
     readOnly: "Chỉ xem — bộ này của {name}.",
-    softDelete: "Xoá mềm…",
-    softDeleteLabel: "Xoá mềm {part}",
-    sdTitle: "Xoá mềm {part} của \"{set}\"?",
-    sdBody: "Bộ \"{set}\" sẽ VỠ và không dùng được cho vòng VCNV nữa, dù năm thành phần còn lại chưa dùng.",
-    sdKeep: "Lịch sử các trận đã chạy và mọi phiên bản đã lưu giữ nguyên. Không có đường phục hồi thành phần đã xoá mềm.",
-    sdOk: "Xoá mềm — bộ \"{set}\" vỡ",
-    sdDone: "Đã xoá mềm {part} — bộ \"{set}\" đã vỡ",
+    softDelete: "Xoá…",
+    softDeleteLabel: "Xoá {part}",
+    sdTitle: "Xoá {part} của \"{set}\"?",
+    sdBody: "Cả bộ \"{set}\" sẽ không dùng được cho vòng Vượt chướng ngại vật nữa, dù năm phần còn lại chưa dùng.",
+    sdKeep: "Các trận đã chạy vẫn giữ nguyên biên bản. Không khôi phục được phần đã xoá.",
+    sdOk: "Xoá — bộ không dùng được nữa",
+    sdDone: "Đã xoá {part} — bộ \"{set}\" không dùng được nữa",
     save: "Lưu bộ",
     cancel: "Huỷ thay đổi",
     req: "Cần nhập {label}",
     notNumber: "Nhập số nguyên dương",
-    fixErrors: "Chưa lưu — bộ VCNV phải đủ sáu thành phần",
+    fixErrors: "Chưa lưu — bộ ô chữ phải đủ sáu thành phần",
     savedNew: "Đã tạo bộ \"{name}\" — đủ sáu thành phần",
     saved: "Đã lưu bộ \"{name}\"",
     discarded: "Đã bỏ thay đổi",
-    emptyAll: "Chưa có bộ VCNV nào.",
+    emptyAll: "Chưa có bộ ô chữ nào.",
     emptyFilter: "Không có bộ nào khớp bộ lọc.",
     clearFilter: "Xoá bộ lọc",
     demo: { ok: "Có dữ liệu", "new": "Bộ mới thiếu thành phần", loading: "Đang tải", empty: "Chưa có bộ", error: "Lỗi đọc" }
@@ -119,14 +115,14 @@
       rows: s.rows.map(function (r) { return { no: r.no, prompt: r.prompt, answer: r.answer, letters: r.letters, used: r.used, deleted: false }; }),
       center: { prompt: s.center.prompt.replace(/^Gợi ý cuối:\s*/, ""), answer: s.center.answer, used: s.center.used, deleted: false } };
   });
-  /* [khoá, tên viết tắt cho chip chật chỗ, thành phần, tên đầy đủ cho title/trình đọc màn hình] */
+  /* [khoá, tên đầy đủ, thành phần] */
   function parts(s) {
-    return [["cnv", S.partCnv, s.cnv, S.partCnvFull]].concat(s.rows.map(function (r) { return ["row" + r.no, VI.fmt(S.partRow, { n: r.no }), r, VI.fmt(S.row, { n: r.no })]; }),
-      [["center", S.partCenter, s.center, S.partCenterFull]]);
+    return [["cnv", S.partCnvFull, s.cnv]].concat(s.rows.map(function (r) { return ["row" + r.no, VI.fmt(S.row, { n: r.no }), r]; }),
+      [["center", S.partCenterFull, s.center]]);
   }
   function isIntact(s) { return parts(s).every(function (p) { return partState(p[2]) === "fresh"; }); }
-  function reason(s, full) {
-    var name = function (p) { return full ? p[3] : p[1]; };
+  function reason(s) {
+    var name = function (p) { return p[1]; };
     var used = parts(s).filter(function (p) { return partState(p[2]) === "used"; }).map(name);
     var del = parts(s).filter(function (p) { return partState(p[2]) === "deleted"; }).map(name);
     return [used.length ? VI.fmt(S.reasonUsed, { parts: used.join(", ") }) : "", del.length ? VI.fmt(S.reasonDeleted, { parts: del.join(", ") }) : ""].filter(Boolean).join(" · ");
@@ -159,14 +155,6 @@
       ? '<span class="kd-status" data-tone="ok" title="' + esc(S.intactHint) + '">' + KD.icon("check-circle", { label: S.intactHint }) + "</span>"
       : '<span class="kd-pill" data-tone="err">' + KD.icon("close-circle") + esc(S.broken) + "</span>";
   }
-  function partChips(s) {
-    return '<span class="vc-parts">' + parts(s).map(function (p) {
-      var ps = partState(p[2]);
-      return '<span class="vc-part" data-state="' + ps + '" title="' + esc(p[3] + " — " + S.partState[ps]) + '">' + (ps === "fresh" ? KD.icon("check") : ps === "used" ? KD.icon("history") : KD.icon("close")) +
-        '<span aria-hidden="true">' + esc(p[1]) + '</span><span class="kd-sr-only">' + esc(p[3] + " — " + S.partState[ps]) + "</span></span>";
-    }).join("") + "</span>";
-  }
-
   function filtered() {
     var t = fold(st.text.trim());
     return sets.filter(function (s) {
@@ -220,7 +208,6 @@
       return '<li><button type="button" class="vc-item" data-set="' + (s.id || "") + '" aria-current="' + on + '">' +
         '<span class="vc-item__name">' + esc(s.name || S.newTitle) + "</span>" +
         '<span class="kd-row">' + statusPill(s) + '<span class="kd-subtle">' + esc(userName(s.authorId)) + "</span></span>" +
-        (s.isNew ? "" : partChips(s)) +
         (!s.isNew && !isIntact(s) ? '<span class="vc-item__reason">' + esc(reason(s)) + "</span>" : "") + "</button></li>";
     }).join("") + '</ul><section class="kd-card vc-editor" id="vc-editor" aria-labelledby="vc-editor-h"></section>';
     renderEditor();
@@ -234,6 +221,7 @@
   function inp(id, v, attrs) { return '<input id="' + id + '" class="ant-input ant-input-outlined ant-input-css-var" value="' + esc(v) + '"' + (attrs || "") + ">"; }
   function partPill(p) {
     var ps = partState(p);
+    if (ps === "fresh") return '<span class="kd-status" data-tone="ok" title="' + esc(S.pill.fresh) + '">' + KD.icon("check-circle", { label: S.pill.fresh }) + "</span>";
     return '<span class="kd-pill"' + (ps === "used" ? ' data-tone="warn"' : ps === "deleted" ? ' data-tone="err"' : "") + ">" + KD.icon(ps === "fresh" ? "check" : ps === "used" ? "history" : "close") + esc(S.pill[ps]) + "</span>";
   }
   function sdBtn(key, label, ro) {
@@ -252,10 +240,10 @@
       (imageError ? '<div class="ant-form-item-explain-error" role="alert">' + esc(imageError) + "</div>" : "") +
       '<div class="kd-subtle">' + esc(VI.fmt(S.imageLimit, { limit: fmtBytes(MEDIA_LIMITS.image) })) + "</div>";
 
-    var head = '<div class="vc-head"><h2 id="vc-editor-h">' + esc(d.name || S.newTitle) + "</h2>" + statusPill(d) +
+    var head = '<div class="vc-head"><h2 id="vc-editor-h">' + esc(d.name || S.newTitle) + "</h2>" + (d.isNew || isIntact(d) ? statusPill(d) : "") +   /* bộ không dùng được: alert ngay dưới đã nói, kèm lý do */
       '<div class="vc-head__actions">' + (ro ? "" : '<button type="button" class="' + BTN.normal + '" data-act="discard"><span>' + esc(S.cancel) + '</span></button><button type="button" class="' + BTN.primary + '" data-act="save"><span class="ant-btn-icon">' + KD.icon("check") + "</span><span>" + esc(S.save) + "</span></button>") + "</div></div>";
     var note = d.isNew || isIntact(d) ? "" : '<div class="ant-alert ant-alert-error ant-alert-outlined" role="status" data-show="true"><span class="ant-alert-icon">' + KD.icon("close-circle") +
-      '</span><div class="ant-alert-section"><div class="ant-alert-title">' + esc(S.brokenNote) + '</div><div class="ant-alert-description">' + esc(reason(d, true)) + "</div></div></div>";
+      '</span><div class="ant-alert-section"><div class="ant-alert-title">' + esc(S.brokenNote) + '</div><div class="ant-alert-description">' + esc(reason(d)) + "</div></div></div>";
     if (ro) note += '<div class="ant-alert ant-alert-info ant-alert-outlined" role="status" data-show="true"><span class="ant-alert-icon">' + KD.icon("info-circle") + '</span><div class="ant-alert-section"><div class="ant-alert-title">' + esc(VI.fmt(S.readOnly, { name: userName(d.authorId) })) + "</div></div></div>";
 
     var name = '<div class="vc-fields"><div class="vc-full">' + fi("", "f-name", S.lName, inp("f-name", d.name), true) + "</div></div>";
@@ -382,7 +370,7 @@
     guard(function () {
       draft = own(blankSet());
       if (prefill) {
-        draft.name = "Bộ VCNV — Khoa học Trái Đất";
+        draft.name = "Bộ ô chữ — Khoa học Trái Đất";
         draft.cnv.keyword = "NÚI LỬA"; draft.cnv.letters = String(countLetters("NÚI LỬA"));
         draft.rows[0].prompt = "Lớp vỏ cứng ngoài cùng của Trái Đất?"; draft.rows[0].answer = "THẠCH QUYỂN"; draft.rows[0].letters = "10";
         draft.rows[1].prompt = "Đá nóng chảy phun lên mặt đất gọi là gì?"; draft.rows[1].answer = "DUNG NHAM"; draft.rows[1].letters = "8";

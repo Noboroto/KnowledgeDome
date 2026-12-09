@@ -6,7 +6,7 @@ window.KD_SCENARIO = {
   id: "ve-dich-mo",
   label: "Về đích — câu đang mở",
   at: "2026-12-08T10:16:18+07:00",
-  match: { id: "m-02", contestName: "Olympia tuần 3 — tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "RUNNING", closedReason: null, paused: false, gateLocked: false },
+  match: { id: "m-02", contestName: "Đấu trường tri thức — tuần 3, tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "RUNNING", closedReason: null, paused: false, gateLocked: false },
   round: { type: "ve-dich", phase: null, label: "Về đích", turnSeat: 1 },
   seats: [
     { no: 1, name: "Vũ Bình An", school: "THPT Chu Văn An, Hà Nội", score: 235, status: "active", turn: true, starUsed: true },
@@ -16,7 +16,7 @@ window.KD_SCENARIO = {
   ],
   question: {
     id: "VD-0004", no: 2, total: 3,
-    prompt: "Nêu tên enzyme xúc tác phân giải tinh bột trong nước bọt.",
+    prompt: "Nêu tên enzyme xúc tác phân giải tinh bột $\\ce{(C6H10O5)_n}$ trong **nước bọt**.",
     media: null, points: 30, timeSeconds: 20,
     phase: "open"
   },

@@ -7,7 +7,8 @@ window.KD_SCENARIO = {
   id: "cau-phu-khep",
   label: "Câu hỏi phụ — câu khép",
   at: "2026-12-08T10:33:18+07:00",
-  match: { id: "m-02", contestName: "Olympia tuần 3 — tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "TIE_BREAK", closedReason: null, paused: false, gateLocked: false },
+  scoreCause: { kind: "judge", after: "cau-phu-mo" },   // phán quyết đưa "cau-phu-mo" tới đây ⇒ điểm/bàn cờ được hiệu ứng (FR-066 chỉ cấm khi can thiệp)
+  match: { id: "m-02", contestName: "Đấu trường tri thức — tuần 3, tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "TIE_BREAK", closedReason: null, paused: false, gateLocked: false },
   round: { type: "cau-phu", phase: null, label: "Câu hỏi phụ", turnSeat: null },
   seats: [
     { no: 1, name: "Vũ Bình An", school: "THPT Chu Văn An, Hà Nội", score: 235, status: "active" },

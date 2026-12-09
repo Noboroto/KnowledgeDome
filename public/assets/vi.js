@@ -24,7 +24,7 @@ window.VI = (function () {
       mc: "MC",
       contestant: "Thí sinh",
       viewer: "Khán giả",
-      overlay: "Overlay",
+      overlay: "Lớp phủ livestream",
       guest: "Chưa đăng nhập"
     },
 
@@ -38,12 +38,12 @@ window.VI = (function () {
       groupQuestions: "Đề thi",
       groupMatches: "Thi đấu",
       groupSystem: "Hệ thống",
-      hub: "Hub mockup",
+      hub: "Trang chủ bản demo",
       dashboard: "Bảng điều khiển",
       bank: "Kho đề",
       questionEdit: "Soạn câu",
       sets: "Bộ đề",
-      vcnvSets: "Bộ VCNV",
+      vcnvSets: "Bộ ô chữ",
       reviewQueue: "Hàng chờ duyệt",
       contests: "Contest và trận",
       contestBuilder: "Cấu hình contest",
@@ -96,8 +96,8 @@ window.VI = (function () {
       openAnswerAction: "Mở đáp án",
       openTileAction: "Mở ô chữ",
       approveRowAction: "Chấp nhận hàng đã chọn",
-      rejectRowAction: "Từ chối tín hiệu",
-      approveObstacleAction: "Xác nhận tín hiệu Mở chướng ngại vật",
+      rejectRowAction: "Từ chối",
+      approveObstacleAction: "Xác nhận Mở chướng ngại vật",
       adjustScoreAction: "Ghi điều chỉnh điểm",
       skipRoundAction: "Bỏ vòng — hoàn nguyên điểm vòng này",
       skipTieBreakAction: "Bỏ vòng — gỡ kết quả phân định",
@@ -150,7 +150,7 @@ window.VI = (function () {
       LOBBY: "Phòng chờ",
       RUNNING: "Đang thi",
       TIE_BREAK: "Câu hỏi phụ",
-      FINISHED: "Đã đóng sổ"
+      FINISHED: "Đã kết thúc"
     },
     matchClosedReason: {
       "hoan-thanh": "Hoàn thành",
@@ -176,7 +176,7 @@ window.VI = (function () {
     visibility: {
       public: "Công khai",
       private: "Riêng tư",
-      derivedHint: "Tự theo bộ đề chứa câu — đổi ở bộ đề",
+      derivedHint: "Theo bộ đề chứa câu — đổi ở màn Bộ đề",
       everPublic: "Đã từng công khai"
     },
     used: {
@@ -221,7 +221,6 @@ window.VI = (function () {
     clock: {
       label: "Đồng hồ",
       idle: "Chưa tính giờ",
-      running: "Đang tính giờ",
       paused: "Tạm dừng",
       timeUp: "Hết giờ",
       seconds: "giây"
@@ -236,10 +235,32 @@ window.VI = (function () {
       escClears: "Esc chỉ xoá ô nhập"
     },
 
+    /* Trình soạn đề có định dạng (QĐ-168) */
+    rich: {
+      bold: "Đậm", italic: "Nghiêng", strike: "Gạch ngang",
+      sub: "Chỉ số dưới — H₂O", sup: "Chỉ số trên — x²",
+      ul: "Danh sách", ol: "Danh sách đánh số",
+      math: "Công thức toán", chem: "Công thức hoá học",
+      escape: "Giữ nguyên ký tự — không coi là định dạng",
+      preview: "Xem trước", edit: "Soạn", view: "Chế độ xem",
+      toolbar: "Định dạng đề", more: "Thêm định dạng",
+      cheatsheet: "Cách gõ định dạng", cheatType: "Gõ", cheatGet: "Hiện ra",
+      cheat_basic: "Cơ bản", cheat_science: "Toán, lý, hoá", cheat_literal: "Giữ nguyên ký tự đặc biệt"
+    },
+
+    /* Điều chỉnh điểm: chỉ màn thí sinh và MC, dưới tên "Hệ thống" — không nêu ai bấm */
+    scoreNotice: {
+      aria: "Điều chỉnh điểm",
+      /* QĐ-186: một mẫu duy nhất — hoàn nguyên cũng chỉ là "được điều chỉnh", không kể thao tác */
+      adjust: "Hệ thống: điểm ghế {n} được điều chỉnh {d}",
+      revert: "Hệ thống: điểm ghế {n} được điều chỉnh {d}"
+    },
+
     /* Ô VCNV: ba trạng thái (US-012) */
     vcnv: {
-      waiting: "Chờ",
-      asked: "Đã hỏi",
+      waiting: "Chưa hỏi",
+      asking: "Đang hỏi",
+      asked: "Không ai giải",   /* chỉ sau khi câu khép; hàng đang hỏi dùng asking */
       open: "Đã mở",
       center: "Ô trung tâm",
       obstacle: "Chướng ngại vật",

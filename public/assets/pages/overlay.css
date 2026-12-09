@@ -74,6 +74,7 @@
 .ov-score {
   grid-area: score;
   --kd-seat-min: 240px;
+  & .kd-seat { align-content: start; } /* thẻ ghế bỏ thi (thêm dòng cờ) không lệch dòng với thẻ khác */
   & .kd-seat__no, & .kd-seat__school { font-size: 18px; }
   & .kd-seat__name { font-size: 28px; }
   & .kd-seat__score { font-size: 52px; }
@@ -109,4 +110,14 @@
   position: fixed; top: 8px; left: 8px; z-index: var(--kd-z-header);
   & .ov-preview-note { font-weight: 400; font-size: var(--kd-fs-sm); }
   @media (width < 600px) { & .ov-preview-note { display: none; } }
+}
+
+/* Mất kết nối: chỉ báo lỗi nhỏ ở góc trên phải — không toast giữa khung phát sóng.
+   Nằm ở host (ngoài lưới của khung) nên không đẩy đồ hoạ nào; luôn icon + chữ. */
+.ov-conn {
+  position: absolute; top: 12px; right: 12px; z-index: 6;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 4px 12px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  background: var(--kd-warn-bg); color: var(--kd-warn-fg); border: 1px solid var(--kd-warn-fg);
+  &[hidden] { display: none; }
 }

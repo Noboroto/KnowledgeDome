@@ -13,19 +13,27 @@
   &:hover { background: var(--kd-surface-2); }
   &.is-on { border-color: var(--kd-primary); background: var(--kd-primary-soft); }
 }
+/* Chọn trận: danh sách cột trái từ 1024px; nhỏ hơn thì thành ô chọn một hàng để
+   bảng điểm lên trước thay vì bị danh sách trận đẩy xuống dưới */
+.rs-pick { display: none; align-items: center; gap: var(--kd-sp-2); margin-block-end: var(--kd-sp-2); font-weight: 600; }
+.rs-pick select { flex: 1 1 auto; min-inline-size: 0; max-inline-size: 420px; }
 @media (width < 1024px) {
-  .rs-runs { display: flex; flex-wrap: wrap; gap: var(--kd-sp-3); }
-  .rs-runs > h2 { flex: 1 1 100%; margin: 0; }
+  .rs-runs { display: none; }
+  .rs-pick { display: flex; }
 }
-.rs-result {
-  display: grid; gap: var(--kd-sp-4); align-items: start;
-  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
-  @media (width < 1024px) { grid-template-columns: minmax(0, 1fr); }
-}
+/* Thông tin trận là dải mỏng phía trên, bảng điểm chiếm trọn bề ngang để tên và
+   trường không bị ép xuống nhiều dòng */
+.rs-result { display: grid; gap: var(--kd-sp-3); }
+.rs-facts-card { padding-block: var(--kd-sp-3); }
+.rs-result .kd-pill { white-space: nowrap; }
+.rs-name { margin-inline-end: var(--kd-sp-1); }
 .rs-facts {
-  display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--kd-sp-2) var(--kd-sp-4); margin: 0;
+  display: flex; flex-wrap: wrap; gap: var(--kd-sp-2) var(--kd-sp-6); margin: 0;
+  & > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--kd-sp-1) var(--kd-sp-2); min-inline-size: 0; }
+  & > .rs-facts__wide { flex: 1 1 100%; }
   & dt { color: var(--kd-text-2); font-size: var(--kd-fs-sm); }
   & dd { margin: 0; font-weight: 600; }
+  @media (width < 600px) { flex-direction: column; }
 }
 .rs-note { display: flex; gap: var(--kd-sp-2); align-items: flex-start; margin-block-start: var(--kd-sp-3); }
 .rs-report { display: grid; gap: var(--kd-sp-4); }

@@ -18,10 +18,6 @@
   min-block-size: var(--kd-header-h); padding: var(--kd-sp-2) var(--kd-sp-4);
   background: var(--kd-surface); border-block-end: 1px solid var(--kd-border-2);
   & .ct-top__brand { display: inline-flex; align-items: center; gap: var(--kd-sp-2); font-weight: 800; }
-  & .ct-top__logo {
-    display: grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: 8px;
-    background: var(--kd-primary); color: var(--kd-on-primary); font-size: 14px;
-  }
   & .ct-top__match { display: grid; min-width: 0; line-height: 1.25; }
   & .ct-top__name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-inline-size: 32ch; }
   & .ct-top__me { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
@@ -48,7 +44,9 @@
   grid-template-areas: "stage action" "stage score";
   &[inert] { visibility: hidden; } /* che ≠ đổi: dữ liệu vẫn dựng bên dưới, chỉ không lộ */
 }
-.ct-area-stage { grid-area: stage; min-block-size: 0; overflow: auto; display: flex; flex-direction: column; gap: var(--kd-sp-3); }
+.ct-area-stage { grid-area: stage; min-block-size: 0; display: flex; flex-direction: column; gap: var(--kd-sp-3); }
+/* Chỉ tự cuộn khi trang khoá một màn; dưới mốc đó trang cuộn — để ô trả lời dính đáy theo khung nhìn */
+@media (width >= 1024px) and (height >= 600px) { .ct-area-stage { overflow: auto; } }
 .ct-area-action { grid-area: action; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--kd-sp-3); align-content: start; min-inline-size: 0; }
 .ct-area-score { grid-area: score; min-block-size: 0; overflow: auto; }
 @media (width < 768px) {
@@ -67,8 +65,6 @@
 .ct-card__title { font-size: var(--kd-fs-lg); font-weight: 700; }
 .ct-note { color: var(--kd-text-2); font-size: var(--kd-fs-sm); }
 .ct-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kd-sp-2); }
-.ct-event { color: var(--kd-text-2); font-size: var(--kd-fs-sm); margin-block-start: auto; }
-.ct-event time { font-family: var(--font-mono); margin-inline-end: var(--kd-sp-2); }
 
 /* Thông điệp trạng thái của ghế (vùng thao tác khi không có nút) */
 .ct-msg {
@@ -116,12 +112,28 @@
   & .ct-answer__send { min-block-size: var(--kd-touch-min); min-inline-size: 96px; }
 }
 .ct-receipt { font-size: var(--kd-fs-sm); color: var(--kd-text-2); min-block-size: 1.5em; }
+/* Ô trả lời luôn trong tầm mắt: laptop thấp (vùng câu hỏi tự cuộn khi bàn cờ VCNV dài) và máy
+   cảm ứng (bàn phím ảo thu khung nhìn — contestant.html khai interactive-widget=resizes-content)
+   đều giữ ô nhập + nút Gửi dính đáy, không bị đẩy khuất. */
+#ct-answer-zone.ct-card {
+  position: sticky; inset-block-end: var(--kd-demobar-h, 0px); z-index: 1;
+  box-shadow: 0 -6px 16px -10px rgb(0 0 0 / 0.35);
+}
+@media (width >= 1024px) and (height >= 600px) { #ct-answer-zone.ct-card { inset-block-end: 0; } }
+#ct-input { scroll-margin-block: var(--kd-sp-6); }
 .ct-receipt strong { color: var(--kd-text); }
 
 /* --------------------------------------- chọn hàng ngang / gói / NSHV -- */
 .ct-picks { display: flex; flex-wrap: wrap; gap: var(--kd-sp-2); }
 .ct-picks .ant-btn { min-block-size: var(--kd-touch-min); min-inline-size: 132px; }
 .ct-picks .ant-btn[aria-pressed="true"] { font-weight: 700; }
+/* Màn cảm ứng: nút chọn hàng / gói to hơn, chia đều hai cột để ngón tay không chạm nhầm */
+@media (pointer: coarse) {
+  .ct-picks .ant-btn { min-block-size: 56px; flex: 1 1 calc(50% - var(--kd-sp-2)); font-size: var(--kd-fs-lg); }
+  .ct-answer .ct-answer__send { min-inline-size: 112px; }
+}
+/* Bỏ trễ chạm-đúp-phóng-to trên nút antd (chuông đã có sẵn ở base.css) */
+.ct-picks .ant-btn, .ct-answer__send, .ct-star { touch-action: manipulation; }
 .ct-lock { font-size: var(--kd-fs-sm); }
 .ct-star.ant-btn { inline-size: 100%; min-block-size: var(--kd-touch-min); white-space: normal; block-size: auto; padding-block: var(--kd-sp-2); }
 
@@ -133,7 +145,6 @@
   font-weight: 700; font-variant-numeric: tabular-nums;
   &[data-st="current"] { border-color: var(--kd-primary-text); box-shadow: 0 0 0 1px var(--kd-primary-text) inset; }
   &[data-st="done"] { color: var(--kd-text-3); }
-  & .ct-step__star { color: var(--kd-warn-fg); }
   & .ct-step__tag { font-weight: 600; font-size: var(--kd-fs-xs); color: var(--kd-text-2); }
 }
 
@@ -150,6 +161,26 @@
 .ct-score-head { display: grid; gap: 2px; margin-block-end: var(--kd-sp-2); }
 .ct-score-head h2 { font-size: var(--kd-fs-lg); }
 .kd-seat.ct-seat--me { outline: 2px solid var(--kd-primary-text); outline-offset: -1px; }
+/* Huy hiệu "Bạn": chỉ icon, cạnh số ghế — viền thẻ là màu, huy hiệu là hình (không chỉ dựa vào màu) */
+.ct-me-badge {
+  display: inline-grid; place-items: center; inline-size: 1.5em; block-size: 1.5em; border-radius: 50%;
+  color: var(--kd-on-primary); background: var(--kd-primary); font-size: 0.95em;
+}
+/* Ngôi sao hy vọng: huy hiệu tròn chỉ có ngôi sao — tên ở aria-label/title */
+.ct-star-badge {
+  display: inline-grid; place-items: center; inline-size: 1.6em; block-size: 1.6em; border-radius: 50%;
+  color: var(--kd-accent); background: var(--kd-accent-soft); box-shadow: 0 0 0 2px var(--kd-accent) inset;
+}
+/* Điều chỉnh điểm: dòng tĩnh dưới tên "Hệ thống", ngay dưới bảng điểm — không toast, không motion */
+.ct-notices {
+  list-style: none; margin: var(--kd-sp-2) 0 0; padding: 0; display: grid; gap: var(--kd-sp-1);
+  & li {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--kd-sp-2); align-items: baseline;
+    padding: var(--kd-sp-1) var(--kd-sp-2); border-radius: var(--kd-r-md);
+    background: var(--kd-info-bg); color: var(--kd-info-fg); font-size: var(--kd-fs-sm);
+  }
+  & time { font-variant-numeric: tabular-nums; }
+}
 
 /* --------------------------------------------- phòng chờ / vào trận -- */
 .ct-lobby { justify-items: start; }

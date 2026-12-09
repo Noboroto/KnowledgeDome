@@ -30,6 +30,11 @@
    - checkbox(name, value, labelHtml, checked, disabled, extraAttrs)
    - radio(name, value, labelHtml, checked)
    - formItem(id, label, controlHtml, o)  o: wide, required, hint
+   - richEditor(id, value, o)            trình soạn đề có định dạng (QĐ-168), chuyển
+                                          tiếp tới KD.richEditor (assets/rich-editor.js);
+                                          o: rows, required, describedBy
+   - numberBox(id, value, unit, o)        ô số gọn theo giá trị (.kd-num) + đơn vị;
+                                          o: disabled, err (bật aria-invalid)
    - fieldErr(id, msg)                    bật/tắt lỗi của ô do formItem dựng
    - setUrl(url)                          history.replaceState, nuốt lỗi file://
 
@@ -129,6 +134,20 @@
       '<div class="ant-col ant-form-item-control">' + control + (id ? '<div class="ant-form-item-explain-error" id="' + id + '-err" role="alert" hidden></div>' : "") +
       (o.hint ? '<div class="ant-form-item-extra kd-subtle">' + esc(o.hint) + "</div>" : "") + "</div></div></div>";
   }
+  function numberBox(id, value, unit, o) {
+    o = o || {};
+    var cls = "ant-input-number ant-input-number-mode-input ant-input-number-css-var ant-input-number-outlined" +
+      (o.disabled ? " ant-input-number-disabled" : "") + (o.err ? " ant-input-number-status-error" : "");
+    var inp = '<input id="' + id + '" class="ant-input-number-input" inputmode="numeric" value="' + esc(value) + '"' + (o.disabled ? " disabled" : "") +
+      (o.err ? ' aria-invalid="true" aria-describedby="' + id + '-err"' : "") + ">";
+    if (!unit) return '<div class="kd-num ' + cls + '">' + inp + "</div>";
+    return '<div class="ant-space-compact kd-num"><div class="' + cls + ' ant-input-number-compact-item ant-input-number-compact-first-item">' + inp +
+      '</div><div class="ant-space-addon ant-space-addon-compact-item ant-space-addon-compact-last-item ant-space-addon-variant-outlined ant-input-number-addon">' + esc(unit) + "</div></div>";
+  }
+  /* Trình soạn đề có định dạng sống ở assets/rich-editor.js (KD.richEditor);
+     ở đây chỉ chuyển tiếp để trang gọi qua một API quản trị duy nhất. */
+  function richEditor(id, value, o) { return KD.richEditor ? KD.richEditor.html(id, value, o) : '<textarea id="' + id + '" class="' + INPUT + '" rows="' + ((o && o.rows) || 3) + '">' + esc(value || "") + "</textarea>"; }
+
   function fieldErr(id, msg) {
     var inp = $("#" + id), err = $("#" + id + "-err");
     if (err) { err.textContent = msg || ""; err.hidden = !msg; }
@@ -141,6 +160,6 @@
   window.KD_UI = {
     $: $, $$: $$, BTN: BTN, INPUT: INPUT, btn: btn, tag: tag, status: status, metric: metric, emptyBox: emptyBox, alertBox: alertBox,
     skeleton: skeleton, table: table, pager: pager, segmented: segmented, tabs: tabs, checkbox: checkbox, radio: radio,
-    formItem: formItem, fieldErr: fieldErr, setUrl: setUrl
+    formItem: formItem, richEditor: richEditor, numberBox: numberBox, fieldErr: fieldErr, setUrl: setUrl
   };
 })();

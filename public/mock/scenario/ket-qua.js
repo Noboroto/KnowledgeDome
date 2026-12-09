@@ -5,7 +5,7 @@ window.KD_SCENARIO = {
   id: "ket-qua",
   label: "Kết quả",
   at: "2026-12-08T10:41:00+07:00",
-  match: { id: "m-02", contestName: "Olympia tuần 3 — tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "FINISHED", closedReason: "hoan-thanh", paused: false, gateLocked: false },
+  match: { id: "m-02", contestName: "Đấu trường tri thức — tuần 3, tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "FINISHED", closedReason: "hoan-thanh", paused: false, gateLocked: false },
   round: null,
   seats: [
     { no: 1, name: "Vũ Bình An", school: "THPT Chu Văn An, Hà Nội", score: 235, status: "active", rank: 1 },
@@ -23,5 +23,5 @@ window.KD_SCENARIO = {
     { no: 4, score: 0, rank: 3 },
     { no: 3, score: -20, rank: 4 }
   ],
-  events: [{ at: "2026-12-08T10:40:30+07:00", text: "Admin chốt trận. Thí sinh ghế 1 về nhất sau Câu hỏi phụ." }]
+  events: [{ at: "2026-12-08T10:40:30+07:00", text: "Trận kết thúc. Ghế 1 về nhất sau Câu hỏi phụ." }]
 };

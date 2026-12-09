@@ -33,11 +33,11 @@
     renameLabel: "Tên contest",
     renameOk: "Lưu tên mới",
     renamed: "Đã đổi tên contest",
-    room: "Mã phòng {code}",
+    room: "Mã phòng",
+    copyRoom: "Sao chép mã phòng {code}",
     stIdle: "Không có trận chưa đóng sổ",
-    stLobby: "Trận lần {n} ở phòng chờ",
-    stRunning: "Trận lần {n} đang thi · {round}",
-    toContests: "Danh sách contest",
+    stLobby: "Trận {n} đang ở phòng chờ",
+    stRunning: "Trận {n} đang thi · {round}",
     save: "Lưu",
     saved: "Đã lưu — áp từ trận kế tiếp; trận đã bắt đầu giữ cấu hình cũ",
     savedNoMatch: "Đã lưu cấu hình contest",
@@ -60,24 +60,24 @@
     manual: "Nhập tay từng giá trị",
     playlist: "Thứ tự vòng",
     lockedV1: "Cố định",
+    playlistFixed: "Thứ tự vòng cố định",
     roundsLabel: "Chọn vòng để xem cấu hình",
     differs: "Luật 2026: {v}",
-    lockRunning: "Trận lần {n} đang thi vòng {round} — luật chỉ sửa được khi trận về phòng chờ hoặc đã đóng sổ.",
-    lockOutside: "Có giá trị cố định bị đổi từ bên ngoài — trường đó chỉ xem, phần còn lại sửa bình thường.",
+    lockRunning: "Trận {n} đang thi vòng {round} — chỉ sửa được luật khi trận về phòng chờ hoặc đã đóng sổ.",
+    lockOutside: "Một giá trị cố định đã bị đổi ngoài màn này (ví dụ qua gói nhập) — ô đó chỉ xem, các ô khác sửa bình thường.",
     outsideNote: "Giá trị bị đổi — chỉ xem",
     stealMode: "Cách tính khi cướp quyền đúng",
     stealTransfer: "Chuyển điểm — lấy điểm của người trả lời sai (luật 2026)",
     stealAdd: "Cộng thêm — người sai không bị trừ",
     chpExhaust: "Hết 3 câu chưa phân định",
     exhaustDraw: "Bốc thăm (luật 2026)",
-    exhaustAdmin: "Admin tự quyết",
-    notPreset: "Khác luật 2026",
+    exhaustAdmin: "Quản trị tự quyết",
     tieBreak: "Phạm vi phân định hoà",
     tieBreakFirst: "Vị trí Nhất",
     chpSource: "Câu hỏi phụ rút từ Về đích → Khởi động → VCNV; chỉ định câu dự phòng ở phòng chờ của trận.",
     /* Mode & ghế */
     modeTitle: "Chế độ trả lời",
-    modeHint: "Áp cho Khởi động, Về đích và Câu hỏi phụ; VCNV và Tăng tốc luôn gõ máy.",
+    modeHint: "Áp cho Khởi động, Về đích và Câu hỏi phụ; Vượt chướng ngại vật và Tăng tốc luôn gõ máy.",
     modeStage: "Thí sinh đọc đáp án, máy chỉ để giành quyền trả lời.",
     modeInput: "Thí sinh gõ đáp án.",
     seatsTitle: "Ghế và vị trí",
@@ -106,7 +106,7 @@
     assigned: "Đã chọn",
     assignedNone: "Chưa chọn câu nào cho vòng này.",
     pickTitle: "Thêm từ kho đề",
-    pickSearch: "Tìm mã, đề hoặc lĩnh vực",
+    pickSearch: "Tìm theo đề hoặc lĩnh vực",
     pickLevel: "Mức điểm",
     pickAllLevels: "Mọi mức",
     pickNone: "Không còn câu nào khớp",
@@ -115,20 +115,20 @@
     pickNoneSel: "Chưa chọn câu nào",
     shown: "Đã hiển thị ở contest — không gỡ được",
     shownShort: "Đã hiển thị",
-    remove: "Gỡ {id} khỏi danh sách",
-    removed: "Đã gỡ {id}",
+    remove: "Gỡ khỏi danh sách: {id}",
+    removed: "Đã gỡ khỏi danh sách",
     added: "Đã thêm {n}",
     practical: "Thực hành",
     setMeta: "Từ khoá {n} chữ",
     epTitle: "Câu đã từng công khai (bước 1/2)",
-    epBody: "{ids} từng thuộc một bộ đề công khai. Đưa vào contest chính thức có nguy cơ thí sinh đã biết đề.",
+    epBody: "{n} câu từng thuộc một bộ đề công khai:\n{list}\n\nĐưa vào contest chính thức có nguy cơ thí sinh đã biết đề.",
     epOk1: "Tôi hiểu rủi ro — sang bước 2",
     epTitle2: "Xác nhận ép đưa {n} câu đã từng công khai vào contest (bước 2/2)",
     epBody2: "Câu sẽ được thêm và lần ép thêm này được ghi vào nhật ký thao tác.",
     epOk2: "Ép thêm {n} câu đã từng công khai",
-    epCancelled: "Không thêm {ids}",
-    listLockedLobby: "Trận lần {n} đang ở phòng chờ — sửa danh sách câu ở đó.",
-    listLockedRunning: "Trận lần {n} đang thi — chưa sửa được danh sách câu.",
+    epCancelled: "Không thêm {n} câu đã từng công khai",
+    listLockedLobby: "Trận {n} đang ở phòng chờ — sửa danh sách câu ở đó.",
+    listLockedRunning: "Trận {n} đang thi — chưa sửa được danh sách câu.",
     toLobby: "Mở phòng chờ",
     pfTitle: "Kiểm đủ câu",
     pfRun: "Kiểm lại",
@@ -138,21 +138,20 @@
     pfOk: "Đủ câu",
     pfShort: "Thiếu {n}",
     pfKd: "Khởi động",
-    pfVc: "VCNV",
+    pfVc: "Vượt chướng ngại vật",
     pfTt: "Tăng tốc",
     pfVd: "Về đích {lv} điểm",
     pfKdBasis: "Khởi động: {per} câu × {seats} ghế lượt riêng + {common} câu lượt chung; không tính câu đã hiển thị",
-    pfVcBasis: "VCNV: đếm bộ nguyên vẹn (đủ sáu thành phần, chưa dùng)",
+    pfVcBasis: "Vượt chướng ngại vật: đếm bộ còn dùng được (đủ sáu phần, chưa phần nào đã dùng)",
     pfTtBasis: "Tăng tốc: {n} câu",
     pfVdBasis: "Về đích mức {lv} điểm: {per} câu × {seats} ghế",
     pfShortHint: "Vòng thiếu câu sẽ không bắt đầu được",
-    setIntact: "Nguyên vẹn",
-    setBroken: "Vỡ",
+    setIntact: "Dùng được",
+    setBroken: "Không dùng được",
     unitQ: "câu", unitSet: "bộ",
     /* Chủ đề & âm thanh */
     themeTitle: "Chủ đề hiển thị",
     themeScope: "Áp cho màn khán giả và lớp phủ dựng stream.",
-    themeOptional: "Tuỳ chọn — để trống vẫn bắt đầu trận được.",
     palette: "Bảng màu",
     logo: "Logo giải",
     bg: "Ảnh nền",
@@ -176,15 +175,14 @@
     soundTitle: "Âm thanh",
     soundSource: "Nguồn phát cho nhóm hướng khán giả",
     srcOverlay: "Lớp phủ dựng stream",
-    srcAdmin: "Máy admin",
+    srcAdmin: "Máy quản trị",
     srcNote: "Chọn lớp phủ mà không có lớp phủ nào đang mở thì khán giả không nghe gì.",
     audienceOn: "Phát nhóm hướng khán giả",
     on: "Bật", off: "Tắt",
     groupSeg: "Nhóm khe âm thanh",
-    slotCount: "{set}/{total} khe có tệp",
     groupCount: "{set}/{total} khe",
     aud: "Hướng khán giả",
-    adminOnly: "Chỉ máy admin",
+    adminOnly: "Chỉ máy quản trị",
     empty: "Trống — im lặng",
     upload: "Tải lên…",
     replace: "Thay…",
@@ -305,7 +303,7 @@
       c.rules["vd.stealMode"] = "add";
     } else {
       c = { id: id === "new" ? "new" : "ct-03", roomCode: id === "new" ? "350418" : "617204", mode: "stage", gateLocked: false, matchPurpose: "official",
-        name: id === "new" ? (KD.param("name") || S.newName) : "Vòng loại khối 10 — đang soạn",
+        name: id === "new" ? (KD.param("name") || S.newName) : "Vòng loại khối 10",
         rules: id === "new" ? null : presetRules(), everRan: false,
         seats: id === "new" ? [1, 2, 3, 4].map(function (n) { return { no: n, userId: null, name: null, pos: n, forfeit: false }; })
           : [{ no: 1, userId: "u-06", pos: 1 }, { no: 2, userId: "u-07", pos: 2 }, { no: 3, userId: "u-08", pos: 3 }],
@@ -356,11 +354,7 @@
     return '<button type="button" id="' + id + '" role="switch" aria-checked="' + on + '"' + (labelledBy ? ' aria-labelledby="' + labelledBy + '"' : "") + ' class="ant-switch' + (on ? " ant-switch-checked" : "") +
       '"><div class="ant-switch-handle"></div><span class="ant-switch-inner"><span class="ant-switch-inner-checked">' + S.on + '</span><span class="ant-switch-inner-unchecked">' + S.off + "</span></span></button>";
   }
-  function numberBox(id, value, unit, disabled, err) {
-    return '<div class="ant-space-compact" style="width:100%"><div class="ant-input-number ant-input-number-mode-input ant-input-number-css-var ant-input-number-compact-item ant-input-number-compact-first-item ant-input-number-outlined' +
-      (disabled ? " ant-input-number-disabled" : "") + (err ? " ant-input-number-status-error" : "") + '" style="flex:1"><input id="' + id + '" class="ant-input-number-input" inputmode="numeric" value="' + esc(value) + '"' + (disabled ? " disabled" : "") +
-      (err ? ' aria-invalid="true" aria-describedby="' + id + '-err"' : "") + '></div><div class="ant-space-addon ant-space-addon-compact-item ant-space-addon-compact-last-item ant-space-addon-variant-outlined ant-input-number-addon">' + esc(unit) + "</div></div>";
-  }
+  function numberBox(id, value, unit, disabled, err) { return UI.numberBox(id, value, unit, { disabled: disabled, err: err }); }
 
   /* ---------------------------------------------------------------- khung -- */
   KD.renderShell({ active: "contests", role: "admin", breadcrumb: [{ label: VI.nav.contests, href: "contests.html" }, { label: VI.nav.contestBuilder }], backHref: "contests.html" });
@@ -376,9 +370,10 @@
     var stTxt = !o ? '<span class="kd-status" title="' + esc(S.stIdle) + '">' + KD.icon("check", { label: S.stIdle }) + "</span>"
       : o.status === "LOBBY" ? '<span class="kd-pill" data-tone="info">' + KD.icon("pause-circle") + esc(VI.fmt(S.stLobby, { n: o.runNo })) + "</span>"
       : '<span class="kd-pill" data-tone="ok">' + KD.icon("play-circle") + esc(VI.fmt(S.stRunning, { n: o.runNo, round: VI.rounds[o.round] || "" })) + "</span>";
-    $("#cb-meta").innerHTML = '<span class="kd-mono">' + esc(VI.fmt(S.room, { code: c.roomCode })) + "</span>" + stTxt;
-    $("#cb-actions").innerHTML = '<button type="button" class="' + BTN.text + '" data-act="rename"><span>' + esc(S.rename) + "</span></button>" +
-      '<a class="' + BTN.normal + '" href="contests.html' + (c.id !== "new" ? "?contest=" + esc(c.id) : "") + '"><span>' + esc(S.toContests) + "</span></a>";
+    $("#cb-meta").innerHTML = '<span class="cb-room">' + esc(S.room) + ' <strong class="kd-mono">' + esc(c.roomCode) + "</strong>" +
+      '<button type="button" class="' + BTN.text + ' ant-btn-icon-only ant-btn-sm" data-copy="' + esc(c.roomCode) + '" aria-label="' + esc(VI.fmt(S.copyRoom, { code: c.roomCode })) + '" title="' + esc(VI.fmt(S.copyRoom, { code: c.roomCode })) + '"><span class="ant-btn-icon">' + KD.icon("profile") + "</span></button></span>" + stTxt;
+    /* Về danh sách contest đi bằng nút Back / breadcrumb của khung — không lặp thêm nút */
+    $("#cb-actions").innerHTML = '<button type="button" class="' + BTN.normal + '" data-act="rename"><span class="ant-btn-icon">' + KD.icon("edit") + "</span><span>" + esc(S.rename) + "</span></button>";
     $("#cb-tabs .ant-tabs-nav-list").innerHTML = TABS.map(function (t) {
       var on = t === st.tab;
       return '<div class="ant-tabs-tab' + (on ? " ant-tabs-tab-active" : "") + '"><a role="tab" class="ant-tabs-tab-btn" id="tab-' + t + '" aria-controls="cb-panel" href="?contest=' + esc(c.id) + "&tab=" + t +
@@ -421,9 +416,8 @@
       (d.length ? '<span class="kd-pill" data-tone="warn">' + KD.icon("edit") + esc(VI.fmt(S.presetDiff, { n: d.length })) + "</span>" : okIcon("check-circle", S.presetSame)) +
       '<div class="cb-panel-bar__end">' + (ro ? "" : '<button type="button" class="' + BTN.normal + '" data-act="apply-preset"><span>' + esc(VI.actions.applyPreset2026) + "</span></button>" +
         '<button type="button" class="' + BTN.primary + '" data-act="save-rules"><span class="ant-btn-icon">' + KD.icon("check") + "</span><span>" + esc(S.save) + "</span></button>") + "</div></div>";
-    var playlist = '<div class="cb-card-title">' + esc(S.playlist) + '<span class="kd-pill">' + KD.icon("lock") + esc(S.lockedV1) + '</span></div><div class="cb-playlist">' +
-      ["khoi-dong", "vcnv", "tang-toc", "ve-dich"].map(function (k) { return '<span class="ant-tag ant-tag-filled ant-tag-default">' + esc(VI.rounds[k]) + "</span>"; }).join('<span class="cb-playlist__arrow" aria-hidden="true">→</span>') + "</div>";
-    var seg = segmented("vong", ROUNDS.map(function (k) { return [k, VI.rounds[k]]; }), st.vong, S.roundsLabel);
+    var seg = '<div class="cb-roundbar">' + segmented("vong", ROUNDS.map(function (k) { return [k, VI.rounds[k]]; }), st.vong, S.roundsLabel) +
+      '<span class="kd-subtle cb-roundbar__note" title="' + esc(S.playlist + ": " + ["khoi-dong", "vcnv", "tang-toc", "ve-dich"].map(function (k) { return VI.rounds[k]; }).join(" → ")) + '">' + KD.icon("lock") + " " + esc(S.playlistFixed) + "</span></div>";
     var body = FIELDS[st.vong].map(function (g) {
       return '<div class="cb-group"><div class="cb-group__title">' + esc(g[0]) + '</div><div class="cb-fields">' + g[1].map(function (f) {
         var k = f[0], locked = k in LOCKED, outside = locked && String(r[k]) !== LOCKED[k];
@@ -437,7 +431,7 @@
     if (st.vong === "ve-dich") {
       body += '<div class="cb-group"><div class="cb-group__title" id="lbl-steal">' + esc(S.stealMode) + '</div><div class="cb-radios cb-radios--stack" role="radiogroup" aria-labelledby="lbl-steal">' +
         radio("vd.stealMode", "transfer", esc(S.stealTransfer), r["vd.stealMode"] === "transfer", ro) +
-        radio("vd.stealMode", "add", esc(S.stealAdd) + ' <span class="kd-pill" data-tone="warn">' + esc(S.notPreset) + "</span>", r["vd.stealMode"] === "add", ro) +
+        radio("vd.stealMode", "add", esc(S.stealAdd), r["vd.stealMode"] === "add", ro) +
         (st.errors["vd.stealMode"] ? '<div class="ant-form-item-explain-error" role="alert">' + esc(st.errors["vd.stealMode"]) + "</div>" : "") + "</div></div>";
     }
     if (st.vong === "cau-phu") {
@@ -447,10 +441,10 @@
         '<p class="kd-subtle">' + esc(S.chpSource) + "</p></div>" +
         '<div class="cb-group"><div class="cb-group__title" id="lbl-exh">' + esc(S.chpExhaust) + '</div><div class="cb-radios" role="radiogroup" aria-labelledby="lbl-exh">' +
         radio("chp.exhaust", "draw", esc(S.exhaustDraw), r["chp.exhaust"] === "draw", ro) +
-        radio("chp.exhaust", "admin", esc(S.exhaustAdmin) + ' <span class="kd-pill" data-tone="warn">' + esc(S.notPreset) + "</span>", r["chp.exhaust"] === "admin", ro) +
+        radio("chp.exhaust", "admin", esc(S.exhaustAdmin), r["chp.exhaust"] === "admin", ro) +
         (st.errors["chp.exhaust"] ? '<div class="ant-form-item-explain-error" role="alert">' + esc(st.errors["chp.exhaust"]) + "</div>" : "") + "</div></div>";
     }
-    return bar + '<div class="cb-stack"><section class="kd-card">' + playlist + '</section><section class="kd-card cb-stack">' + seg + body + "</section></div>";
+    return bar + '<section class="kd-card cb-stack">' + seg + body + "</section>";
   }
   function readRules() {
     var r = st.c.rules;
@@ -541,15 +535,17 @@
         '<td class="ant-table-cell" data-label="' + esc(S.cState) + '">' + (forfeit ? '<span class="kd-pill" title="' + esc(S.forfeitHint) + '">' + KD.icon("stop") + esc(S.forfeit) + "</span>" : okIcon("user", S.active)) + "</td></tr>";
     }).join("");
     var warn = n > 4 ? alertBox("warning", VI.fmt(S.over4, { n: n })) : n < 4 ? alertBox("info", VI.fmt(S.under4, { n: n })) : "";
-    var seats = '<section class="kd-card cb-stack"><div class="cb-card-title">' + esc(S.seatsTitle) + '<span class="cb-end"><span class="cb-seat-count">' +
-      '<button type="button" class="' + BTN.normal + ' ant-btn-icon-only ant-btn-sm" data-act="seat-minus" aria-label="' + esc(S.seatRemove) + '"' + (lk || n <= 1 ? " disabled" : "") + '><span class="ant-btn-icon">−</span></button>' +
-      '<strong class="kd-num">' + esc(VI.fmt(S.seatsCount, { n: n })) + "</strong>" +
-      '<button type="button" class="' + BTN.normal + ' ant-btn-icon-only ant-btn-sm" data-act="seat-plus" aria-label="' + esc(n >= 12 ? S.seatMax : S.seatAdd) + '"' + (lk || n >= 12 ? " disabled" : "") + '><span class="ant-btn-icon">' + KD.icon("plus") + "</span></button></span></span></div>" + warn +
+    /* Ghế đã khoá (contest đã thi): chỉ ghi số ghế, không đặt nút +/− khoá vô nghĩa — banner phía trên nói lý do */
+    var counter = lk ? '<strong class="kd-num">' + esc(VI.fmt(S.seatsCount, { n: n })) + "</strong>"
+      : '<button type="button" class="' + BTN.normal + ' ant-btn-icon-only ant-btn-sm" data-act="seat-minus" aria-label="' + esc(S.seatRemove) + '"' + (n <= 1 ? " disabled" : "") + '><span class="ant-btn-icon">−</span></button>' +
+        '<strong class="kd-num">' + esc(VI.fmt(S.seatsCount, { n: n })) + "</strong>" +
+        '<button type="button" class="' + BTN.normal + ' ant-btn-icon-only ant-btn-sm" data-act="seat-plus" aria-label="' + esc(n >= 12 ? S.seatMax : S.seatAdd) + '"' + (n >= 12 ? " disabled" : "") + '><span class="ant-btn-icon">' + KD.icon("plus") + "</span></button>";
+    var seats = '<section class="kd-card cb-stack"><div class="cb-card-title">' + esc(S.seatsTitle) + '<span class="cb-end"><span class="cb-seat-count">' + counter + "</span></span></div>" + warn +
       '<div class="ant-table-wrapper ant-table-css-var kd-table-cards cb-seat-table"><div class="ant-table ant-table-small ant-table-css-var"><div class="ant-table-container"><div class="ant-table-content"><table style="table-layout:fixed">' +
       '<colgroup><col style="width:80px"><col><col style="width:140px"><col style="width:160px"></colgroup><thead class="ant-table-thead"><tr>' +
       [S.cSeat, S.cContestant, S.cPos, S.cState].map(function (h) { return '<th class="ant-table-cell" scope="col">' + esc(h) + "</th>"; }).join("") +
       '</tr></thead><tbody class="ant-table-tbody">' + rows + "</tbody></table></div></div></div></div></section>";
-    var bar = '<div class="cb-panel-bar"><span class="kd-subtle">' + esc(VI.fmt(S.seatsCount, { n: n }) + " · " + VI.answerMode[c.mode]) + '</span><div class="cb-panel-bar__end"><button type="button" class="' + BTN.primary + '" data-act="save-seats"><span class="ant-btn-icon">' + KD.icon("check") + "</span><span>" + esc(S.save) + "</span></button></div></div>";
+    var bar = '<div class="cb-panel-bar"><div class="cb-panel-bar__end"><button type="button" class="' + BTN.primary + '" data-act="save-seats"><span class="ant-btn-icon">' + KD.icon("check") + "</span><span>" + esc(S.save) + "</span></button></div></div>";
     return bar + '<div class="cb-two">' + seats + mode + "</div>";
   }
   function changePos(no, sel) {
@@ -619,7 +615,7 @@
     var meta = [q.field, q.points != null ? VI.fmt(VI.question.points, { n: q.points }) : null, q.timeSeconds != null ? VI.fmt(VI.question.time, { n: q.timeSeconds }) : null].filter(Boolean).join(" · ");
     var tags = (q.everPublic ? '<span class="kd-pill" data-tone="warn">' + KD.icon("warning") + esc(VI.visibility.everPublic) + "</span>" : "") +
       (q.isPractical ? '<span class="kd-pill" data-tone="accent">' + esc(S.practical) + "</span>" : "");
-    var text = '<span class="cb-qlist__text" title="' + esc(meta) + '"><span class="cb-qlist__prompt"><span class="kd-mono">' + esc(q.id) + "</span> " + esc(q.prompt) + "</span>" +
+    var text = '<span class="cb-qlist__text" title="' + esc(meta) + '"><span class="cb-qlist__prompt">' + esc(KD.mdPlain(q.prompt)) + "</span>" +
       (withCheckbox ? '<span class="kd-subtle">' + esc(meta) + "</span>" : "") + "</span>";
     if (!withCheckbox) return text + '<span class="cb-qlist__tags">' + tags;
     return '<label class="ant-checkbox-wrapper ant-checkbox-css-var"><span class="ant-checkbox' + (checked ? " ant-checkbox-checked" : "") + (disabled ? " ant-checkbox-disabled" : "") + '"><input type="checkbox" class="ant-checkbox-input" data-pick="' + q.id + '"' + (checked ? " checked" : "") + (disabled ? " disabled" : "") + "></span>" + text + "</label>" +
@@ -644,7 +640,7 @@
       }
       var q = A.questionById(id), shown = !!c.shown[id];
       return "<li>" + qLine(q, false) + (shown ? '<span class="kd-pill" title="' + esc(S.shown) + '">' + KD.icon("lock") + esc(S.shownShort) + "</span>" : "") +
-        (lk || shown ? "" : '<button type="button" class="' + BTN.text + ' ant-btn-icon-only ant-btn-sm" data-remove="' + id + '" aria-label="' + esc(VI.fmt(S.remove, { id: id })) + '"><span class="ant-btn-icon">' + KD.icon("close") + "</span></button>") + "</span></li>";
+        (lk || shown ? "" : '<button type="button" class="' + BTN.text + ' ant-btn-icon-only ant-btn-sm" data-remove="' + id + '" aria-label="' + esc(VI.fmt(S.remove, { id: KD.mdPlain(q.prompt) })) + '"><span class="ant-btn-icon">' + KD.icon("close") + "</span></button>") + "</span></li>";
     }).join("") + "</ul>" : '<p class="kd-subtle">' + esc(S.assignedNone) + "</p>";
     var assignedCard = '<section class="kd-card"><div class="cb-card-title">' + esc(S.assigned) + '<span class="cb-end kd-subtle">' + assigned.length + " " + esc(kind === "VC" ? S.unitSet : S.unitQ) + "</span></div>" + list + "</section>";
     var picker = "";
@@ -654,7 +650,7 @@
       else {
         var t = fold(st.pickText.trim());
         pool = activeOf(kind).filter(function (q) {
-          return assigned.indexOf(q.id) < 0 && (!st.pickLevel || String(q.points) === st.pickLevel) && (!t || fold(q.id + " " + q.prompt + " " + q.field).indexOf(t) >= 0);
+          return assigned.indexOf(q.id) < 0 && (!st.pickLevel || String(q.points) === st.pickLevel) && (!t || fold(q.id + " " + KD.mdPlain(q.prompt) + " " + q.field).indexOf(t) >= 0);
         });
       }
       var nSel = Object.keys(st.picked).length;
@@ -689,10 +685,11 @@
     };
     if (!ep.length) { commit(picked); return; }
     var plain = picked.filter(function (id) { return ep.indexOf(id) < 0; });
-    KD.confirm({ title: S.epTitle, body: VI.fmt(S.epBody, { ids: ep.join(", ") }), okText: S.epOk1, cancelText: VI.actions.cancel, danger: true }).then(function (ok1) {
-      if (!ok1) { KD.toast(VI.fmt(S.epCancelled, { ids: ep.join(", ") }), "warning"); commit(plain); return; }
+    var epList = ep.map(function (id) { return "• " + KD.mdPlain(A.questionById(id).prompt); }).join("\n");
+    KD.confirm({ title: S.epTitle, body: VI.fmt(S.epBody, { n: ep.length, list: epList }), okText: S.epOk1, cancelText: VI.actions.cancel, danger: true }).then(function (ok1) {
+      if (!ok1) { KD.toast(VI.fmt(S.epCancelled, { n: ep.length }), "warning"); commit(plain); return; }
       KD.confirm({ title: VI.fmt(S.epTitle2, { n: ep.length }), body: S.epBody2, okText: VI.fmt(S.epOk2, { n: ep.length }), cancelText: VI.actions.cancel, danger: true }).then(function (ok2) {
-        if (!ok2) { KD.toast(VI.fmt(S.epCancelled, { ids: ep.join(", ") }), "warning"); commit(plain); return; }
+        if (!ok2) { KD.toast(VI.fmt(S.epCancelled, { n: ep.length }), "warning"); commit(plain); return; }
         commit(picked);
       });
     });
@@ -700,7 +697,7 @@
   function removeAssigned(id, btn) {
     var c = st.c, kind = KIND_OF[st.vong];
     if (c.shown[id]) return; /* FR-019 — nút không hiện; chặn thật ở server */
-    KD.mockAsync({ btn: btn, loading: VI.toast.saving, success: VI.fmt(S.removed, { id: id }) }).then(function (ok) {
+    KD.mockAsync({ btn: btn, loading: VI.toast.saving, success: S.removed }).then(function (ok) {
       if (!ok) return;
       c.assigned[kind] = c.assigned[kind].filter(function (x) { return x !== id; });
       rerunPreflight(true); render();
@@ -728,7 +725,6 @@
       '<input type="file" id="f-theme-file" accept="image/*" hidden>' +
       '<div class="cb-group"><div class="cb-group__title">' + esc(S.packTitle) + '</div><div class="kd-row"><select class="ant-input ant-input-outlined ant-input-css-var" data-pack aria-label="' + esc(S.packTitle) + '" style="inline-size:auto"><option value="">' + esc(S.packNone) + "</option>" +
       Object.keys(PACKS).map(function (k) { return '<option value="' + k + '"' + (st.pack === k ? " selected" : "") + ">" + esc(PACKS[k].name) + "</option>"; }).join("") + '</select><button type="button" class="' + BTN.normal + '" data-act="pack-apply"><span>' + esc(S.packApply) + "</span></button></div></div></section>";
-    var total = ALL_SLOTS.length, setN = ALL_SLOTS.filter(function (s) { return snd.files[s.key]; }).length;
     var grp = SLOT_GROUPS.filter(function (g) { return g[0] === st.sgroup; })[0];
     var seg = segmented("sgroup", SLOT_GROUPS.map(function (g) {
       var n = g[2].filter(function (x, i) { return snd.files[g[0] + ":" + i]; }).length;
@@ -736,20 +732,20 @@
     }), st.sgroup, S.groupSeg);
     var slots = '<ul class="cb-slots">' + grp[2].map(function (name, i) {
       var key = grp[0] + ":" + i, f = snd.files[key], adm = !!ADMIN_ONLY[key], err = st.slotErr[key];
-      return '<li><span class="cb-slots__name"><span>' + esc(name) + "</span>" + (adm ? '<span class="kd-pill" data-tone="accent">' + KD.icon("lock") + esc(S.adminOnly) + "</span>" : '<span class="kd-pill">' + KD.icon("audio") + esc(S.aud) + "</span>") + "</span>" +
+      return '<li><span class="cb-slots__name"><span>' + esc(name) + "</span>" + (adm ? '<span class="kd-pill" data-tone="accent">' + KD.icon("lock") + esc(S.adminOnly) + "</span>" : '<span class="kd-status" title="' + esc(S.aud) + '">' + KD.icon("audio", { label: S.aud }) + "</span>") + "</span>" +
         '<span class="cb-slots__file">' + (f ? '<span class="kd-status" data-tone="ok">' + KD.icon("audio") + '<span class="kd-ellipsis">' + esc(f.name) + "</span></span>" + (f.status === "new" ? ' <span class="kd-pill" data-tone="info">' + esc(S.fileNew) + "</span>" : "")
           : '<span class="kd-status">' + KD.icon("stop") + esc(S.empty) + "</span>") + "</span>" +
         '<span class="cb-slots__actions"><button type="button" class="' + BTN.normal + ' ant-btn-sm" data-slot="' + key + '" aria-label="' + esc(VI.fmt(S.slotFor, { name: name })) + '"><span>' + esc(f ? S.replace : S.upload) + "</span></button>" +
         (f ? '<button type="button" class="' + BTN.text + ' ant-btn-icon-only ant-btn-sm" data-slot-clear="' + key + '" aria-label="' + esc(VI.fmt(S.clearSlot, { name: name })) + '"><span class="ant-btn-icon">' + KD.icon("close") + "</span></button>" : "") + "</span>" +
         (err ? '<span class="cb-slots__err ant-form-item-explain-error" role="alert">' + esc(err) + "</span>" : "") + "</li>";
     }).join("") + "</ul>";
-    var sound = '<section class="kd-card cb-stack" aria-labelledby="snd-h"><div class="cb-card-title" id="snd-h">' + esc(S.soundTitle) + '<span class="cb-end kd-subtle">' + esc(VI.fmt(S.slotCount, { set: setN, total: total })) + "</span></div>" +
+    var sound = '<section class="kd-card cb-stack" aria-labelledby="snd-h"><div class="cb-card-title" id="snd-h">' + esc(S.soundTitle) + "</div>" +   /* số khe có tệp đã ghi theo từng nhóm trên thanh chọn nhóm */
       '<div class="cb-field"><span class="cb-field__label" id="lbl-src">' + esc(S.soundSource) + '</span><div class="kd-row"><div class="cb-radios" role="radiogroup" aria-labelledby="lbl-src">' +
       radio("source", "overlay", esc(S.srcOverlay), snd.source === "overlay") + radio("source", "admin", esc(S.srcAdmin), snd.source === "admin") + "</div>" +
       '<span class="kd-row"><span id="lbl-aud">' + esc(S.audienceOn) + "</span>" + switchBtn("sw-aud", snd.on, "lbl-aud") + "</span></div>" +
       '<span class="cb-field__note">' + esc(S.srcNote) + "</span></div>" + seg + slots +
       '<p class="kd-subtle">' + esc(VI.fmt(S.limitAudio, { limit: fmtBytes(MEDIA_LIMITS.audio) })) + '</p><input type="file" id="f-slot-file" accept="audio/*" hidden></section>';
-    var bar = '<div class="cb-panel-bar"><span class="kd-subtle">' + esc(S.themeOptional) + '</span><div class="cb-panel-bar__end"><button type="button" class="' + BTN.primary + '" data-act="save-show"><span class="ant-btn-icon">' + KD.icon("check") + "</span><span>" + esc(S.save) + "</span></button></div></div>";
+    var bar = '<div class="cb-panel-bar"><div class="cb-panel-bar__end"><button type="button" class="' + BTN.primary + '" data-act="save-show"><span class="ant-btn-icon">' + KD.icon("check") + "</span><span>" + esc(S.save) + "</span></button></div></div>";
     return bar + '<div class="cb-two">' + sound + theme + "</div>";
   }
   var fileTarget = null;
@@ -864,6 +860,13 @@
     else if (a === "pf-run") KD.mockAsync({ btn: t, loading: VI.toast.processing }).then(function () { rerunPreflight(false); render(); });
     else if (a === "pack-apply") applyPack(t);
     else if (a === "save-show") saveShow(t);
+  });
+  $("#cb-meta").addEventListener("click", function (e) {
+    var t = e.target.closest("[data-copy]");
+    if (!t) return;
+    var code = t.dataset.copy, done = function () { KD.toast(VI.toast.copied + " " + code, "success"); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, function () { KD.toast(VI.toast.failed || VI.toast.saveFailed, "error"); });
+    else done();
   });
   $("#cb-actions").addEventListener("click", function (e) {
     var t = e.target.closest('[data-act="rename"]');

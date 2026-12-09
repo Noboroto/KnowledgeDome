@@ -18,14 +18,14 @@ window.KD_ADMIN = (function () {
   /* ---------- Người dùng: bốn vai dựng sẵn (permissions.md §6) ---------- */
   var users = [
     { id: "u-01", username: "admin", displayName: "Nguyễn Minh Anh", roles: ["admin"], scope: "HỆ THỐNG", active: true, lastLoginAt: "2026-12-08T08:42:00+07:00" },
-    { id: "u-02", username: "admin.tuan3", displayName: "Lê Hoàng Phúc", roles: ["admin"], scope: "CONTEST: Olympia tuần 3", active: true, lastLoginAt: "2026-12-08T09:05:00+07:00" },
+    { id: "u-02", username: "admin.tuan3", displayName: "Lê Hoàng Phúc", roles: ["admin"], scope: "CONTEST: Đấu trường tri thức tuần 3", active: true, lastLoginAt: "2026-12-08T09:05:00+07:00" },
     { id: "u-03", username: "setter.hoa", displayName: "Trần Thu Hoà", roles: ["setter"], scope: "HỆ THỐNG", active: true, lastLoginAt: "2026-12-07T21:14:00+07:00" },
     { id: "u-04", username: "setter.khoa", displayName: "Phạm Đăng Khoa", roles: ["setter"], scope: "HỆ THỐNG", active: true, lastLoginAt: "2026-12-06T15:30:00+07:00" },
-    { id: "u-05", username: "mc.thuy", displayName: "Đỗ Thanh Thuỷ", roles: ["mc"], scope: "CONTEST: Olympia tuần 3", active: true, lastLoginAt: "2026-12-08T09:10:00+07:00" },
-    { id: "u-06", username: "ts.an", displayName: "Vũ Bình An", roles: ["contestant"], scope: "CONTEST: Olympia tuần 3", active: true, lastLoginAt: "2026-12-08T09:12:00+07:00" },
-    { id: "u-07", username: "ts.chi", displayName: "Hoàng Mai Chi", roles: ["contestant"], scope: "CONTEST: Olympia tuần 3", active: true, lastLoginAt: "2026-12-08T09:12:30+07:00" },
-    { id: "u-08", username: "ts.duc", displayName: "Ngô Minh Đức", roles: ["contestant"], scope: "CONTEST: Olympia tuần 3", active: true, lastLoginAt: "2026-12-08T09:13:00+07:00" },
-    { id: "u-09", username: "ts.giang", displayName: "Bùi Hương Giang", roles: ["contestant"], scope: "CONTEST: Olympia tuần 3", active: false, lastLoginAt: null },
+    { id: "u-05", username: "mc.thuy", displayName: "Đỗ Thanh Thuỷ", roles: ["mc"], scope: "CONTEST: Đấu trường tri thức tuần 3", active: true, lastLoginAt: "2026-12-08T09:10:00+07:00" },
+    { id: "u-06", username: "ts.an", displayName: "Vũ Bình An", roles: ["contestant"], scope: "CONTEST: Đấu trường tri thức tuần 3", active: true, lastLoginAt: "2026-12-08T09:12:00+07:00" },
+    { id: "u-07", username: "ts.chi", displayName: "Hoàng Mai Chi", roles: ["contestant"], scope: "CONTEST: Đấu trường tri thức tuần 3", active: true, lastLoginAt: "2026-12-08T09:12:30+07:00" },
+    { id: "u-08", username: "ts.duc", displayName: "Ngô Minh Đức", roles: ["contestant"], scope: "CONTEST: Đấu trường tri thức tuần 3", active: true, lastLoginAt: "2026-12-08T09:13:00+07:00" },
+    { id: "u-09", username: "ts.giang", displayName: "Bùi Hương Giang", roles: ["contestant"], scope: "CONTEST: Đấu trường tri thức tuần 3", active: false, lastLoginAt: null },
     /* Thí sinh của ct-02 (trận LOBBY m-03) */
     { id: "u-10", username: "ts.han", displayName: "Lý Gia Hân", roles: ["contestant"], scope: "CONTEST: Giao lưu liên trường", active: true, lastLoginAt: "2026-11-15T13:40:00+07:00" },
     { id: "u-11", username: "ts.bao", displayName: "Đinh Quốc Bảo", roles: ["contestant"], scope: "CONTEST: Giao lưu liên trường", active: true, lastLoginAt: "2026-11-15T13:41:00+07:00" },
@@ -93,14 +93,14 @@ window.KD_ADMIN = (function () {
       [1, "Vận tốc ánh sáng trong chân không xấp xỉ bao nhiêu km/s?", "300 000 km/s", "Vật lý", "ACTIVE", 20, 15, true, 1, "u-03", true],
       [2, "Ai là tác giả của định luật vạn vật hấp dẫn?", "Isaac Newton", "Vật lý", "ACTIVE", 20, 15, false, 1, "u-04", true],
       [3, "Đại dương nào có diện tích lớn nhất?", "Thái Bình Dương", "Địa lý", "ACTIVE", 20, 15, false, 1, "u-03", true],
-      [4, "Nêu tên enzyme xúc tác phân giải tinh bột trong nước bọt.", "Amylase", "Sinh học", "ACTIVE", 30, 20, false, 1, "u-04", true],
+      [4, "Nêu tên enzyme xúc tác phân giải tinh bột $\\ce{(C6H10O5)_n}$ trong **nước bọt**.", "Amylase", "Sinh học", "ACTIVE", 30, 20, false, 1, "u-04", true],
       [5, "Năm nào Việt Nam gia nhập Tổ chức Thương mại Thế giới?", "2007", "Lịch sử", "ACTIVE", 30, 20, false, 2, "u-03", true],
       [6, "Thực hành: dùng cân và ống đong, xác định khối lượng riêng của mẫu vật.", "Khoảng 2,7 g/cm³ (nhôm)", "Vật lý", "ACTIVE", 30, 20, false, 1, "u-04", true, { isPractical: true, practiceSeconds: 60, stealPracticeSeconds: 30, equipmentNote: "Cân điện tử, ống đong 100 ml, mẫu nhôm", acceptanceCriteria: "Sai số ≤ 0,2 g/cm³" }],
       [7, "Tổng các góc trong của một ngũ giác lồi bằng bao nhiêu độ?", "540", "Toán học", "ACTIVE", 20, 15, false, 1, "u-03", true],
       [8, "Tác phẩm \"Số đỏ\" là của nhà văn nào?", "Vũ Trọng Phụng", "Văn học", "ACTIVE", 20, 15, false, 1, "u-04", true],
-      [9, "Kim loại nào dẫn điện tốt nhất ở nhiệt độ phòng?", "Bạc", "Hoá học", "DRAFT", 20, null, false, 1, "u-03", true],
+      [9, "Kim loại nào dẫn điện **tốt nhất** ở nhiệt độ phòng?", "Bạc", "Hoá học", "DRAFT", 20, null, false, 1, "u-03", true],
       [10, "Thực hành: gấp giấy tạo một hình lập phương không dùng keo.", "Hình lập phương đứng vững, đủ 6 mặt", "Tổng hợp", "DRAFT", 30, 20, false, 1, "u-04", false, { isPractical: true, practiceSeconds: 90, stealPracticeSeconds: 45, equipmentNote: "6 tờ giấy A5", acceptanceCriteria: "Đủ 6 mặt, tự đứng" }],
-      [11, "Phương trình x² = 49 có nghiệm dương là bao nhiêu?", "7", "Toán học", "ACTIVE", 20, 15, false, 1, "u-03", true],
+      [11, "Phương trình $x^2 = 49$ có nghiệm **dương** là bao nhiêu?", "7", "Toán học", "ACTIVE", 20, 15, false, 1, "u-03", true],
       [12, "Quốc gia nào có nhiều múi giờ nhất tính cả lãnh thổ hải ngoại?", "Pháp", "Địa lý", "ACTIVE", 20, 15, false, 1, "u-04", true],
       [13, "Số Pi làm tròn tới hai chữ số thập phân là bao nhiêu?", "3,14", "Toán học", "ACTIVE", 20, 15, false, 1, "u-03", true],
       [14, "Ai là vị vua cuối cùng của triều Nguyễn?", "Bảo Đại", "Lịch sử", "ACTIVE", 20, 15, false, 1, "u-04", true],
@@ -110,11 +110,11 @@ window.KD_ADMIN = (function () {
       [18, "Định luật bảo toàn khối lượng gắn với nhà hoá học nào?", "Lavoisier", "Hoá học", "ACTIVE", 30, 20, false, 1, "u-04", true],
       [19, "Nêu tên bào quan là nơi diễn ra quang hợp.", "Lục lạp", "Sinh học", "ACTIVE", 30, 20, false, 1, "u-03", true],
       [20, "Hiệp định Paris về chấm dứt chiến tranh ở Việt Nam được ký năm nào?", "1973", "Lịch sử", "ACTIVE", 30, 20, false, 1, "u-04", true],
-      [21, "Đạo hàm của sin x là gì?", "cos x", "Toán học", "ACTIVE", 30, 20, false, 1, "u-03", true],
+      [21, "Đạo hàm của $\\sin x$ là gì?", "cos x", "Toán học", "ACTIVE", 30, 20, false, 1, "u-03", true],
       [22, "Dãy núi nào dài nhất thế giới trên đất liền?", "Dãy Andes", "Địa lý", "ACTIVE", 30, 20, false, 1, "u-04", true],
       [23, "Đơn vị của công suất trong hệ SI là gì?", "Oát", "Vật lý", "ACTIVE", 30, 20, false, 1, "u-03", true],
       [24, "Tác phẩm \"Chí Phèo\" là của nhà văn nào?", "Nam Cao", "Văn học", "ACTIVE", 30, 20, false, 1, "u-04", true],
-      [25, "Nguyên tố nào phổ biến nhất trong vỏ Trái Đất?", "Oxi", "Hoá học", "ACTIVE", 30, 20, false, 1, "u-03", true],
+      [25, "Nguyên tố nào chiếm khối lượng lớn nhất trong vỏ Trái Đất, và cũng có mặt trong $\\ce{H2O}$ lẫn $\\ce{CO2}$?", "Oxi", "Hoá học", "ACTIVE", 30, 20, false, 1, "u-03", true],
       [26, "Tổng số đo các góc ngoài của một đa giác lồi bằng bao nhiêu độ?", "360", "Toán học", "ACTIVE", 30, 20, false, 1, "u-04", true],
       [27, "Tế bào nhân thực có bào quan nào là nơi tổng hợp ATP chính?", "Ti thể", "Sinh học", "DRAFT", 20, 15, false, 1, "u-04", true]
     ]
@@ -164,7 +164,7 @@ window.KD_ADMIN = (function () {
     { id: "set-01", name: "Khởi động — tuần 3", public: false, questionIds: ["KD-0001", "KD-0002", "KD-0003", "KD-0004", "KD-0005", "KD-0006", "KD-0007", "KD-0008", "KD-0009", "KD-0010", "KD-0011", "KD-0012"], ownerId: "u-03" },
     { id: "set-02", name: "Về đích — gói 20/30", public: false, questionIds: ["VD-0001", "VD-0002", "VD-0003", "VD-0004", "VD-0005", "VD-0006", "VD-0007", "VD-0008"], ownerId: "u-04" },
     { id: "set-03", name: "Tăng tốc — hình ảnh và video", public: false, questionIds: ["TT-0001", "TT-0002", "TT-0003", "TT-0004", "TT-0005"], ownerId: "u-03" },
-    { id: "set-04", name: "Bộ ôn tập mở (đã từng công khai)", public: true, questionIds: ["KD-0004", "KD-0008", "VD-0013"], ownerId: "u-04" }
+    { id: "set-04", name: "Bộ ôn tập mở", public: true, questionIds: ["KD-0004", "KD-0008", "VD-0013"], ownerId: "u-04" }
   ];
   /* everPublic: câu từng thuộc một bộ public — một chiều, gỡ khỏi bộ không xoá cờ */
   var everPublicIds = { "KD-0004": 1, "KD-0008": 1, "VD-0013": 1, "KD-0002": 1 };
@@ -176,7 +176,7 @@ window.KD_ADMIN = (function () {
 
   /* ---------- Bộ VCNV: 1 chướng ngại vật + 4 hàng ngang + 1 ô trung tâm ---------- */
   var obstacleSets = [
-    { id: "vc-01", name: "Bộ VCNV — Năng lượng", keyword: "MẶT TRỜI", image: "nang-luong.jpg", authorId: "u-03",
+    { id: "vc-01", name: "Bộ ô chữ — Năng lượng", keyword: "MẶT TRỜI", image: "nang-luong.jpg", authorId: "u-03",
       rows: [
         { no: 1, prompt: "Dạng năng lượng do chuyển động của vật sinh ra?", answer: "ĐỘNG NĂNG", letters: 8, used: true },
         { no: 2, prompt: "Thiết bị biến đổi quang năng thành điện năng?", answer: "PIN", letters: 3, used: true },
@@ -184,7 +184,7 @@ window.KD_ADMIN = (function () {
         { no: 4, prompt: "Ngôi sao gần Trái Đất nhất sau Mặt Trời?", answer: "CẬN TINH", letters: 7, used: false }
       ],
       center: { prompt: "Gợi ý cuối: nguồn của hầu hết năng lượng trên Trái Đất.", answer: "MẶT TRỜI", used: false } },
-    { id: "vc-02", name: "Bộ VCNV — Lịch sử Thăng Long", keyword: "VĂN MIẾU", image: "thang-long.jpg", authorId: "u-04",
+    { id: "vc-02", name: "Bộ ô chữ — Lịch sử Thăng Long", keyword: "VĂN MIẾU", image: "thang-long.jpg", authorId: "u-04",
       rows: [
         { no: 1, prompt: "Triều đại dời đô ra Thăng Long?", answer: "LÝ", letters: 2, used: false },
         { no: 2, prompt: "Hồ gắn với truyền thuyết trả gươm?", answer: "HOÀN KIẾM", letters: 8, used: true },
@@ -192,7 +192,7 @@ window.KD_ADMIN = (function () {
         { no: 4, prompt: "Trường đại học đầu tiên của Việt Nam?", answer: "QUỐC TỬ GIÁM", letters: 10, used: true }
       ],
       center: { prompt: "Gợi ý cuối: công trình thờ Khổng Tử, xây năm 1070.", answer: "VĂN MIẾU", used: false } },
-    { id: "vc-03", name: "Bộ VCNV — Đại dương", keyword: "SAN HÔ", image: "dai-duong.jpg", authorId: "u-03",
+    { id: "vc-03", name: "Bộ ô chữ — Đại dương", keyword: "SAN HÔ", image: "dai-duong.jpg", authorId: "u-03",
       rows: [
         { no: 1, prompt: "Loài cá lớn nhất thế giới?", answer: "CÁ MẬP VOI", letters: 8, used: false },
         { no: 2, prompt: "Hiện tượng nước biển dâng lên, rút xuống theo chu kỳ?", answer: "THUỶ TRIỀU", letters: 9, used: false },
@@ -210,7 +210,7 @@ window.KD_ADMIN = (function () {
 
   /* ---------- Contest và trận ---------- */
   var contests = [
-    { id: "ct-01", name: "Olympia tuần 3 — tháng 12", roomCode: "482913", mode: "stage", seatCount: 4, preset: "O26_DEFAULT@1",
+    { id: "ct-01", name: "Đấu trường tri thức — tuần 3, tháng 12", roomCode: "482913", mode: "stage", seatCount: 4, preset: "O26_DEFAULT@1",
       matchPurpose: "official", gateLocked: false, createdAt: "2026-11-20T09:00:00+07:00", adminIds: ["u-01", "u-02"], mcIds: ["u-05"] },
     { id: "ct-02", name: "Giao lưu liên trường — nhập liệu", roomCode: "905172", mode: "input", seatCount: 4, preset: "O26_DEFAULT@1",
       matchPurpose: "official", gateLocked: true, createdAt: "2026-11-02T14:00:00+07:00", adminIds: ["u-01"], mcIds: [] }
@@ -252,7 +252,7 @@ window.KD_ADMIN = (function () {
     { at: "2026-12-08T09:16:30+07:00", actor: "mc.thuy", action: "match.readAnswer", target: "KD-0001", ip: "192.168.1.22", outcome: "ok" },
     { at: "2026-12-08T09:17:05+07:00", actor: "ts.chi", action: "match.readAnswer", target: "KD-0009", ip: "192.168.1.41", outcome: "denied" },
     { at: "2026-12-08T09:18:11+07:00", actor: "admin.tuan3", action: "match.judge", target: "m-02 · KD-0007", ip: "192.168.1.20", outcome: "ok", matchEventRef: "ev-0014" },
-    { at: "2026-12-08T09:20:44+07:00", actor: "admin.tuan3", action: "viewer.kick", target: "phiên khán giả #a91f", ip: "192.168.1.20", outcome: "ok" },
+    { at: "2026-12-08T09:20:44+07:00", actor: "admin.tuan3", action: "viewer.kick", target: "Một khán giả", ip: "192.168.1.20", outcome: "ok" },
     { at: "2026-12-07T16:02:00+07:00", actor: "admin", action: "question.activate", target: "KD-0012", ip: "192.168.1.10", outcome: "ok" },
     /* Xem đáp án trong KHO (PERM-007) — tách với xem đáp án trong trận (PERM-045): mỗi yêu cầu một dòng, kể cả bị từ chối */
     { at: "2026-12-07T15:52:00+07:00", actor: "setter.khoa", action: "question.readAnswer", target: "VD-0005", ip: "192.168.1.32", outcome: "ok" },
@@ -260,7 +260,7 @@ window.KD_ADMIN = (function () {
     { at: "2026-12-07T15:58:24+07:00", actor: "ts.an", action: "question.readAnswer", target: "VD-0011", ip: "192.168.1.40", outcome: "denied" },
     { at: "2026-12-07T15:40:00+07:00", actor: "setter.khoa", action: "question.update", target: "VD-0005 (bản 2)", ip: "192.168.1.32", outcome: "ok" },
     { at: "2026-12-06T10:12:00+07:00", actor: "admin", action: "package.export", target: "ct-01", ip: "192.168.1.10", outcome: "ok" },
-    { at: "2026-12-05T08:00:00+07:00", actor: "admin", action: "retention.purge", target: "trận official đóng sổ trước 05/12/2025", ip: "192.168.1.10", outcome: "ok" }
+    { at: "2026-12-05T08:00:00+07:00", actor: "admin", action: "retention.purge", target: "trận chính thức kết thúc trước 05/12/2025", ip: "192.168.1.10", outcome: "ok" }
   ];
 
   function questionById(id) { return questions.filter(function (q) { return q.id === id; })[0] || null; }

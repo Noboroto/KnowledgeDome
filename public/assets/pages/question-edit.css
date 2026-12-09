@@ -3,6 +3,13 @@
 .qe-head h1 { font-size: var(--kd-fs-xl); }
 .qe-tags { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .qe-actions { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: var(--kd-sp-2); align-items: center; }
+/* Nút xoá tách khỏi nhóm Huỷ/Lưu bằng khoảng trống + vạch ngăn */
+.qe-actions > .qe-danger { margin-inline-end: var(--kd-sp-3); }
+.qe-actions > .qe-danger + * { position: relative; }
+.qe-actions > .qe-danger + *::before {
+  content: ""; position: absolute; inset-block: 4px; inset-inline-start: calc(-1 * var(--kd-sp-3) - 1px);
+  border-inline-start: 1px solid var(--kd-border-2);
+}
 #qe-banner:not(:empty) { margin-block-end: var(--kd-sp-3); display: grid; gap: var(--kd-sp-2); }
 
 .qe-fieldset {
@@ -16,6 +23,7 @@
 }
 .qe-main > .qe-s2 { grid-column: span 2; }
 .qe-main > .qe-s3 { grid-column: span 3; }
+.qe-main > .qe-s4 { grid-column: span 4; }
 .qe-main > .qe-s1 { grid-column: span 1; }
 .qe-main > .qe-s6 { grid-column: 1 / -1; }
 .qe-item.ant-form-item { margin: 0; }
@@ -39,5 +47,10 @@
 @media (width < 600px) {
   .qe-main { grid-template-columns: minmax(0, 1fr); }
   .qe-main > * { grid-column: 1 / -1 !important; }
+  /* Điện thoại: Lưu lên đầu, Huỷ kế, Xoá xuống cuối — mỗi nút đủ vùng chạm */
   .qe-actions { margin-inline-start: 0; inline-size: 100%; }
+  .qe-actions > * { flex: 1 1 auto; }
+  .qe-actions > #btn-save { order: -1; flex-basis: 100%; }
+  .qe-actions > .qe-danger { order: 2; margin-inline-end: 0; }
+  .qe-actions > .qe-danger + *::before { content: none; }
 }

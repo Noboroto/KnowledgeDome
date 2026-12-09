@@ -9,8 +9,12 @@
 .us-scope .ant-btn { flex: none; }
 .us-status { display: inline-flex; align-items: center; gap: var(--kd-sp-1); flex-wrap: wrap; }
 .us-actions { display: flex; gap: var(--kd-sp-1); flex-wrap: nowrap; }
-@media (width < 1024px) { .us-actions { flex-wrap: wrap; } }
-.us-lock { display: inline-flex; align-items: center; gap: 4px; }
+/* hai nút một hàng ở khung tham chiếu; laptop hẹp hơn thì xuống dòng thay vì cắt chữ */
+@media (width < 1440px) { .us-actions { flex-wrap: wrap; } }
+.us-lock { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+/* tag vai ôm chữ, không giãn hết ô */
+.us-rolecell { align-items: flex-start; }
+.us-actions .ant-btn { flex: none; }
 
 /* Tab Vai: dải chọn vai nằm ngang phía trên, chi tiết chiếm trọn bề ngang */
 .us-roles-bar { margin-block-end: var(--kd-sp-3); align-items: flex-start; }

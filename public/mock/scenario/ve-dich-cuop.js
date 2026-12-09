@@ -6,7 +6,8 @@ window.KD_SCENARIO = {
   id: "ve-dich-cuop",
   label: "Về đích — cướp quyền",
   at: "2026-12-08T10:16:37.200+07:00",
-  match: { id: "m-02", contestName: "Olympia tuần 3 — tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "RUNNING", closedReason: null, paused: false, gateLocked: false },
+  scoreCause: { kind: "judge", after: "ve-dich-mo" },   // phán quyết đưa "ve-dich-mo" tới đây ⇒ điểm/bàn cờ được hiệu ứng (FR-066 chỉ cấm khi can thiệp)
+  match: { id: "m-02", contestName: "Đấu trường tri thức — tuần 3, tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "RUNNING", closedReason: null, paused: false, gateLocked: false },
   round: { type: "ve-dich", phase: null, label: "Về đích", turnSeat: 1 },
   seats: [
     { no: 1, name: "Vũ Bình An", school: "THPT Chu Văn An, Hà Nội", score: 205, status: "active", turn: true, starUsed: true },
@@ -16,7 +17,7 @@ window.KD_SCENARIO = {
   ],
   question: {
     id: "VD-0004", no: 2, total: 3,
-    prompt: "Nêu tên enzyme xúc tác phân giải tinh bột trong nước bọt.",
+    prompt: "Nêu tên enzyme xúc tác phân giải tinh bột $\\ce{(C6H10O5)_n}$ trong **nước bọt**.",
     media: null, points: 30, timeSeconds: 20,
     phase: "open"
   },
@@ -26,7 +27,7 @@ window.KD_SCENARIO = {
   veDich: { seat: 1, package: [20, 30, 30], packageLocked: true, step: 2, star: { step: 2 }, steal: { open: true, holderSeat: 3, verdict: null } },
   ranking: null,
   events: [
-    { at: "2026-12-08T10:16:35+07:00", text: "Ghế 1 trả lời sai, Ngôi sao hy vọng: −30. Mở cửa sổ cướp quyền." },
+    { at: "2026-12-08T10:16:35+07:00", text: "Ghế 1 trả lời sai, Ngôi sao hy vọng: −30. Mở quyền cướp." },
     { at: "2026-12-08T10:16:36+07:00", text: "Ghế 3 giành quyền cướp." }
   ]
 };

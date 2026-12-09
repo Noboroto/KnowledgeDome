@@ -2,7 +2,7 @@
    viewer.css — S-02 Màn khán giả + thành phần .st-* dùng chung với overlay
    (S-03) và màn MC (S-04). Thành phần .st-* dùng token trung tính; họ Trình
    chiếu (.kd-fam-stage) ghi đè màu. Không transition nào — motion sân khấu
-   chạy bằng KD.animate.
+   nằm riêng ở stage-motion.js/.css.
    ========================================================================== */
 
 /* ------------------------------------------------ 1. Thành phần dùng chung -- */
@@ -48,13 +48,13 @@
   display: grid; gap: var(--kd-sp-2); grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
 }
 .st-step {
-  display: grid; justify-items: center; align-content: start; gap: 2px;
+  position: relative; display: grid; justify-items: center; align-content: start; gap: 2px;
   padding: var(--kd-sp-2) var(--kd-sp-3); border-radius: var(--kd-r-lg);
   background: var(--kd-surface-2); border: 1px solid var(--kd-border-2);
   & .st-step__no { font-size: var(--kd-fs-sm); color: var(--kd-text-2); }
   & .st-step__pts { font-size: clamp(1.25rem, min(2.4vw, 4vh), 2.5rem); font-weight: 800; line-height: 1.1; }
   & .st-step__tag { font-size: var(--kd-fs-xs); font-weight: 700; }
-  & .st-step__star { display: inline-flex; align-items: center; gap: 4px; font-size: var(--kd-fs-xs); font-weight: 700; color: var(--kd-accent); }
+  & .st-step__star { position: absolute; inset-block-start: -0.55em; inset-inline-end: -0.45em; }
   &[data-state="current"] { border-color: var(--kd-accent); box-shadow: 0 0 0 2px var(--kd-accent) inset; }
   &[data-state="done"] { opacity: 0.7; }
 }
@@ -90,9 +90,12 @@
   }
 }
 
-.st-events { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--kd-sp-1); }
-.st-events li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--kd-sp-2); align-items: baseline; }
-.st-events time { font-family: var(--font-mono); font-size: var(--kd-fs-sm); color: var(--kd-text-3); }
+/* Ngôi sao hy vọng: huy hiệu tròn, chỉ icon (tên ở aria-label/title) — hình ngôi sao là dấu hiệu, không chỉ màu */
+.st-star {
+  display: inline-grid; place-items: center; inline-size: 1.75em; block-size: 1.75em; border-radius: 50%;
+  font-size: 0.95em; line-height: 1; color: var(--kd-accent); background: var(--kd-accent-soft);
+  box-shadow: 0 0 0 2px var(--kd-accent) inset;
+}
 
 /* Kết quả: thứ hạng do server tính; đồng hạng ghi chữ "Đồng hạng" */
 .st-result { display: grid; gap: var(--kd-sp-3); align-content: start; }
@@ -134,7 +137,6 @@
 /* Họ Trình chiếu: chữ phụ và nền khối theo token sân khấu */
 .kd-fam-stage {
   & .st-h, & .st-muted, & .st-obstacle, & .st-sub__seat, & .st-step__no, & .st-result__school { color: var(--kd-stage-text-2); }
-  & .st-events time { color: var(--kd-stage-text-2); }
   & .st-step, & .st-sub, & .st-result__row { background: var(--kd-stage-panel-2); border-color: var(--kd-stage-line); }
   & .st-step[data-state="current"], & .st-result__row[data-rank="1"] { border-color: var(--kd-accent); }
   & .kd-qframe .st-media { background: var(--kd-stage-panel-2); color: var(--kd-stage-text-2); }
@@ -152,12 +154,14 @@
   border-block-end: 1px solid var(--kd-stage-line);
   & .vw-top__title { display: grid; min-width: 0; flex: 1 1 auto; }
   & .vw-top__contest { font-weight: 800; font-size: clamp(1rem, 1.3vw, 1.375rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  & .vw-top__round { font-size: var(--kd-fs-sm); color: var(--kd-stage-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  & .vw-top__room { font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; }
+  & .vw-top__round { font-size: clamp(0.875rem, 1vw, 1.25rem); color: var(--kd-stage-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Mã phòng là thứ khán giả trong hội trường đọc để mở trên điện thoại ⇒ lớn theo màn chiếu */
+  & .vw-top__room { font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; font-size: clamp(1rem, 1.25vw, 1.75rem); }
   @media (width < 600px) {
     gap: var(--kd-sp-2);
-    & .vw-top__status { display: none; }
     & .vw-top__room { font-size: var(--kd-fs-sm); }
+    /* Điện thoại: tên giải xuống tối đa hai dòng thay vì cắt cụt sau vài chữ */
+    & .vw-top__contest { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.25; }
   }
 }
 
@@ -166,15 +170,15 @@
   position: relative; min-block-size: 0;
   display: grid; gap: clamp(8px, 1.4vw, 20px); padding: clamp(10px, 1.8vw, 28px);
   grid-template-columns: minmax(0, 1fr) minmax(280px, 30%);
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  grid-template-areas: "q side" "round side" "round events";
-  &:not([data-has-round]) { grid-template-areas: "q side" "q side" "q events"; }
-  &[data-finished] { grid-template-areas: "q events" "q events" "q events"; }
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "q side" "round side";
+  &:not([data-has-round]) { grid-template-rows: minmax(0, 1fr); grid-template-areas: "q side"; }
+  /* Kết quả chung cuộc: một khối giữa màn, không kéo dòng quá rộng */
+  &[data-finished] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "q"; }
+  &[data-finished] > .vw-q { justify-self: center; inline-size: min(100%, 72rem); }
   & > .vw-q { grid-area: q; min-block-size: 0; }
   & > .vw-round { grid-area: round; min-block-size: 0; display: grid; gap: var(--kd-sp-3); align-content: start; }
   & > .vw-side { grid-area: side; min-block-size: 0; display: grid; gap: clamp(8px, 1.2vw, 16px); align-content: start; }
-  & > .vw-events { grid-area: events; display: grid; gap: var(--kd-sp-2); align-content: start; }
-  & > .vw-side:empty { display: none; }
   @media (width >= 1024px) {
     & > .vw-q, & > .vw-round, & > .vw-side { overflow: auto; }
     /* VCNV có bài làm: bàn cờ và bài làm đứng cạnh nhau thay vì chồng dọc */
@@ -183,9 +187,9 @@
   @media (width < 1024px) {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
-    grid-template-areas: "q" "side" "round" "events";
-    &:not([data-has-round]) { grid-template-areas: "q" "side" "events"; }
-    &[data-finished] { grid-template-areas: "q" "events"; }
+    grid-template-areas: "q" "side" "round";
+    &:not([data-has-round]) { grid-template-rows: none; grid-template-areas: "q" "side"; }
+    &[data-finished] { grid-template-areas: "q"; }
   }
 }
 @media (width >= 1024px) {
@@ -211,12 +215,35 @@
 .vw-clock .kd-clock__num { font-size: clamp(1.75rem, min(4vw, 7vh), 5rem); }
 .vw-score {
   --kd-seat-min: 180px;
+  /* Thẻ cùng hàng cao bằng nhau; nội dung bám đỉnh thay vì giãn đều (thẻ có cờ không lệch dòng với thẻ không cờ) */
+  & .kd-seat { align-content: start; }
   & .kd-seat__name { font-size: clamp(0.9375rem, min(1.2vw, 2.2vh), 1.5rem); }
   & .kd-seat__school, & .kd-seat__no { font-size: clamp(0.75rem, min(0.9vw, 1.6vh), 1rem); }
   & .kd-seat__score { font-size: clamp(1.5rem, min(2.4vw, 4.4vh), 3.25rem); }
   @media (width < 1024px) { --kd-seat-min: 150px; }
+  /* Điện thoại: bảng điểm thành danh sách gọn — mỗi ghế một hàng "ghế · tên · điểm", cờ trạng
+     thái xuống dòng dưới; bỏ tên trường để 1-12 ghế vẫn nằm gọn dưới câu hỏi và đồng hồ */
+  @media (width < 600px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--kd-sp-1);
+    & .kd-seat {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas: "no name score" "flag flag flag";
+      column-gap: var(--kd-sp-3); align-items: center;
+      padding: var(--kd-sp-2) var(--kd-sp-3);
+    }
+    /* ".kd-seat .kd-seat__*" để ngang độ ưu tiên với quy tắc thẻ sân khấu ở base.css */
+    & .kd-seat .kd-seat__school { display: none; }
+    & .kd-seat .kd-seat__no { font-size: var(--kd-fs-sm); white-space: nowrap; }
+    & .kd-seat .kd-seat__name { font-size: var(--kd-fs-lg); }
+    & .kd-seat .kd-seat__score { font-size: var(--kd-fs-2xl); }
+  }
 }
-.vw-events .st-events { font-size: clamp(0.8125rem, min(0.95vw, 1.8vh), 1.0625rem); }
+/* Điện thoại: đồng hồ gọn để câu hỏi + đồng hồ + đầu bảng điểm cùng nằm trong màn đầu tiên */
+@media (width < 600px) {
+  .vw-clock { padding-block: var(--kd-sp-2); }
+  .vw-clock .kd-clock__num { font-size: 2rem; }
+}
 
 /* Bước vào phòng: một khối giữa màn, luôn có nút bước tiếp */
 .vw-entry {

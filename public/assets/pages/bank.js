@@ -23,7 +23,7 @@
     statusLabel: "Lọc theo trạng thái duyệt",
     ownerLabel: "Lọc theo người soạn",
     kinds: { KD: "Khởi động", TT: "Tăng tốc", VD: "Về đích" },
-    fKind: "Kho",
+    fKind: "Vòng",
     fField: "Lĩnh vực",
     fPoints: "Mức điểm",
     fPointsNone: "Không khai",
@@ -35,19 +35,20 @@
     fSort: "Sắp xếp",
     sorts: [["id-asc", "Mã tăng dần"], ["id-desc", "Mã giảm dần"], ["updated", "Cập nhật mới nhất"], ["points", "Mức điểm cao trước"], ["time", "Thời lượng ngắn trước"]],
     clear: "Xoá bộ lọc",
-    mTotal: "Tổng câu",
-    mUsed: "Đã dùng ở contest đang chọn",
+    filtersToggle: "Lọc và sắp xếp",
+    filtersOn: "{n} đang bật",
+    mUsed: "Đã dùng",
     mEver: "Đã từng công khai",
-    cId: "Mã", cPrompt: "Đề", cField: "Lĩnh vực", cMeta: "Điểm · thời lượng", cStatus: "Trạng thái", cUpdated: "Cập nhật", cActions: "Thao tác",
+    cPrompt: "Đề", cField: "Lĩnh vực", cMeta: "Điểm · thời lượng", cStatus: "Trạng thái", cUpdated: "Cập nhật", cActions: "Thao tác",
     pointsUnset: "Không khai điểm",
     timeUnset: "Thời lượng mặc định",
     version: "bản {n}",
     media: "Có ảnh, video hoặc âm thanh",
     practical: "Thực hành",
-    showAnswer: "Xem đáp án {id}",
-    hideAnswer: "Ẩn đáp án {id}",
+    showAnswer: "Xem đáp án: {q}",
+    hideAnswer: "Ẩn đáp án: {q}",
     answerLabel: "Đáp án",
-    answerLogged: "Đã ghi lần xem đáp án {id} vào nhật ký thao tác",
+    answerLogged: "Đã hiện đáp án — lần xem này được ghi vào nhật ký",
     open: "Mở",
     edit: "Sửa",
     emptyBank: "Kho đề chưa có câu nào.",
@@ -129,12 +130,20 @@
       selectHtml("f-sort", S.fSort, S.sorts, st.sort) +
       '<button type="button" class="' + BTN_TEXT + '" id="f-clear"><span>' + esc(S.clear) + "</span></button>";
   }
+  /* Điện thoại: bộ lọc gói trong <details> để bảng câu lên ngay dưới ô tìm; từ 600px luôn mở (ô tóm tắt ẩn bằng CSS) */
+  var filtersBox = $("#bank-filters-box"), wide = window.matchMedia("(width >= 600px)");
+  function syncFiltersOpen() { if (wide.matches) filtersBox.open = true; }
+  if (wide.addEventListener) wide.addEventListener("change", syncFiltersOpen);
+  function renderFilterCount() {
+    var n = ["kind", "field", "points", "used", "vis"].filter(function (k) { return st[k] !== "all"; }).length;
+    $("#bank-filters-sum").innerHTML = esc(S.filtersToggle) + (n ? ' <span class="kd-pill" data-tone="info">' + esc(VI.fmt(S.filtersOn, { n: n })) + "</span>" : "");
+  }
   var FILTER_KEYS = { "f-kind": "kind", "f-field": "field", "f-points": "points", "f-usedin": "usedIn", "f-used": "used", "f-vis": "vis", "f-sort": "sort" };
   $("#bank-filters").addEventListener("change", function (e) {
     var key = FILTER_KEYS[e.target.id];
     if (!key) return;
     st[key] = e.target.value; st.page = 1;
-    renderMetrics(); renderBody();
+    renderFilterCount(); renderMetrics(); renderBody();
   });
   $("#bank-filters").addEventListener("click", function (e) { if (e.target.closest("#f-clear")) clearFilters(); });
   function clearFilters() {
@@ -142,7 +151,7 @@
     $("#f-text").value = "";
     segmented($("#f-status"), "f-status", STATUS_ITEMS, "all", S.statusLabel);
     if (role === "setter") segmented($("#f-owner"), "f-owner", [["all", S.ownerAll], ["mine", S.ownerMine]], "all", S.ownerLabel);
-    renderFilters(); renderBody();
+    renderFilters(); renderFilterCount(); renderBody();
   }
   $("#f-status").addEventListener("change", function (e) { st.status = e.target.value; st.page = 1; syncSegmented(this); renderBody(); });
   $("#f-owner").addEventListener("change", function (e) { st.owner = e.target.value; st.page = 1; syncSegmented(this); renderBody(); });
@@ -152,7 +161,6 @@
   /* -------------------------------------------------------- chỉ số -- */
   function renderMetrics() {
     var m = [
-      [S.mTotal, questions.length],
       [VI.questionStatus.ACTIVE, questions.filter(function (q) { return q.status === "ACTIVE"; }).length],
       [VI.questionStatus.DRAFT, questions.filter(function (q) { return q.status === "DRAFT"; }).length],
       [S.mUsed, questions.filter(usedIn).length],
@@ -176,7 +184,7 @@
       if (st.used === "unused" && usedIn(q)) return false;
       if (st.vis === "public" && q.visibility !== "public") return false;
       if (st.vis === "ever" && !q.everPublic) return false;
-      if (st.text && fold(q.id + " " + q.prompt + " " + q.field).indexOf(st.text) < 0) return false;
+      if (st.text && fold(q.id + " " + KD.mdPlain(q.prompt) + " " + q.field).indexOf(st.text) < 0) return false;
       return true;
     });
     var cmp = {
@@ -195,7 +203,8 @@
       : '<span class="ant-tag ant-tag-filled ant-tag-default" title="' + esc(VI.questionStatus.DRAFT_hint) + '">' + KD.icon("edit") + "<span>" + esc(VI.questionStatus.DRAFT) + "</span></span>";
     if (usedIn(q)) t += '<span class="kd-pill">' + KD.icon("history") + esc(VI.used.used) + "</span>";
     if (q.visibility === "public") t += '<span class="kd-pill" data-tone="info">' + KD.icon("eye") + esc(VI.visibility.public) + "</span>";
-    if (q.everPublic) t += '<span class="kd-pill" data-tone="warn" title="' + esc(VI.visibility.derivedHint) + '">' + KD.icon("warning") + esc(VI.visibility.everPublic) + "</span>";
+    /* đang công khai thì hiển nhiên đã từng công khai — chỉ nêu cờ một chiều khi câu đã rút về riêng tư */
+    else if (q.everPublic) t += '<span class="kd-pill" data-tone="warn" title="' + esc(VI.visibility.derivedHint) + '">' + KD.icon("warning") + esc(VI.visibility.everPublic) + "</span>";
     return '<div class="bank-tags">' + t + "</div>";
   }
   function metaCell(q) {
@@ -209,21 +218,24 @@
       (q.isPractical ? ' <span class="kd-pill" data-tone="info">' + esc(S.practical) + "</span>" : "");
     var answer = rev ? '<div class="bank-answer" role="status"><span>' + esc(S.answerLabel) + "</span><strong>" + esc(q.answer) + "</strong></div>" : "";
     var editLabel = canEdit(q) ? S.edit : S.open;
+    var plain = KD.mdPlain(q.prompt), short = plain.length > 40 ? plain.slice(0, 39) + "…" : plain;
+    var revLabel = VI.fmt(rev ? S.hideAnswer : S.showAnswer, { q: short });
+    /* Mã hiển thị do người soạn tự đặt và là khoá sắp xếp của kho (specs/002) ⇒ giữ ở dòng phụ, chữ thường, không đứng đầu dòng */
     return '<tr class="ant-table-row">' +
-      '<td class="ant-table-cell" data-label="' + esc(S.cId) + '"><span class="kd-mono">' + esc(q.id) + '</span><br><span class="kd-subtle">' + esc(S.kinds[q.kind]) + "</span></td>" +
-      '<td class="ant-table-cell" data-label="' + esc(S.cPrompt) + '"><span class="bank-prompt" title="' + esc(q.prompt) + '">' + esc(q.prompt) + "</span>" + promptExtra + answer + "</td>" +
+      '<td class="ant-table-cell bank-cell-prompt" data-label="' + esc(S.cPrompt) + '"><span class="bank-prompt" title="' + esc(plain) + '">' + esc(plain) + "</span>" + promptExtra +
+        '<span class="kd-subtle bank-sub">' + esc(S.kinds[q.kind]) + " · " + esc(q.id) + "</span>" + answer + "</td>" +
       '<td class="ant-table-cell kd-col-optional-md" data-label="' + esc(S.cField) + '">' + esc(q.field) + "</td>" +
       '<td class="ant-table-cell kd-num" data-label="' + esc(S.cMeta) + '">' + metaCell(q) + "</td>" +
       '<td class="ant-table-cell" data-label="' + esc(S.cStatus) + '">' + statusTags(q) + "</td>" +
       '<td class="ant-table-cell kd-col-optional-md kd-num" data-label="' + esc(S.cUpdated) + '">' + KD.fmtTime(q.updatedAt, "dd/MM/yyyy") + '<br><span class="kd-subtle">' + VI.fmt(S.version, { n: q.version }) + "</span></td>" +
       '<td class="ant-table-cell" data-label="' + esc(S.cActions) + '"><div class="bank-actions">' +
         '<button type="button" class="' + BTN_TEXT + ' ant-btn-icon-only" data-reveal="' + esc(q.id) + '" aria-pressed="' + (rev ? "true" : "false") + '" aria-label="' +
-          esc(VI.fmt(rev ? S.hideAnswer : S.showAnswer, { id: q.id })) + '" title="' + esc(VI.fmt(rev ? S.hideAnswer : S.showAnswer, { id: q.id })) + '"><span class="ant-btn-icon">' + KD.icon(rev ? "close" : "eye") + "</span></button>" +
+          esc(revLabel) + '" title="' + esc(revLabel) + '"><span class="ant-btn-icon">' + KD.icon(rev ? "close" : "eye") + "</span></button>" +
         '<a class="' + BTN_DEFAULT + ' ant-btn-sm" href="' + esc(link("question-edit.html", "id=" + q.id)) + '"><span>' + esc(editLabel) + "</span></a>" +
       "</div></td></tr>";
   }
-  var COLS = '<colgroup><col style="width:104px"><col><col class="kd-col-optional-md" style="width:120px"><col style="width:150px"><col style="width:230px"><col class="kd-col-optional-md" style="width:110px"><col style="width:112px"></colgroup>';
-  var HEAD = '<thead class="ant-table-thead"><tr>' + [[S.cId], [S.cPrompt], [S.cField, "kd-col-optional-md"], [S.cMeta], [S.cStatus], [S.cUpdated, "kd-col-optional-md"], [S.cActions]].map(function (c) {
+  var COLS = '<colgroup><col><col class="kd-col-optional-md" style="width:120px"><col style="width:150px"><col style="width:230px"><col class="kd-col-optional-md" style="width:110px"><col style="width:112px"></colgroup>';
+  var HEAD = '<thead class="ant-table-thead"><tr>' + [[S.cPrompt], [S.cField, "kd-col-optional-md"], [S.cMeta], [S.cStatus], [S.cUpdated, "kd-col-optional-md"], [S.cActions]].map(function (c) {
     return '<th class="ant-table-cell' + (c[1] ? " " + c[1] : "") + '" scope="col">' + esc(c[0]) + "</th>";
   }).join("") + "</tr></thead>";
   function tableShell(bodyHtml) {
@@ -235,7 +247,7 @@
     var body = $("#bank-body");
     if (st.view === "loading") {
       body.setAttribute("aria-busy", "true");
-      body.innerHTML = tableShell('<tr><td colspan="7" class="ant-table-cell"><div class="ant-skeleton ant-skeleton-active"><div class="ant-skeleton-section"><h3 class="ant-skeleton-title" style="width:38%"></h3><ul class="ant-skeleton-paragraph"><li></li><li></li><li></li><li></li><li style="width:61%"></li></ul></div></div><span class="kd-sr-only">' + esc(VI.a11y.loading) + "</span></td></tr>");
+      body.innerHTML = tableShell('<tr><td colspan="6" class="ant-table-cell"><div class="ant-skeleton ant-skeleton-active"><div class="ant-skeleton-section"><h3 class="ant-skeleton-title" style="width:38%"></h3><ul class="ant-skeleton-paragraph"><li></li><li></li><li></li><li></li><li style="width:61%"></li></ul></div></div><span class="kd-sr-only">' + esc(VI.a11y.loading) + "</span></td></tr>");
       return;
     }
     body.removeAttribute("aria-busy");
@@ -253,7 +265,7 @@
     var from = (st.page - 1) * st.size;
     var rows = list.slice(from, from + st.size);
     var tbody = rows.length ? rows.map(row).join("")
-      : '<tr><td colspan="7" class="ant-table-cell">' + emptyBlock("inbox", VI.empty.noResult, '<button type="button" class="' + BTN_DEFAULT + '" data-clear><span>' + esc(S.clear) + "</span></button>") + "</td></tr>";
+      : '<tr><td colspan="6" class="ant-table-cell">' + emptyBlock("inbox", VI.empty.noResult, '<button type="button" class="' + BTN_DEFAULT + '" data-clear><span>' + esc(S.clear) + "</span></button>") + "</td></tr>";
     body.innerHTML = tableShell(tbody) + UI.pager(st.page, st.size, list.length);
   }
 
@@ -271,7 +283,7 @@
     var id = rv.dataset.reveal;
     if (st.revealed[id]) { delete st.revealed[id]; renderBody(); return; }
     /* Đáp án kéo từ hệ thống theo yêu cầu, có ghi nhật ký (PERM-007) */
-    KD.mockAsync({ btn: rv, success: VI.fmt(S.answerLogged, { id: id }) }).then(function (ok) {
+    KD.mockAsync({ btn: rv, success: S.answerLogged }).then(function (ok) {
       if (!ok) return;
       st.revealed[id] = true; renderBody();
       var again = document.querySelector('[data-reveal="' + id + '"]');
@@ -289,7 +301,7 @@
     if (bar) bar.set(v, true);
     renderMetrics(); renderBody();
   }
-  renderFilters();
+  renderFilters(); renderFilterCount(); syncFiltersOpen();
   var bar = KD.renderDemoBar({
     states: Object.keys(S.demo).map(function (k) { return { id: k, label: S.demo[k] }; }),
     onChange: setView

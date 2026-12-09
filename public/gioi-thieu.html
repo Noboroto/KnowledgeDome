@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <title>KnowledgeDome — Nền tảng tổ chức gameshow kiến thức</title>
+  <meta name="description" content="Giáo viên, câu lạc bộ, đoàn trường tự tổ chức gameshow kiến thức bốn vòng: luật 2026 có sẵn, công bằng tới phần nghìn giây, chạy cả khi không có Internet.">
+  <meta property="og:title" content="KnowledgeDome — Sân khấu tri thức, luật chơi của bạn">
+  <meta property="og:description" content="Tự tổ chức gameshow kiến thức bốn vòng ngay tại trường: màn riêng cho ban tổ chức, MC, thí sinh và khán giả — chạy được cả khi không có Internet.">
+  <meta property="og:image" content="https://knowledge-dome.vercel.app/assets/showcase/hero-console.jpg">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/pages/gioi-thieu.css">
+</head>
+<!-- Trang giới thiệu tĩnh để trình bày sản phẩm. Không nạp app.js, không thanh demo,
+     không dữ liệu mock; ảnh chụp từ chính mockup nằm ở assets/showcase/. -->
+<body>
+  <header class="gt-hero">
+    <nav class="gt-nav" aria-label="Điều hướng trang giới thiệu">
+      <a class="gt-brand" href="#top" aria-label="KnowledgeDome">
+        <img src="assets/brand/logo-horizontal-on-dark.svg" alt="KnowledgeDome" height="32">
+      </a>
+      <div class="gt-nav__links">
+        <a href="#vai">Các màn hình</a>
+        <a href="#chuan-bi">Chuẩn bị trận</a>
+        <a href="#ly-do">Vì sao chọn</a>
+        <a class="gt-btn gt-btn--ghost" href="index.html">Bản demo</a>
+      </div>
+    </nav>
+    <div class="gt-hero__body" id="top">
+      <div class="gt-hero__copy">
+        <p class="gt-eyebrow">Nền tảng tổ chức gameshow kiến thức</p>
+        <h1>Sân khấu tri thức, <span>luật chơi của bạn.</span></h1>
+        <p class="gt-lead">Giáo viên, câu lạc bộ, đoàn trường tự tổ chức được một trận đấu kiến thức bốn vòng: đúng luật, công bằng tới từng phần nghìn giây, chiếu được lên hội trường và livestream — không cần đội kỹ thuật.</p>
+        <ul class="gt-chips">
+          <li><img src="assets/showcase/icon-check.svg" alt="" aria-hidden="true">Luật thi 2026 có sẵn — một nút là áp dụng</li>
+          <li><img src="assets/showcase/icon-check.svg" alt="" aria-hidden="true">Không cần Internet — một máy Windows chạy cả hội trường</li>
+          <li><img src="assets/showcase/icon-check.svg" alt="" aria-hidden="true">Đồ hoạ Full HD cho livestream, thêm vào OBS là dùng</li>
+        </ul>
+        <div class="gt-cta">
+          <a class="gt-btn" href="#vai">Xem các màn hình</a>
+          <a class="gt-btn gt-btn--ghost" href="index.html">Bấm thử bản demo</a>
+        </div>
+      </div>
+      <figure class="gt-hero__shot">
+        <img src="assets/showcase/hero-console.jpg" alt="Bàn điều khiển trận: đồng hồ, câu hỏi kèm đáp án, nút Đúng và Sai, thứ tự bấm chuông và bảng điểm bốn thí sinh" width="1440" height="900">
+      </figure>
+    </div>
+  </header>
+
+  <main>
+    <section class="gt-section" id="vai" aria-labelledby="vai-t">
+      <div class="gt-head">
+        <p class="gt-eyebrow gt-eyebrow--dark">Một trận, bốn vai</p>
+        <h2 id="vai-t">Mỗi người một màn hình, đúng thứ họ cần</h2>
+        <p>Ban tổ chức bấm, MC dẫn, thí sinh thi, khán giả xem. Mỗi người một màn riêng, chỉ hiện đúng phần việc của mình — không thừa, không lộ đề.</p>
+      </div>
+
+      <article class="gt-role">
+        <figure class="gt-role__shot">
+          <a href="assets/showcase/hero-console.jpg" target="_blank" rel="noopener"><img src="assets/showcase/hero-console.jpg" alt="Bàn điều khiển của ban tổ chức ở vòng Khởi động, một thí sinh đang giữ quyền trả lời" loading="lazy" width="1440" height="900"></a>
+        </figure>
+        <div class="gt-role__text">
+          <p class="gt-tag">Ban tổ chức</p>
+          <h3>Bàn điều khiển trận</h3>
+          <ul>
+            <li>Đồng hồ, câu hỏi kèm đáp án, nút Đúng / Sai, thứ tự bấm chuông và bảng điểm nằm gọn trên một màn.</li>
+            <li>Máy gợi ý bước tiếp theo đúng luật; muốn làm khác, bạn chỉ cần xác nhận — không bị chặn.</li>
+            <li>Lỡ tay vẫn sửa được điểm, lịch sử không mất dòng nào.</li>
+          </ul>
+          <p class="gt-why"><strong>Vì sao thiết kế vậy:</strong> mỗi thứ có chỗ cố định như bàn điều khiển phát sóng; màu chỉ dùng để báo trạng thái và luôn kèm chữ. Liếc một cái là biết trận đang ở đâu.</p>
+        </div>
+      </article>
+
+      <article class="gt-role gt-role--flip">
+        <figure class="gt-role__shot">
+          <a href="assets/showcase/mc.jpg" target="_blank" rel="noopener"><img src="assets/showcase/mc.jpg" alt="Màn MC trên máy tính bảng: câu hỏi và đáp án chữ lớn, người đang giữ quyền, bảng điểm" loading="lazy" width="1024" height="768"></a>
+        </figure>
+        <div class="gt-role__text">
+          <p class="gt-tag">Người dẫn chương trình</p>
+          <h3>Màn MC</h3>
+          <ul>
+            <li>Câu hỏi và đáp án chữ lớn, đọc thoải mái trên máy tính bảng ở bục dẫn.</li>
+            <li>Thấy ngay ai đang giữ quyền trả lời, máy nào mất kết nối, điểm từng người.</li>
+            <li>Không có nút chấm điểm hay điều khiển trận, nên không lo bấm nhầm khi đang dẫn.</li>
+          </ul>
+          <p class="gt-why"><strong>Vì sao thiết kế vậy:</strong> MC lo <em>nói</em>, ban tổ chức lo <em>bấm</em>. MC tập trung dẫn dắt, còn mỗi cú bấm đều có đúng một người chịu trách nhiệm.</p>
+        </div>
+      </article>
+
+      <article class="gt-role">
+        <figure class="gt-role__shot">
+          <a href="assets/showcase/contestant.jpg" target="_blank" rel="noopener"><img src="assets/showcase/contestant.jpg" alt="Màn thí sinh ở vòng Vượt chướng ngại vật: đồng hồ, câu hỏi, ô chữ hàng ngang, ô trả lời và bảng điểm" loading="lazy" width="1440" height="900"></a>
+        </figure>
+        <div class="gt-role__text">
+          <p class="gt-tag">Thí sinh</p>
+          <h3>Màn thi đấu</h3>
+          <ul>
+            <li>Chuông ăn ngay khi ngón tay nhấn xuống, không chờ hiệu ứng nào.</li>
+            <li>Chuông chỉ nhận chuột, không gán phím — đang gõ đáp án không sợ bấm chuông nhầm.</li>
+            <li>Vào trận là toàn màn hình; lỡ chạm phím Esc cũng không bị văng ra.</li>
+          </ul>
+          <p class="gt-why"><strong>Vì sao thiết kế vậy:</strong> với thí sinh, từng phần nghìn giây đều có giá trị. Chuông, đồng hồ và khung câu hỏi được làm riêng, gọn nhẹ, để cú bấm được ghi nhận và hiện lên tức thì.</p>
+        </div>
+      </article>
+
+      <article class="gt-role gt-role--flip">
+        <figure class="gt-role__shot gt-role__shot--stage">
+          <a href="assets/showcase/viewer.jpg" target="_blank" rel="noopener"><img src="assets/showcase/viewer.jpg" alt="Màn khán giả chiếu lên hội trường: ô chữ, câu hỏi và bảng điểm chữ lớn, tương phản cao" loading="lazy" width="1440" height="900"></a>
+          <a class="gt-overlay-thumb" href="assets/showcase/overlay.jpg" target="_blank" rel="noopener"><img src="assets/showcase/overlay.jpg" alt="Đồ hoạ livestream Full HD nền trong suốt chồng lên hình quay" loading="lazy" width="1920" height="1080"></a>
+        </figure>
+        <div class="gt-role__text">
+          <p class="gt-tag">Khán giả và livestream</p>
+          <h3>Màn trình chiếu và đồ hoạ livestream</h3>
+          <ul>
+            <li>Nhập mã phòng 6 số là xem được, không cần đăng ký — trên điện thoại cũng được.</li>
+            <li>Chữ lớn, tương phản cao, đọc rõ từ cuối hội trường.</li>
+            <li>Đồ hoạ nền trong suốt chồng lên hình quay: thêm vào OBS như một nguồn trình duyệt là lên sóng.</li>
+          </ul>
+          <p class="gt-why"><strong>Vì sao thiết kế vậy:</strong> khán giả cần cảm xúc nên màn trình chiếu có hiệu ứng sân khấu; thí sinh cần tốc độ nên màn thi thì không. Khác cách thể hiện, chung một bộ màu và chữ.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="gt-section gt-section--alt" id="chuan-bi" aria-labelledby="cb-t">
+      <div class="gt-head">
+        <p class="gt-eyebrow gt-eyebrow--dark">Trước ngày thi</p>
+        <h2 id="cb-t">Chuẩn bị một trận trong một buổi chiều</h2>
+        <p>Mặc định đã điền sẵn, mỗi việc làm ở đúng một chỗ. Bạn chỉ cần quyết phần riêng của trận mình: đề nào, ai thi.</p>
+      </div>
+      <div class="gt-cards3">
+        <figure class="gt-card">
+          <a href="assets/showcase/bank.jpg" target="_blank" rel="noopener"><img src="assets/showcase/bank.jpg" alt="Kho đề: tìm kiếm, lọc theo vòng và mức điểm, trạng thái duyệt" loading="lazy" width="1440" height="900"></a>
+          <figcaption><strong>Kho đề có duyệt</strong>Gõ không dấu vẫn tìm ra, lọc theo vòng và mức điểm. Câu mới phải được ban tổ chức duyệt mới dùng được trong trận.</figcaption>
+        </figure>
+        <figure class="gt-card">
+          <a href="assets/showcase/builder.jpg" target="_blank" rel="noopener"><img src="assets/showcase/builder.jpg" alt="Cấu hình cuộc thi: thời gian, điểm, số câu từng vòng và nút Áp dụng luật 2026" loading="lazy" width="1440" height="900"></a>
+          <figcaption><strong>Một nút áp dụng luật 2026</strong>Luật 2026 điền sẵn mọi con số; muốn đổi thời gian, điểm hay số câu thì chỉnh tiếp. Ô nào khác luật đều được đánh dấu, nhìn là thấy.</figcaption>
+        </figure>
+        <figure class="gt-card">
+          <a href="assets/showcase/results.jpg" target="_blank" rel="noopener"><img src="assets/showcase/results.jpg" alt="Kết quả và biên bản trận: xếp hạng, điểm từng vòng, lịch sử điểm" loading="lazy" width="1440" height="900"></a>
+          <figcaption><strong>Biên bản in được ngay</strong>Xếp hạng, điểm từng vòng, cả vòng đã bỏ kèm lý do. Có khiếu nại thì mở lại lịch sử từng cú bấm để đối chiếu.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="gt-section" id="ly-do" aria-labelledby="ld-t">
+      <div class="gt-head">
+        <p class="gt-eyebrow gt-eyebrow--dark">Nguyên tắc thiết kế</p>
+        <h2 id="ld-t">Tám lý do để chọn KnowledgeDome</h2>
+      </div>
+      <ol class="gt-reasons">
+        <li><h3>Người chấm, máy bấm giờ</h3><p>Máy giữ đồng hồ và thứ tự bấm chuông — thứ con người không đo kịp. Máy không tự chấm: đúng hay sai do người quyết, vì chỉ người mới nhận ra đáp án đồng nghĩa hay lỗi chính tả nhẹ.</p></li>
+        <li><h3>Công bằng tới phần nghìn giây</h3><p>Mọi mốc tính theo một đồng hồ chung trên máy chủ, không theo đồng hồ của từng máy thí sinh — chỉnh giờ máy mình cũng vô ích. Ai bấm trước, ai nộp sau đều có dấu thời gian để xem lại.</p></li>
+        <li><h3>Đề kín tới đúng lúc</h3><p>Trước khi câu hỏi khép lại, đáp án chỉ tới màn của ban tổ chức và MC; máy thí sinh và màn khán giả không nhận. Có công cụ gửi sẵn cả bộ đề xuống máy thí sinh rồi chỉ giấu trên giao diện — người rành máy tính vẫn xem trộm được.</p></li>
+        <li><h3>Sửa được, không mất dấu</h3><p>Mỗi thay đổi điểm là một dòng mới, không dòng nào bị xoá. Sửa sai là thêm dòng đảo ngược, nên ai cũng đối chiếu được điểm đã đi từ đâu tới đâu.</p></li>
+        <li><h3>Chạy khi không có Internet</h3><p>Một máy Windows phục vụ cả hội trường qua mạng nội bộ. Soạn đề trên bản có Internet, xuất thành một gói, nhập vào máy ở hội trường là chạy.</p></li>
+        <li><h3>Dễ cho người không rành kỹ thuật</h3><p>Nút ghi đúng việc nó làm — “Mở đáp án”, không phải “Đồng ý”. Thao tác không rút lại được luôn hỏi lại và nói rõ hậu quả.</p></li>
+        <li><h3>Đúng thiết bị, đúng vai</h3><p>Điện thoại cho khán giả, máy tính bảng cho MC, laptop cho ban tổ chức và thí sinh. Mỗi cỡ màn hình có bố cục riêng, không chỉ thu nhỏ lại.</p></li>
+        <li><h3>Tuỳ biến tới từng câu</h3><p>Mỗi câu hỏi có thời gian riêng, mỗi khoảnh khắc gắn được âm thanh của riêng bạn. Luật có sẵn chỉ là điểm bắt đầu.</p></li>
+      </ol>
+    </section>
+
+    <section class="gt-section gt-section--alt" aria-labelledby="tb-t">
+      <div class="gt-head">
+        <p class="gt-eyebrow gt-eyebrow--dark">Trên mọi màn hình</p>
+        <h2 id="tb-t">Theo dõi trận và xem kết quả ngay trên điện thoại</h2>
+      </div>
+      <div class="gt-phones">
+        <figure><img src="assets/showcase/phone-viewer.jpg" alt="Màn khán giả trên điện thoại: câu hỏi Về đích, đồng hồ và bảng điểm gọn" loading="lazy" width="390" height="844"><figcaption>Khán giả: câu hỏi, đồng hồ, bảng điểm — xem bằng một tay</figcaption></figure>
+        <figure><img src="assets/showcase/phone-results.jpg" alt="Kết quả trận trên điện thoại, bảng chuyển thành thẻ" loading="lazy" width="390" height="844"><figcaption>Kết quả: bảng tự chuyển thành thẻ, không phải kéo ngang</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="gt-final">
+      <h2>Sẵn sàng dựng sân khấu của bạn?</h2>
+      <p>Bấm thử từng màn ngay trên trình duyệt. Thanh ở đáy mỗi màn chuyển qua các tình huống trong trận: giành quyền, cướp quyền, mất kết nối, tạm dừng…</p>
+      <a class="gt-btn" href="index.html">Bấm thử bản demo</a>
+    </section>
+  </main>
+
+  <footer class="gt-foot">
+    <img src="assets/brand/logo-horizontal-on-dark.svg" alt="KnowledgeDome" height="24">
+    <p>Ảnh chụp từ bản thiết kế mẫu, dữ liệu trong ảnh chỉ để minh hoạ; giao diện bản chính thức có thể khác. KnowledgeDome là sản phẩm độc lập, không liên kết với bất kỳ chương trình truyền hình nào.</p>
+  </footer>
+</body>
+</html>

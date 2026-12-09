@@ -13,7 +13,7 @@
 
   var S = {
     title: "Đăng nhập",
-    lead: "Khán giả không cần đăng nhập — mở thẳng đường dẫn phòng.",
+    lead: "Khán giả không cần đăng nhập — mở đường dẫn phòng là xem được.",
     username: "Tên đăng nhập",
     password: "Mật khẩu",
     submit: "Đăng nhập",
@@ -26,9 +26,9 @@
     failToast: "Đăng nhập không thành công",
     successToast: "Đăng nhập thành công — {name}",
     backToHub: "Về hub mockup",
-    demoTitle: "Chỉ có trong mockup — tài khoản demo",
-    demoHint: "Mật khẩu bất kỳ khác rỗng. Gõ mật khẩu \"sai\" để xem lỗi xác thực.",
-    states: { idle: "Bình thường", processing: "Đang xử lý", error: "Lỗi xác thực" }
+    demoTitle: "Tài khoản thử (chỉ có trong mockup)",
+    demoHint: "Mật khẩu gõ gì cũng được; gõ \"sai\" để xem báo lỗi.",
+    states: { idle: "Bình thường", processing: "Đang đăng nhập", error: "Sai mật khẩu" }
   };
 
   /* Tài khoản demo cục bộ: trang đăng nhập không nạp admin-data.js */

@@ -145,8 +145,18 @@
      ranking: null | [{ no, score, rank, tieBreakResolved: true }],
                                            // chỉ khi FINISHED hoàn thành; bỏ dở ⇒ null.
                                            // tieBreakResolved: hạng trong nhóm bằng điểm do Câu hỏi phụ phân định
+     scoreCause: { kind: "judge", after } | null,
+                                           // nguồn của lần đổi điểm/bàn cờ: phán quyết đưa trạng thái `after`
+                                           // tới trạng thái này ⇒ hiệu ứng chỉ chạy khi client đang giữ đúng
+                                           // `after` (không gộp phần can thiệp khi lỡ khung/nhảy cóc); null =
+                                           // can thiệp (hoàn nguyên, chỉnh tay, bỏ/chạy lại vòng) hoặc không đổi ⇒
+                                           // đổi đột ngột (spec 009 FR-066). Engine nói ra, client không tự suy.
      events: [{ at, text }]                // dòng sự kiện công khai gần nhất — KHÔNG ghi can thiệp của admin
-   }                                        // (duyệt/từ chối, giành quyền điều khiển, sửa đề — spec 009 SC-013)
+   }                                        // (duyệt/từ chối, giành quyền điều khiển, sửa đề — spec 009 SC-013).
+                                           // Không màn nào hiện dòng này nữa: khán giả và lớp phủ không có
+                                           // toast/dòng diễn biến. Điều chỉnh điểm (chỉnh tay, hoàn nguyên) chỉ
+                                           // tới máy thí sinh (mock/contestant-me.js KD_CONTESTANT_NOTICES) và
+                                           // màn MC (đọc nhật ký event điểm ở ops-data.js), ghi dưới tên "Hệ thống".
 
    4. QUY ƯỚC ĐẶT id (để hub và thanh demo trỏ trước)
    ---------------------------------------------------

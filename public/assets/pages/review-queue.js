@@ -18,9 +18,9 @@
     listLabel: "Câu chờ duyệt, cũ nhất trước",
     returnedPill: "Đã trả về",
     noMediaPill: "Thiếu tệp",
-    practicePill: "Thực hành",
     kinds: { KD: "Khởi động", TT: "Tăng tốc", VD: "Về đích" },
-    by: "{name} · bản {v} · {at}",
+    by: "{name} · {at}",
+    byFull: "{kind} · {name} · bản {v} · {at}",
     field: "Lĩnh vực",
     answer: "Đáp án chuẩn",
     letters: "Số chữ đáp án",
@@ -39,26 +39,26 @@
     acceptance: "Tiêu chí đạt",
     showAnswer: "Xem đáp án",
     hideAnswer: "Ẩn đáp án",
-    answerHidden: "Đáp án đang ẩn — mỗi lần xem được ghi vào nhật ký.",
-    answerLogged: "Đã ghi lần xem đáp án {id} vào nhật ký thao tác",
+    answerHidden: "Đang ẩn — mỗi lần xem được ghi vào nhật ký",
+    answerLogged: "Đã hiện đáp án — lần xem này được ghi vào nhật ký",
     notes: "Ghi chú trả về trước đây",
     noteItem: "{at} — {by}",
-    openEditor: "Mở trình soạn",
+    openEditor: "Sửa câu",
     reject: "Trả về kèm ghi chú…",
-    rejectTitle: "Trả câu {id} về người soạn?",
-    rejectBody: "Câu vẫn chờ duyệt, nội dung không đổi; người soạn thấy ghi chú khi mở câu.",
+    rejectTitle: "Trả câu về người soạn?",
+    rejectBody: "\"{prompt}\"\n\nCâu vẫn ở hàng chờ, nội dung không đổi; người soạn thấy ghi chú khi mở câu.",
     rejectLabel: "Ghi chú lý do",
     rejectPh: "Ví dụ: đề chưa nói rõ đơn vị của đáp án.",
     rejectOk: "Trả về kèm ghi chú",
-    rejected: "Đã trả {id} về người soạn",
+    rejected: "Đã trả câu về người soạn",
     approve: "Duyệt câu",
-    approveTitle: "Duyệt câu {id}?",
-    approveBody: "Câu rời hàng chờ và dùng được cho contest.",
+    approveTitle: "Duyệt câu này?",
+    approveBody: "\"{prompt}\"\n\nCâu rời hàng chờ và dùng được cho contest.",
     approveOneWay: "Không thể đưa câu đã duyệt về lại chờ duyệt.",
     approveMedia: "Lưu ý: câu đang thiếu tệp ảnh, video hoặc âm thanh.",
-    approveOk: "Duyệt câu {id}",
-    approved: "Đã duyệt {id}",
-    conflict: "Không thực hiện được: {name} đã trả {id} về lúc {at}, trước quyết định của bạn.",
+    approveOk: "Duyệt câu",
+    approved: "Đã duyệt câu",
+    conflict: "Không thực hiện được: {name} đã trả câu này về lúc {at}, trước quyết định của bạn.",
     emptyQueue: "Không còn câu nào chờ duyệt.",
     toBank: "Mở kho đề",
     denied: "Bạn không có quyền duyệt câu — câu bạn lưu sẽ tự chờ quản trị duyệt.",
@@ -107,7 +107,7 @@
     $("#rq-metrics").innerHTML = [
       [S.mQueue, on ? list.length : "—"],
       [S.mReturned, on ? list.filter(function (x) { return x.notes.length; }).length : "—"],
-      [S.mOldest, on && list.length ? fmt(list[0].q.updatedAt) : "—"]
+      [S.mOldest, on && list.length ? KD.fmtTime(list[0].q.updatedAt, "dd/MM HH:mm") : "—"]
     ].map(function (m) { return '<div class="kd-metric"><span class="kd-metric__label">' + esc(m[0]) + '</span><span class="kd-metric__value">' + esc(m[1]) + "</span></div>"; }).join("");
   }
 
@@ -139,11 +139,11 @@
     body.innerHTML = '<ul class="rq-list" aria-label="' + esc(S.listLabel) + '">' + queue.map(function (x) {
       var q = x.q;
       return '<li><button type="button" class="rq-item" data-id="' + q.id + '" aria-current="' + (q.id === st.sel) + '">' +
-        '<span class="rq-item__top"><span class="kd-mono">' + esc(q.id) + '</span><span class="kd-subtle">' + esc(S.kinds[q.kind]) + "</span>" +
+        '<span class="rq-item__top"><span class="kd-subtle">' + esc(S.kinds[q.kind]) + "</span>" +
         (x.notes.length ? '<span class="kd-pill" data-tone="warn">' + KD.icon("history") + esc(S.returnedPill) + "</span>" : "") +
         (MISSING_MEDIA[q.id] ? '<span class="kd-pill" data-tone="warn">' + KD.icon("warning") + esc(S.noMediaPill) + "</span>" : "") + "</span>" +
-        '<span class="rq-item__prompt">' + esc(q.prompt) + "</span>" +
-        '<span class="rq-item__meta">' + esc(VI.fmt(S.by, { name: userName(q.authorId), v: q.version, at: fmt(q.updatedAt) })) + "</span></button></li>";
+        '<span class="rq-item__prompt">' + esc(KD.mdPlain(q.prompt)) + "</span>" +
+        '<span class="rq-item__meta">' + esc(VI.fmt(S.by, { name: userName(q.authorId), at: KD.fmtTime(q.updatedAt, "dd/MM HH:mm") })) + "</span></button></li>";
     }).join("") + '</ul><section class="kd-card rq-detail" id="rq-detail" aria-labelledby="rq-detail-h"></section>';
     renderDetail();
   }
@@ -167,13 +167,11 @@
     var notes = x.notes.length ? '<section aria-labelledby="rq-notes-h"><h3 class="kd-section-title" id="rq-notes-h" style="font-size:var(--kd-fs-md)">' + esc(S.notes) + '</h3><ul class="rq-notes">' + x.notes.map(function (n) {
       return '<li><div class="kd-subtle">' + esc(VI.fmt(S.noteItem, { at: fmt(n.at), by: userName(n.by) })) + "</div><div>" + esc(n.note) + "</div></li>";
     }).join("") + "</ul></section>" : "";
-    box.innerHTML = '<div class="rq-head"><h2 id="rq-detail-h">' + esc(q.id) + '</h2><span class="ant-tag ant-tag-filled ant-tag-default" title="' + esc(VI.questionStatus.DRAFT_hint) + '">' + KD.icon("edit") + "<span>" + esc(VI.questionStatus.DRAFT) + "</span></span>" +
-      (q.isPractical ? '<span class="kd-pill" data-tone="accent">' + esc(S.practicePill) + "</span>" : "") +
-      '<span class="kd-subtle">' + esc(S.kinds[q.kind]) + " · " + esc(VI.fmt(S.by, { name: userName(q.authorId), v: q.version, at: fmt(q.updatedAt) })) + "</span>" +
-      '<div class="rq-head__actions"><a class="' + BTN.text + '" href="' + esc(link("question-edit.html", "id=" + q.id)) + '"><span>' + esc(S.openEditor) + "</span></a>" +
+    box.innerHTML = '<div class="rq-head"><span class="kd-subtle">' + esc(VI.fmt(S.byFull, { kind: S.kinds[q.kind], name: userName(q.authorId), v: q.version, at: fmt(q.updatedAt) })) + "</span>" +
+      '<div class="rq-head__actions"><a class="' + BTN.normal + '" href="' + esc(link("question-edit.html", "id=" + q.id)) + '"><span class="ant-btn-icon">' + KD.icon("edit") + "</span><span>" + esc(S.openEditor) + "</span></a>" +
       '<button type="button" class="' + BTN.normal + '" data-act="reject"><span>' + esc(S.reject) + "</span></button>" +
       '<button type="button" class="' + BTN.primary + '" data-act="approve"><span class="ant-btn-icon">' + KD.icon("check") + "</span><span>" + esc(S.approve) + "</span></button></div></div>" +
-      '<p class="rq-prompt">' + esc(q.prompt) + "</p>" +
+      '<h2 class="rq-prompt" id="rq-detail-h">' + KD.md(q.prompt, true) + "</h2>" +
       '<dl class="rq-dl">' + dl + "</dl>" + notes;
   }
 
@@ -186,40 +184,40 @@
     var other = A.users.filter(function (u) { return u.username === "admin.tuan3"; })[0] || A.users[1];
     var at = new Date().toISOString();
     x.notes.push({ at: at, by: other.id, note: "Đáp án cần nêu rõ cách viết chấp nhận được." });
-    KD.toast(VI.fmt(S.conflict, { name: other.displayName, id: x.q.id, at: fmt(at) }), "error", { duration: 8000 });
+    KD.toast(VI.fmt(S.conflict, { name: other.displayName, at: KD.fmtTime(at, "HH:mm:ss") }), "error", { duration: 8000 });
     render();
     return true;
   }
   function reveal(btn) {
     var q = current().q;
     if (st.revealed[q.id]) { delete st.revealed[q.id]; renderDetail(); return; }
-    KD.mockAsync({ btn: btn, loading: VI.toast.loading, success: VI.fmt(S.answerLogged, { id: q.id }) }).then(function (ok) {
+    KD.mockAsync({ btn: btn, loading: VI.toast.loading, success: S.answerLogged }).then(function (ok) {
       if (ok) { st.revealed[q.id] = true; renderDetail(); }
     });
   }
   function reject(btn) {
     var x = current();
-    KD.prompt({ title: VI.fmt(S.rejectTitle, { id: x.q.id }), body: S.rejectBody, label: S.rejectLabel, placeholder: S.rejectPh, multiline: true, required: true, okText: S.rejectOk }).then(function (note) {
+    KD.prompt({ title: S.rejectTitle, body: VI.fmt(S.rejectBody, { prompt: KD.mdPlain(x.q.prompt) }), label: S.rejectLabel, placeholder: S.rejectPh, multiline: true, required: true, okText: S.rejectOk }).then(function (note) {
       if (note == null) return;
       KD.mockAsync({ btn: btn, loading: VI.toast.processing }).then(function () {
         if (rejectedByOtherSession(x)) return;
         x.notes.push({ at: new Date().toISOString(), by: A.users.filter(function (u) { return u.roles.indexOf("admin") >= 0; })[0].id, note: note });
-        KD.toast(VI.fmt(S.rejected, { id: x.q.id }), "success");
+        KD.toast(S.rejected, "success");
         render();
       });
     });
   }
   function approve(btn) {
     var x = current();
-    var body = S.approveBody + (MISSING_MEDIA[x.q.id] ? "\n\n" + S.approveMedia : "") + "\n\n" + S.approveOneWay;
-    KD.confirm({ title: VI.fmt(S.approveTitle, { id: x.q.id }), body: body, okText: VI.fmt(S.approveOk, { id: x.q.id }) }).then(function (ok) {
+    var body = VI.fmt(S.approveBody, { prompt: KD.mdPlain(x.q.prompt) }) + (MISSING_MEDIA[x.q.id] ? "\n\n" + S.approveMedia : "") + "\n\n" + S.approveOneWay;
+    KD.confirm({ title: S.approveTitle, body: body, okText: S.approveOk }).then(function (ok) {
       if (!ok) return;
       KD.mockAsync({ btn: btn, loading: VI.toast.processing }).then(function () {
         if (rejectedByOtherSession(x)) return;
         var i = queue.indexOf(x);
         queue.splice(i, 1);
         st.sel = queue.length ? queue[Math.min(i, queue.length - 1)].q.id : null; /* chuyển sang câu kế để duyệt liền mạch */
-        KD.toast(VI.fmt(S.approved, { id: x.q.id }), "success");
+        KD.toast(S.approved, "success");
         render();
         var next = st.sel && $('[data-id="' + st.sel + '"]'); if (next) next.focus();
       });

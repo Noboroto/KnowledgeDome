@@ -25,11 +25,11 @@
     create: "Tạo tài khoản",
     cAccount: "Tài khoản", cRole: "Vai", cScopes: "Phạm vi", cStatus: "Trạng thái", cLogin: "Đăng nhập cuối", cActions: "Thao tác",
     active: "Đang hoạt động", inactive: "Đã vô hiệu hoá", never: "Chưa đăng nhập",
-    system: "Hệ thống", contestScope: "Contest · {name}",
+    system: "Toàn hệ thống", contestScope: "{name}",
     assign: "Gán phạm vi…", disable: "Vô hiệu hoá…", enable: "Kích hoạt lại",
     revokeAria: "Thu hồi phạm vi {scope}",
-    locked: "Đang khoá: {match} chưa đóng sổ", lockedShort: "Đang khoá",
-    lockedTip: "Khoá đến khi trận đóng sổ",
+    locked: "Đang trong trận: {match} chưa kết thúc", lockedShort: "Đang trong trận",
+    lockedTip: "Chưa đổi được tới khi trận kết thúc",
     assignTitle: "Gán phạm vi cho {user}",
     assignBody: "Có hiệu lực ngay, kể cả khi trận đang chạy.",
     assignLabel: "Phạm vi", assignOk: "Gán phạm vi", assignNone: "Vai {role} không còn phạm vi nào để gán thêm.",
@@ -43,25 +43,24 @@
     disableOk: "Vô hiệu hoá tài khoản", disabled: "Đã vô hiệu hoá tài khoản", enabled: "Đã kích hoạt lại tài khoản",
     emptyAccounts: "Chưa có tài khoản nào ngoài tài khoản quản trị đầu tiên", noMatch: "Không có tài khoản khớp bộ lọc",
     /* form tạo tài khoản */
-    formTitle: "Tạo tài khoản", fUser: "Tên đăng nhập", fName: "Họ tên", fRole: "Vai", fScope: "Phạm vi gán đầu tiên", fPass: "Mật khẩu ban đầu",
+    formTitle: "Tạo tài khoản", fUser: "Tên đăng nhập", fName: "Họ tên", fRole: "Vai", fScope: "Phạm vi", fPass: "Mật khẩu ban đầu",
     fUserHint: "Chữ thường, số, dấu chấm. Không đổi được sau khi tạo.", fPassHint: "Người dùng đổi sau lần đăng nhập đầu.",
     required: "Trường bắt buộc", dupUser: "Tên đăng nhập đã tồn tại", badUser: "Chỉ dùng chữ thường không dấu, số và dấu chấm",
-    oneRole: "Mỗi tài khoản một vai.",
     creating: "Đang tạo tài khoản…", created: "Đã tạo tài khoản {user}",
     /* vai */
     rolesTitle: "Vai", seed: "Dựng sẵn", customTag: "Tuỳ biến", createRole: "Tạo vai tuỳ biến…",
     roleScopes: "Gán được ở", members: "{n} tài khoản", seedNote: "Vai dựng sẵn — không sửa được",
-    rename: "Đổi tên…", renameTitle: "Đổi tên vai", renameBody: "Quyền của vai giữ nguyên.", renameOk: "Đổi tên vai", renameLabel: "Tên vai",
+    rename: "Đổi tên…", renameTitle: "Đổi tên vai", renameOk: "Đổi tên vai", renameLabel: "Tên vai",
     renamed: "Đã đổi tên vai",
     newRoleTitle: "Tạo vai tuỳ biến", newRoleBody: "Vai mới chưa có quyền nào — tích quyền sau khi tạo.", newRoleOk: "Tạo vai", newRoleLabel: "Tên vai", newRoleCreated: "Đã tạo vai {name}",
     dangerTitle: "Thao tác thay đổi kết quả trận — cấp riêng từng mục",
     restTitle: "Quyền khác", segLabel: "Nhóm quyền",
-    segSys: "Hệ thống", segPrep: "Contest · chuẩn bị", segRun: "Contest · điều hành trận", segSeat: "Contest · thí sinh và xem",
-    scopeSys: "Hệ thống", scopeCt: "Contest",
-    lockedPermAlert: "Chưa gỡ được {n} quyền khi {match} chưa đóng sổ. Cấp thêm vẫn được.",
+    segSys: "Toàn hệ thống", segPrep: "Chuẩn bị contest", segRun: "Điều hành trận", segSeat: "Thí sinh và người xem",
+    scopeSys: "Toàn hệ thống", scopeCt: "Từng contest",
+    lockedPermAlert: "Chưa gỡ được {n} quyền khi {match} chưa kết thúc. Cấp thêm vẫn được.",
     wrongScopeAll: "Vai này chỉ dùng trong contest — không tích được quyền hệ thống.",
     wrongScope: "Không thuộc phạm vi gán của vai này",
-    lockedPerm: "Chưa gỡ được khi {match} chưa đóng sổ",
+    lockedPerm: "Chưa gỡ được khi {match} chưa kết thúc",
     saveBag: "Lưu quyền", bagSaved: "Đã lưu — áp ngay cho {n} tài khoản mang vai",
     mcRule: "Quyền \"{mc}\" không đi chung với quyền thao tác trận: {list}",
     count: "{on}/{total} mục", dirtyBag: "Quyền có thay đổi chưa lưu"
@@ -73,22 +72,22 @@
     ["003", "question.edit.any", "Sửa câu của người khác", "sys"], ["004", "question.approve", "Duyệt câu hỏi", "sys"],
     ["005", "question.reject", "Trả câu về chờ duyệt kèm ghi chú", "sys"], ["006", "question.read", "Xem câu hỏi, không kèm đáp án", "sys"],
     ["007", "question.readAnswer", "Xem đáp án trong kho", "sys"], ["008", "question.search", "Tìm kiếm, lọc, sắp xếp kho đề", "sys"],
-    ["009", "questionSet.manage", "Tạo và sửa bộ đề", "sys"], ["010", "questionSet.publish", "Đặt bộ đề thành public", "sys"],
+    ["009", "questionSet.manage", "Tạo và sửa bộ đề", "sys"], ["010", "questionSet.publish", "Đặt bộ đề thành công khai", "sys"],
     ["011", "question.markUsed.bulk", "Đánh dấu đã dùng hàng loạt", "sys"], ["012", "user.manage", "Tạo, sửa, vô hiệu hoá tài khoản", "sys"],
     ["013", "role.manage", "Định nghĩa vai tuỳ biến", "sys"], ["014", "role.assign.system", "Gán vai ở phạm vi hệ thống", "sys"],
-    ["015", "audit.read", "Đọc nhật ký toàn bản cài", "sys"], ["016", "package.export", "Xuất gói contest", "sys"],
+    ["015", "audit.read", "Xem nhật ký toàn hệ thống", "sys"], ["016", "package.export", "Xuất gói contest", "sys"],
     ["017", "package.import", "Nhập gói contest", "sys"], ["018", "participants.export", "Xuất danh sách người tham gia", "sys"],
     ["019", "participants.import", "Nhập danh sách người tham gia", "sys"], ["020", "results.export", "Xuất biên bản, kết quả, bản kê", "sys"],
-    ["021", "retention.manage", "Đặt hạn lưu trữ", "sys"], ["063", "retention.purge", "Chạy bước dọn dữ liệu quá hạn", "sys"],
+    ["021", "retention.manage", "Đặt hạn lưu trữ", "sys"], ["063", "retention.purge", "Dọn dữ liệu quá hạn", "sys"],
     ["022", "contest.create", "Tạo contest", "ct"], ["023", "contest.edit", "Cấu hình luật, chế độ trả lời, âm thanh", "ct"],
     ["024", "contest.assignSeat", "Gán ghế và vị trí", "ct"], ["025", "role.assign.contest", "Gán vai vận hành trong contest", "ct"],
     ["026", "contest.questionList.edit", "Chọn và sửa danh sách câu đã gán", "ct", 1], ["027", "contest.everPublic.override", "Cho câu từng công khai vào trận chính thức", "ct", 1],
     ["028", "preflight.run", "Kiểm đủ câu", "ct"], ["029", "match.create", "Tạo trận mới", "ct"], ["030", "match.start", "Bắt đầu trận", "ct"],
     ["031", "round.open", "Mở vòng", "ct"], ["032", "round.end", "Kết thúc vòng theo cửa thường", "ct"],
     ["033", "round.skip", "Bỏ vòng", "ct", 1], ["034", "round.rerun", "Chạy lại vòng", "ct", 1], ["035", "round.emergencyEnd", "Kết thúc vòng khẩn cấp", "ct", 1],
-    ["036", "match.finalize", "Chốt trận", "ct"], ["037", "match.cancel", "Huỷ trận — đóng sổ bỏ dở", "ct", 1],
+    ["036", "match.finalize", "Chốt trận", "ct"], ["037", "match.cancel", "Huỷ trận (bỏ dở)", "ct", 1],
     ["038", "question.display", "Hiển thị câu hỏi", "ct"], ["039", "timer.start", "Bắt đầu tính giờ", "ct"], ["040", "practice.start", "Bắt đầu pha thực hành", "ct"],
-    ["041", "judge", "Phán quyết Đúng / Sai / Huỷ kết quả", "ct"], ["042", "signal.approve", "Duyệt tín hiệu ở Vượt chướng ngại vật", "ct"],
+    ["041", "judge", "Phán quyết Đúng / Sai / Huỷ kết quả", "ct"], ["042", "signal.approve", "Duyệt yêu cầu của thí sinh ở Vượt chướng ngại vật", "ct"],
     ["043", "score.adjust", "Điều chỉnh điểm thủ công", "ct", 1], ["044", "answer.reveal", "Mở/đóng đáp án cho mọi vai đang xem", "ct"],
     ["045", "match.readAnswer", "Nhận đáp án câu đang chạy trên màn mình", "ct"], ["046", "crossword.setState", "Đặt trạng thái ô chữ", "ct"],
     ["047", "overlay.announce", "Mở/đóng lớp công bố kết quả", "ct"], ["048", "overlay.pause", "Mở/đóng banner tạm dừng", "ct"],
@@ -98,7 +97,7 @@
     ["055", "seat.buzz", "Bấm chuông", "ct"], ["056", "seat.openObstacle", "Bấm Mở chướng ngại vật", "ct"], ["057", "seat.submitAnswer", "Gửi đáp án", "ct"],
     ["058", "seat.pickRow", "Chọn hàng ngang (chế độ nhập liệu)", "ct"], ["059", "seat.pickPackage", "Chọn gói câu (chế độ nhập liệu)", "ct"],
     ["060", "seat.setHopeStar", "Đặt Ngôi sao hy vọng (chế độ nhập liệu)", "ct"], ["061", "scoreboard.read", "Xem bảng điểm mọi ghế", "ct"],
-    ["062", "audit.readContest", "Đọc nhật ký của một contest", "ct"]
+    ["062", "audit.readContest", "Xem nhật ký của contest", "ct"]
   ].map(function (p) { return { code: p[0], key: p[1], label: p[2], scope: p[3], danger: !!p[4] }; });
   function permByCode(c) { return PERMS.filter(function (p) { return p.code === c; })[0]; }
   /* Permission GHI của trận — PERM-054 không được chung túi với nhóm này (QĐ-093) */
@@ -141,7 +140,7 @@
   function scopeLabel(sc) { return sc === "sys" ? S.system : VI.fmt(S.contestScope, { name: contestName(sc) }); }
   function roleById(id) { return ROLES.filter(function (r) { return r.id === id; })[0]; }
   var OPEN_MATCHES = D.matches.filter(function (m) { return m.status !== "FINISHED"; }); /* LOBBY vẫn khoá */
-  function matchLabel(m) { return contestName(m.contestId) + " · lần chạy " + m.runNo; }
+  function matchLabel(m) { return contestName(m.contestId) + " · trận " + m.runNo; }
   /* Tập được bảo vệ: phiên giữ quyền + tài khoản có thể giành (giữ PERM-053) + MC (giữ PERM-054) */
   function isProtectedRole(role) { var r = roleById(role); return !!r && (r.bag.indexOf("053") >= 0 || r.bag.indexOf("054") >= 0); }
   /* Trận chưa đóng sổ khoá một phép gán: HỆ THỐNG khoá theo MỌI trận, CONTEST theo trận của contest đó */
@@ -206,15 +205,17 @@
     var pages = Math.max(1, Math.ceil(list.length / PAGE));
     if (st.page > pages) st.page = pages;
     var slice = list.slice((st.page - 1) * PAGE, st.page * PAGE);
-    var cols = [{ label: S.cAccount }, { label: S.cRole, w: "11%" }, { label: S.cScopes, w: "24%" }, { label: S.cStatus, w: "15%" },
-      { label: S.cLogin, w: "12%", cls: "kd-col-optional-md" }, { label: S.cActions, w: "22%" }];
+    var cols = [{ label: S.cAccount }, { label: S.cRole, w: "11%" }, { label: S.cScopes, w: "22%" }, { label: S.cStatus, w: "11%" },
+      { label: S.cLogin, w: "12%", cls: "kd-col-optional-md" }, { label: S.cActions, w: "25%" }];
     var rows = slice.map(function (a) {
       var r = roleById(a.role);
       var scopes = a.scopes.map(function (sc) {
         var lk = lockFor(a, sc);
+        /* Tài khoản đã vô hiệu hoá: không có gì để thu hồi ⇒ không hiện nút. Phép gán bị
+           khoá vì trận chưa kết thúc vẫn hiện nút khoá kèm lý do (FR-030). */
         return '<span class="us-scope" title="' + esc(scopeLabel(sc)) + '">' + tag(scopeLabel(sc), sc === "sys" ? "blue" : "") +
-          btn(VI.fmt(S.revokeAria, { scope: scopeLabel(sc) }), { kind: "text", sm: true, iconOnly: true, icon: lk ? "lock" : "close", disabled: !!lk || !a.active,
-            title: lk ? S.lockedTip : VI.fmt(S.revokeAria, { scope: scopeLabel(sc) }), attrs: ' data-act="revoke" data-id="' + a.id + '" data-scope="' + sc + '"' }) + "</span>";
+          (a.active ? btn(VI.fmt(S.revokeAria, { scope: scopeLabel(sc) }), { kind: "text", sm: true, iconOnly: true, icon: lk ? "lock" : "close", disabled: !!lk,
+            title: lk ? S.lockedTip : VI.fmt(S.revokeAria, { scope: scopeLabel(sc) }), attrs: ' data-act="revoke" data-id="' + a.id + '" data-scope="' + sc + '"' }) : "") + "</span>";
       }).join("");
       var lock = accountLock(a);
         /* Trạng thái bình thường chỉ icon (nhãn ở title/aria-label); bất thường icon + chữ */
@@ -225,7 +226,7 @@
           ? btn(S.disable, { sm: true, kind: "danger", disabled: !!lock, title: lock ? S.lockedTip : "", attrs: ' data-act="disable" data-id="' + a.id + '"' })
           : btn(S.enable, { sm: true, icon: "unlock", attrs: ' data-act="enable" data-id="' + a.id + '"' }));
       return ['<span class="kd-stack kd-stack--tight us-acct" style="gap:0"><strong class="kd-mono">' + esc(a.username) + '</strong><span class="kd-muted">' + esc(a.name) + "</span></span>",
-        '<span class="kd-stack kd-stack--tight" style="gap:0">' + tag(r.name, r.seed ? "processing" : "purple") + (r.seed ? "" : '<span class="kd-subtle">' + esc(S.customTag) + "</span>") + "</span>",
+        '<span class="kd-stack kd-stack--tight us-rolecell" style="gap:0">' + tag(r.name, r.seed ? "processing" : "purple") + (r.seed ? "" : '<span class="kd-subtle">' + esc(S.customTag) + "</span>") + "</span>",
         '<span class="us-scopes">' + scopes + "</span>", '<span class="us-status">' + stHtml + "</span>",
         '<span class="kd-num us-when">' + esc(a.lastLoginAt ? KD.fmtTime(a.lastLoginAt, "dd/MM/yyyy HH:mm") : S.never) + "</span>",
         '<span class="us-actions">' + actions + "</span>"];
@@ -255,7 +256,7 @@
       '<form id="us-form" class="ant-form ant-form-vertical ant-form-css-var kd-grid-2" novalidate>' +
         formItem("us-f-user", S.fUser, '<input id="us-f-user" class="' + INPUT + ' kd-mono" autocomplete="off" aria-describedby="us-f-user-err">', { hint: S.fUserHint, required: true }) +
         formItem("us-f-name", S.fName, '<input id="us-f-name" class="' + INPUT + '" autocomplete="off" aria-describedby="us-f-name-err">', { required: true }) +
-        formItem("us-f-role", S.fRole, '<select id="us-f-role" class="' + INPUT + '">' + roleOpts + "</select>", { hint: S.oneRole, required: true }) +
+        formItem("us-f-role", S.fRole, '<select id="us-f-role" class="' + INPUT + '">' + roleOpts + "</select>", { required: true }) +
         formItem("us-f-scope", S.fScope, '<select id="us-f-scope" class="' + INPUT + '">' + scOpts + "</select>", { required: true }) +
         formItem("us-f-pass", S.fPass, '<input id="us-f-pass" type="password" class="' + INPUT + '" autocomplete="new-password" aria-describedby="us-f-pass-err">', { hint: S.fPassHint, required: true }) +
         '<div class="kd-row kd-row--end kd-span-2">' + btn(VI.actions.cancel, { attrs: ' data-act="cancel-create"' }) + btn(S.create, { kind: "primary", submit: true, attrs: ' id="us-f-submit"' }) + "</div>" +
@@ -439,7 +440,7 @@
   }
   function doRename() {
     var role = roleById(st.role);
-    KD.prompt({ title: S.renameTitle, body: S.renameBody, label: S.renameLabel, okText: S.renameOk, value: role.name }).then(function (name) {
+    KD.prompt({ title: S.renameTitle, label: S.renameLabel, okText: S.renameOk, value: role.name }).then(function (name) {
       if (!name) return;
       KD.mockAsync({ loading: VI.toast.saving, success: S.renamed }).then(function (ok) { if (ok) { role.name = name; render(); } });
     });

@@ -15,6 +15,7 @@
     createLabel: "Tên bộ đề",
     created: "Đã tạo bộ \"{name}\"",
     rename: "Đổi tên…",
+    renameLabelA11y: "Đổi tên bộ đề",
     renameTitle: "Đổi tên bộ đề",
     renameOk: "Lưu tên mới",
     renamed: "Đã đổi tên bộ",
@@ -24,35 +25,35 @@
     publicSet: "Bộ công khai",
     privateSet: "Bộ riêng tư",
     count: "{n} câu",
-    owner: "Người tạo: {name}",
+    owner: "{name}",
     publicLabel: "Bộ đề công khai",
     on: "Bật", off: "Tắt",
     publicTitle: "Đặt bộ \"{name}\" thành công khai?",
     publicBody: "Mọi câu trong bộ chuyển sang hiển thị Công khai.",
-    publicNew: "{n} câu sẽ mang dấu \"Đã từng công khai\" lần đầu: {ids}.",
+    publicNew: "{n} câu sẽ mang dấu \"Đã từng công khai\" lần đầu.",
     publicNone: "Mọi câu trong bộ đã mang dấu \"Đã từng công khai\" từ trước.",
-    oneWay: "Dấu \"Đã từng công khai\" là một chiều: đặt bộ về riêng tư, gỡ câu khỏi bộ hay xoá mềm câu đều không xoá được dấu này. Câu mang dấu bị chặn mặc định khi gán vào trận chính thức.",
+    oneWay: "Dấu này không gỡ được — kể cả khi đặt bộ về riêng tư, gỡ câu khỏi bộ hay xoá câu. Câu mang dấu bị chặn khi đưa vào contest chính thức, trừ khi ép thêm.",
     publicOk: "Đặt bộ đề công khai",
     publicDone: "Bộ đã công khai — {n} câu mới mang dấu \"Đã từng công khai\"",
     privateDone: "Bộ đã về riêng tư. Dấu \"Đã từng công khai\" của các câu giữ nguyên.",
     add: "Thêm câu…",
     addTitle: "Thêm câu vào \"{name}\"",
     addOk: "Thêm vào bộ",
-    addSearch: "Tìm mã hoặc đề",
-    addKind: "Kho",
-    addKindAll: "Mọi kho",
+    addSearch: "Tìm theo đề",
+    addKind: "Vòng",
+    addKindAll: "Mọi vòng",
     addInSet: "Đã trong bộ",
     addNone: "Chưa chọn câu nào",
     addEmpty: "Không còn câu nào khớp",
     addPublicTitle: "Thêm {n} câu vào bộ công khai?",
-    addPublicBody: "{k} câu sẽ mang dấu \"Đã từng công khai\" lần đầu: {ids}.",
+    addPublicBody: "{k} câu sẽ mang dấu \"Đã từng công khai\" lần đầu.",
     addPublicOk: "Thêm và gắn dấu Đã từng công khai",
     added: "Đã thêm {n} câu vào bộ",
     remove: "Gỡ khỏi bộ",
-    removeLabel: "Gỡ {id} khỏi bộ",
-    removed: "Đã gỡ {id} khỏi bộ",
-    removedPublic: "Đã gỡ {id} — dấu \"Đã từng công khai\" giữ nguyên",
-    cId: "Mã", cPrompt: "Đề", cStatus: "Trạng thái", cVis: "Hiển thị", cOther: "Thuộc bộ khác", cActions: "Thao tác",
+    removeLabel: "Gỡ khỏi bộ: {q}",
+    removed: "Đã gỡ câu khỏi bộ",
+    removedPublic: "Đã gỡ câu — dấu \"Đã từng công khai\" giữ nguyên",
+    cPrompt: "Đề", cStatus: "Trạng thái", cVis: "Hiển thị", cOther: "Thuộc bộ khác", cActions: "Thao tác",
     otherNone: "—",
     edit: "Mở câu",
     emptySet: "Bộ chưa có câu nào.",
@@ -112,7 +113,7 @@
   function setPill(s) {
     return s.public
       ? '<span class="kd-pill" data-tone="info">' + KD.icon("eye") + esc(S.publicSet) + "</span>"
-      : '<span class="kd-pill">' + KD.icon("lock") + esc(S.privateSet) + "</span>";
+      : '<span class="kd-status" title="' + esc(S.privateSet) + '">' + KD.icon("lock", { label: S.privateSet }) + "</span>"; /* riêng tư là mặc định ⇒ chỉ icon có nhãn */
   }
   function statusTag(q) {
     /* Đã duyệt: chỉ icon có nhãn; chờ duyệt: icon + chữ */
@@ -123,8 +124,9 @@
   function visTags(id) {
     var h = isPublicQ(id)
       ? '<span class="kd-pill" data-tone="info" title="' + esc(VI.visibility.derivedHint) + '">' + KD.icon("eye") + esc(VI.visibility.public) + "</span>"
-      : '<span class="kd-pill" title="' + esc(VI.visibility.derivedHint) + '">' + KD.icon("lock") + esc(VI.visibility.private) + "</span>";
-    if (everPublic[id]) h += '<span class="kd-pill" data-tone="warn">' + KD.icon("warning") + esc(VI.visibility.everPublic) + "</span>";
+      : '<span class="kd-status" title="' + esc(VI.visibility.private + " — " + VI.visibility.derivedHint) + '">' + KD.icon("lock", { label: VI.visibility.private }) + "</span>"; /* riêng tư là bình thường ⇒ chỉ icon có nhãn */
+    /* câu đang công khai thì hiển nhiên đã từng công khai — chỉ nêu dấu một chiều khi câu đã về riêng tư */
+    if (everPublic[id] && !isPublicQ(id)) h += '<span class="kd-pill" data-tone="warn">' + KD.icon("warning") + esc(VI.visibility.everPublic) + "</span>";
     return h;
   }
 
@@ -176,12 +178,12 @@
     var pages = Math.max(1, Math.ceil(ids.length / PAGE_SIZE));
     st.page = Math.min(st.page, pages);
     var slice = ids.slice((st.page - 1) * PAGE_SIZE, st.page * PAGE_SIZE);
-    var head = '<div class="sets-head"><h2 id="sets-detail-h">' + esc(s.name) + "</h2>" + setPill(s) +
+    var head = '<div class="sets-head"><h2 id="sets-detail-h">' + esc(s.name) + "</h2>" +   /* công tắc «Bộ đề công khai» bên phải đã nói chế độ của bộ */
       '<span class="kd-subtle">' + esc(VI.fmt(S.owner, { name: userName(s.ownerId) })) + " · " + esc(VI.fmt(S.count, { n: ids.length })) + "</span>" +
       '<div class="sets-head__actions">' +
       '<span class="sets-public"><span id="sw-public-l">' + esc(S.publicLabel) + '</span><button type="button" id="sw-public" role="switch" aria-labelledby="sw-public-l" aria-checked="' + s.public + '" class="ant-switch' + (s.public ? " ant-switch-checked" : "") +
         '"><div class="ant-switch-handle"></div><span class="ant-switch-inner"><span class="ant-switch-inner-checked">' + S.on + '</span><span class="ant-switch-inner-unchecked">' + S.off + "</span></span></button></span>" +
-      '<button type="button" class="' + BTN.text + '" data-act="rename"><span>' + esc(S.rename) + "</span></button>" +
+      '<button type="button" class="' + BTN.normal + '" data-act="rename" aria-label="' + esc(S.renameLabelA11y) + '"><span class="ant-btn-icon">' + KD.icon("edit") + "</span><span>" + esc(S.rename) + "</span></button>" +
       '<button type="button" class="' + BTN.normal + '" data-act="add"><span class="ant-btn-icon">' + KD.icon("plus") + "</span><span>" + esc(S.add) + "</span></button></div></div>";
     var table;
     if (!ids.length) {
@@ -191,18 +193,17 @@
         var q = byId[id];
         var others = sets.filter(function (o) { return o.id !== s.id && o.questionIds.indexOf(id) >= 0; }).map(function (o) { return o.name; });
         return '<tr class="ant-table-row">' +
-          '<td class="ant-table-cell" data-label="' + esc(S.cId) + '"><span class="kd-mono">' + esc(id) + '</span><div class="kd-subtle">' + esc(S.kinds[q.kind]) + "</div></td>" +
-          '<td class="ant-table-cell" data-label="' + esc(S.cPrompt) + '"><span class="kd-ellipsis" style="display:block" title="' + esc(q.prompt) + '">' + esc(q.prompt) + "</span></td>" +
+          '<td class="ant-table-cell sets-cell-prompt" data-label="' + esc(S.cPrompt) + '"><span class="kd-ellipsis sets-prompt" title="' + esc(KD.mdPlain(q.prompt)) + '">' + esc(KD.mdPlain(q.prompt)) + '</span><span class="kd-subtle">' + esc(S.kinds[q.kind]) + "</span></td>" +
           '<td class="ant-table-cell" data-label="' + esc(S.cStatus) + '">' + statusTag(q) + "</td>" +
           '<td class="ant-table-cell" data-label="' + esc(S.cVis) + '"><div class="sets-tags">' + visTags(id) + "</div></td>" +
           '<td class="ant-table-cell kd-col-optional-md" data-label="' + esc(S.cOther) + '">' + (others.length ? esc(others.join(", ")) : S.otherNone) + "</td>" +
           '<td class="ant-table-cell" data-label="' + esc(S.cActions) + '"><div class="kd-row kd-row--nowrap">' +
-            '<a class="' + BTN.text + ' ant-btn-sm" href="' + esc(link("question-edit.html", "id=" + id)) + '"><span>' + esc(S.edit) + "</span></a>" +
-            '<button type="button" class="' + BTN.text + ' ant-btn-sm" data-remove="' + id + '" aria-label="' + esc(VI.fmt(S.removeLabel, { id: id })) + '"><span>' + esc(S.remove) + "</span></button></div></td></tr>";
+            '<a class="' + BTN.normal + ' ant-btn-sm" href="' + esc(link("question-edit.html", "id=" + id)) + '"><span>' + esc(S.edit) + "</span></a>" +
+            '<button type="button" class="' + BTN.text + ' ant-btn-sm" data-remove="' + id + '" aria-label="' + esc(VI.fmt(S.removeLabel, { q: KD.mdPlain(q.prompt) })) + '"><span>' + esc(S.remove) + "</span></button></div></td></tr>";
       }).join("");
       table = '<div class="ant-table-wrapper ant-table-css-var kd-table-cards sets-table"><div class="ant-table ant-table-small ant-table-css-var"><div class="ant-table-container"><div class="ant-table-content"><table style="table-layout:fixed">' +
-        '<colgroup><col style="width:110px"><col><col style="width:110px"><col style="width:220px"><col class="kd-col-optional-md" style="width:170px"><col style="width:170px"></colgroup>' +
-        '<thead class="ant-table-thead"><tr>' + [S.cId, S.cPrompt, S.cStatus, S.cVis, [S.cOther, "kd-col-optional-md"], S.cActions].map(function (c) {
+        '<colgroup><col><col style="width:96px"><col style="width:170px"><col class="kd-col-optional-md" style="width:150px"><col style="width:170px"></colgroup>' +
+        '<thead class="ant-table-thead"><tr>' + [S.cPrompt, S.cStatus, S.cVis, [S.cOther, "kd-col-optional-md"], S.cActions].map(function (c) {
           var lab = typeof c === "string" ? c : c[0], cls = typeof c === "string" ? "" : " " + c[1];
           return '<th class="ant-table-cell' + cls + '" scope="col">' + esc(lab) + "</th>";
         }).join("") + '</tr></thead><tbody class="ant-table-tbody">' + rows + "</tbody></table></div></div></div></div>" +
@@ -221,7 +222,7 @@
       return;
     }
     var fresh = s.questionIds.filter(function (id) { return byId[id] && !everPublic[id]; });
-    var body = S.publicBody + "\n\n" + (fresh.length ? VI.fmt(S.publicNew, { n: fresh.length, ids: fresh.join(", ") }) : S.publicNone) + "\n\n" + S.oneWay;
+    var body = S.publicBody + "\n\n" + (fresh.length ? VI.fmt(S.publicNew, { n: fresh.length }) : S.publicNone) + "\n\n" + S.oneWay;
     KD.confirm({ title: VI.fmt(S.publicTitle, { name: s.name }), body: body, okText: S.publicOk }).then(function (ok) {
       if (!ok) return;
       KD.mockAsync({ btn: btn, loading: VI.toast.saving, success: VI.fmt(S.publicDone, { n: fresh.length }) }).then(function (done) {
@@ -245,12 +246,12 @@
     function draw() {
       var t = fold($("[data-pk-text]", wrap).value.trim()), k = $("[data-pk-kind]", wrap).value;
       var items = questions.filter(function (q) {
-        return (!k || q.kind === k) && (!t || fold(q.id + " " + q.prompt).indexOf(t) >= 0);
+        return (!k || q.kind === k) && (!t || fold(q.id + " " + KD.mdPlain(q.prompt)).indexOf(t) >= 0);
       });
       $("[data-pk-list]", wrap).innerHTML = items.length ? items.map(function (q) {
         var inSet = s.questionIds.indexOf(q.id) >= 0, on = inSet || !!picked[q.id];
         return "<li>" + '<label class="ant-checkbox-wrapper ant-checkbox-css-var"><span class="ant-checkbox' + (on ? " ant-checkbox-checked" : "") + '"><input type="checkbox" class="ant-checkbox-input" data-pk="' + q.id + '"' + (on ? " checked" : "") + (inSet ? " disabled" : "") + "></span>" +
-          '<span><span class="kd-mono">' + esc(q.id) + "</span> " + esc(q.prompt) + "</span></label>" +
+          '<span>' + esc(KD.mdPlain(q.prompt)) + ' <span class="kd-subtle">· ' + esc(S.kinds[q.kind]) + "</span></span></label>" +
           '<span class="sets-tags">' + (inSet ? '<span class="kd-pill">' + esc(S.addInSet) + "</span>" : "") + (everPublic[q.id] ? '<span class="kd-pill" data-tone="warn">' + KD.icon("warning") + esc(VI.visibility.everPublic) + "</span>" : "") + "</span></li>";
       }).join("") : '<li class="kd-subtle">' + esc(S.addEmpty) + "</li>";
       var n = Object.keys(picked).length;
@@ -280,7 +281,7 @@
         });
       };
       if (!fresh.length) { go(); return; }
-      KD.confirm({ title: VI.fmt(S.addPublicTitle, { n: ids.length }), body: VI.fmt(S.addPublicBody, { k: fresh.length, ids: fresh.join(", ") }) + "\n\n" + S.oneWay, okText: S.addPublicOk })
+      KD.confirm({ title: VI.fmt(S.addPublicTitle, { n: ids.length }), body: VI.fmt(S.addPublicBody, { k: fresh.length }) + "\n\n" + S.oneWay, okText: S.addPublicOk })
         .then(function (ok2) { if (ok2) go(); });
     });
   }
@@ -289,7 +290,7 @@
     var s = current();
     if (!s) return;
     /* Hoàn tác được (thêm lại vào bộ) ⇒ chạy ngay, không dialog (AGENTS §5 Luồng UX 5) */
-    KD.mockAsync({ btn: btn, loading: VI.toast.saving, success: VI.fmt(everPublic[id] ? S.removedPublic : S.removed, { id: id }) }).then(function (ok) {
+    KD.mockAsync({ btn: btn, loading: VI.toast.saving, success: everPublic[id] ? S.removedPublic : S.removed }).then(function (ok) {
       if (!ok) return;
       s.questionIds = s.questionIds.filter(function (x) { return x !== id; });
       render();

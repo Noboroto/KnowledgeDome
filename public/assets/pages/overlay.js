@@ -9,6 +9,10 @@
    - KHÔNG bị khoá cổng chặn (QĐ-102): trang không đọc match.gateLocked.
    - KHÔNG phím tắt nào: không phím bật đáp án, Esc/H không rời trang (một cú
      bấm nhầm trong phần mềm dựng hình không được làm đổi khung phát sóng).
+   - KHÔNG toast, popup hay dòng diễn biến trên khung phát sóng. Lỗi đường dẫn
+     hiện giữa khung (không còn gì khác để phát); mất kết nối chỉ là một chỉ báo
+     nhỏ ở góc trên phải, tự biến mất khi nối lại.
+   - Motion sân khấu: stage-motion.js (module riêng, tắt theo prefers-reduced-motion).
    - Âm thanh: lớp phủ là nguồn phát mặc định của nhóm khe hướng khán giả
      (FR-074b). Ảnh chụp kịch bản chưa mang sound-cue và contest mẫu chưa gán
      file nào ⇒ im lặng, không báo lỗi (FR-075).
@@ -25,14 +29,13 @@
     checkLink: "Kiểm tra lại đường dẫn lớp phủ trong phần mềm dựng hình.",
     loadError: "Không tải được trạng thái phòng",
     preview: "Xem thử — nền carô là vùng trong suốt",
-    reconnect: "Kết nối lại khi cổng khoá",
-    reconnected: "Lớp phủ đã kết nối lại",
-    reconnecting: "Đang kết nối lại…"
+    reconnect: "Mất kết nối rồi nối lại",
+    reconnecting: "Đang kết nối lại"
   };
 
   var host = document.getElementById("ov-host");
   var frame = document.getElementById("ov-frame");
-  var clockH = null, seen = {}, lastScenario = "lobby";
+  var clockH = null, lastScenario = "lobby";
 
   if (KD.param("bg") === "checker") {
     host.classList.add("kd-checker");
@@ -84,8 +87,17 @@
       ST.decorateSeats(score, sc.seats);
     }
     ST.mountRound(frame, sc);
-    ST.playReveals(frame, seen);
+    if (window.KD_STAGE_MOTION) KD_STAGE_MOTION.play(frame, sc);
   }
+
+  /* Chỉ báo mất kết nối: chấm nhỏ góc trên phải, nằm NGOÀI luồng lưới của khung nên
+     không đẩy đồ hoạ nào. Bộ dựng vẽ lại frame.innerHTML ⇒ chỉ báo gắn vào host. */
+  var conn = document.createElement("div");
+  conn.className = "ov-conn";
+  conn.setAttribute("role", "status");
+  conn.hidden = true;
+  conn.innerHTML = '<span class="kd-spinner" aria-hidden="true"></span><span>' + esc(S.reconnecting) + "</span>";
+  frame.parentElement.appendChild(conn);
 
   document.addEventListener("kd:scenario", function (e) {
     var sc = e.detail;
@@ -104,13 +116,16 @@
   }
 
   KD.renderDemoBar({
-    states: ST.STATES.concat([{ id: "ket-noi-lai", label: S.reconnect }]),
+    states: ST.PUBLIC_STATES.concat([{ id: "ket-noi-lai", label: S.reconnect }]),
     onChange: function (id) {
       if (id !== "ket-noi-lai") { load(id); return; }
       /* Mô phỏng: lớp phủ rớt rồi vào lại đúng URL trong lúc cổng khán giả khoá —
-         nhận lại ảnh chụp hiện tại qua cùng bộ lọc đáp án (FR-014, FR-015) */
-      var t = KD.toast(S.reconnecting, "loading");
-      load(lastScenario).then(function (ok) { ok ? t.update(S.reconnected, "success") : t.update(S.loadError, "error"); });
+         nhận lại ảnh chụp hiện tại qua cùng bộ lọc đáp án (FR-014, FR-015).
+         Nối lại xong thì chỉ báo tự tắt — không báo "đã nối lại" lên khung phát sóng. */
+      conn.hidden = false;
+      setTimeout(function () {
+        load(lastScenario).then(function () { conn.hidden = true; });
+      }, 2500);
     }
   });
 })();

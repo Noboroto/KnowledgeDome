@@ -6,7 +6,7 @@ window.KD_SCENARIO = {
   id: "kd-chung-gianh-quyen",
   label: "Khởi động chung — ghế 3 giành quyền",
   at: "2026-12-08T09:38:21.612+07:00",
-  match: { id: "m-02", contestName: "Olympia tuần 3 — tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "RUNNING", closedReason: null, paused: false, gateLocked: false },
+  match: { id: "m-02", contestName: "Đấu trường tri thức — tuần 3, tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "RUNNING", closedReason: null, paused: false, gateLocked: false },
   round: { type: "khoi-dong", phase: "chung", label: "Khởi động — lượt chung", turnSeat: null },
   seats: [
     { no: 1, name: "Vũ Bình An", school: "THPT Chu Văn An, Hà Nội", score: 60, status: "active" },

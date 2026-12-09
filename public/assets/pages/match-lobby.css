@@ -10,7 +10,7 @@
 .kd-opsbar .ml-bar__room { display: inline-flex; align-items: center; gap: var(--kd-sp-2); color: var(--kd-text-2); font-size: var(--kd-fs-sm); }
 .kd-opsbar .ml-bar__user { display: inline-flex; align-items: center; gap: var(--kd-sp-2); white-space: nowrap; }
 @media (width < 1024px) {
-  .kd-opsbar .ml-bar__ctl, .kd-opsbar .ml-bar__name { display: none; }
+  .kd-opsbar .ml-bar__name { display: none; }
 }
 
 /* ---- tab theo việc ---- */
@@ -34,6 +34,14 @@
 }
 .ml-col { display: grid; gap: var(--kd-sp-3); align-content: start; min-width: 0; }
 @media (width < 1024px) { .ml-grid { grid-template-columns: minmax(0, 1fr); } }
+/* Máy tính bảng: cột phụ xuống dưới, bảng điểm và Chốt trận đứng cạnh nhau thay vì xếp dọc một hàng dài */
+@media (600px <= width < 1024px) {
+  .ml-grid > .ml-col + .ml-col { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .ml-grid > .ml-col + .ml-col > :is(.ml-danger, .ml-factsbox) { grid-column: 1 / -1; }
+}
+/* Chế độ cảm ứng: nút nhỏ trong bảng câu và thẻ vòng cũng đạt vùng chạm 44px */
+html.kd-touch .ml-main .ant-btn-sm, html.kd-touch .ml-tabs .ant-tabs-tab-btn { min-block-size: var(--kd-touch-min); }
+@media (pointer: coarse) { .ml-main .ant-btn-sm, .ml-tabs .ant-tabs-tab-btn { min-block-size: var(--kd-touch-min); } }
 
 .ml-main .kd-panel > .kd-panel__head .ant-tag { margin-inline-end: 0; }
 .ml-panel-title { color: var(--kd-text); font-size: var(--kd-fs-md); }

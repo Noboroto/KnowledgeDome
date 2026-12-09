@@ -63,11 +63,19 @@ window.KD = (function () {
     if (tag === "INPUT") return !/^(button|checkbox|radio|submit|reset|range|color|file)$/i.test(el.type);
     return !!el.isContentEditable;
   }
-  /* Bỏ dấu tiếng Việt để tìm kiếm không phân biệt dấu. */
+  /* Bỏ dấu tiếng Việt để tìm kiếm không phân biệt dấu. NFKD còn đưa chỉ số Unicode
+     của chữ thuần công thức (H₂O, x²) về chữ số thường ⇒ gõ "H2O" vẫn tìm ra. */
   function fold(s) {
-    return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+    return String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
   }
   KD.fold = fold;
+  /* Menu bật lên đang HIỆN (đóng bằng Esc trước mọi việc khác). Menu đã bị ẩn vì
+     bố cục đổi (thanh công cụ không còn tràn) không tính. */
+  KD.openPopup = function () {
+    var list = doc.querySelectorAll("[data-kd-popup]:not([hidden])");
+    for (var i = 0; i < list.length; i++) if (list[i].getClientRects().length) return list[i];
+    return null;
+  };
 
   /* Phân định hoà (GR-022): một nguồn cho phòng chờ và màn kết quả, để hai màn
      không bao giờ xếp hạng khác nhau. TIE_BREAK_RESOLVED bị REVERT thì hết tác dụng;
@@ -105,6 +113,11 @@ window.KD = (function () {
   }
   KD.tieBreak = { latest: tbLatest, valid: tbValid, rank: tbRank };
   KD.esc = esc;
+  /* Đề có định dạng (QĐ-168): đi qua KD.rich khi trang đã nạp rich-text.js;
+     chưa nạp thì rơi về chữ thoát — không bao giờ chèn nguồn chưa lọc. */
+  KD.md = function (src, inline) { return KD.rich ? KD.rich.render(src, { inline: inline }) : esc(src == null ? "" : src); };
+  /* mdPlain trả chữ THUẦN, CHƯA thoát HTML — nơi gọi phải tự esc() trước khi chèn */
+  KD.mdPlain = function (src) { return KD.rich ? KD.rich.plain(src) : String(src == null ? "" : src); };
   KD.t = t;
   KD.param = param;
   KD.onReady = onReady;
@@ -152,7 +165,7 @@ window.KD = (function () {
       if (!o.isDirty() || e.ctrlKey || e.metaKey || e.altKey) return;
       if (doc.querySelector("dialog[open]") || isTyping(e.target)) return;
       /* drawer đang mở: Esc chỉ đóng drawer (handler chung), không phải rời trang */
-      if (e.key === "Escape" && !doc.querySelector(".kd-shell.is-drawer-open")) { e.preventDefault(); e.stopPropagation(); confirmLeave(function () { goBack(o.backHref); }); }
+      if (e.key === "Escape" && !doc.querySelector(".kd-shell.is-drawer-open") && !KD.openPopup()) { e.preventDefault(); e.stopPropagation(); confirmLeave(function () { goBack(o.backHref); }); }
       else if (e.key === "h" || e.key === "H") { e.preventDefault(); e.stopPropagation(); confirmLeave(function () { location.href = "index.html"; }); }
     }, true);
     return function (go) { if (o.isDirty()) confirmLeave(go); else go(); };
@@ -556,6 +569,14 @@ window.KD = (function () {
       if (dialogOpen) return; /* <dialog> tự xử lý Esc qua sự kiện cancel */
       var shell = doc.querySelector(".kd-shell.is-drawer-open");
       if (shell) { KD.drawer(false); return; }
+      /* menu bật lên (data-kd-popup) đang mở: Esc chỉ đóng menu, trả focus về nút mở */
+      var pop = KD.openPopup();
+      if (pop) {
+        e.preventDefault(); pop.hidden = true;
+        var trig = pop.previousElementSibling;
+        if (trig) { trig.setAttribute("aria-expanded", "false"); trig.focus(); }
+        return;
+      }
       if (typing) { e.target.blur(); return; }
       if (doc.body.hasAttribute("data-no-back")) return;
       goBack(doc.body.dataset.backHref);
@@ -646,7 +667,7 @@ window.KD = (function () {
     ] },
     { group: "groupSystem", items: [
       { id: "users", href: "users.html", icon: "team", screen: "S-31", roles: ["admin"] },
-      { id: "package", href: "package.html", icon: "import", screen: "S-33", roles: ["admin"] },
+      { id: "package", href: "package.html", icon: "import", screen: "S-33", roles: ["admin", "setter"] },
       { id: "audit", href: "audit.html", icon: "file-search", screen: "S-35", roles: ["admin"] },
       { id: "retention", href: "retention.html", icon: "clear", screen: "S-36", roles: ["admin"] }
     ] }
@@ -845,8 +866,10 @@ window.KD = (function () {
       if (opts.sort === "rank" && s.rank) flags.push('<span class="kd-pill" data-tone="accent">' + esc(VI.fmt(VI.scoreboard.rank, { n: s.rank })) + "</span>");
       if (s.status === "forfeit") flags.push('<span class="kd-pill">' + KD.icon("stop") + esc(VI.seat.forfeit) + "</span>");
       if (s.status === "disabled") flags.push('<span class="kd-pill">' + KD.icon("stop") + esc(VI.seat.disabled) + "</span>");
-      if (s.status === "disconnected") flags.push('<span class="kd-pill" data-tone="warn">' + KD.icon("warning") + esc(VI.seat.disconnected) + "</span>");
+      /* khán giả, lớp phủ không thấy hậu trường: mất kết nối chỉ báo cho người vận hành */
+      if (s.status === "disconnected" && !doc.body.classList.contains("kd-fam-stage")) flags.push('<span class="kd-pill" data-tone="warn">' + KD.icon("warning") + esc(VI.seat.disconnected) + "</span>");
       if (s.turn) flags.push('<span class="kd-pill" data-tone="info">' + KD.icon("right") + esc(VI.seat.turn) + "</span>");
+      /* màn khán giả chỉ còn cờ này báo người giữ quyền — giữ chữ, không chỉ bằng màu */
       if (s.holder) flags.push('<span class="kd-pill" data-tone="ok">' + KD.icon("bell") + esc(VI.seat.holder) + "</span>");
       if (s.eliminated) flags.push('<span class="kd-pill" data-tone="err">' + KD.icon("close") + esc(VI.seat.eliminated) + "</span>");
       return '<li class="kd-seat" data-seat="' + s.no + '" data-status="' + esc(s.status || "active") + '"' +
@@ -862,19 +885,26 @@ window.KD = (function () {
   };
 
   /* --------------------------------------------------------- ô chữ VCNV -- */
-  /* KD.renderVcnv(el, board) — board: { rows: [{ no, letters, state, text? }], center: { state }, pieces? }
-     state: cho | da-hoi | mo. text CHỈ có khi hàng đã mở (dữ liệu public). */
-  KD.renderVcnv = function (el, board) {
-    var stateLabel = { cho: VI.vcnv.waiting, "da-hoi": VI.vcnv.asked, mo: VI.vcnv.open };
-    var stateIcon = { cho: "clock-circle", "da-hoi": "stop", mo: "check-circle" };
+  /* KD.renderVcnv(el, board, opts) — board: { rows: [{ no, letters, state, text? }], center: { state }, pieces? }
+     state: cho | da-hoi | mo. text CHỈ có khi hàng đã mở (dữ liệu public).
+     opts.askingRow: hàng của câu đang mở ⇒ nhãn "Đang hỏi" thay cho "Không ai giải". */
+  KD.vcnvAskingRow = function (sc) {
+    var q = sc && sc.question;
+    return q && q.phase !== "closed" && q.obstacle && typeof q.obstacle.row === "number" ? q.obstacle.row : null;
+  };
+  KD.renderVcnv = function (el, board, opts) {
+    var asking = opts && opts.askingRow;
+    var stateLabel = { cho: VI.vcnv.waiting, "da-hoi": VI.vcnv.asked, mo: VI.vcnv.open, asking: VI.vcnv.asking };
+    var stateIcon = { cho: "clock-circle", "da-hoi": "stop", mo: "check-circle", asking: "play-circle" };
     el.classList.add("kd-vcnv");
     var rows = board.rows.map(function (r) {
       var letters = r.state === "mo" && r.text ? r.text.replace(/\s+/g, "").split("") : new Array(r.letters).fill("");
-      return '<li class="kd-vcnv__row" data-state="' + r.state + '">' +
+      var st = r.no === asking && r.state !== "mo" ? "asking" : r.state;
+      return '<li class="kd-vcnv__row" data-state="' + st + '">' +
         '<span class="kd-vcnv__no" aria-hidden="true">' + r.no + "</span>" +
         '<span class="kd-vcnv__cells" aria-label="' + esc(VI.fmt(VI.vcnv.row, { n: r.no }) + ", " + VI.fmt(VI.vcnv.letters, { n: r.letters })) + '">' +
         letters.map(function (c) { return '<span class="kd-vcnv__cell" aria-hidden="true">' + esc(c) + "</span>"; }).join("") + "</span>" +
-        '<span class="kd-vcnv__state">' + KD.icon(stateIcon[r.state]) + " " + esc(stateLabel[r.state]) + "</span></li>";
+        '<span class="kd-vcnv__state">' + KD.icon(stateIcon[st]) + " " + esc(stateLabel[st]) + "</span></li>";
     }).join("");
     var pieces = board.rows.slice(0, 4).map(function (r) {
       return '<span class="kd-vcnv__piece" data-state="' + r.state + '">' + (r.state === "mo" ? "" : r.no) + "</span>";
@@ -1038,7 +1068,7 @@ window.KD = (function () {
     el.getAnimations().forEach(function (a) { a.cancel(); });
     if (!KD.motion.enabled()) return null;
     opts = Object.assign({ duration: 320, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }, opts || {});
-    opts.duration = Math.min(opts.duration, 400); /* trần 400ms mỗi hiệu ứng */
+    opts.duration = Math.min(opts.duration, 400); /* trần 400ms mỗi hiệu ứng WAAPI; hiệu ứng sân khấu dài hơn (đếm điểm, quầng sáng) sống ở pages/stage-motion.css, cùng cổng KD.motion.enabled() */
     return el.animate(keyframes, opts);
   };
 

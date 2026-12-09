@@ -5,7 +5,7 @@ window.KD_SCENARIO = {
   id: "kd-rieng-mo",
   label: "Khởi động riêng — câu đang mở",
   at: "2026-12-08T09:24:08.900+07:00",
-  match: { id: "m-02", contestName: "Olympia tuần 3 — tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "RUNNING", closedReason: null, paused: false, gateLocked: false },
+  match: { id: "m-02", contestName: "Đấu trường tri thức — tuần 3, tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "RUNNING", closedReason: null, paused: false, gateLocked: false },
   round: { type: "khoi-dong", phase: "rieng", label: "Khởi động — lượt riêng", turnSeat: 2 },
   seats: [
     { no: 1, name: "Vũ Bình An", school: "THPT Chu Văn An, Hà Nội", score: 40, status: "active" },
@@ -23,5 +23,5 @@ window.KD_SCENARIO = {
   buzzer: null,
   vcnv: null,
   ranking: null,
-  events: [{ at: "2026-12-08T09:24:08+07:00", text: "Bắt đầu tính giờ câu 3 của ghế 2." }]
+  events: [{ at: "2026-12-08T09:24:08+07:00", text: "Câu 3 của ghế 2 — bắt đầu tính giờ." }]
 };

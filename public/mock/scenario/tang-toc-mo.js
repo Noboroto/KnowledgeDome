@@ -8,7 +8,7 @@ window.KD_SCENARIO = {
   id: "tang-toc-mo",
   label: "Tăng tốc — câu đang mở",
   at: "2026-12-08T10:01:11.600+07:00",
-  match: { id: "m-02", contestName: "Olympia tuần 3 — tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "RUNNING", closedReason: null, paused: false, gateLocked: false },
+  match: { id: "m-02", contestName: "Đấu trường tri thức — tuần 3, tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "RUNNING", closedReason: null, paused: false, gateLocked: false },
   round: { type: "tang-toc", phase: null, label: "Tăng tốc", turnSeat: null },
   seats: [
     { no: 1, name: "Vũ Bình An", school: "THPT Chu Văn An, Hà Nội", score: 105, status: "active" },

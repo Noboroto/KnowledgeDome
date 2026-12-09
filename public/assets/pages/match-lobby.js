@@ -19,9 +19,7 @@
   "use strict";
 
   var S = {
-    runNo: "Trận lần chạy {n}",
     roomCode: "Mã phòng",
-    controller: "Phiên điều khiển: {name}",
     touch: "Chế độ cảm ứng",
     tabsLabel: "Việc trong phòng chờ",
     tabs: { vong: "Cửa vào vòng", cau: "Danh sách câu" },
@@ -31,31 +29,31 @@
 
     rec: {
       title: "Khuyến nghị",
-      openRound: "Mở {round} — lần chạy {run}",
+      openRound: "Mở {round}",
+      reopenRound: "Mở lại {round}",
       close: "Chốt trận",
       closeAgain: "Chốt trận lần hai"
     },
-    tagRec: "Khuyến nghị",
 
     roundsTitle: "Bốn vòng thi",
-    notRun: "Chưa chạy",
-    runChip: "Lần {n} · {exit}",
+    runChipOne: "{exit}",
+    runChip: "Lần {n}: {exit}",
     runTime: "{from}–{to}",
-    runningAtAbandon: "đang chạy lúc huỷ trận",
-    exit: { "hoan-thanh": "hoàn thành", "ket-thuc-som": "kết thúc sớm", "da-bo": "đã bỏ", "da-chay-lai": "đã chạy lại" },
+    runningAtAbandon: "Đang chạy lúc huỷ trận",
+    exit: { "hoan-thanh": "Hoàn thành", "ket-thuc-som": "Kết thúc sớm", "da-bo": "Đã bỏ", "da-chay-lai": "Đã chạy lại" },
     revertNote: "đã hoàn nguyên điểm",
     reasonNote: "Lý do: {reason}",
     openRound: "Mở {round}",
     reopenRound: "Mở lại {round}",
     pfHave: "có {have}",
     pfNeed: "/ cần {need} {unit}",
-    pfReopen: "Mở lại:",
+    pfReopen: "Nếu mở lại:",
     pfReserved: "(gồm {n} đặt chỗ Câu hỏi phụ)",
     unitQ: "câu",
-    unitSet: "bộ nguyên vẹn",
+    unitSet: "bộ còn nguyên",
     pf: {
       kd: "Khởi động",
-      vcnv: "Bộ VCNV",
+      vcnv: "Bộ ô chữ",
       tt: "Tăng tốc",
       vd: "Về đích mức {lv}",
       kdBasis: "Lượt riêng {per} × {seats} ghế + lượt chung {common}",
@@ -64,7 +62,6 @@
       vdBasis: "Mỗi mức {per} × {seats} ghế"
     },
     shortTitle: "Thiếu {n} {unit} — {round} không mở được",
-    shortBody: "Thêm câu vào danh sách để mở được vòng.",
     shortAction: "Sửa danh sách câu {round}",
 
     seatsBlockTitle: "Không bắt đầu được trận: {n} ghế — luật hiện chỉ có thang điểm cho tối đa 4 ghế.",
@@ -75,36 +72,36 @@
     devTitle: "Mở {round} thay vì {rec}?",
     devTitleClose: "Mở {round} thay vì Chốt trận?",
     devBody: "Lệch thứ tự vòng theo luật: Khởi động → Vượt chướng ngại vật → Tăng tốc → Về đích. Hệ thống khuyến nghị {rec}.",
-    devBodyClose: "Mọi vòng đã có lần chạy hiệu lực — hệ thống gợi ý Chốt trận.",
-    devBodyDone: "{round} đã có lần chạy hiệu lực; mở lại sẽ tạo lần chạy {run}.",
+    devBodyClose: "Cả bốn vòng đã chạy xong — hệ thống gợi ý Chốt trận.",
+    devBodyDone: "{round} đã chạy xong; mở lại là chạy vòng này lần thứ {run}.",
     devOk: "Vẫn mở {round}",
     notOpened: "Đã quay lại — chưa mở vòng nào",
 
-    startTitle: "Bắt đầu trận lần chạy {n} bằng {round}?",
+    startTitle: "Bắt đầu trận bằng {round}?",
     startBody: "Mở vòng đầu tiên là bắt đầu trận. Hệ thống đóng băng cấu hình trận tại mốc này: luật {preset}, chế độ trả lời {mode}, danh sách câu ({list}), công bố đáp án sau câu khép ({reveal}).",
     startForfeit: "Ghế bỏ thi ({seats}) bị vô hiệu hoá: điểm luôn 0; tới lượt của ghế này thì bỏ qua bằng tay.",
     startTail: "Sau mốc này không gán lại ghế được; sửa contest chỉ áp cho trận kế tiếp. Thao tác này không hoàn tác được.",
     startOk: "Bắt đầu trận — mở {round}",
     notStarted: "Đã quay lại — trận chưa bắt đầu",
-    listSummary: "{kd} câu Khởi động · {vc} bộ VCNV · {tt} câu Tăng tốc · {vd} câu Về đích",
+    listSummary: "{kd} câu Khởi động · {vc} bộ ô chữ · {tt} câu Tăng tốc · {vd} câu Về đích",
     opening: "Đang mở vòng…",
-    opened: "Đã mở {round} — lần chạy {run}. Chuyển sang bàn điều khiển…",
+    opened: "Đã mở {round}. Chuyển sang bàn điều khiển…",
 
     closeTitle: "Câu hỏi phụ và Chốt trận",
     closePre: "Chốt trận dùng được sau khi trận bắt đầu.",
-    chpPool: "Câu hỏi phụ cần {need} câu khả dụng",
-    chpHave: "hiện có {have} · đặt chỗ {res}",
-    chpSources: "Rút theo thứ tự Về đích → Khởi động → VCNV; không dùng câu Tăng tốc và câu thực hành.",
-    tbResolved: "Đã phân định lúc {at}: ghế {winner} thắng ({seats}). Chốt trận lần này sẽ đóng sổ.",
+    chpPool: "Câu hỏi phụ cần {need} câu",
+    chpHave: "còn {have} câu dùng được · đã đặt chỗ {res}",
+    chpSources: "Rút theo thứ tự Về đích → Khởi động → Vượt chướng ngại vật; không dùng câu Tăng tốc và câu thực hành.",
+    tbResolved: "Câu hỏi phụ lúc {at}: ghế {winner} thắng trong nhóm hoà {seats}. Bấm Chốt trận để đóng sổ.",
     tbOrphan: "Kết quả phân định lúc {at} hết hiệu lực vì điểm nhóm đã đổi — Chốt trận sẽ phân định lại.",
     reservedHead: "Đặt chỗ Câu hỏi phụ",
     reservedEmpty: "chưa có — vòng tự rút",
     reservedEdit: "Sửa đặt chỗ",
     reservedUsed: "dùng",
     reservedSpare: "dự phòng",
-    closeBtn: "Chốt trận…",
-    closeConfirmTitle: "Chốt trận lần chạy {n}?",
-    closeConfirmBody: "Hoà ở vị trí Nhất ⇒ trận vào Câu hỏi phụ. Không hoà, hoặc hoà đã phân định ⇒ trận đóng sổ.",
+    closeBtn: "Chốt trận",
+    closeConfirmTitle: "Chốt trận?",
+    closeConfirmBody: "Nếu hoà ở vị trí Nhất, trận vào Câu hỏi phụ. Nếu không hoà, hoặc hoà đã được phân định, trận đóng sổ.",
     closeConfirmTail: "Trận đã đóng sổ không sửa điểm, bỏ vòng hay chạy lại vòng được nữa. Thao tác này không hoàn tác được.",
     closeOk: "Chốt trận",
     closeCancel: "Đã quay lại — trận chưa chốt",
@@ -112,18 +109,17 @@
     closedTie: "Hoà ở vị trí Nhất: {seats} — trận vào Câu hỏi phụ. Chuyển sang bàn điều khiển…",
     closedDone: "Đã chốt trận — đóng sổ, hoàn thành",
     closeBlocked: "Không vào được Câu hỏi phụ: chỉ còn {have}/{need} câu khả dụng. Trận ở lại phòng chờ — bổ sung câu hoặc gỡ bớt đặt chỗ rồi bấm lại.",
-    skipChpBtn: "Bỏ vòng Câu hỏi phụ…",
-    skipChpTitle: "Bỏ vòng Câu hỏi phụ lần chạy {run}?",
+    skipChpBtn: "Bỏ vòng Câu hỏi phụ",
+    skipChpTitle: "Bỏ vòng Câu hỏi phụ?",
     skipChpBody: "Kết quả phân định (ghế {winner} thắng) bị gỡ; điểm không đổi. Vòng ghi «đã bỏ» trong biên bản; câu đã hiển thị không trả lại kho. Chốt trận lần sau sẽ phân định lại nếu còn hoà.\n\nThao tác này không hoàn tác được.",
     skipChpReason: "Lý do bỏ vòng",
     skipChpDone: "Đã bỏ vòng Câu hỏi phụ — kết quả phân định không còn hiệu lực",
 
     scoreTitle: "Bảng điểm",
     factsTitle: "Thông tin trận",
-    fContest: "Contest",
-    fRoom: "Mã phòng",
     fMode: "Chế độ trả lời",
     fRule: "Luật",
+    presetName: { "O26_DEFAULT@1": "Olympia 2026" },
     fReveal: "Công bố đáp án sau câu khép",
     fFrozen: "Cấu hình",
     frozenAt: "Đã đóng băng lúc {at}",
@@ -135,9 +131,8 @@
     notFrozenShort: "chưa đóng băng",
 
     dangerTitle: "Huỷ trận",
-    dangerNote: "Chỉ dùng khi có sự cố nghiêm trọng.",
-    abandonBtn: "Huỷ trận…",
-    abandonTitle: "Huỷ trận lần chạy {n}?",
+    abandonBtn: "Huỷ trận",
+    abandonTitle: "Huỷ trận?",
     abandonBody: "Trận đóng sổ với nhãn \"trận bỏ dở\". Điểm giữ nguyên tại mốc huỷ, không phân định thứ hạng, không công bố người thắng. Biên bản ghi người bấm, thời điểm và lý do.\n\nThao tác này không hoàn tác được.",
     abandonReason: "Lý do huỷ trận",
     abandonDone: "Đã đóng sổ trận — bỏ dở",
@@ -153,7 +148,7 @@
     toContests: "Tạo trận mới — Contest và trận",
     readOnlyList: "Trận đã đóng sổ — danh sách câu chỉ đọc.",
 
-    views: { "khoi-dong": "Khởi động", vcnv: "VCNV", "tang-toc": "Tăng tốc", "ve-dich": "Về đích", "cau-phu": "Đặt chỗ Câu hỏi phụ" },
+    views: { "khoi-dong": "Khởi động", vcnv: "Vượt chướng ngại vật", "tang-toc": "Tăng tốc", "ve-dich": "Về đích", "cau-phu": "Đặt chỗ Câu hỏi phụ" },
     viewsLabel: "Chọn nhóm câu",
     filterLabel: "Lọc theo trạng thái câu",
     filters: { all: "Tất cả", none: "Chưa rút", drawn: "Đã rút, chưa hiển thị", shown: "Đã hiển thị" },
@@ -165,22 +160,21 @@
     pfOk: "Đủ câu",
     pfShort: "Thiếu {n} {unit}",
     pfDone: "Vòng đã chạy",
-    cCode: "Mã",
     cPrompt: "Đề",
     cMeta: "Mức · thời lượng",
     cState: "Trạng thái",
     cAction: "Thao tác",
-    shownRun: "{label} · lần chạy {run}",
+    shownBefore: "{label} · trận trước",
     locked: "Đã tiêu — không gỡ được",
     remove: "Gỡ khỏi danh sách",
     removing: "Đang gỡ…",
-    removed: "Đã gỡ {id}. Kiểm đủ câu: {pf}",
+    removed: "Đã gỡ «{p}». Kiểm đủ câu: {pf}",
     reserve: "Đặt chỗ Câu hỏi phụ",
     unreserve: "Gỡ đặt chỗ",
     reserving: "Đang đặt chỗ…",
-    reserved: "Đã đặt chỗ {id} làm Câu hỏi phụ #{n}.",
+    reserved: "Đã đặt chỗ «{p}» làm Câu hỏi phụ #{n}.",
     reservedCost: " {round} giờ cần thêm {k} câu.",
-    unreserved: "Đã gỡ đặt chỗ {id}.",
+    unreserved: "Đã gỡ đặt chỗ «{p}».",
     chpTag: "Câu hỏi phụ #{n}",
     practical: "Thực hành",
     practicalNo: "Câu thực hành không dùng cho Câu hỏi phụ",
@@ -188,7 +182,7 @@
     noRows: "Không có câu nào ở trạng thái này",
     clearFilter: "Xem tất cả",
     emptyList: "Danh sách chưa có câu nào cho nhóm này",
-    add: "Thêm câu từ kho…",
+    add: "Thêm câu từ kho",
     addTitle: "Thêm câu {round} vào danh sách",
     addLead: "Câu đã duyệt trong kho, chưa có trong danh sách và chưa dùng ở contest này.",
     addOk: "Thêm câu đã chọn",
@@ -198,9 +192,10 @@
     addEmptyTitle: "Kho không còn câu {round} để thêm",
     addEmptyBody: "Mọi câu đã duyệt chưa dùng đã nằm trong danh sách. Soạn hoặc duyệt thêm câu ở kho đề.",
     addEmptyOk: "Mở kho đề",
-    addEmptyVcTitle: "Không còn bộ VCNV nào để thêm",
-    addEmptyVcBody: "Mọi bộ VCNV trong kho đã nằm trong danh sách. Dựng bộ mới ở màn Bộ VCNV.",
-    addEmptyVcOk: "Mở Bộ VCNV",
+    addEmptyVcTitle: "Không còn bộ ô chữ nào để thêm",
+    addEmptyVcBody: "Mọi bộ ô chữ trong kho đã nằm trong danh sách. Dựng bộ mới ở màn Bộ ô chữ.",
+    vcRows: "{n} hàng ngang + ô trung tâm",
+    addEmptyVcOk: "Mở Bộ ô chữ",
     setIntact: "Nguyên vẹn",
     setBroken: "Vỡ — {n} thành phần đã hiển thị",
     setReservedBroken: "Vỡ — có hàng đặt chỗ Câu hỏi phụ",
@@ -209,7 +204,7 @@
     rowN: "Hàng {n}",
     center: "Ô trung tâm",
     breakTitle: "Đặt chỗ hàng {n} của {set} cho Câu hỏi phụ?",
-    breakBody: "Bộ {set} sẽ vỡ: vòng VCNV chỉ rút bộ còn nguyên cả sáu thành phần. Sau thao tác còn {k} bộ nguyên vẹn cho VCNV. Gỡ đặt chỗ thì bộ nguyên vẹn trở lại.",
+    breakBody: "Bộ {set} sẽ vỡ: vòng Vượt chướng ngại vật chỉ rút bộ còn nguyên cả sáu thành phần. Sau thao tác còn {k} bộ nguyên vẹn cho vòng này. Gỡ đặt chỗ thì bộ nguyên vẹn trở lại.",
     breakOk: "Đặt chỗ — chấp nhận vỡ bộ",
     chpLead: "Thứ tự đặt chỗ là thứ tự dùng; thiếu thì hệ thống tự bù.",
     chpEmpty: "Chưa đặt chỗ câu nào cho Câu hỏi phụ",
@@ -250,7 +245,7 @@
   var ITEMS = {};
   A.questions.forEach(function (q) {
     if (q.softDeleted) return;
-    ITEMS[q.id] = { id: q.id, kind: q.kind, prompt: q.prompt, points: q.points, timeSeconds: q.timeSeconds, practical: !!q.isPractical, status: q.status };
+    ITEMS[q.id] = { id: q.id, kind: q.kind, prompt: KD.mdPlain(q.prompt), points: q.points, timeSeconds: q.timeSeconds, practical: !!q.isPractical, status: q.status };
   });
   var SETS = {};
   A.obstacleSets.forEach(function (s) {
@@ -287,7 +282,7 @@
   var REC = {
     pre: { kind: "round", round: "khoi-dong", text: "Lượt riêng bắt đầu từ ghế 1; ghế 4 bỏ thi — tới lượt thì bỏ qua bằng tay." },
     mid: { kind: "round", round: "tang-toc", text: "" },
-    redoVc: { kind: "round", round: "vcnv", text: "Lần chạy 1 đã bỏ; lần này chỉ dùng bộ ô chữ còn nguyên vẹn." },
+    redoVc: { kind: "round", round: "vcnv", text: "Lần trước đã bỏ vòng; lần này chỉ dùng bộ ô chữ còn nguyên vẹn." },
     close: { kind: "close", text: "Đã xong bốn vòng." },
     closeAgain: { kind: "close", again: true, text: "Câu hỏi phụ đã phân định và điểm chưa đổi." }
   };
@@ -471,6 +466,9 @@
       '<div class="kd-panel__head"><h2 class="ml-panel-title" id="' + o.hid + '">' + esc(title) + "</h2>" + (o.extra ? '<span class="kd-spacer"></span>' + o.extra : "") + "</div>" +
       '<div class="kd-panel__body ml-card">' + body + "</div></section>";
   }
+  /* Tên câu ngắn cho toast — mã câu không hiện trên giao diện */
+  function promptShort(id) { var p = ITEMS[id] ? ITEMS[id].prompt : id; return p.length > 48 ? p.slice(0, 47) + "…" : p; }
+  function presetName(p) { return S.presetName[p] || p; }
   function userLabel(u) { return u ? (u.name || u.displayName) + (u.username ? " (" + u.username + ")" : "") : "—"; }
   function forfeitSeats(m) { return m.seats.filter(function (s) { return s.forfeit; }).map(function (s) { return VI.seat.seat + " " + s.no; }).join(", "); }
 
@@ -522,16 +520,15 @@
     var m = model, fin = m.phase === "finished";
     var statusPill = fin
       ? pill(m.closure.closedReason === "hoan-thanh" ? "ok" : "warn", m.closure.closedReason === "hoan-thanh" ? "check-circle" : "stop", VI.matchStatus.FINISHED + " · " + VI.matchClosedReason[m.closure.closedReason])
-      : m.phase === "pre" ? pill("info", "clock-circle", VI.matchStatus.LOBBY + " · " + S.statusPre)
-      : pill("info", "pause-circle", VI.matchStatus.LOBBY);
+      : m.phase === "pre" ? pill("info", "clock-circle", S.statusPre)
+      : "";   /* giữa các vòng: dòng phụ «Phòng chờ trận» dưới tên contest đã nói trạng thái */
     var antdText = "ant-btn ant-btn-text ant-btn-color-default ant-btn-variant-text ant-btn-icon-only";
     $("#ml-bar").innerHTML =
       '<button type="button" class="' + antdText + '" data-act="back" aria-label="' + esc(VI.nav.back) + '" title="' + esc(VI.nav.back) + ' (Esc)"><span class="ant-btn-icon">' + KD.icon("arrow-left") + "</span></button>" +
-      '<div class="ml-bar__title"><span class="kd-opsbar__title">' + esc(CONTEST.name) + '</span><span class="kd-subtle">' + esc(VI.nav.matchLobby) + " · " + esc(fmt(S.runNo, { n: MATCH.runNo })) + "</span></div>" +
+      '<div class="ml-bar__title"><span class="kd-opsbar__title">' + esc(CONTEST.name) + '</span><span class="kd-subtle">' + esc(VI.nav.matchLobby) + "</span></div>" +
       statusPill +
       '<span class="ml-bar__room">' + esc(S.roomCode) + ' <span class="kd-opsbar__code">' + esc(CONTEST.roomCode) + "</span></span>" +
       '<span class="kd-spacer"></span>' +
-      '<span class="kd-subtle ml-bar__ctl">' + esc(fmt(S.controller, { name: m.holder.name })) + "</span>" +
       '<button type="button" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined" data-kd-touch-toggle aria-pressed="' + (KD.touch.get() ? "true" : "false") + '"><span class="ant-btn-icon">' + KD.icon("appstore") + "</span><span>" + esc(S.touch) + "</span></button>" +
       KD.theme.button() +
       '<span class="ml-bar__user">' + tag(VI.roles.admin, "processing") + '<span class="ml-bar__name">' + esc(m.holder.name) + "</span>" +
@@ -558,7 +555,7 @@
   function recCard(m) {
     if (!m.rec || m.phase === "finished") return "";
     var title = m.rec.kind === "close" ? (m.rec.again ? S.rec.closeAgain : S.rec.close)
-      : fmt(S.rec.openRound, { round: VI.rounds[m.rec.round], run: runsOf(m, m.rec.round).length + 1 });
+      : fmt(runsOf(m, m.rec.round).length ? S.rec.reopenRound : S.rec.openRound, { round: VI.rounds[m.rec.round] });
     return '<section class="ml-rec" aria-labelledby="ml-rec-t"><div class="ml-rec__title" id="ml-rec-t">' + KD.icon("info-circle") + esc(S.rec.title) + ": " + esc(title) + "</div>" +
       (m.rec.text ? "<div>" + esc(m.rec.text) + "</div>" : "") + "</section>";
   }
@@ -566,11 +563,12 @@
   /* Một dòng trạng thái: lần chạy + giờ; lý do bỏ vòng cắt gọn, đọc đủ ở title */
   function runChips(m, round) {
     var runs = runsOf(m, round);
-    if (!runs.length) return pill(null, "clock-circle", S.notRun);
+    if (!runs.length) return "";   /* chưa chạy là mặc định — nút «Mở vòng» đã nói đủ */
     return runs.map(function (r) {
       var tone = r.exit === "hoan-thanh" ? "ok" : r.exit === "ket-thuc-som" ? "info" : "warn";
       var icon = r.exit === "hoan-thanh" ? "check-circle" : r.exit === "da-bo" ? "stop" : r.exit ? "history" : "warning";
-      var chip = pill(tone, icon, fmt(S.runChip, { n: r.run, exit: r.exit ? S.exit[r.exit] : S.runningAtAbandon }));
+      var exit = r.exit ? S.exit[r.exit] : S.runningAtAbandon;
+      var chip = pill(tone, icon, runs.length > 1 ? fmt(S.runChip, { n: r.run, exit: exit.toLowerCase() }) : fmt(S.runChipOne, { exit: exit }));
       var extra = '<span class="kd-num">' + esc(fmt(S.runTime, { from: KD.fmtTime(r.from, "HH:mm"), to: KD.fmtTime(r.to, "HH:mm") })) + "</span>";
       if (r.exit === "da-bo") {
         extra += "<span>" + esc(S.revertNote) + "</span>";
@@ -600,7 +598,7 @@
       btn(fmt(S.shortAction, { round: VI.rounds[round] }), { sm: true, icon: "edit", href: linkTo("cau", round), attrs: ' data-act="goto-list" data-view="' + round + '"' }), ' id="ml-short-' + round + '" tabindex="-1"') : "";
     return '<li class="ml-round"' + (isRec ? " data-rec" : "") + (short ? " data-short" : "") + ">" +
       '<span class="ml-round__no" aria-hidden="true">' + (i + 1) + "</span>" +
-      '<div class="ml-round__main"><div class="ml-round__head"><span class="ml-round__name">' + esc(VI.rounds[round]) + "</span>" + (isRec ? tag(S.tagRec, "processing", "star") : "") +
+      '<div class="ml-round__main"><div class="ml-round__head"><span class="ml-round__name">' + esc(VI.rounds[round]) + "</span>" +
       '<span class="ml-round__runs">' + runChips(m, round) + "</span></div>" +
       (fin ? "" : pfLine(m, round, valid)) + "</div>" + act + alert + "</li>";
   }
@@ -622,7 +620,7 @@
     body += reservedSummary(m);
     body += '<div class="ml-actions">' + btn(S.closeBtn, { kind: isRec ? "primary" : "default", icon: "trophy", attrs: ' data-act="close"' }) +
       (tb && tbOk ? btn(S.skipChpBtn, { kind: "danger", icon: "stop", attrs: ' data-act="skip-chp"' }) : "") + "</div>";
-    return panel(S.closeTitle, body, { hid: "ml-close-t", extra: isRec ? tag(S.tagRec, "processing", "star") : "" });
+    return panel(S.closeTitle, body, { hid: "ml-close-t" });
   }
 
   function reservedSummary(m) {
@@ -633,7 +631,7 @@
     }
     return '<div class="kd-stack kd-stack--tight"><div class="kd-row kd-row--between ml-reserved-head"><strong>' + esc(S.reservedHead) + "</strong>" + edit + "</div>" +
       '<ol class="ml-reserved">' + res.map(function (x, i) {
-        return '<li><span class="kd-mono">' + esc(x) + '</span><span class="kd-ellipsis" title="' + esc(ITEMS[x].prompt) + '">' + esc(ITEMS[x].prompt) + "</span>" +
+        return '<li><span class="kd-ellipsis" title="' + esc(ITEMS[x].prompt) + '">' + esc(ITEMS[x].prompt) + "</span>" +
           pill(i < RULE.chp ? "info" : null, null, i < RULE.chp ? S.reservedUsed : S.reservedSpare) + "</li>";
       }).join("") + "</ol></div>";
   }
@@ -645,16 +643,16 @@
     var rk = fin && m.closure.closedReason === "hoan-thanh" ? rank(m) : null;
     /* Điểm = reduce của nhật ký event điểm (GR-028); thẻ ghế bỏ thi đã tự mang nhãn */
     var score = panel(S.scoreTitle, '<ol id="ml-score"></ol>', { hid: "ml-score-t" });
-    var facts = [[S.fContest, esc(CONTEST.name)], [S.fRoom, '<span class="kd-mono">' + esc(CONTEST.roomCode) + "</span>"],
-      [S.fMode, esc(VI.answerMode[CONTEST.mode])], [S.fRule, esc(RULE.preset)],
+    /* tên contest và mã phòng đã ở thanh trên — không lặp trong khối thông tin */
+    var facts = [[S.fMode, esc(VI.answerMode[CONTEST.mode])], [S.fRule, esc(presetName(RULE.preset))],
       [S.fReveal, MATCH.revealAnswerAfterJudge ? pill("ok", "check-circle", S.on) : pill(null, "stop", S.off)],
       [S.fFrozen, esc(m.frozenAt ? fmt(S.frozenAt, { at: KD.fmtTime(m.frozenAt, "HH:mm:ss dd/MM/yyyy") }) : S.notFrozen)]];
-    var summary = fmt(S.factsSummary, { mode: VI.answerMode[CONTEST.mode], rule: RULE.preset,
+    var summary = fmt(S.factsSummary, { mode: VI.answerMode[CONTEST.mode], rule: presetName(RULE.preset),
       frozen: m.frozenAt ? fmt(S.frozenShort, { at: KD.fmtTime(m.frozenAt, "HH:mm") }) : S.notFrozenShort });
     var factsHtml = '<details class="kd-panel ml-factsbox"><summary class="kd-panel__head"><span class="ml-factsbox__chev" aria-hidden="true">' + KD.icon("right") + '</span><span class="ml-panel-title">' + esc(S.factsTitle) + '</span><span class="kd-subtle kd-ellipsis">' + esc(summary) + "</span></summary>" +
       '<div class="kd-panel__body"><dl class="ml-facts">' + facts.map(function (f) { return "<dt>" + esc(f[0]) + "</dt><dd>" + f[1] + "</dd>"; }).join("") + "</dl></div></details>";
     var danger = fin ? "" : '<section class="kd-panel ml-danger" aria-label="' + esc(S.dangerTitle) + '"><div class="kd-panel__body ml-danger__row">' +
-      btn(S.abandonBtn, { kind: "danger", icon: "stop", attrs: ' data-act="abandon"' }) + '<span class="ml-note">' + esc(S.dangerNote) + "</span></div></section>";
+      btn(S.abandonBtn, { kind: "danger", icon: "stop", attrs: ' data-act="abandon"' }) + "</div></section>";
     var close = fin ? "" : closePanel(m);
     return { html: '<div class="ml-col">' + score + close + danger + factsHtml + "</div>", rank: rk };
   }
@@ -690,9 +688,10 @@
   /* --------------------------------------------------- tab Danh sách câu -- */
   function stateCell(m, id) {
     var s = stateOf(m, id), run = m.st[id] ? m.st[id].run : null;
-    if (s === "shown") return pill("warn", "lock", fmt(S.shownRun, { label: VI.assignedQuestion.shown, run: run }));
+    if (s === "shown") return pill("warn", "lock", run < MATCH.runNo ? fmt(S.shownBefore, { label: VI.assignedQuestion.shown }) : VI.assignedQuestion.shown);
     if (s === "drawn") return pill("info", "unlock", VI.assignedQuestion.drawnHidden);
-    return pill(null, "inbox", VI.assignedQuestion.notDrawn);
+    /* chưa rút là mặc định — chỉ icon, chữ ở nhãn */
+    return '<span class="kd-status" title="' + esc(VI.assignedQuestion.notDrawn) + '">' + KD.icon("inbox", { label: VI.assignedQuestion.notDrawn }) + "</span>";
   }
   function reserveCell(m, it, editable) {
     var res = reservedLive(m), idx = res.indexOf(it.id);
@@ -730,12 +729,12 @@
     /* đủ câu là trạng thái bình thường ⇒ chỉ icon (chữ ở aria-label/title); thiếu ⇒ icon + chữ */
     var status = fin || valid ? pill(null, "history", S.pfDone)
       : pf.ok ? '<span class="kd-status" data-tone="ok" title="' + esc(S.pfOk) + '">' + KD.icon("check-circle", { label: S.pfOk }) + "</span>"
-      : pill("err", "close-circle", fmt(S.pfShort, { n: pf.short, unit: pf.unit }));
+      : "";   /* thiếu câu: alert ngay dưới đã nêu số câu thiếu */
     function metric(label, v) { return '<span class="kd-metric"><span class="kd-metric__label">' + esc(label) + '</span><span class="kd-metric__value">' + esc(v) + "</span></span>"; }
     var strip = '<div class="kd-metric-strip" role="group" aria-label="' + esc(VI.rounds[view]) + '">' +
       metric(S.mNeed + " (" + pf.unit + ")", needTxt) + metric(S.mAvail, haveTxt) + metric(S.mShown, cnt.shown) + metric(S.mDrawn, cnt.drawn) +
       (CHP_SOURCES.indexOf(kind) >= 0 ? metric(S.mReserved, res) : "") + status + "</div>";
-    var alert = !fin && !valid && !pf.ok ? alertBox("error", "close-circle", fmt(S.shortTitle, { n: pf.short, unit: pf.unit, round: VI.rounds[view] }), S.shortBody,
+    var alert = !fin && !valid && !pf.ok ? alertInline("error", "close-circle", fmt(S.shortTitle, { n: pf.short, unit: pf.unit, round: VI.rounds[view] }),
       btn(S.add, { sm: true, kind: "primary", icon: "plus", attrs: ' data-act="add"' })) : "";
     return strip + alert;
   }
@@ -790,11 +789,10 @@
     var pagerHtml = pager(list.length), from = (ui.page - 1) * ui.size;
     var rows = list.slice(from, from + ui.size).map(function (x) {
       var it = ITEMS[x];
-      return ['<span class="kd-mono">' + esc(it.id) + "</span>",
-        '<span class="kd-ellipsis" style="display:block" title="' + esc(it.prompt) + '">' + esc(it.prompt) + "</span>" + (it.practical ? " " + tag(S.practical, "gold") : ""),
+      return ['<span class="kd-ellipsis" style="display:block" title="' + esc(it.prompt) + '">' + esc(it.prompt) + "</span>" + (it.practical ? " " + tag(S.practical, "gold") : ""),
         esc(metaText(it)), stateCell(m, x), actionCell(m, it, editable)];
     });
-    var cols = [{ label: S.cCode, w: "96px" }, { label: S.cPrompt, ellipsis: true }, { label: S.cMeta, w: "140px", cls: "kd-col-optional-md" }, { label: S.cState, w: "210px" }, { label: S.cAction, w: "300px" }];
+    var cols = [{ label: S.cPrompt, ellipsis: true }, { label: S.cMeta, w: "140px", cls: "kd-col-optional-md" }, { label: S.cState, w: "210px" }, { label: S.cAction, w: "300px" }];
     var empty = all.length ? emptyBox("filter", S.noRows, btn(S.clearFilter, { attrs: ' data-act="clear-filter"' }))
       : emptyBox("inbox", S.emptyList, editable ? btn(S.add, { kind: "primary", icon: "plus", attrs: ' data-act="add"' }) : "");
     return table(cols, rows, empty) +
@@ -820,7 +818,7 @@
           '<span class="ml-comps__act">' + act + "</span></li>";
       }).join("");
       var removable = editable && !shownN;
-      return '<section class="kd-card ml-set" aria-label="' + esc(s.name) + '"><div class="ml-set__head"><span class="kd-mono">' + esc(sid) + '</span><span class="ml-set__name">' + esc(s.name) + "</span>" + state + "</div>" +
+      return '<section class="kd-card ml-set" aria-label="' + esc(s.name) + '"><div class="ml-set__head"><span class="ml-set__name">' + esc(s.name) + "</span>" + state + "</div>" +
         '<ul class="ml-comps">' + comps + "</ul>" +
         (removable ? '<div class="ml-actions">' + btn(S.setRemove, { sm: true, attrs: ' data-act="remove-set" data-set="' + sid + '"' }) + "</div>"
           : shownN ? '<span class="ml-locked">' + KD.icon("lock") + esc(S.locked) + "</span>" : "") + "</section>";
@@ -833,10 +831,10 @@
     if (!res.length) {
       return lead + emptyBox("star", S.chpEmpty, editable ? btn(S.chpEmptyAction, { kind: "primary", attrs: ' data-act="view" data-view="ve-dich"' }) : "");
     }
-    var cols = [{ label: S.cOrder, w: "80px" }, { label: S.cCode, w: "110px" }, { label: S.cPrompt, ellipsis: true }, { label: S.cSource, w: "140px", cls: "kd-col-optional-md" }, { label: S.cUse, w: "120px" }, { label: S.cAction, w: "160px" }];
+    var cols = [{ label: S.cOrder, w: "80px" }, { label: S.cPrompt, ellipsis: true }, { label: S.cSource, w: "140px", cls: "kd-col-optional-md" }, { label: S.cUse, w: "120px" }, { label: S.cAction, w: "160px" }];
     var rows = res.map(function (x, i) {
       var it = ITEMS[x];
-      return ["<strong>#" + (i + 1) + "</strong>", '<span class="kd-mono">' + esc(x) + "</span>",
+      return ["<strong>#" + (i + 1) + "</strong>",
         '<span class="kd-ellipsis" style="display:block" title="' + esc(it.prompt) + '">' + esc(it.prompt) + "</span>",
         esc(VI.rounds[ROUND_OF[it.kind]]), pill(i < RULE.chp ? "info" : null, null, i < RULE.chp ? S.reservedUsed : S.reservedSpare),
         editable ? btn(S.unreserve, { sm: true, attrs: ' data-act="unreserve" data-id="' + esc(x) + '"' }) : ""];
@@ -882,7 +880,7 @@
       ynConfirm(startDialog(round)).then(function (yes) { if (yes) go(); else KD.toast(S.notStarted, "info"); });
     });
     function go() {
-      KD.mockAsync({ btn: el, loading: S.opening, success: fmt(S.opened, { round: VI.rounds[round], run: runNo }) }).then(function (done) {
+      KD.mockAsync({ btn: el, loading: S.opening, success: fmt(S.opened, { round: VI.rounds[round] }) }).then(function (done) {
         if (done) setTimeout(function () { location.href = "console.html?state=" + CONSOLE_STATE[round]; }, 900);
       });
     }
@@ -906,18 +904,18 @@
     m.assigned.forEach(function (x) { if (ITEMS[x].kind !== "VC") c[ITEMS[x].kind]++; });
     var vcSets = Object.keys(SETS).filter(function (sid) { return setParts(sid).some(function (x) { return inList(m, x); }); }).length;
     var parts = [fmt(S.startBody, {
-      preset: RULE.preset, mode: String(VI.answerMode[CONTEST.mode] || "").toLowerCase(),
+      preset: presetName(RULE.preset), mode: String(VI.answerMode[CONTEST.mode] || "").toLowerCase(),
       list: fmt(S.listSummary, { kd: c.KD, vc: vcSets, tt: c.TT, vd: c.VD }),
       reveal: MATCH.revealAnswerAfterJudge ? S.on : S.off
     })];
     if (forfeitSeats(m)) parts.push(fmt(S.startForfeit, { seats: forfeitSeats(m) }));
     parts.push(S.startTail);
-    return { title: fmt(S.startTitle, { n: MATCH.runNo, round: VI.rounds[round] }), body: parts.join("\n\n"), okText: fmt(S.startOk, { round: VI.rounds[round] }), width: 560 };
+    return { title: fmt(S.startTitle, { round: VI.rounds[round] }), body: parts.join("\n\n"), okText: fmt(S.startOk, { round: VI.rounds[round] }), width: 560 };
   }
 
   function closeMatch(el) {
     var m = model;
-    ynConfirm({ title: fmt(S.closeConfirmTitle, { n: MATCH.runNo }), body: S.closeConfirmBody + "\n\n" + S.closeConfirmTail, okText: S.closeOk }).then(function (ok) {
+    ynConfirm({ title: S.closeConfirmTitle, body: S.closeConfirmBody + "\n\n" + S.closeConfirmTail, okText: S.closeOk }).then(function (ok) {
       if (!ok) { KD.toast(S.closeCancel, "info"); return; }
       var out = closeOutcome(m);
       if (out.kind === "blocked") {
@@ -942,7 +940,7 @@
 
   function skipTieBreak(el) {
     var m = model, tb = tieBreakEvent(m), run = runsOf(m, "cau-phu").slice(-1)[0];
-    destructive({ title: fmt(S.skipChpTitle, { run: run ? run.run : 1 }), body: fmt(S.skipChpBody, { winner: tb.tieBreak.winnerSeat }), label: S.skipChpReason, okText: VI.actions.skipTieBreakAction }).then(function (reason) {
+    destructive({ title: S.skipChpTitle, body: fmt(S.skipChpBody, { winner: tb.tieBreak.winnerSeat }), label: S.skipChpReason, okText: VI.actions.skipTieBreakAction }).then(function (reason) {
       if (!reason) return;
       KD.mockAsync({ btn: el, loading: VI.toast.processing, success: S.skipChpDone }).then(function (done) {
         if (!done) return;
@@ -957,7 +955,7 @@
 
   function abandon(el) {
     var m = model;
-    destructive({ title: fmt(S.abandonTitle, { n: MATCH.runNo }), body: S.abandonBody, label: S.abandonReason, okText: VI.actions.abandonMatchAction }).then(function (reason) {
+    destructive({ title: S.abandonTitle, body: S.abandonBody, label: S.abandonReason, okText: VI.actions.abandonMatchAction }).then(function (reason) {
       if (!reason) return;
       KD.mockAsync({ btn: el, loading: VI.toast.processing, success: S.abandonDone }).then(function (done) {
         if (!done) return;
@@ -978,7 +976,7 @@
       m.assigned = m.assigned.filter(function (x) { return x !== id; });
       m.reserved = m.reserved.filter(function (x) { return x !== id; });
       render();
-      KD.toast(fmt(S.removed, { id: id, pf: pfText(m, ROUND_OF[it.kind]) }), "success");
+      KD.toast(fmt(S.removed, { p: promptShort(id), pf: pfText(m, ROUND_OF[it.kind]) }), "success");
     });
   }
 
@@ -1014,7 +1012,7 @@
         m.reserved.push(id);
         var after = preflight(m, round).short;
         render();
-        var msg = fmt(S.reserved, { id: id, n: reservedLive(m).indexOf(id) + 1 });
+        var msg = fmt(S.reserved, { p: promptShort(id), n: reservedLive(m).indexOf(id) + 1 });
         if (!hasValidRun(m, round) && after > before) msg += fmt(S.reservedCost, { round: VI.rounds[round], k: after - before });
         KD.toast(msg, after > before && !hasValidRun(m, round) ? "warning" : "success");
       });
@@ -1027,7 +1025,7 @@
       if (!done) return;
       m.reserved = m.reserved.filter(function (x) { return x !== id; });
       render();
-      KD.toast(fmt(S.unreserved, { id: id }), "success");
+      KD.toast(fmt(S.unreserved, { p: promptShort(id) }), "success");
     });
   }
 
@@ -1054,7 +1052,7 @@
     box.className = "ml-pick";
     box.innerHTML = '<p class="ml-note">' + esc(S.addLead) + '</p><ul class="ml-pick__list">' + cands.map(function (x) {
       var label = kind === "VC" ? SETS[x].name : ITEMS[x].prompt;
-      var meta = kind === "VC" ? x : x + " · " + metaText(ITEMS[x]);
+      var meta = kind === "VC" ? fmt(S.vcRows, { n: SETS[x].rows.length }) : metaText(ITEMS[x]);
       return '<li><label class="ant-checkbox-wrapper ant-checkbox-css-var"><span class="ant-checkbox"><input type="checkbox" class="ant-checkbox-input" value="' + esc(x) + '"></span>' +
         '<span><span>' + esc(label) + '</span><br><span class="ml-pick__meta">' + esc(meta) + "</span></span></label></li>";
     }).join("") + "</ul>";

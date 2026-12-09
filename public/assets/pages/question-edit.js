@@ -16,25 +16,22 @@
   var S = {
     crumbBank: "Kho đề",
     titleNew: "Soạn câu mới",
-    titleEdit: "Câu {id}",
-    newTag: "Chưa lưu",
-    version: "Bản {n}",
-    returned: "Đã trả về",
+    titleEdit: "Sửa câu",
+    titleView: "Xem câu",
     kinds: { KD: "Khởi động", TT: "Tăng tốc", VD: "Về đích" },
-    lKind: "Kho",
-    kindHint: "Hàng ngang VCNV soạn trong",
-    kindHintLink: "Bộ VCNV",
-    lId: "Mã hiển thị",
+    lKind: "Vòng",
+    kindHint: "Câu Vượt chướng ngại vật soạn trong",
+    kindHintLink: "Bộ ô chữ",
+    lId: "Mã câu",
     lField: "Lĩnh vực",
     lPrompt: "Đề",
-    promptHint: "Câu lựa chọn hoặc sắp xếp: ghi cách trả lời ngay trong đề, ví dụ \"viết thứ tự, cách nhau bởi dấu phẩy\".",
+    promptHint: "Câu lựa chọn hoặc sắp xếp: ghi luôn cách trả lời trong đề, ví dụ \"viết thứ tự, cách nhau bởi dấu phẩy\".",
     lAnswer: "Đáp án chuẩn",
     lLetters: "Số chữ đáp án",
     lettersAuto: "Tự đếm từ đáp án",
     lPoints: "Mức điểm",
-    pointsHint: "Để trống nếu không khai",
     lTime: "Thời lượng suy nghĩ",
-    timeHint: "Để trống thì dùng thời lượng mặc định theo mức điểm",
+    timeHint: "Để trống: dùng mặc định của vòng",
     lExpl: "Giải thích",
     lNote: "Ghi chú",
     unitSec: "giây",
@@ -52,7 +49,6 @@
     mediaKinds: { image: "ảnh", video: "video", audio: "âm thanh" },
     mediaFailWarn: "Đã lưu câu nhưng tệp {name} chưa tải lên được — chọn lại tệp rồi Lưu.",
     hints: "Gợi ý",
-    hintsOptional: "Tuỳ chọn",
     hintPh: "Gợi ý {n}",
     hintAdd: "Thêm gợi ý",
     hintRemove: "Xoá gợi ý {n}",
@@ -69,33 +65,32 @@
     versionsNone: "Chưa có phiên bản — Lưu để tạo bản 1.",
     versionItem: "Bản {n} · {at} · {by}",
     versionView: "Xem",
-    versionTitle: "Câu {id} — bản {n}",
+    versionTitle: "Phiên bản {n}",
     versionMeta: "Lưu lúc {at} bởi {by}",
     close: "Đóng",
     cancel: "Huỷ",
     save: "Lưu",
-    softDelete: "Xoá mềm…",
-    softDeleteTitle: "Xoá mềm câu {id}?",
-    softDeleteBody: "Câu biến khỏi tìm kiếm kho đề, khỏi danh sách chọn của mọi contest và khỏi hàng chờ duyệt.",
+    softDelete: "Xoá câu…",
+    softDeleteTitle: "Xoá câu này?",
+    softDeleteBody: "\"{prompt}\"\n\nCâu biến khỏi kho đề, khỏi danh sách chọn của mọi contest và khỏi hàng chờ duyệt.",
     softDeleteSets: "Câu bị gỡ khỏi {n} bộ đề: {names}.",
-    softDeleteKeep: "Dấu \"Đã từng công khai\", mọi phiên bản và lịch sử các trận đã chạy giữ nguyên.",
-    softDeleteNoRestore: "Không có đường phục hồi câu đã xoá mềm.",
-    softDeleteOk: "Xoá mềm câu {id}",
-    softDeleted: "Đã xoá mềm câu {id}",
+    softDeleteKeep: "Các trận đã chạy vẫn giữ câu trong biên bản.",
+    softDeleteNoRestore: "Không khôi phục được câu đã xoá.",
+    softDeleteOk: "Xoá câu",
+    softDeleted: "Đã xoá câu",
     req: "Cần nhập {label}",
     notNumber: "Nhập số nguyên dương",
     idDigits: "Phần số của mã chỉ gồm chữ số",
     idTaken: "Mã {id} đã có trong kho — chọn mã khác",
     fixErrors: "Chưa lưu — kiểm lại các ô đánh dấu đỏ",
-    savedNew: "Đã lưu {id} — câu đang chờ duyệt",
+    savedNew: "Đã lưu — câu đang chờ duyệt",
     savedDraft: "Đã lưu bản {n} — câu vẫn chờ duyệt",
     savedActive: "Đã lưu bản {n}",
-    bannerReturned: "Admin trả về lúc {at} — {by}",
+    bannerReturned: "{by} trả câu về lúc {at} — sửa theo ghi chú rồi Lưu",
     bannerReadOnlyStatus: "Chỉ xem — bạn chỉ sửa được câu của mình khi câu còn chờ duyệt.",
     bannerReadOnlyOwner: "Chỉ xem — câu này của {name}.",
-    bannerActive: "Mỗi lần Lưu tạo một phiên bản mới; trận đã chạy vẫn giữ bản cũ.",
-    answerLogged: "Lần mở câu này đã ghi vào nhật ký thao tác.",
-    notFound: "Không tìm thấy câu {id} — có thể đã bị xoá mềm.",
+    answerLogged: "Lần mở câu này được ghi vào nhật ký.",
+    notFound: "Không tìm thấy câu này — có thể đã bị xoá.",
     toBank: "Về kho đề",
     demo: { "new": "Câu mới", "KD-0014": "Câu bị trả về", "KD-0001": "Câu đã duyệt", "VD-0006": "Câu thực hành", "media-limit": "Tệp quá lớn", "media-fail": "Tải tệp lỗi" }
   };
@@ -189,12 +184,7 @@
   }
   function input(id, value, extra) { return '<input id="' + id + '" class="ant-input ant-input-outlined ant-input-css-var" value="' + esc(value) + '"' + (extra || "") + ">"; }
   function textarea(id, value, rows) { return '<textarea id="' + id + '" rows="' + rows + '" class="ant-input ant-input-outlined ant-input-css-var">' + esc(value) + "</textarea>"; }
-  function numberInput(id, value, unit) {
-    var inp = '<input id="' + id + '" class="ant-input-number-input" inputmode="numeric" value="' + esc(value) + '">';
-    if (!unit) return '<div class="ant-input-number ant-input-number-mode-input ant-input-number-css-var ant-input-number-outlined" style="width:100%">' + inp + "</div>";
-    return '<div class="ant-space-compact" style="width:100%"><div class="ant-input-number ant-input-number-mode-input ant-input-number-css-var ant-input-number-compact-item ant-input-number-compact-first-item ant-input-number-outlined" style="flex:1">' + inp +
-      '</div><div class="ant-space-addon ant-space-addon-compact-item ant-space-addon-compact-last-item ant-space-addon-variant-outlined ant-input-number-addon">' + esc(unit) + "</div></div>";
-  }
+  function numberInput(id, value, unit) { return UI.numberBox(id, value, unit); }
   function switchBtn(id, on) {
     return '<button type="button" id="' + id + '" role="switch" aria-checked="' + on + '" class="ant-switch' + (on ? " ant-switch-checked" : "") + '"><div class="ant-switch-handle"></div><span class="ant-switch-inner"><span class="ant-switch-inner-checked">' + S.on + '</span><span class="ant-switch-inner-unchecked">' + S.off + "</span></span></button>";
   }
@@ -209,18 +199,18 @@
       item("qe-s2", "f-num", S.lId, '<div class="ant-space-compact" style="width:100%"><div class="ant-space-addon ant-space-addon-compact-item ant-space-addon-compact-first-item ant-space-addon-variant-outlined" id="f-prefix">' + esc(m.kind) + '-</div>' +
         '<input id="f-num" class="ant-input ant-input-outlined ant-input-css-var ant-input-compact-item ant-input-compact-last-item" inputmode="numeric" value="' + esc(m.num) + '"></div>', { req: true }) +
       item("qe-s2", "f-field", S.lField, input("f-field", m.field, ' list="f-field-list"') + '<datalist id="f-field-list">' + fields.map(function (f) { return '<option value="' + esc(f) + '">'; }).join("") + "</datalist>", { req: true }) +
-      item("qe-s6", "f-prompt", S.lPrompt, textarea("f-prompt", m.prompt, 3), { req: true, extra: esc(S.promptHint) }) +
-      item("qe-s3", "f-answer", S.lAnswer, input("f-answer", m.answer, ' autocomplete="off"'), { req: true, extra: m.isNew ? "" : esc(S.answerLogged) }) +
-      item("qe-s1", "f-letters", S.lLetters, numberInput("f-letters", m.letters), { req: true, extra: '<span id="f-letters-auto">' + (m.lettersManual ? "" : esc(S.lettersAuto)) + "</span>" }) +
-      item("qe-s1", "f-points", S.lPoints, numberInput("f-points", m.points, S.unitPts), { extra: esc(S.pointsHint) }) +
-      item("qe-s1", "f-time", S.lTime, numberInput("f-time", m.time, S.unitSec), { extra: esc(S.timeHint) }) +
-      item("qe-s3", "f-expl", S.lExpl, textarea("f-expl", m.explanation, 2)) +
-      item("qe-s3", "f-note", S.lNote, textarea("f-note", m.note, 2));
+      item("qe-s6", "f-prompt", S.lPrompt, UI.richEditor("f-prompt", m.prompt, { rows: 3, required: true }), { req: true, extra: esc(S.promptHint) }) +
+      item("qe-s4", "f-answer", S.lAnswer, input("f-answer", m.answer, ' autocomplete="off"'), { req: true, extra: m.isNew ? "" : esc(S.answerLogged) }) +
+      item("qe-s2", "f-letters", S.lLetters, numberInput("f-letters", m.letters), { req: true, extra: '<span id="f-letters-auto">' + (m.lettersManual ? "" : esc(S.lettersAuto)) + "</span>" }) +
+      item("qe-s3", "f-points", S.lPoints, numberInput("f-points", m.points, S.unitPts)) +
+      item("qe-s3", "f-time", S.lTime, numberInput("f-time", m.time, S.unitSec), { extra: esc(S.timeHint) }) +
+      item("qe-s3", "f-expl", S.lExpl, UI.richEditor("f-expl", m.explanation, { rows: 2 })) +
+      item("qe-s3", "f-note", S.lNote, UI.richEditor("f-note", m.note, { rows: 2 }));
 
     var side =
       '<section class="kd-card" aria-labelledby="qe-media-h"><div class="qe-card-title" id="qe-media-h">' + KD.icon("video-camera") + esc(S.media) + '</div><div class="qe-media" id="qe-media"></div>' +
         '<input type="file" id="f-media-file" accept="image/*,video/*,audio/*" hidden></section>' +
-      '<section class="kd-card" aria-labelledby="qe-hints-h"><div class="qe-card-title" id="qe-hints-h">' + esc(S.hints) + '<span class="kd-spacer"></span><span class="kd-subtle">' + esc(S.hintsOptional) + "</span></div>" +
+      '<section class="kd-card" aria-labelledby="qe-hints-h"><div class="qe-card-title" id="qe-hints-h">' + esc(S.hints) + "</div>" +
         '<ul class="qe-list" id="qe-hints"></ul><button type="button" class="' + BTN.text + ' ant-btn-sm" id="btn-hint-add" style="margin-top:8px"><span class="ant-btn-icon">' + KD.icon("plus") + "</span><span>" + esc(S.hintAdd) + "</span></button></section>" +
       '<section class="kd-card" aria-labelledby="qe-prac-h" id="qe-practice"></section>' +
       '<section class="kd-card" aria-labelledby="qe-ver-h"><div class="qe-card-title" id="qe-ver-h">' + KD.icon("history") + esc(S.versions) + '</div><ul class="qe-list qe-versions" id="qe-versions"></ul></section>';
@@ -238,12 +228,14 @@
     if (!readOnly) return;
     $$("#qe-form input, #qe-form textarea").forEach(function (el) { el.readOnly = true; });
     $$("#qe-form select, #qe-form [role=switch], #qe-form [data-hint-del]").forEach(function (el) { el.disabled = true; });
+    $$("#qe-form textarea[data-rte]").forEach(function (el) { KD.richEditor.lock(el.id); });
   }
 
   function renderHints() {
     var list = model.hints;
     $("#qe-hints").innerHTML = list.length ? list.map(function (h, i) {
-      return '<li><input class="ant-input ant-input-outlined ant-input-css-var" data-hint="' + i + '" value="' + esc(h) + '" placeholder="' + esc(VI.fmt(S.hintPh, { n: i + 1 })) + '" aria-label="' + esc(VI.fmt(S.hintPh, { n: i + 1 })) + '">' +
+      /* gợi ý cũng là nội dung có định dạng (QĐ-168, FR-001c) */
+      return '<li>' + UI.richEditor("qe-hint-" + i, h, { rows: 2, attrs: 'data-hint="' + i + '" placeholder="' + esc(VI.fmt(S.hintPh, { n: i + 1 })) + '" aria-label="' + esc(VI.fmt(S.hintPh, { n: i + 1 })) + '"' }) +
         '<button type="button" class="' + BTN.text + ' ant-btn-icon-only" data-hint-del="' + i + '" aria-label="' + esc(VI.fmt(S.hintRemove, { n: i + 1 })) + '"><span class="ant-btn-icon">' + KD.icon("close") + "</span></button></li>";
     }).join("") : '<li class="kd-subtle">' + esc(S.hintsNone) + "</li>";
     $("#btn-hint-add").hidden = readOnly;
@@ -292,25 +284,24 @@
 
   function renderHeader() {
     var m = model;
-    $("#qe-title").textContent = m.isNew ? S.titleNew : VI.fmt(S.titleEdit, { id: m.id });
+    $("#qe-title").textContent = m.isNew ? S.titleNew : readOnly ? S.titleView : S.titleEdit;
     document.title = $("#qe-title").textContent + " — KnowledgeDome";
     var tags = "";
-    if (m.isNew) tags += '<span class="ant-tag ant-tag-filled ant-tag-default">' + KD.icon("edit") + "<span>" + esc(S.newTag) + "</span></span>";
-    else {
+    if (!m.isNew) {
       /* Đã duyệt: chỉ icon có nhãn; chờ duyệt: icon + chữ */
       tags += m.status === "ACTIVE"
         ? '<span class="kd-status" data-tone="ok" title="' + esc(VI.questionStatus.ACTIVE_hint) + '">' + KD.icon("check-circle", { label: VI.questionStatus.ACTIVE }) + "</span>"
         : '<span class="ant-tag ant-tag-filled ant-tag-default" title="' + esc(VI.questionStatus.DRAFT_hint) + '">' + KD.icon("edit") + "<span>" + esc(VI.questionStatus.DRAFT) + "</span></span>";
-      tags += '<span class="kd-pill">' + esc(VI.fmt(S.version, { n: m.version })) + "</span>";
+      /* số phiên bản đã đứng đầu thẻ Phiên bản — không lặp ở đây */
     }
     if (m.visibility === "public") tags += '<span class="kd-pill" data-tone="info" title="' + esc(VI.visibility.derivedHint) + '">' + KD.icon("eye") + esc(VI.visibility.public) + "</span>";
-    if (m.everPublic) tags += '<span class="kd-pill" data-tone="warn">' + KD.icon("warning") + esc(VI.visibility.everPublic) + "</span>";
-    if (!m.isNew && m.status === "DRAFT" && RETURN_NOTES[m.id]) tags += '<span class="kd-pill" data-tone="warn">' + KD.icon("history") + esc(S.returned) + "</span>";
+    else if (m.everPublic) tags += '<span class="kd-pill" data-tone="warn">' + KD.icon("warning") + esc(VI.visibility.everPublic) + "</span>";
     $("#qe-tags").innerHTML = tags;
 
-    var acts = '<a class="' + BTN.normal + '" href="' + esc(link("bank.html")) + '" data-leave><span>' + esc(S.cancel) + "</span></a>";
-    /* Xoá mềm cần PERM-002; dữ liệu mẫu không có bảng vai → permission nên tạm suy từ tên vai (app thật kiểm permission, QĐ-094) */
-    if (role === "admin" && !m.isNew) acts += '<button type="button" class="' + BTN.danger + '" id="btn-soft-delete"><span>' + esc(S.softDelete) + "</span></button>";
+    /* Xoá mềm cần PERM-002; dữ liệu mẫu không có bảng vai → permission nên tạm suy từ tên vai (app thật kiểm permission, QĐ-094).
+       Nút nguy hiểm đứng tách riêng bên trái, cách nhóm Huỷ/Lưu */
+    var acts = role === "admin" && !m.isNew ? '<button type="button" class="' + BTN.danger + ' qe-danger" id="btn-soft-delete"><span>' + esc(S.softDelete) + "</span></button>" : "";
+    acts += '<a class="' + BTN.normal + '" href="' + esc(link("bank.html")) + '" data-leave><span>' + esc(readOnly ? S.close : S.cancel) + "</span></a>";
     if (!readOnly) acts += '<button type="button" class="' + BTN.primary + '" id="btn-save"><span class="ant-btn-icon">' + KD.icon("check") + "</span><span>" + esc(S.save) + "</span></button>";
     $("#qe-actions").innerHTML = acts;
 
@@ -320,7 +311,6 @@
       banners += alertBox("warning", VI.fmt(S.bannerReturned, { at: KD.fmtTime(rn.at, "dd/MM/yyyy HH:mm"), by: userName(rn.by) }), rn.note);
     }
     if (readOnly) banners += alertBox("info", m.authorId !== me.id ? VI.fmt(S.bannerReadOnlyOwner, { name: userName(m.authorId) }) : S.bannerReadOnlyStatus);
-    else if (!m.isNew && m.status === "ACTIVE") banners += alertBox("info", S.bannerActive);
     $("#qe-banner").innerHTML = banners;
   }
 
@@ -332,9 +322,9 @@
       model = fromQuestion(q);
       setUrl({ id: q.id, state: stateId });
     } else if (q && q.softDeleted) {
-      $("#qe-title").textContent = VI.fmt(S.notFound, { id: stateId });
+      $("#qe-title").textContent = S.notFound;
       $("#qe-tags").innerHTML = ""; $("#qe-actions").innerHTML = ""; $("#qe-banner").innerHTML = "";
-      $("#qe-form").innerHTML = '<div class="kd-empty" role="status"><span class="kd-empty__icon">' + KD.icon("inbox") + "</span><span>" + esc(VI.fmt(S.notFound, { id: stateId })) +
+      $("#qe-form").innerHTML = '<div class="kd-empty" role="status"><span class="kd-empty__icon">' + KD.icon("inbox") + "</span><span>" + esc(S.notFound) +
         '</span><a class="' + BTN.normal + '" href="' + esc(link("bank.html")) + '"><span>' + esc(S.toBank) + "</span></a></div>";
       return;
     } else {
@@ -423,9 +413,9 @@
     dlg.setAttribute("aria-labelledby", "qe-ver-t");
     var row = function (k, val) { return "<dt>" + esc(k) + "</dt><dd>" + (val === "" || val == null ? "—" : esc(val)) + "</dd>"; };
     dlg.innerHTML = '<div class="ant-modal ant-modal-css-var" role="document"><div class="ant-modal-container">' +
-      '<div class="ant-modal-header"><div class="ant-modal-title" id="qe-ver-t">' + esc(VI.fmt(S.versionTitle, { id: model.id, n: n })) + "</div></div>" +
+      '<div class="ant-modal-header"><div class="ant-modal-title" id="qe-ver-t">' + esc(VI.fmt(S.versionTitle, { n: n })) + "</div></div>" +
       '<div class="ant-modal-body"><p class="kd-subtle">' + esc(VI.fmt(S.versionMeta, { at: KD.fmtTime(v.at, "dd/MM/yyyy HH:mm"), by: userName(v.by) })) + "</p>" +
-      '<dl class="qe-version-body">' + row(S.lPrompt, v.prompt) + row(S.lAnswer, v.answer) + row(S.lField, v.field) + row(S.lPoints, v.points) + row(S.lTime, v.time) + "</dl></div>" +
+      '<dl class="qe-version-body">' + row(S.lPrompt, KD.mdPlain(v.prompt)) + row(S.lAnswer, v.answer) + row(S.lField, v.field) + row(S.lPoints, v.points) + row(S.lTime, v.time) + "</dl></div>" +
       '<div class="ant-modal-footer"><button type="button" class="' + BTN.normal + '" data-close><span>' + esc(S.close) + "</span></button></div></div></div>";
     document.body.appendChild(dlg);
     var close = function () { if (dlg.open) dlg.close(); dlg.remove(); };
@@ -492,6 +482,7 @@
     var errs = validate();
     if (errs.length) {
       errs.forEach(function (x) { if (x[0] !== "f-prac") setErr(x[0], x[1]); });
+      KD.richEditor.reveal(errs[0][0]);
       var first = document.getElementById(errs[0][0]); if (first) first.focus();
       KD.toast(errs[0][0] === "f-prac" ? S.practiceWrongKind : S.fixErrors, "error");
       return;
@@ -499,7 +490,7 @@
     model.num = pad4(model.num);
     var newId = model.kind + "-" + model.num;
     var n = model.version + 1;
-    var msg = model.isNew ? VI.fmt(S.savedNew, { id: newId }) : model.status === "ACTIVE" ? VI.fmt(S.savedActive, { n: n }) : VI.fmt(S.savedDraft, { n: n });
+    var msg = model.isNew ? S.savedNew : model.status === "ACTIVE" ? VI.fmt(S.savedActive, { n: n }) : VI.fmt(S.savedDraft, { n: n });
     KD.mockAsync({ btn: btn, loading: VI.toast.saving, success: msg, error: VI.toast.saveFailed }).then(function (ok) {
       if (!ok) return;
       if (model.isNew) { model.isNew = false; model.status = "DRAFT"; model.id = newId; }
@@ -521,11 +512,11 @@
   }
   function softDelete(btn) {
     var sets = A.sets.filter(function (s) { return model.setIds.indexOf(s.id) >= 0; });
-    var body = S.softDeleteBody + (sets.length ? "\n\n" + VI.fmt(S.softDeleteSets, { n: sets.length, names: sets.map(function (s) { return s.name; }).join(", ") }) : "") +
+    var body = VI.fmt(S.softDeleteBody, { prompt: KD.mdPlain(model.prompt) }) + (sets.length ? "\n\n" + VI.fmt(S.softDeleteSets, { n: sets.length, names: sets.map(function (s) { return s.name; }).join(", ") }) : "") +
       "\n\n" + S.softDeleteKeep + "\n\n" + S.softDeleteNoRestore;
-    KD.confirm({ title: VI.fmt(S.softDeleteTitle, { id: model.id }), body: body, okText: VI.fmt(S.softDeleteOk, { id: model.id }), danger: true }).then(function (ok) {
+    KD.confirm({ title: S.softDeleteTitle, body: body, okText: S.softDeleteOk, danger: true }).then(function (ok) {
       if (!ok) return;
-      KD.mockAsync({ btn: btn, loading: VI.toast.processing, success: VI.fmt(S.softDeleted, { id: model.id }) }).then(function (done) {
+      KD.mockAsync({ btn: btn, loading: VI.toast.processing, success: S.softDeleted }).then(function (done) {
         if (!done) return;
         dirty = false;
         setTimeout(function () { location.href = link("bank.html"); }, 900);

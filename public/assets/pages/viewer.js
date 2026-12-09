@@ -14,9 +14,11 @@
      revealAnswerAfterJudge bật (GR-037). Không phím tắt, không cờ nào bật
      đáp án phía client.
    - Không hiện ghế mất kết nối, khuyến nghị lượt hay can thiệp của admin
-     (FR-065 → FR-071). Điểm và bàn cờ đổi KHÔNG hiệu ứng (FR-066); motion chỉ
-     cho cú công bố đáp án và nhịp lộ bài làm / thứ hạng (FR-054), qua
-     KD.animate nên tôn trọng prefers-reduced-motion.
+     (FR-065 → FR-071). Khán giả và lớp phủ KHÔNG có toast, popup hay dòng
+     diễn biến — chỉ thông báo lỗi (không tìm thấy phòng, mất kết nối).
+   - Motion sân khấu là module RIÊNG (stage-motion.js): bộ dựng ở đây chỉ vẽ
+     trạng thái; module so ảnh chụp trước/sau ra thay đổi ngữ nghĩa rồi tra bảng
+     thay đổi → hiệu ứng. Màn MC không nạp module đó.
    - Banner tạm dừng không có chữ hiển thị (FR-056); dữ liệu bên dưới vẫn vẽ
      (FR-064). Thứ hạng lấy nguyên từ server (scenario.ranking), không tự tính
      (FR-046).
@@ -31,25 +33,21 @@ window.KD_STAGE = (function () {
     rowQuestion: "Hàng ngang {n} · {letters} chữ cái",
     centerQuestion: "Ô trung tâm",
     stepOf: "Bước {n}/{total}",
-    phaseShown: "MC đang đọc câu hỏi",
     verdict: { dung: VI.verdict.correct, sai: VI.verdict.wrong, huy: VI.verdict.void, "bo-qua": "Bỏ qua — không ai trả lời" },
     verdictOf: "Ghế {n}: {v}",
     buzzerOpen: "Chuông đang mở",
     buzzerHolder: "Ghế {n} giành quyền trả lời",
-    turn: "Lượt của ghế {n}",
-    stealOpen: "Cửa sổ cướp quyền đang mở",
+    stealOpen: "Đang mở quyền cướp",
     stealHolder: "Ghế {n} giành quyền cướp",
     stealResult: "Ghế {n} cướp quyền: {v}",
     claim: "Ghế {n} trả lời Chướng ngại vật",
     obstacle: "Chướng ngại vật",
     obstacleHidden: "Chướng ngại vật: chưa lộ",
     pkg: "Gói câu hỏi của ghế {n}",
-    pkgLocked: "Gói đã khoá",
     stepN: "Bước {n}",
     stepNow: "Đang hỏi",
     stepDone: "Đã hỏi",
     star: "Ngôi sao hy vọng",
-    starUsed: "Đã dùng Ngôi sao hy vọng",
     subs: "Bài làm",
     subsRanked: "Bài làm theo thứ hạng tốc độ",
     secs: "{s} giây",
@@ -59,20 +57,21 @@ window.KD_STAGE = (function () {
     tieBreak: "Phân định giữa {seats}",
     tieWon: "Ghế {n} thắng phân định ({m})",
     tieMethod: { answer: "trả lời đúng", "random-draw": "bốc thăm" },
-    events: "Diễn biến",
-    noEvents: "Chưa có diễn biến",
     resultTitle: "Kết quả chung cuộc",
     tieBreakResolved: "Phân định bằng Câu hỏi phụ",
     abandonedTitle: "Trận bỏ dở — không xếp hạng",
     scoreAria: "{n} điểm",
     pauseAria: "Trận đang tạm dừng",
-    clock: { running: VI.clock.running, idle: VI.clock.idle, timeUp: VI.clock.timeUp, stopped: "Đồng hồ đã dừng" },
+    /* Đồng hồ đang chạy không cần chữ — thanh và số đang chạy đã nói điều đó */
+    clock: { idle: VI.clock.idle, timeUp: VI.clock.timeUp, stopped: "Đồng hồ đã dừng" },
     media: { image: "Hình ảnh", video: "Video", audio: "Âm thanh" },
     room: "Phòng {code}",
     scoreboard: "Bảng điểm"
   };
 
-  /* 23 trạng thái kịch bản của trận m-02, theo đúng mạch thời gian ở _schema.js §5 */
+  /* 23 trạng thái kịch bản của trận m-02, theo đúng mạch thời gian ở _schema.js §5.
+     pub: nhãn trên thanh demo của khán giả / lớp phủ khi nhãn gốc nói về chuyện vận hành
+     mà kênh public không thấy (PUBLIC_STATES bên dưới). */
   var STATES = [
     { id: "lobby", label: "Phòng chờ" },
     { id: "kd-rieng-mo", label: "KĐ riêng · câu mở" },
@@ -88,8 +87,8 @@ window.KD_STAGE = (function () {
     { id: "tang-toc-mo", label: "Tăng tốc · câu mở" },
     { id: "tang-toc-khep", label: "Tăng tốc · câu khép" },
     { id: "ket-qua-bo-do", label: "Trận bỏ dở" },
-    { id: "gianh-quyen", label: "Giành quyền điều khiển" },
-    { id: "mat-ket-noi", label: "Ghế mất kết nối" },
+    { id: "gianh-quyen", label: "Giành quyền điều khiển", pub: "Tăng tốc · câu 3" },
+    { id: "mat-ket-noi", label: "Ghế mất kết nối", pub: "Về đích · lượt ghế 2" },
     { id: "ve-dich-chon-goi", label: "Về đích · chọn gói" },
     { id: "ve-dich-mo", label: "Về đích · câu mở" },
     { id: "ve-dich-cuop", label: "Về đích · cướp quyền" },
@@ -98,6 +97,8 @@ window.KD_STAGE = (function () {
     { id: "cau-phu-khep", label: "Câu hỏi phụ · khép" },
     { id: "ket-qua", label: "Kết quả" }
   ];
+
+  var PUBLIC_STATES = STATES.map(function (s) { return { id: s.id, label: s.pub || s.label }; });
 
   var VERDICT_LOOK = {
     dung: ["check-circle", "ok"], sai: ["close-circle", "err"],
@@ -121,8 +122,9 @@ window.KD_STAGE = (function () {
     return VI.matchStatus[m.status] || m.status;
   }
 
+  /* Tên vòng KHÔNG lặp ở đây: thanh trên (khán giả, MC) và khung tiêu đề (lớp phủ) đã ghi */
   function metaParts(sc) {
-    var q = sc.question, out = [headline(sc)];
+    var q = sc.question, out = [];
     if (!q) return out;
     if (q.obstacle) out.push(q.obstacle.row === "center" ? S.centerQuestion : fmt(S.rowQuestion, { n: q.obstacle.row, letters: q.letters }));
     else if (sc.veDich && sc.veDich.step) out.push(fmt(S.stepOf, { n: q.no, total: q.total }));
@@ -137,9 +139,9 @@ window.KD_STAGE = (function () {
     return '<div class="kd-qframe__media st-media">' + KD.icon(ic) + "<span>" + esc(S.media[m.type] || m.type) + "</span></div>";
   }
 
-  /* attrs: chuỗi thuộc tính thêm, ví dụ " data-private" (MC) hoặc " data-reveal" (public) */
-  function answerBox(label, text, attrs) {
-    return '<div class="kd-qframe__answer"' + (attrs || "") + '><span class="kd-qframe__answer-label">' + esc(label) +
+  /* attrs: chuỗi thuộc tính thêm, ví dụ " data-private" (MC) hoặc " data-reveal" (public); icon: tên icon trước nhãn */
+  function answerBox(label, text, attrs, icon) {
+    return '<div class="kd-qframe__answer"' + (attrs || "") + '><span class="kd-qframe__answer-label">' + (icon ? KD.icon(icon) : "") + esc(label) +
       '</span><span class="kd-qframe__answer-text">' + esc(text) + "</span></div>";
   }
 
@@ -151,9 +153,10 @@ window.KD_STAGE = (function () {
   /* Nội dung bên trong một .kd-qframe. opts.answerHtml thay khối đáp án (màn MC). */
   function questionHtml(sc, opts) {
     var q = sc.question;
-    var meta = '<div class="kd-qframe__meta">' + metaParts(sc).map(function (p) { return "<span>" + esc(p) + "</span>"; }).join("") + "</div>";
+    var parts = metaParts(sc);
+    var meta = parts.length ? '<div class="kd-qframe__meta">' + parts.map(function (p) { return "<span>" + esc(p) + "</span>"; }).join("") + "</div>" : "";
     if (!q) return meta + '<p class="kd-qframe__empty st-empty">' + esc(VI.question.waiting) + "</p>";
-    return meta + '<p class="kd-qframe__prompt">' + esc(q.prompt) + "</p>" +
+    return meta + '<div class="kd-qframe__prompt">' + KD.md(q.prompt) + "</div>" +
       (q.media ? mediaHtml(q.media) : "") +
       (opts && opts.answerHtml != null ? opts.answerHtml : publicAnswer(q));
   }
@@ -171,15 +174,16 @@ window.KD_STAGE = (function () {
     return pill(text, look[0], look[1]);
   }
 
-  /* Trạng thái công khai của câu và lượt — luôn icon + chữ */
+  /* Trạng thái công khai của câu — luôn icon + chữ. Không lặp điều đã thấy ở chỗ khác:
+     lượt và người giữ quyền đã có cờ trên thẻ ghế; "câu đã khép" hiển nhiên khi đáp án
+     đã hiện; quãng MC đọc câu đã nằm ở nhãn đồng hồ "Chưa tính giờ". */
   function statusPills(sc) {
     var out = [], q = sc.question, b = sc.buzzer, vd = sc.veDich, v = sc.vcnv;
-    if (sc.round && sc.round.turnSeat) out.push(pill(fmt(S.turn, { n: sc.round.turnSeat }), "right", "info"));
-    if (q && q.phase === "shown") out.push(pill(S.phaseShown, "audio", "info"));
+    var holderCard = b && b.holderSeat && seat(sc, b.holderSeat);
     if (b && b.state === "open") out.push(pill(S.buzzerOpen, "bell", "info"));
-    if (b && b.holderSeat && !(vd && vd.steal)) out.push(pill(fmt(S.buzzerHolder, { n: b.holderSeat }), "bell", "ok"));
+    if (b && b.holderSeat && !(vd && vd.steal) && !(holderCard && holderCard.holder)) out.push(pill(fmt(S.buzzerHolder, { n: b.holderSeat }), "bell", "ok"));
     if (q && q.phase === "closed") {
-      out.push(pill(VI.question.closed, "check", null));
+      if (q.answer == null) out.push(pill(VI.question.closed, "check", null));
       if (q.verdict) out.push(verdictPill(q.verdict, judgedSeat(sc)));
     }
     if (vd && vd.steal) {
@@ -210,10 +214,11 @@ window.KD_STAGE = (function () {
         '<span class="st-step__no">' + esc(fmt(S.stepN, { n: n })) + "</span>" +
         '<span class="st-step__pts kd-num">' + pts + "</span>" +
         (state ? '<span class="st-step__tag">' + esc(state === "current" ? S.stepNow : S.stepDone) + "</span>" : "") +
-        (star ? '<span class="st-step__star">' + KD.icon("star") + esc(S.star) + "</span>" : "") + "</li>";
+        (star ? starBadge("st-step__star") : "") + "</li>";
     }).join("");
+    /* Gói đã khoá hay chưa là chi tiết vận hành — khán giả, lớp phủ và MC chỉ cần gói và bước đang hỏi */
     return '<div class="st-pkg"><div class="st-pkg__head"><span>' + esc(fmt(S.pkg, { n: vd.seat })) + "</span>" +
-      (vd.packageLocked ? pill(S.pkgLocked, "lock", null) : "") + '</div><ol class="st-steps">' + steps + "</ol></div>";
+      '</div><ol class="st-steps">' + steps + "</ol></div>";
   }
 
   function tieBreakHtml(sc) {
@@ -255,15 +260,7 @@ window.KD_STAGE = (function () {
   }
   function mountRound(root, sc) {
     var el = root.querySelector("[data-st-vcnv]");
-    if (el && sc.vcnv) KD.renderVcnv(el, sc.vcnv);
-  }
-
-  function eventsHtml(sc, max) {
-    var list = (sc.events || []).slice().reverse().slice(0, max || 3);
-    if (!list.length) return '<p class="st-muted">' + esc(S.noEvents) + "</p>";
-    return '<ol class="st-events">' + list.map(function (e) {
-      return '<li><time datetime="' + esc(e.at) + '">' + KD.fmtTime(e.at) + "</time><span>" + esc(e.text) + "</span></li>";
-    }).join("") + "</ol>";
+    if (el && sc.vcnv) KD.renderVcnv(el, sc.vcnv, { askingRow: KD.vcnvAskingRow(sc) });
   }
 
   /* Trận đã đóng sổ: hoàn thành ⇒ thứ hạng server tính; bỏ dở ⇒ không xếp hạng (GR-022 C5) */
@@ -298,12 +295,16 @@ window.KD_STAGE = (function () {
     return '<div class="st-pause" role="status" aria-label="' + esc(S.pauseAria) + '"><span class="st-pause__icon">' + KD.icon("pause-circle") + "</span></div>";
   }
 
+  /* Ngôi sao hy vọng: chỉ huy hiệu ngôi sao — tên ở aria-label/title, không thêm chữ */
+  function starBadge(cls) {
+    return '<span class="st-star' + (cls ? " " + cls : "") + '" title="' + esc(S.star) + '">' + KD.icon("star", { label: S.star }) + "</span>";
+  }
   /* Cờ Ngôi sao hy vọng trên thẻ ghế (renderScoreboard chưa có cờ này) */
   function decorateSeats(el, seats) {
     (seats || []).forEach(function (s) {
       if (!s.starUsed) return;
       var flag = el.querySelector('[data-seat="' + s.no + '"] .kd-seat__flag');
-      if (flag) flag.insertAdjacentHTML("beforeend", pill(S.starUsed, "star", "accent"));
+      if (flag) flag.insertAdjacentHTML("beforeend", starBadge(""));
     });
   }
 
@@ -311,33 +312,16 @@ window.KD_STAGE = (function () {
     return '<div class="kd-clock st-clock"><div class="kd-clock__bar"><span class="kd-clock__fill"></span></div>' +
       '<span class="kd-clock__num" data-clock-text></span><span class="kd-clock__label"></span></div>';
   }
-  /* Gắn đồng hồ theo server time; trả handle để trang dừng trước khi vẽ lại */
+  /* Gắn đồng hồ theo server time; trả handle để trang dừng trước khi vẽ lại.
+     Đang chạy ⇒ không nhãn; chạm hạn chót thì nhãn đổi thành "Hết giờ". */
   function mountClock(el, spec) {
     if (!el || !spec) return null;
-    var label = spec.running ? S.clock.running : spec.remainingMs <= 0 ? S.clock.timeUp
+    var lab = el.querySelector(".kd-clock__label");
+    lab.textContent = spec.running ? "" : spec.remainingMs <= 0 ? S.clock.timeUp
       : spec.remainingMs >= spec.durationMs ? S.clock.idle : S.clock.stopped;
-    el.querySelector(".kd-clock__label").textContent = label;
-    return KD.clock(el, spec);
-  }
-
-  /* Motion sân khấu: chỉ chạy lần ĐẦU một đáp án / một danh sách lộ ra (seen giữ khoá) */
-  function animateIn(el, i) {
-    return KD.animate(el, [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }],
-      { duration: 320, delay: (i || 0) * 160, fill: "backwards" });
-  }
-  function playReveals(root, seen) {
-    root.querySelectorAll("[data-reveal]").forEach(function (el) {
-      var k = "a|" + el.textContent;
-      if (seen[k]) return;
-      seen[k] = true;
-      animateIn(el, 0);
-    });
-    root.querySelectorAll("[data-stagger]").forEach(function (list) {
-      var k = "s|" + list.dataset.stagger;
-      if (seen[k]) return;
-      seen[k] = true;
-      Array.prototype.forEach.call(list.children, function (li, i) { animateIn(li, i); });
-    });
+    var h = KD.clock(el, spec);
+    var t = spec.running ? setTimeout(function () { lab.textContent = S.clock.timeUp; }, Math.max(0, spec.remainingMs)) : 0;
+    return { set: h.set, stop: function () { clearTimeout(t); h.stop(); } };
   }
 
   /* Mã phòng trong URL đối chiếu với trận "server" trả về. Thiếu ?room= ⇒
@@ -358,12 +342,12 @@ window.KD_STAGE = (function () {
   }
 
   return {
-    S: S, STATES: STATES,
+    S: S, STATES: STATES, PUBLIC_STATES: PUBLIC_STATES,
     esc: esc, pill: pill, mark: mark, seat: seat, headline: headline,
     answerBox: answerBox, questionHtml: questionHtml, statusPills: statusPills, verdictPill: verdictPill,
-    roundPanelHtml: roundPanelHtml, mountRound: mountRound, eventsHtml: eventsHtml,
-    resultHtml: resultHtml, pauseHtml: pauseHtml, decorateSeats: decorateSeats,
-    clockHtml: clockHtml, mountClock: mountClock, playReveals: playReveals,
+    roundPanelHtml: roundPanelHtml, mountRound: mountRound,
+    resultHtml: resultHtml, pauseHtml: pauseHtml, decorateSeats: decorateSeats, starBadge: starBadge,
+    clockHtml: clockHtml, mountClock: mountClock,
     setParam: setParam, roomStatus: roomStatus
   };
 })();
@@ -379,16 +363,15 @@ window.KD_STAGE = (function () {
     entering: "Đang vào phòng…",
     loadError: "Không tải được trạng thái phòng. Kiểm tra kết nối rồi thử lại.",
     questionArea: "Câu hỏi",
-    roundArea: "Diễn biến vòng",
+    roundArea: "Vòng thi",
     entry: {
-      "not-found": ["Không tìm thấy phòng {code}", "Đường dẫn có thể sai mã hoặc trận chưa mở. Mở lại đúng đường dẫn ban tổ chức gửi.", "search"],
-      "bad-link": ["Đường dẫn phòng không hợp lệ", "Đường dẫn phải chứa mã phòng gồm 6 chữ số. Mở lại đúng đường dẫn ban tổ chức gửi.", "warning"],
+      "not-found": ["Không tìm thấy phòng {code}", "Đường dẫn có thể sai mã hoặc trận chưa mở. Mở lại đúng đường dẫn bạn được gửi.", "search"],
+      "bad-link": ["Đường dẫn phòng không hợp lệ", "Đường dẫn phải chứa mã phòng gồm 6 chữ số. Mở lại đúng đường dẫn bạn được gửi.", "warning"],
       "gate": ["Phòng tạm ngừng nhận người xem mới", "Thử lại sau ít phút.", "lock"],
-      "kicked": ["Phiên xem đã bị ngắt", "Ban tổ chức đã ngắt phiên xem này.", "stop"]
+      "kicked": ["Phiên xem đã bị ngắt", "", "stop"]
     },
     retry: VI.actions.retry,
     reenter: "Thử vào lại",
-    retrying: "Đang thử vào phòng…",
     retryFail: {
       "not-found": "Vẫn không tìm thấy phòng {code}",
       "bad-link": "Đường dẫn vẫn không hợp lệ",
@@ -402,16 +385,16 @@ window.KD_STAGE = (function () {
   var ENTRY = { "vao-sai-ma": "not-found", "vao-cong-khoa": "gate", "bi-ngat": "kicked" };
 
   var app = document.getElementById("vw-app");
-  var entered = false, clockH = null, seen = {}, lastScenario = "lobby", entryCode = "";
+  var entered = false, clockH = null, lastScenario = "lobby", entryCode = "";
 
   function topbar(sc) {
     var m = sc && sc.match;
     return '<header class="vw-top">' +
       '<button type="button" class="kd-btn kd-btn--ghost kd-btn--icon" data-back aria-label="' + esc(VI.nav.back) + '" title="' + esc(VI.nav.back) + ' (Esc)">' + KD.icon("arrow-left") + "</button>" +
       '<div class="vw-top__title"><span class="vw-top__contest">' + esc(m ? m.contestName : VI.app.name) + "</span>" +
+      /* Dòng dưới tên giải là vòng, hoặc trạng thái trận khi chưa có vòng ⇒ không thêm pill trạng thái */
       (m ? '<span class="vw-top__round">' + esc(ST.headline(sc)) + "</span>" : "") + "</div>" +
-      (m ? '<span class="kd-pill vw-top__status" data-tone="info">' + esc(VI.matchStatus[m.status] || m.status) + "</span>" +
-        '<span class="vw-top__room">' + esc(fmt(ST.S.room, { code: m.roomCode })) + "</span>" : "") +
+      (m ? '<span class="vw-top__room">' + esc(fmt(ST.S.room, { code: m.roomCode })) + "</span>" : "") +
       KD.theme.button() + "</header>";
   }
 
@@ -424,6 +407,7 @@ window.KD_STAGE = (function () {
   }
 
   function renderEntry(kind, code) {
+    if (window.KD_STAGE_MOTION) KD_STAGE_MOTION.reset(app);
     stopClock();
     entryCode = code || "";
     var t = S.entry[kind];
@@ -432,12 +416,13 @@ window.KD_STAGE = (function () {
       '<section class="vw-entry__card kd-stage-panel" role="alert" aria-labelledby="vw-entry-t">' +
       '<span class="vw-entry__icon">' + KD.icon(t[2]) + "</span>" +
       '<h1 id="vw-entry-t" class="vw-entry__title">' + esc(fmt(t[0], { code: code || "" })) + "</h1>" +
-      '<p class="vw-entry__body">' + esc(t[1]) + "</p>" +
+      (t[1] ? '<p class="vw-entry__body">' + esc(t[1]) + "</p>" : "") +
       '<button type="button" class="kd-btn kd-btn--primary vw-entry__btn" data-retry="' + kind + '">' + esc(btnText) + "</button>" +
       "</section></main></div>";
   }
 
   function renderLoadError(id) {
+    if (window.KD_STAGE_MOTION) KD_STAGE_MOTION.reset(app);
     stopClock();
     app.innerHTML = '<div class="vw-shell">' + topbar(null) + '<main class="vw-entry">' +
       '<section class="vw-entry__card kd-stage-panel" role="alert"><span class="vw-entry__icon">' + KD.icon("warning") + "</span>" +
@@ -456,11 +441,9 @@ window.KD_STAGE = (function () {
     app.innerHTML = '<div class="vw-shell">' + topbar(sc) +
       '<main class="vw-main"' + (round ? " data-has-round" : "") + (finished ? " data-finished" : "") + ">" + main +
       (round ? '<section class="vw-round kd-stage-panel" aria-label="' + esc(S.roundArea) + '">' + round + "</section>" : "") +
-      '<aside class="vw-side">' +
-        (sc.clock && !finished ? '<div class="kd-stage-panel vw-clock">' + ST.clockHtml() + "</div>" : "") +
-        (finished ? "" : '<ol class="vw-score"></ol>') +
-      "</aside>" +
-      '<section class="kd-stage-panel vw-events"><h2 class="st-h">' + esc(ST.S.events) + "</h2>" + ST.eventsHtml(sc, 3) + "</section>" +
+      (finished ? "" : '<aside class="vw-side">' +
+        (sc.clock ? '<div class="kd-stage-panel vw-clock">' + ST.clockHtml() + "</div>" : "") +
+        '<ol class="vw-score"></ol></aside>') +
       "</main>" + (sc.match.paused ? ST.pauseHtml() : "") + "</div>";
 
     clockH = ST.mountClock(app.querySelector(".st-clock"), sc.clock);
@@ -470,7 +453,7 @@ window.KD_STAGE = (function () {
       ST.decorateSeats(score, sc.seats);
     }
     ST.mountRound(app, sc);
-    ST.playReveals(app, seen);
+    if (window.KD_STAGE_MOTION) KD_STAGE_MOTION.play(app, sc);
   }
 
   document.addEventListener("kd:scenario", function (e) {
@@ -496,8 +479,9 @@ window.KD_STAGE = (function () {
     var rt = e.target.closest("[data-retry]");
     if (!rt) return;
     var kind = rt.dataset.retry;
+    /* Không toast "đang thử": nút tự quay spinner; chỉ lỗi mới báo */
     KD.mockAsync({
-      btn: rt, loading: S.retrying,
+      btn: rt,
       /* Mockup: sai mã / cổng khoá vẫn bị từ chối; bị ngắt thì vào lại được */
       fail: kind !== "kicked",
       error: fmt(S.retryFail[kind] || VI.toast.failed, { code: entryCode })
@@ -505,7 +489,7 @@ window.KD_STAGE = (function () {
   });
 
   KD.renderDemoBar({
-    states: ST.STATES.concat([
+    states: ST.PUBLIC_STATES.concat([
       { id: "vao-sai-ma", label: S.demo.wrongCode },
       { id: "vao-cong-khoa", label: S.demo.gate },
       { id: "bi-ngat", label: S.demo.kicked }

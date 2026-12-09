@@ -31,6 +31,54 @@
   .cs-console > .kd-panel, .cs-console > .kd-panel > .kd-panel__body { overflow: visible; }
 }
 
+/* ---- dưới 1024px (máy tính bảng): cột trái cố định đồng hồ → phán quyết → hàng đợi,
+   cột phải là ba vùng phụ xếp thành tab (Sân khấu · Điều khiển · Bảng điểm). Đồng hồ,
+   nút phán quyết và hàng đợi KHÔNG bao giờ nằm sau tab (AGENTS §5 Responsive). Vùng
+   sân khấu trải qua hàng 2-4 có track 1fr ⇒ chiều cao của nó dồn vào track fr, không
+   đẩy phán quyết xuống. ---- */
+.cs-panes { display: none; }
+@media (width < 1024px) {
+  .cs-page > .kd-console {
+    grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    grid-template-areas: "clock panes" "clock pane" "verdict pane" "queue pane";
+    align-items: start;
+  }
+  .cs-console > .kd-area-stage, .cs-console > .kd-area-ctrl, .cs-console > .kd-area-score { grid-area: pane; }
+  /* bảng chấm làm cột trái dài: đồng hồ dính dưới thanh trên khi cuộn xuống chấm */
+  .cs-console > .kd-area-clock { position: sticky; top: var(--cs-opsbar-h, var(--kd-header-h)); z-index: 3; }
+  /* focus không được rơi xuống dưới đồng hồ dính (AGENTS §5 Luồng UX 7) */
+  html:has(.cs-console) { scroll-padding-top: calc(var(--cs-opsbar-h, var(--kd-header-h)) + var(--cs-clock-h, 0px) + var(--kd-sp-2)); }
+  .cs-console[data-pane="stage"] > :is(.kd-area-ctrl, .kd-area-score),
+  .cs-console[data-pane="ctrl"] > :is(.kd-area-stage, .kd-area-score),
+  .cs-console[data-pane="score"] > :is(.kd-area-stage, .kd-area-ctrl) { display: none; }
+  .cs-panes {
+    grid-area: panes; display: flex; gap: 2px; padding: 3px;
+    border-radius: var(--kd-r-lg); background: var(--kd-surface-3);
+  }
+  .cs-pane-tab {
+    flex: 1 1 0; min-block-size: var(--kd-control-h); padding: 4px var(--kd-sp-2);
+    border: 0; border-radius: var(--kd-r-md); background: transparent; color: var(--kd-text-2);
+    font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .cs-pane-tab[aria-selected="true"] { background: var(--kd-surface); color: var(--kd-text); box-shadow: var(--kd-shadow-1, 0 1px 2px rgb(0 0 0 / 0.12)); }
+  .cs-pane-tab:focus-visible { outline: 2px solid var(--kd-primary-text); outline-offset: 1px; }
+}
+@media (width < 600px) {
+  .cs-page > .kd-console {
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: none;
+    grid-template-areas: "clock" "verdict" "queue" "panes" "pane";
+  }
+}
+
+/* ---- chế độ cảm ứng (nút ở thanh trên hoặc màn cảm ứng): mọi nút, kể cả nút nhỏ, ≥ 44px ---- */
+html.kd-touch :is(.cs-page, .cs-drawer) .ant-btn-sm { min-block-size: var(--kd-touch-min); min-inline-size: var(--kd-touch-min); padding-inline: 12px; }
+html.kd-touch .cs-pane-tab { min-block-size: var(--kd-touch-min); }
+@media (pointer: coarse) {
+  :is(.cs-page, .cs-drawer) .ant-btn-sm { min-block-size: var(--kd-touch-min); min-inline-size: var(--kd-touch-min); }
+  .cs-pane-tab { min-block-size: var(--kd-touch-min); }
+}
+
 /* ---- thanh trên ---- */
 .cs-bar { flex-wrap: nowrap; }
 .cs-bar__dyn { display: flex; align-items: center; gap: var(--kd-sp-2); flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
@@ -69,15 +117,19 @@
   padding-block: 4px; line-height: 1.3; justify-content: flex-start; text-align: start;
 }
 .cs-btns { display: grid; gap: var(--kd-sp-2); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.cs-group-title {
-  font-size: var(--kd-fs-xs); font-weight: 600; letter-spacing: 0.03em;
-  text-transform: uppercase; color: var(--kd-text-3);
-}
+.cs-group-title { font-size: var(--kd-fs-sm); font-weight: 600; color: var(--kd-text-2); }
+/* nhóm hoàn nguyên vòng: tách khỏi nút thường bằng đường kẻ và khoảng trống */
+.cs-col--danger { padding-block-start: var(--kd-sp-3); border-block-start: 1px solid var(--kd-border-2); }
+.cs-col--danger .cs-group-title { color: var(--kd-err-fg); }
 .cs-done { display: inline-flex; align-items: center; gap: 6px; font-size: var(--kd-fs-sm); color: var(--kd-text-2); }
 
 /* ---- phán quyết ---- */
 .cs-vbody { display: grid; gap: var(--kd-sp-2); }
 .cs-vstatus { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kd-sp-2); }
+.cs-vbody[data-judged] { padding-block-end: var(--kd-sp-2); border-block-end: 1px dashed var(--kd-border-2); }
+/* Đúng / Sai cạnh nhau, Huỷ kết quả (ít dùng) nằm riêng một hàng thấp hơn bên dưới */
+.cs-vbody .kd-verdict { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cs-vbody .kd-verdict > [data-v="huy"] { grid-column: 1 / -1; block-size: var(--kd-control-h); font-size: var(--kd-fs-md); font-weight: 600; }
 .cs-marks { display: flex; flex-wrap: wrap; gap: 4px; }
 
 /* ---- vùng sân khấu ---- */
@@ -173,6 +225,11 @@ mark.cs-diff { background: var(--kd-warn-bg); color: var(--kd-err-fg); text-deco
 /* ---- hàng đợi (S-23) ---- */
 .cs-queue-body { display: grid; gap: var(--kd-sp-2); align-content: start; }
 .cs-qtext { display: grid; gap: 2px; min-width: 0; }
+.cs-qtext strong { overflow-wrap: anywhere; }
+/* thứ tự bấm đọc như chữ thường, không dùng font mã */
+.cs-queue-body .kd-queue__time { font-family: inherit; font-variant-numeric: tabular-nums; }
+/* trạng thái bất thường có chữ dài ⇒ xuống hàng riêng, không ép tên ghế gãy dòng */
+.cs-qstate { grid-column: 2 / -1; }
 .cs-qnote { grid-column: 1 / -1; font-size: var(--kd-fs-xs); color: var(--kd-text-2); }
 .kd-queue > li[data-muted] { opacity: 0.75; }
 .cs-activate { border-color: var(--kd-warn-fg); background: var(--kd-warn-bg); }
@@ -185,7 +242,8 @@ mark.cs-diff { background: var(--kd-warn-bg); color: var(--kd-err-fg); text-deco
   grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--kd-sp-2);
   padding-block-start: 4px; border-block-start: 1px dashed var(--kd-border-2); font-size: var(--kd-fs-xs);
 }
-.cs-seatops__btns { display: flex; gap: 4px; margin-inline-start: auto; flex-wrap: wrap; }
+.cs-seatops__btns { display: flex; gap: var(--kd-sp-2); margin-inline-start: auto; flex-wrap: wrap; justify-content: flex-end; }
+.cs-seatops__btns .ant-btn > span { white-space: nowrap; }
 .kd-seat[data-over] { border-color: var(--kd-warn-fg); background: var(--kd-warn-bg); box-shadow: 0 0 0 2px var(--kd-warn-fg) inset; }
 
 /* ---- ba tầng dialog phân biệt bằng mắt (spec 007 FR-061a, FR-063) ---- */
@@ -201,6 +259,8 @@ mark.cs-diff { background: var(--kd-warn-bg); color: var(--kd-err-fg); text-deco
 .kd-dialog[data-tier="destructive"] .cs-tier { background: var(--kd-err-bg); color: var(--kd-err-fg); }
 .cs-dlg-field { display: grid; gap: 4px; margin-block-start: var(--kd-sp-3); }
 .cs-dlg-field .ant-input { inline-size: 100%; }
+/* số điểm chỉnh tay chỉ vài chữ số — ô gọn theo giá trị, không giãn kín dialog */
+.cs-dlg-field [data-cs-amount] { inline-size: 12ch; }
 .cs-dlg-list { margin: var(--kd-sp-2) 0 0; padding-inline-start: 1.2em; }
 
 /* ---- ngăn kéo phiên điều khiển ---- */

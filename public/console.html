@@ -11,7 +11,12 @@
   <link rel="stylesheet" href="assets/pages/console.css">
   <script src="assets/vi.js"></script>
   <script src="assets/app.js"></script>
-  <!-- Vai giữ PERM-045: bàn điều khiển được nạp dữ liệu có đáp án và dữ liệu vận hành -->
+  <script src="lib/markdown/kd-markdown-bundle.min.js"></script>
+  <script src="assets/rich-text.js"></script>
+  <!-- Vai giữ PERM-045: bàn điều khiển được nạp dữ liệu có đáp án và dữ liệu vận hành.
+       Dưới 1024px: Sân khấu / Điều khiển / Bảng điểm xếp thành tab (#cs-panes); đồng hồ,
+       phán quyết và hàng đợi luôn hiện ở cột trái (AGENTS §5 Responsive). -->
+
   <script src="mock/admin-data.js"></script>
   <script src="mock/ops-data.js"></script>
 </head>
@@ -22,7 +27,7 @@
       <div class="cs-bar__tail" id="cs-bar-tail"></div>
     </header>
     <div class="cs-alerts" id="cs-alerts" role="status" aria-live="polite"></div>
-    <main id="kd-main" class="kd-console cs-console" tabindex="-1">
+    <main id="kd-main" class="kd-console cs-console" data-pane="stage" tabindex="-1">
       <section class="kd-panel kd-area-clock" id="cs-clock-panel">
         <div class="kd-panel__head" id="cs-clock-head"></div>
         <div class="kd-panel__body">
@@ -34,6 +39,7 @@
         </div>
       </section>
       <section class="kd-panel kd-area-verdict" id="cs-verdict"></section>
+      <div class="cs-panes" id="cs-panes" role="tablist"></div>
       <section class="kd-panel kd-area-ctrl" id="cs-ctrl"></section>
       <section class="kd-panel kd-area-stage" id="cs-stage"></section>
       <section class="kd-panel kd-area-queue" id="cs-queue"></section>

@@ -8,7 +8,7 @@ window.KD_SCENARIO = {
   id: "vcnv-chon-hang",
   label: "VCNV — chọn hàng ngang",
   at: "2026-12-08T09:48:31+07:00",
-  match: { id: "m-02", contestName: "Olympia tuần 3 — tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "RUNNING", closedReason: null, paused: false, gateLocked: false },
+  match: { id: "m-02", contestName: "Đấu trường tri thức — tuần 3, tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "RUNNING", closedReason: null, paused: false, gateLocked: false },
   round: { type: "vcnv", phase: null, label: "Vượt chướng ngại vật", turnSeat: 3 },
   seats: [
     { no: 1, name: "Vũ Bình An", school: "THPT Chu Văn An, Hà Nội", score: 75, status: "active" },

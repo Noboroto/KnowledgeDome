@@ -21,8 +21,15 @@
     &:last-child { border-block-end: 0; }
   }
 }
-#db-review .db-list > li { grid-template-columns: 88px minmax(0, 1fr); column-gap: var(--kd-sp-2); }
-#db-review .db-list > li > .kd-subtle { grid-column: 2; }
+/* Hàng chờ duyệt: một dòng mỗi câu — đề (dẫn tới đúng câu ở màn duyệt) bên trái, người soạn · giờ bên phải */
+#db-review .db-list > li {
+  grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--kd-sp-3);
+  & > a { color: var(--kd-text); }
+  & > a:hover { color: var(--kd-accent); text-decoration: underline; }
+  @media (width < 600px) { grid-template-columns: minmax(0, 1fr); }
+}
+/* Điện thoại / máy tính bảng (một cột): việc cần người ra đề sửa đứng trước bảng câu của mình */
+@media (width < 1024px) { .db-grid--setter > #db-todo { order: -1; } }
 #db-recent .db-list > li {
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) auto; align-items: center; column-gap: var(--kd-sp-4);
   @media (width < 768px) { grid-template-columns: minmax(0, 1fr); }

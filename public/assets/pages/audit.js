@@ -20,43 +20,45 @@
 
   var S = {
     crumb: "Nhật ký thao tác",
-    states: { data: "Có dữ liệu", empty: "Không dòng nào khớp", noPerm: "Thiếu quyền bản cài", error: "Lỗi đọc" },
-    door: "Phạm vi đọc", doorInstall: "Toàn bản cài", doorContest: "Một contest",
+    states: { data: "Có dữ liệu", empty: "Không dòng nào khớp", noPerm: "Không có quyền xem toàn hệ thống", error: "Lỗi đọc" },
+    door: "Phạm vi xem", doorInstall: "Toàn hệ thống", doorContest: "Theo contest",
     contest: "Contest",
     fActor: "Người thực hiện", fAction: "Hành động", fObject: "Đối tượng", fFrom: "Từ", fTo: "Đến", anyAction: "Mọi hành động",
-    actorPh: "Tên đăng nhập", objectPh: "Mã câu, trận, contest…",
-    query: "Tra", querying: "Đang tra nhật ký…", queried: "Đã tra — {n} dòng",
-    bound: "Khoảng tra tối đa {n} tháng.",
-    errReversed: "Mốc kết thúc sớm hơn mốc bắt đầu — sửa lại rồi tra.",
-    errBound: "Khoảng tra dài hơn {n} tháng — thu hẹp lại rồi tra.",
-    errMissing: "Cần đủ hai mốc thời gian.",
-    rejected: "Không tra được",
-    cTime: "Thời điểm", cActor: "Người thực hiện", cAction: "Hành động", cObject: "Đối tượng", cOutcome: "Kết quả", cIp: "Địa chỉ nguồn", cRef: "Thao tác trong trận",
+    actorPh: "Tên đăng nhập", objectPh: "Tên trận, contest, câu hỏi…",
+    filters: "Bộ lọc",
+    query: "Tìm", querying: "Đang tìm trong nhật ký…", queried: "Tìm thấy {n} dòng",
+    bound: "Tìm tối đa trong {n} tháng.",
+    errReversed: "Ngày kết thúc sớm hơn ngày bắt đầu — sửa lại rồi tìm.",
+    errBound: "Khoảng thời gian dài hơn {n} tháng — thu hẹp lại rồi tìm.",
+    errMissing: "Cần chọn đủ ngày bắt đầu và ngày kết thúc.",
+    rejected: "Không tìm được",
+    cTime: "Thời điểm", cActor: "Người thực hiện", cAction: "Hành động", cObject: "Đối tượng", cOutcome: "Kết quả", cIp: "Máy (IP)", cRef: "Chi tiết trận",
     ok: "Thành công", served: "Đã trả", denied: "Bị từ chối", failed: "Thất bại",
-    openRef: "Mở biên bản", expired: "Đã hết hạn", expiredTip: "Dữ liệu trận đã bị dọn theo hạn lưu trữ",
+    openRef: "Xem biên bản", expired: "Đã dọn", expiredTip: "Dữ liệu trận đã được dọn theo hạn lưu trữ",
     noEvents: "Trận chưa có thao tác nào",
     probe: "{n} lần bị từ chối liên tiếp",
     emptyText: "Không dòng nào khớp bộ lọc trong khoảng thời gian này.",
-    noPermTitle: "Bạn chưa có quyền xem nhật ký toàn bản cài",
-    noPermBody: "Nếu được xem nhật ký theo contest, chuyển sang phạm vi Một contest.",
-    switchContest: "Chuyển sang phạm vi một contest"
+    noPermTitle: "Bạn chưa có quyền xem nhật ký toàn hệ thống",
+    noPermBody: "Bạn vẫn có thể xem nhật ký của contest mình được giao.",
+    switchContest: "Xem theo contest",
+    allSystem: "Toàn hệ thống", oneViewer: "Một khán giả", runLabel: "{contest} · trận {n}", qLabel: "Câu “{text}”"
   };
   var BOUND_MONTHS = 24; /* fixture cấu hình bản cài — không phải hằng số của sản phẩm */
   var ACTIONS = {
-    "auth.login": "Đăng nhập", "auth.loginFailed": "Đăng nhập thất bại", "auth.logout": "Đăng xuất",
+    "auth.login": "Đăng nhập", "auth.loginFailed": "Đăng nhập sai", "auth.logout": "Đăng xuất",
     "question.create": "Tạo câu hỏi", "question.update": "Sửa câu hỏi", "question.activate": "Duyệt câu", "question.reject": "Trả câu về chờ duyệt",
     "question.readAnswer": "Xem đáp án trong kho",
-    "contest.update": "Sửa cấu hình contest", "match.create": "Tạo trận", "match.start": "Bắt đầu trận", "match.judge": "Phán quyết",
-    "match.finalize": "Chốt trận", "match.cancel": "Huỷ trận — đóng sổ bỏ dở", "match.readAnswer": "Xem đáp án trong trận", "viewer.kick": "Đuổi khán giả",
+    "contest.update": "Sửa cấu hình contest", "match.create": "Tạo trận", "match.start": "Bắt đầu trận", "match.judge": "Chấm câu trả lời",
+    "match.finalize": "Chốt trận", "match.cancel": "Huỷ trận (bỏ dở)", "match.readAnswer": "Xem đáp án trong trận", "viewer.kick": "Đưa khán giả ra khỏi phòng",
     "package.export": "Xuất gói contest", "participants.export": "Xuất danh sách người tham gia", "report.export": "Xuất biên bản",
     "results.export": "Xuất gói kết quả đầy đủ", "results.exportShort": "Xuất gói kết quả rút gọn",
     "user.create": "Tạo tài khoản", "role.update": "Sửa quyền của vai",
-    "retention.update": "Đổi hạn lưu trữ", "retention.purge": "Dọn dữ liệu quá hạn", "audit.open": "Mở nhật ký thao tác", "audit.query": "Tra nhật ký thao tác"
+    "retention.update": "Đổi hạn lưu trữ", "retention.purge": "Dọn dữ liệu quá hạn", "audit.open": "Mở nhật ký thao tác", "audit.query": "Tìm trong nhật ký thao tác"
   };
   /* Dòng bổ sung (fixture) — cùng quy ước với KD_ADMIN.audit; ct: contest của ĐỐI TƯỢNG */
   var EXTRA = [
-    { at: "2025-11-20T15:02:11+07:00", actor: "admin", action: "match.judge", target: "Olympia mùa 2025 — tuần 1 · lần chạy 1", ip: "192.168.1.10", outcome: "ok", matchEventRef: "ev-0042", expired: true, ct: "ct-old" },
-    { at: "2025-11-20T15:40:00+07:00", actor: "admin", action: "match.finalize", target: "Olympia mùa 2025 — tuần 1 · lần chạy 1", ip: "192.168.1.10", outcome: "ok", matchEventRef: "ev-0188", expired: true, ct: "ct-old" },
+    { at: "2025-11-20T15:02:11+07:00", actor: "admin", action: "match.judge", target: "Olympia mùa 2025 — tuần 1 · trận 1", ip: "192.168.1.10", outcome: "ok", matchEventRef: "ev-0042", expired: true, ct: "ct-old" },
+    { at: "2025-11-20T15:40:00+07:00", actor: "admin", action: "match.finalize", target: "Olympia mùa 2025 — tuần 1 · trận 1", ip: "192.168.1.10", outcome: "ok", matchEventRef: "ev-0188", expired: true, ct: "ct-old" },
     { at: "2026-11-15T14:52:00+07:00", actor: "admin", action: "match.cancel", target: "m-04", ip: "192.168.1.10", outcome: "ok", matchEventRef: "ev-0061" },
     { at: "2026-12-01T08:30:05+07:00", actor: "admin.tuan3", action: "match.start", target: "m-01", ip: "192.168.1.20", outcome: "ok", matchEventRef: "ev-0001" },
     { at: "2026-12-01T10:05:00+07:00", actor: "admin.tuan3", action: "match.finalize", target: "m-01", ip: "192.168.1.20", outcome: "ok", matchEventRef: "ev-0233" },
@@ -111,8 +113,11 @@
     door: KD.param("pham-vi") === "contest" ? "contest" : "ban-cai",
     contest: KD.param("contest") || "ct-01",
     actor: "", action: "", object: "", from: "2025-11-01T00:00", to: "2026-12-08T23:59",
-    page: 1, demo: "co-du-lieu", error: "", result: null
+    page: 1, demo: "co-du-lieu", error: "", result: null, filtersOpen: true
   };
+  /* Điện thoại: bộ lọc gập lại để bảng kết quả lên trước; từ 600px luôn mở */
+  var PHONE = window.matchMedia ? window.matchMedia("(width < 600px)") : null;
+  st.filtersOpen = !(PHONE && PHONE.matches);
   var PAGE = 10;
   KD.renderShell({ active: "audit", breadcrumb: [{ label: S.crumb }], backHref: "dashboard.html" });
   var main = $("#kd-main");
@@ -120,7 +125,7 @@
   function nowIso() { return new Date().toISOString(); }
   function logSelf(action, target) { ROWS.push({ at: nowIso(), actor: "admin", action: action, target: target, ip: "192.168.1.10", outcome: "ok", contestId: null }); }
   /* Mở màn ghi một dòng (FR-025) */
-  logSelf("audit.open", st.door === "contest" ? contestName(st.contest) : "Toàn bản cài");
+  logSelf("audit.open", st.door === "contest" ? contestName(st.contest) : S.allSystem);
 
   function parseLocal(v) { return v ? Date.parse(v + ":00+07:00") : NaN; }
   function addMonths(t, n) { var d = new Date(t); d.setUTCMonth(d.getUTCMonth() + n); return d.getTime(); }
@@ -141,7 +146,7 @@
       if (st.door === "contest" && r.contestId !== st.contest) return false;
       if (actor && r.actor.toLowerCase().indexOf(actor) < 0) return false;
       if (st.action && r.action !== st.action) return false;
-      if (obj && r.target.toLowerCase().indexOf(obj) < 0 && contestName(r.contestId || "").toLowerCase().indexOf(obj) < 0) return false;
+      if (obj && objLabel(r).toLowerCase().indexOf(obj) < 0 && r.target.toLowerCase().indexOf(obj) < 0 && contestName(r.contestId || "").toLowerCase().indexOf(obj) < 0) return false;
       return true;
     }).sort(function (x, y) { return x.at < y.at ? -1 : x.at > y.at ? 1 : 0; });
   }
@@ -155,9 +160,20 @@
     if (r.action === "auth.loginFailed" || r.outcome === "failed") return status("err", "close-circle", S.failed);
     return r.outcome === "denied" ? status("err", "stop", S.denied) : okIcon("check-circle", S.ok);
   }
+  /* Đối tượng ghi bằng lời: trận ⇒ tên contest + số trận; mã câu ⇒ đầu đề câu; phiên
+     khán giả ⇒ "Một khán giả" (kênh public không có định danh). Mã gốc vẫn ở r.target. */
+  function shortText(t) { return t.length > 48 ? t.slice(0, 47) + "…" : t; }
+  function objLabel(r) {
+    var mId = (r.target.match(/^m-\d+/) || [])[0];
+    if (/^ct-\d+$/.test(r.target)) return contestName(r.target);
+    if (/^phiên khán giả/.test(r.target)) return S.oneViewer;
+    var text = r.target.replace(/^m-\d+/, function (id) { var m = matchOf(id); return VI.fmt(S.runLabel, { contest: contestName(m.contestId), n: m.runNo }); });
+    text = text.replace(/\b(KD|TT|VD)-\d{4}\b/g, function (id) { var q = D.questionById(id); return q ? VI.fmt(S.qLabel, { text: shortText(KD.mdPlain(q.prompt)) }) : id; });
+    return text.replace(/\bofficial\b/, VI.matchPurpose.official.toLowerCase()).replace(/\bpractice\b/, VI.matchPurpose.practice.toLowerCase());
+  }
   function objectHtml(r) {
     var mId = (r.target.match(/^m-\d+/) || [])[0];
-    var label = mId ? contestName(matchOf(mId).contestId) + " · lần chạy " + matchOf(mId).runNo : /^ct-\d+$/.test(r.target) ? contestName(r.target) : r.target;
+    var label = objLabel(r);
     return '<span class="kd-stack kd-stack--tight au-obj" style="gap:0" title="' + esc(label) + '"><span>' + esc(label) + "</span>" +
       (r.contestId && !/^ct-/.test(r.target) && !mId && label.indexOf(contestName(r.contestId)) < 0 ? '<span class="kd-subtle">' + esc(contestName(r.contestId)) + "</span>" : "") + "</span>";
   }
@@ -165,11 +181,11 @@
     if (r.noEvents) return '<span class="kd-subtle">' + esc(S.noEvents) + "</span>";
     if (!r.matchEventRef) return '<span class="kd-subtle">—</span>';
     if (r.expired) {
-      return '<span class="kd-pill au-expired" data-tone="warn" title="' + esc(r.matchEventRef + " — " + S.expiredTip) + '">' + KD.icon("clock-circle") + esc(S.expired) + "</span>";
+      return '<span class="kd-pill au-expired" data-tone="warn" title="' + esc(S.expiredTip) + '">' + KD.icon("clock-circle") + esc(S.expired) + "</span>";
     }
     var mId = (r.target.match(/m-\d+/) || [])[0];
     var href = "results.html?match=" + mId + "&tab=bien-ban" + (mId === "m-02" ? "&state=m02-chot" : "");
-    return btn(S.openRef, { sm: true, kind: "text", icon: "profile", href: href, title: r.matchEventRef });
+    return btn(S.openRef, { sm: true, kind: "text", icon: "profile", href: href });
   }
   /* Chuỗi bị từ chối liên tiếp của cùng người trên cùng đối tượng — dấu hiệu dò đề */
   function probeCount(list, i) {
@@ -188,14 +204,15 @@
     var door = '<div class="kd-row au-door" title="' + esc(st.door === "contest" ? "PERM-062" : "PERM-015") + '">' + segmented("au-door", [{ id: "ban-cai", label: S.doorInstall }, { id: "contest", label: S.doorContest }], st.door, S.door) +
       (st.door === "contest" ? '<select id="au-contest" class="' + INPUT + ' au-contest" aria-label="' + esc(S.contest) + '">' + D.contests.map(function (c) {
         return '<option value="' + c.id + '"' + (c.id === st.contest ? " selected" : "") + ">" + esc(c.name) + "</option>"; }).join("") + "</select>" : "") + "</div>";
-    return door + '<form id="au-form" class="ant-form ant-form-vertical ant-form-css-var au-filters" novalidate>' +
+    return door + '<details class="au-more"' + (st.filtersOpen ? " open" : "") + '><summary class="' + U.BTN.normal + '">' + KD.icon("filter") + "<span>" + esc(S.filters) + "</span></summary>" +
+      '<form id="au-form" class="ant-form ant-form-vertical ant-form-css-var au-filters" novalidate>' +
       formItem("au-actor", S.fActor, '<input id="au-actor" class="' + INPUT + '" placeholder="' + esc(S.actorPh) + '" value="' + esc(st.actor) + '">') +
       formItem("au-action", S.fAction, '<select id="au-action" class="' + INPUT + '">' + actOpts + "</select>") +
       formItem("au-object", S.fObject, '<input id="au-object" class="' + INPUT + '" placeholder="' + esc(S.objectPh) + '" value="' + esc(st.object) + '">') +
       formItem("au-from", S.fFrom, '<input id="au-from" type="datetime-local" class="' + INPUT + '" value="' + esc(st.from) + '">') +
       formItem("au-to", S.fTo, '<input id="au-to" type="datetime-local" class="' + INPUT + '" value="' + esc(st.to) + '">') +
       '<div class="au-filters__actions">' + btn(S.query, { kind: "primary", icon: "search", submit: true, attrs: ' id="au-run"' }) + btn(VI.actions.clearFilter, { attrs: ' data-act="clear"' }) + "</div>" +
-      "</form>" + '<p class="kd-subtle">' + KD.icon("info-circle") + " " + esc(VI.fmt(S.bound, { n: BOUND_MONTHS })) + "</p>";
+      "</form>" + '<p class="kd-subtle">' + KD.icon("info-circle") + " " + esc(VI.fmt(S.bound, { n: BOUND_MONTHS })) + "</p></details>";
   }
 
   function render() {
@@ -217,15 +234,15 @@
       var pages = Math.max(1, Math.ceil(list.length / PAGE));
       if (st.page > pages) st.page = pages;
       var from = (st.page - 1) * PAGE;
-      var cols = [{ label: S.cTime, w: "168px" }, { label: S.cActor, w: "120px" }, { label: S.cAction, w: "17%" }, { label: S.cObject }, { label: S.cOutcome, w: "140px" },
-        { label: S.cIp, w: "120px", cls: "kd-col-optional-md" }, { label: S.cRef, w: "150px" }];
+      var cols = [{ label: S.cTime, w: "168px" }, { label: S.cActor, w: "120px" }, { label: S.cAction, w: "19%" }, { label: S.cObject }, { label: S.cOutcome, w: "150px" },
+        { label: S.cIp, w: "110px", cls: "kd-col-optional-md" }, { label: S.cRef, w: "140px" }];
       var rows = list.slice(from, from + PAGE).map(function (r, i) {
         var probe = probeCount(list, from + i);
         return [ '<span class="kd-num au-nowrap">' + esc(KD.fmtTime(r.at, "dd/MM/yyyy HH:mm:ss")) + "</span>", '<span class="kd-mono">' + esc(r.actor) + "</span>",
           /* mã hành động ở title — giữ mỗi dòng nhật ký một hàng để trang vừa một màn */
           '<span class="au-act" title="' + esc(r.action) + '">' + esc(ACTIONS[r.action] || r.action) + "</span>", objectHtml(r),
-          outcomeHtml(r) + (probe > 1 ? '<br><span class="kd-subtle">' + KD.icon("warning") + " " + esc(VI.fmt(S.probe, { n: probe })) + "</span>" : ""),
-          '<span class="kd-mono">' + esc(r.ip) + "</span>", refHtml(r)];
+          outcomeHtml(r) + (probe > 1 ? '<br><span class="kd-status" data-tone="warn">' + KD.icon("warning") + "<span>" + esc(VI.fmt(S.probe, { n: probe })) + "</span></span>" : ""),
+          '<span class="kd-subtle kd-num">' + esc(r.ip) + "</span>", refHtml(r)];
       });
       body = table(cols, rows, emptyBox("file-search", S.emptyText, btn(VI.actions.clearFilter, { attrs: ' data-act="clear"' }))) + (list.length ? pager(st.page, PAGE, list.length) : "");
     }
@@ -242,12 +259,14 @@
     if (st.error) { st.result = null; render(); KD.toast(S.rejected, "error"); return; } /* từ chối: không chạy truy vấn, không ghi dòng tra */
     main.setAttribute("aria-busy", "true");
     KD.mockAsync({ btn: b, loading: silent ? null : S.querying }).then(function () {
-      logSelf("audit.query", (st.door === "contest" ? contestName(st.contest) : "Toàn bản cài") + " · " + st.from.replace("T", " ") + " → " + st.to.replace("T", " "));
+      logSelf("audit.query", (st.door === "contest" ? contestName(st.contest) : S.allSystem) + " · " + st.from.replace("T", " ") + " → " + st.to.replace("T", " "));
       st.result = runQuery(); st.page = 1; render();
       if (!silent) KD.toast(VI.fmt(S.queried, { n: st.result.length }), "success");
     });
   }
 
+  main.addEventListener("toggle", function (e) { if (e.target.classList && e.target.classList.contains("au-more")) st.filtersOpen = e.target.open; }, true);
+  if (PHONE && PHONE.addEventListener) PHONE.addEventListener("change", function () { if (!PHONE.matches) { st.filtersOpen = true; var d = $(".au-more"); if (d) d.open = true; } });
   main.addEventListener("submit", function (e) { if (e.target.id === "au-form") { e.preventDefault(); doQuery($("#au-run")); } });
   main.addEventListener("change", function (e) {
     if (e.target.name === "au-door") { readForm(); st.door = e.target.value; setUrl("audit.html?pham-vi=" + (st.door === "contest" ? "contest&contest=" + st.contest : "ban-cai")); doQuery(null, true); }

@@ -16,3 +16,10 @@
 @media (width >= 1024px) {
   .au-obj > span, .au-act { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
+/* Bộ lọc gập: nút "Bộ lọc" chỉ hiện trên điện thoại; từ 600px bộ lọc luôn mở */
+.au-more { display: block; }
+.au-more > p { margin-block-start: var(--kd-sp-2); }
+.au-more > summary { list-style: none; inline-size: fit-content; }
+.au-more > summary::-webkit-details-marker { display: none; }
+.au-more[open] > summary { margin-block-end: var(--kd-sp-2); }
+@media (width >= 600px) { .au-more > summary { display: none; } }

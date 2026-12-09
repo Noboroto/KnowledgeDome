@@ -18,36 +18,37 @@
   var S = {
     crumb: "Hạn lưu trữ",
     states: { due: "Có dữ liệu quá hạn", none: "Không có gì quá hạn", noPurge: "Thiếu quyền dọn", error: "Lỗi đọc" },
-    setTitle: "Hạn lưu trữ",
-    axis1: "Dữ liệu trận và media",
+    setTitle: "Giữ dữ liệu trong bao lâu",
+    axis1: "Trận đấu (kèm ảnh, video, âm thanh)",
     official: "Trận chính thức", practice: "Trận luyện tập",
     axis2: "Nhật ký thao tác",
     audit: "Giữ trong", months: "tháng",
     badNumber: "Nhập số tháng nguyên, lớn hơn 0",
-    warnTitle: "Hạn nhật ký ngắn hơn hạn dữ liệu trận",
-    warnBody: "Nhật ký giữ {a} tháng, dữ liệu trận giữ tới {m} tháng: nhật ký sẽ bị xoá trước dữ liệu trận. Vẫn lưu được.",
-    save: "Lưu hạn lưu trữ", saved: "Đã lưu hạn lưu trữ",
+    warnTitle: "Nhật ký bị xoá trước dữ liệu trận",
+    warnBody: "Nhật ký giữ {a} tháng, trận giữ tới {m} tháng: sau {a} tháng sẽ không còn biết ai đã thao tác trên các trận còn lưu. Vẫn lưu được.",
+    save: "Lưu thời hạn", saved: "Đã lưu hạn lưu trữ",
     purgeTitle: "Dọn dữ liệu quá hạn",
-    purgeLead: "Hệ thống không tự dọn — dữ liệu quá hạn chỉ bị xoá khi bấm dọn ở đây.",
+    purgeLead: "Hệ thống không tự xoá — dữ liệu quá hạn chỉ mất khi bạn bấm dọn ở đây.",
     lastPurge: "Lần dọn gần nhất: {at} — {by}",
-    scopeTitle: "Sẽ bị xoá (tính tới {now})",
-    sAxis1Off: "Trận chính thức đóng sổ trước {cut}", sAxis1Pr: "Trận luyện tập đóng sổ trước {cut}", sAxis2: "Dòng nhật ký thao tác trước {cut}",
-    cMatch: "Trận", cClosed: "Đóng sổ", cEvents: "Thao tác", cMedia: "File media",
+    scopeTitle: "Sẽ bị xoá nếu dọn bây giờ ({now})",
+    sAxis1Off: "Trận chính thức kết thúc trước {cut}", sAxis1Pr: "Trận luyện tập kết thúc trước {cut}", sAxis2: "Nhật ký thao tác trước {cut}",
+    cMatch: "Trận", cClosed: "Kết thúc", cEvents: "Số thao tác", cMedia: "Ảnh, video, âm thanh",
     nothing: "Không có", auditRows: "{n} dòng ({from} – {to})",
-    keepHint: "Muốn giữ thì xuất biên bản hoặc gói kết quả trước khi dọn — file đã xuất không bị xoá.",
+    keepHint: "Muốn giữ lại thì xuất biên bản hoặc gói kết quả trước khi dọn — file đã xuất không bị xoá.",
     run: "Dọn dữ liệu quá hạn…",
     dlgTitle: "Xoá vĩnh viễn dữ liệu quá hạn?",
     dlgBody: "Các mục dưới đây bị xoá vĩnh viễn, không khôi phục được. File đã xuất không bị xoá.",
     dlgOk: "Xoá vĩnh viễn dữ liệu quá hạn",
+    dlgItem: "{name} — {e} thao tác, {m} tệp ảnh/video/âm thanh",
     cancelled: "Chưa xoá gì", purging: "Đang dọn dữ liệu quá hạn…", purged: "Đã dọn dữ liệu quá hạn",
     emptyScope: "Không có dữ liệu nào quá hạn", emptyAction: "Mở nhật ký thao tác",
-    noPurgeTitle: "Bạn chưa có quyền dọn dữ liệu"
+    noPurgeTitle: "Bạn chưa có quyền dọn dữ liệu — nhờ quản trị hệ thống dọn khi cần."
   };
   var NOW = "2026-12-08T10:15:00+07:00"; /* mốc tính bản kê của mockup */
   /* Fixture bản kê: sau lần dọn 05/12/2026, chỉ còn mục quá hạn từ đó tới nay */
   var DUE_MATCHES = [
-    { name: "Olympia mùa 2025 — tuần 2 · lần chạy 1", closedAt: "2025-12-06T10:15:00+07:00", events: 241, media: 12 },
-    { name: "Olympia mùa 2025 — tuần 2 · lần chạy 2", closedAt: "2025-12-07T16:40:00+07:00", events: 198, media: 9 }
+    { name: "Olympia mùa 2025 — tuần 2 · trận 1", closedAt: "2025-12-06T10:15:00+07:00", events: 241, media: 12 },
+    { name: "Olympia mùa 2025 — tuần 2 · trận 2", closedAt: "2025-12-07T16:40:00+07:00", events: 198, media: 9 }
   ];
   var DUE_AUDIT = { n: 37, from: "2024-12-05T08:10:00+07:00", to: "2024-12-07T21:30:00+07:00" };
 
@@ -99,7 +100,7 @@
     var cutOff1 = cutOff(saved.off), cutPr = cutOff(saved.pr), cutAu = cutOff(saved.au);
     return '<div class="kd-stack">' +
       "<strong>" + esc(VI.fmt(S.sAxis1Off, { cut: cutOff1 })) + "</strong>" +
-      table([{ label: S.cMatch }, { label: S.cClosed, w: "140px" }, { label: S.cEvents, w: "90px" }, { label: S.cMedia, w: "90px" }], DUE_MATCHES.map(function (m) {
+      table([{ label: S.cMatch }, { label: S.cClosed, w: "140px" }, { label: S.cEvents, w: "100px" }, { label: S.cMedia, w: "110px" }], DUE_MATCHES.map(function (m) {
         return [esc(m.name), '<span class="kd-num">' + esc(KD.fmtTime(m.closedAt, "dd/MM/yyyy HH:mm")) + "</span>", '<span class="kd-num">' + m.events + "</span>", '<span class="kd-num">' + m.media + "</span>"];
       })) +
       '<div class="kd-row kd-row--between"><strong>' + esc(VI.fmt(S.sAxis1Pr, { cut: cutPr })) + '</strong><span class="kd-muted">' + esc(S.nothing) + "</span></div>" +
@@ -146,7 +147,7 @@
   function doPurge(b) {
     var body = document.createElement("div");
     body.innerHTML = "<p>" + esc(S.dlgBody) + "</p>" + '<ul class="rt-dlg-list">' +
-      DUE_MATCHES.map(function (m) { return "<li>" + esc(m.name) + " — " + m.events + " " + esc(S.cEvents.toLowerCase()) + ", " + m.media + " " + esc(S.cMedia.toLowerCase()) + "</li>"; }).join("") +
+      DUE_MATCHES.map(function (m) { return "<li>" + esc(VI.fmt(S.dlgItem, { name: m.name, e: m.events, m: m.media })) + "</li>"; }).join("") +
       "<li>" + esc(VI.fmt(S.sAxis2, { cut: cutOff(saved.au) })) + ": " + esc(VI.fmt(S.auditRows, { n: DUE_AUDIT.n, from: KD.fmtTime(DUE_AUDIT.from, "dd/MM/yyyy"), to: KD.fmtTime(DUE_AUDIT.to, "dd/MM/yyyy") })) + "</li></ul>";
     KD.confirm({ title: S.dlgTitle, body: body, okText: S.dlgOk, danger: true, width: 560 }).then(function (ok) {
       if (!ok) { KD.toast(S.cancelled, "info"); return; }

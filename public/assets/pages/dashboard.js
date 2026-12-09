@@ -14,9 +14,8 @@
     crumb: "Bảng điều khiển",
     states: { data: "Có dữ liệu", empty: "Rỗng", loading: "Đang tải", error: "Lỗi đọc" },
     admin: {
-      mRunning: "Đang thi", mLobby: "Phòng chờ", mReview: "Chờ duyệt", mActive: "Câu đã duyệt", mContests: "Contest",
       runningTitle: "Trận đang chạy",
-      runNo: "Lần chạy {n}", round: "Vòng hiện tại", room: "Mã phòng", mode: "Chế độ trả lời", controller: "Người đang điều khiển",
+      runNo: "Trận {n}", round: "Vòng hiện tại", room: "Mã phòng", mode: "Chế độ trả lời", controller: "Người đang điều khiển",
       startedAt: "Bắt đầu", openConsole: "Mở bàn điều khiển", openMc: "Màn MC",
       lobbyTitle: "Phòng chờ", openLobby: "Mở phòng chờ",
       noRunning: "Không có trận nào đang chạy", noRunningAction: "Mở danh sách contest",
@@ -27,13 +26,13 @@
       seeResult: "Xem kết quả"
     },
     setter: {
-      mMine: "Câu của tôi", mWaiting: "Chờ duyệt", mReturned: "Có ghi chú trả về", mActive: "Đã duyệt",
+      mMine: "Câu của tôi", mWaiting: "Chờ duyệt", mActive: "Đã duyệt",
       tableTitle: "Câu hỏi của tôi", filterLabel: "Lọc theo trạng thái duyệt",
       fAll: "Tất cả", fWaiting: "Chờ duyệt", fActive: "Đã duyệt",
-      cId: "Mã", cPrompt: "Đề", cStatus: "Trạng thái", cUpdated: "Cập nhật",
+      cPrompt: "Đề", cStatus: "Trạng thái", cUpdated: "Cập nhật",
       waiting: "Chờ duyệt", returned: "Trả về — xem ghi chú", approved: "Đã duyệt",
       create: "Soạn câu mới", openBank: "Mở kho đề",
-      todoTitle: "Cần bạn xử lý", todoLead: "Sửa theo ghi chú rồi lưu.",
+      todoTitle: "Cần bạn sửa",
       returnedBy: "Trả về bởi {name} · {at}", fix: "Sửa câu này",
       todoEmpty: "Không có ghi chú trả về nào", emptyMine: "Bạn chưa soạn câu nào", noMatch: "Không có câu nào ở trạng thái này"
     },
@@ -76,35 +75,28 @@
     var closed = state === "rong" ? [] : D.matches.filter(function (m) { return m.status === "FINISHED"; })
       .sort(function (a, b) { return a.closedAt < b.closedAt ? 1 : -1; });
 
-    var strip = '<div class="kd-metric-strip" role="group" aria-label="Chỉ số tổng quan">' +
-      metric(A.mRunning, running.length) + metric(A.mLobby, lobby.length) + metric(A.mReview, queue.length) +
-      metric(A.mActive, state === "rong" ? 0 : liveQuestions().filter(function (q) { return q.status === "ACTIVE"; }).length) +
-      metric(A.mContests, state === "rong" ? 0 : D.contests.length) + "</div>";
-
     /* Ô trái trên (điểm nhìn đầu tiên theo Z/F): trận đang chạy */
     var runHtml = running.length ? running.map(function (m) {
       var c = contestOf(m.contestId);
-      return '<div class="kd-stack kd-stack--tight"><div class="kd-row"><strong>' + esc(c.name) + "</strong>" + tag(VI.fmt(A.runNo, { n: m.runNo }), "default") +
-        okIcon("ok", "play-circle", VI.matchStatus.RUNNING) + "</div>" +
+      return '<div class="kd-stack kd-stack--tight"><div class="kd-row"><strong>' + esc(c.name) + "</strong>" + tag(VI.fmt(A.runNo, { n: m.runNo }), "default") + "</div>" +
         '<dl class="db-facts">' +
           "<dt>" + esc(A.round) + "</dt><dd>" + esc(VI.rounds[m.round] || "—") + "</dd>" +
           "<dt>" + esc(A.room) + '</dt><dd class="kd-mono">' + esc(c.roomCode) + "</dd>" +
           "<dt>" + esc(A.mode) + "</dt><dd>" + esc(VI.answerMode[c.mode]) + "</dd>" +
           "<dt>" + esc(A.controller) + "</dt><dd>" + esc(userName(m.controllerId)) + "</dd>" +
-          "<dt>" + esc(A.startedAt) + '</dt><dd class="kd-num">' + esc(KD.fmtTime(m.startedAt, "dd/MM/yyyy HH:mm")) + "</dd>" +
+          "<dt>" + esc(A.startedAt) + '</dt><dd class="kd-num">' + esc(KD.fmtTime(m.startedAt, "HH:mm · dd/MM")) + "</dd>" +
         "</dl>" +
         '<div class="kd-row">' + btn(A.openConsole, { kind: "primary", icon: "desktop", href: "console.html" }) + btn(A.openMc, { icon: "video-camera", href: "mc.html" }) + "</div></div>";
     }).join('<hr class="db-sep">') : emptyBox("play-circle", A.noRunning, btn(A.noRunningAction, { kind: "primary", href: "contests.html" }));
     if (lobby.length) {
       runHtml += '<hr class="db-sep"><div class="kd-stack kd-stack--tight"><span class="kd-subtle">' + esc(A.lobbyTitle) + "</span>" + lobby.map(function (m) {
-        return '<div class="kd-row kd-row--between"><span>' + esc(contestOf(m.contestId).name) + " · " + esc(VI.fmt(A.runNo, { n: m.runNo })) + " " + okIcon("info", "clock-circle", VI.matchStatus.LOBBY) +
-          "</span>" + btn(A.openLobby, { sm: true, href: "match-lobby.html" }) + "</div>";
+        return '<div class="kd-row kd-row--between"><span>' + esc(contestOf(m.contestId).name) + " · " + esc(VI.fmt(A.runNo, { n: m.runNo })) + "</span>" + btn(A.openLobby, { sm: true, href: "match-lobby.html" }) + "</div>";
       }).join("") + "</div>";
     }
 
-    /* Ô phải trên: hàng chờ duyệt — chỉ liệt kê, không duyệt tại đây */
+    /* Ô phải trên: hàng chờ duyệt — chỉ liệt kê, mỗi dòng dẫn tới đúng câu ở màn duyệt (duyệt không làm tại đây) */
     var reviewHtml = queue.length ? '<ul class="db-list">' + queue.map(function (q) {
-      return '<li><span class="kd-mono">' + esc(q.id) + '</span><span class="kd-ellipsis" title="' + esc(q.prompt) + '">' + esc(q.prompt) + "</span>" +
+      return '<li><a class="kd-ellipsis" href="review-queue.html?id=' + esc(q.id) + '" title="' + esc(KD.mdPlain(q.prompt)) + '">' + esc(KD.mdPlain(q.prompt)) + "</a>" +
         '<span class="kd-subtle">' + esc(userName(q.authorId)) + " · " + esc(KD.fmtTime(q.updatedAt, "dd/MM HH:mm")) + "</span></li>";
     }).join("") + "</ul>" : emptyBox("check-circle", A.reviewEmpty, btn(A.reviewEmptyAction, { href: "bank.html" }));
     var reviewExtra = btn(A.openReview, { sm: true, kind: queue.length ? "primary" : "normal", icon: "inbox", href: "review-queue.html" });
@@ -123,7 +115,7 @@
         btn(A.seeResult, { sm: true, href: "results.html?match=" + m.id }) + "</span></li>";
     }).join("") + "</ul>" : emptyBox("trophy", A.recentEmpty, btn(A.noRunningAction, { href: "contests.html" }));
 
-    main.innerHTML = strip +
+    main.innerHTML =
       '<div class="db-grid">' +
         panel(A.runningTitle, runHtml, "", "db-run") +
         panel(A.reviewTitle + (queue.length ? " (" + queue.length + ")" : ""), reviewHtml, reviewExtra, "db-review") +
@@ -155,10 +147,9 @@
     if (setterState.page > pages) setterState.page = pages;
     var slice = filtered.slice((setterState.page - 1) * PAGE, setterState.page * PAGE);
     /* Một cột trạng thái: "Đã duyệt / Chờ duyệt / Trả về" đã bao trọn trạng thái câu */
-    var cols = [{ label: T.cId, w: "96px" }, { label: T.cPrompt }, { label: T.cStatus, w: "190px" }, { label: T.cUpdated, w: "120px", cls: "kd-col-optional" }];
+    var cols = [{ label: T.cPrompt }, { label: T.cStatus, w: "190px" }, { label: T.cUpdated, w: "110px", cls: "kd-col-optional" }];
     var rows = slice.map(function (q) {
-      return ['<a class="kd-mono" href="question-edit.html?role=setter&amp;id=' + esc(q.id) + '">' + esc(q.id) + "</a>",
-        '<span class="kd-ellipsis" style="display:block" title="' + esc(q.prompt) + '">' + esc(q.prompt) + "</span>",
+      return ['<a class="kd-ellipsis" style="display:block" href="question-edit.html?role=setter&amp;id=' + esc(q.id) + '" title="' + esc(KD.mdPlain(q.prompt)) + '">' + esc(KD.mdPlain(q.prompt)) + "</a>",
         reviewOf(q).html,
         '<span class="kd-num">' + esc(KD.fmtTime(q.updatedAt, "dd/MM HH:mm")) + "</span>"];
     });
@@ -166,10 +157,9 @@
       : emptyBox("edit", T.emptyMine, btn(T.create, { kind: "primary", icon: "plus", href: "question-edit.html?role=setter" }));
 
     var notes = state === "rong" ? [] : RETURN_NOTES;
-    var todoHtml = notes.length ? '<p class="kd-subtle">' + esc(T.todoLead) + '</p><ul class="db-list">' + notes.map(function (n) {
+    var todoHtml = notes.length ? '<ul class="db-list">' + notes.map(function (n) {
       var q = D.questionById(n.questionId);
-      return '<li><span class="kd-row"><span class="kd-mono">' + esc(q.id) + "</span>" + status("warn", "exclamation-circle", T.returned) + "</span>" +
-        '<span class="kd-ellipsis" title="' + esc(q.prompt) + '">' + esc(q.prompt) + "</span>" +
+      return '<li><span class="kd-ellipsis" title="' + esc(KD.mdPlain(q.prompt)) + '"><strong>' + esc(KD.mdPlain(q.prompt)) + "</strong></span>" +
         '<blockquote class="db-note">' + esc(n.note) + "</blockquote>" +
         '<span class="kd-row kd-row--between"><span class="kd-subtle">' + esc(VI.fmt(T.returnedBy, { name: userName(n.by), at: KD.fmtTime(n.at, "dd/MM/yyyy HH:mm") })) + "</span>" +
         btn(T.fix, { sm: true, kind: "primary", icon: "edit", href: "question-edit.html?role=setter&id=" + q.id }) + "</span></li>";
@@ -177,7 +167,7 @@
 
     main.innerHTML =
       '<div class="kd-metric-strip" role="group" aria-label="Chỉ số câu hỏi của tôi">' + metric(T.mMine, mine.length) +
-        metric(T.mWaiting, counts.waiting + counts.returned) + metric(T.mReturned, counts.returned) + metric(T.mActive, counts.active) + "</div>" +
+        metric(T.mWaiting, counts.waiting + counts.returned) + metric(T.mActive, counts.active) + "</div>" +
       '<div class="db-grid db-grid--setter">' +
         panel(T.tableTitle,
           '<div class="kd-toolbar">' + segmented("db-filter", [{ id: "all", label: T.fAll }, { id: "waiting", label: T.fWaiting }, { id: "active", label: T.fActive }], setterState.filter, T.filterLabel) +

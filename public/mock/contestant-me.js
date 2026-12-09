@@ -13,3 +13,15 @@ window.KD_CONTESTANT_ME = {
   "vcnv-mo-cnv": { seat: 2, cnv: "da-xac-nhan" },
   "ve-dich-cuop": { seat: 2, buzzer: "tro" }
 };
+
+/* Thông báo điều chỉnh điểm mà máy thí sinh nhận qua kênh CÓ XÁC THỰC, theo mốc ảnh chụp.
+   Kênh public (khán giả, lớp phủ) KHÔNG nhận dòng này — ở đó điểm chỉ đổi trên bảng.
+   Ghi dưới tên "Hệ thống", không nêu người bấm, không nêu lý do. Khớp nhật ký event điểm
+   ở ops-data.js: chỉnh tay +5 ghế 3 lúc 09:42:30, hoàn nguyên −5 lúc 09:43:05 — cả hai nằm
+   giữa kd-chung-khep (09:38:26) và vcnv-chon-hang (09:48:31). Điểm tịnh tiến không đổi. */
+window.KD_CONTESTANT_NOTICES = {
+  "vcnv-chon-hang": [
+    { at: "2026-12-08T09:42:30+07:00", kind: "adjust", seat: 3, delta: 5 },
+    { at: "2026-12-08T09:43:05+07:00", kind: "revert", seat: 3, delta: -5 }
+  ]
+};

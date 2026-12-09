@@ -6,9 +6,9 @@
    Điểm như tang-toc-khep. Trước câu khép: chỉ QuestionPublic. Schema: _schema.js */
 window.KD_SCENARIO = {
   id: "gianh-quyen",
-  label: "Giành quyền điều khiển — chờ MC duyệt",
+  label: "Tăng tốc — câu 3 đang mở",
   at: "2026-12-08T10:04:50+07:00",
-  match: { id: "m-02", contestName: "Olympia tuần 3 — tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "RUNNING", closedReason: null, paused: false, gateLocked: false },
+  match: { id: "m-02", contestName: "Đấu trường tri thức — tuần 3, tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "RUNNING", closedReason: null, paused: false, gateLocked: false },
   round: { type: "tang-toc", phase: null, label: "Tăng tốc", turnSeat: null },
   seats: [
     { no: 1, name: "Vũ Bình An", school: "THPT Chu Văn An, Hà Nội", score: 145, status: "active" },

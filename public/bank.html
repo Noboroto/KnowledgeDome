@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="assets/pages/bank.css">
   <script src="assets/vi.js"></script>
   <script src="assets/app.js"></script>
+  <script src="lib/markdown/kd-markdown-bundle.min.js"></script>
+  <script src="assets/rich-text.js"></script>
   <script src="mock/admin-data.js"></script>
   <script src="assets/admin-ui.js"></script>
 </head>
@@ -22,7 +24,7 @@
 
     <div class="kd-toolbar" role="toolbar" aria-label="Tìm trong kho đề">
       <div class="ant-space-compact ant-input-search">
-        <input id="f-text" type="search" class="ant-input ant-input-outlined ant-input-css-var ant-input-compact-item ant-input-compact-first-item" aria-label="Tìm toàn văn">
+        <input id="f-text" type="search" class="ant-input ant-input-outlined ant-input-css-var ant-input-compact-item ant-input-compact-first-item" aria-label="Tìm trong kho đề">
         <button type="button" id="f-text-btn" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined ant-btn-icon-only ant-btn-compact-item ant-btn-compact-last-item ant-input-search-btn"><span class="ant-btn-icon" data-icon="search"></span></button>
       </div>
       <div id="f-status"></div>
@@ -32,7 +34,10 @@
       </div>
     </div>
 
-    <div class="kd-toolbar bank-filters" role="toolbar" aria-label="Lọc và sắp xếp" id="bank-filters"></div>
+    <details class="bank-filters-box" id="bank-filters-box">
+      <summary class="bank-filters-sum" id="bank-filters-sum"></summary>
+      <div class="kd-toolbar bank-filters" role="toolbar" aria-label="Lọc và sắp xếp" id="bank-filters"></div>
+    </details>
 
     <div class="kd-fill" id="bank-body" aria-live="polite"></div>
   </main>

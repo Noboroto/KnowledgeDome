@@ -3,7 +3,7 @@ window.KD_SCENARIO = {
   id: "lobby",
   label: "Phòng chờ",
   at: "2026-12-08T09:14:30+07:00",
-  match: { id: "m-02", contestName: "Olympia tuần 3 — tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "LOBBY", closedReason: null, paused: false, gateLocked: false },
+  match: { id: "m-02", contestName: "Đấu trường tri thức — tuần 3, tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "LOBBY", closedReason: null, paused: false, gateLocked: false },
   round: null,
   seats: [
     { no: 1, name: "Vũ Bình An", school: "THPT Chu Văn An, Hà Nội", score: 0, status: "active" },
@@ -16,5 +16,5 @@ window.KD_SCENARIO = {
   buzzer: { state: "closed", holderSeat: null },
   vcnv: null,
   ranking: null,
-  events: [{ at: "2026-12-08T09:14:02+07:00", text: "Ghế 4 là ghế bỏ thi — trận áp nguyên luật 4 ghế." }]
+  events: [{ at: "2026-12-08T09:14:02+07:00", text: "Ghế 4 bỏ thi." }]
 };

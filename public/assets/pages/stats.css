@@ -1,6 +1,9 @@
 /* S-30 Thống kê kho đề — mỗi hàng một dòng để 10 hàng + thanh công cụ vừa một màn 1440×900 */
 .stx-search { inline-size: min(280px, 100%); }
 .stx-sort select { min-inline-size: 180px; }
+.stx-sort > span { white-space: nowrap; }
+.stx-verdicts { display: inline-flex; flex-wrap: wrap; gap: 2px var(--kd-sp-2); }
+.stx-verdicts .kd-status { gap: 3px; font-weight: 500; }
 .stx-ellipsis { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .stx-last { display: grid; min-inline-size: 0; font-size: var(--kd-fs-sm); }
 .kd-ui-group { text-align: start; }

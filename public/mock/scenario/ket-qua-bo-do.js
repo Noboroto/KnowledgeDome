@@ -5,7 +5,7 @@ window.KD_SCENARIO = {
   id: "ket-qua-bo-do",
   label: "Kết quả — trận bỏ dở",
   at: "2026-12-08T10:03:40+07:00",
-  match: { id: "m-02", contestName: "Olympia tuần 3 — tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "FINISHED", closedReason: "bo-do", paused: false, gateLocked: false },
+  match: { id: "m-02", contestName: "Đấu trường tri thức — tuần 3, tháng 12", roomCode: "482913", purpose: "official", mode: "stage", status: "FINISHED", closedReason: "bo-do", paused: false, gateLocked: false },
   round: null,
   seats: [
     { no: 1, name: "Vũ Bình An", school: "THPT Chu Văn An, Hà Nội", score: 145, status: "active" },

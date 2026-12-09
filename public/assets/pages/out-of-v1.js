@@ -2,19 +2,19 @@
    Ngoài v1 — kho phạm vi hoãn và non-goal, tách khỏi luồng chính của mockup.
    Nguồn: docs/roadmap-post-v1.md §8 (v1.5 · v2 · chưa gắn mốc), docs/PRD.md
    §NON-GOAL, AGENTS.md §2 (schema chuẩn bị đủ từ v1).
-   - Mọi khối mang nhãn "Ngoài v1" kèm mốc; KHÔNG có đường dẫn nào trong nội
-     dung trang trỏ vào màn của luồng chính — trang chỉ để đọc.
+   - Mốc của từng khối nói bằng tab đang chọn và breadcrumb "Ngoài v1" — thẻ không
+     lặp lại nhãn. KHÔNG có đường dẫn nào trong nội dung trang trỏ vào màn của
+     luồng chính — trang chỉ để đọc.
    - Tab nằm trên URL (?tab=), tối đa 5 tab.
    ========================================================================== */
 (function () {
   "use strict";
 
   var S = {
-    crumbHub: "Hub mockup", crumb: "Ngoài v1",
-    title: "Hạng mục ngoài v1",
+    crumb: "Ngoài v1",
+    title: "Để dành cho bản sau",
     tabsLabel: "Nhóm hạng mục",
-    tabs: { v15: "v1.5", v2: "v2", later: "Chưa gắn mốc", no: "Không làm", ready: "v1 đã chuẩn bị" },
-    pill: { v15: "Ngoài v1 · v1.5", v2: "Ngoài v1 · v2", later: "Ngoài v1 · chưa gắn mốc", no: "Không làm", ready: "Có trong v1 — chưa bật" },
+    tabs: { v15: "Bản 1.5", v2: "Bản 2", later: "Chưa xếp lịch", no: "Sẽ không làm", ready: "Đã chuẩn bị sẵn" },
     lead2: {
       v15: "Luyện tập và luật cho nhiều ghế.",
       v2: "Thi đội.",
@@ -22,7 +22,7 @@
       no: "Hệ thống không làm những việc này.",
       ready: "Dữ liệu và giao diện đã sẵn từ v1, chỉ chưa bật."
     },
-    now: "v1 hiện tại", open: "Còn mở",
+    now: "Hiện nay", open: "Chưa chốt",
     cItem: "Hạng mục"
   };
 
@@ -57,8 +57,8 @@
       { t: "Đưa hẳn thí sinh ra khỏi trận", d: "Rời hẳn một ghế khỏi trận đang chạy.", now: "Vô hiệu hoá / kích hoạt lại ghế.", refs: "NON-GOAL-009 · QĐ-047 · TERM-032" },
       { t: "5-8 hàng ngang và đổi thứ tự vòng", d: "Vượt chướng ngại vật nhiều hơn 4 hàng; lặp, đổi, bớt vòng.", now: "Cố định 4 hàng ngang và bốn vòng theo thứ tự chuẩn; dữ liệu đã nhận 5-8 hàng.", refs: "QĐ-068 · QĐ-069 · NON-GOAL-011" },
       { t: "Phân định hoà ở vị trí khác vị trí nhất", d: "Phân định hoà cho cả các vị trí sau vị trí nhất.", now: "Chỉ phân định vị trí nhất; hoà ở vị trí khác ghi đồng hạng.", refs: "QĐ-085 · NON-GOAL-017" },
-      { t: "Bốn chỉ số thành công còn hoãn", d: "Cần người ngoài đội hoặc thời gian sau khi ra mắt mới đo được.", now: "Bảy chỉ số đã chốt.", refs: "QĐ-092" },
-      { t: "Tự đồng bộ kết quả từ bản portable về bản trung tâm", d: "Đưa kết quả về bản trung tâm không cần người làm.", now: "Xuất gói ở bản portable rồi nhập ở bản trung tâm; chỉ dấu đã dùng nhập ngược được (bản kê).", refs: "QĐ-084 · PRD-REQ-095" }
+      { t: "Bốn chỉ số đo thành công còn hoãn", d: "Cần người ngoài đội hoặc thời gian sau khi ra mắt mới đo được.", now: "Bảy chỉ số đã chốt.", refs: "QĐ-092" },
+      { t: "Tự đưa kết quả từ bản cài ngoại tuyến về bản chính", d: "Kết quả tự về bản chính, không cần người làm.", now: "Xuất gói ở bản ngoại tuyến rồi nhập ở bản chính; chỉ dấu đã dùng nhập ngược được (danh sách câu đã dùng).", refs: "QĐ-084 · PRD-REQ-095" }
     ],
     no: [
       ["NON-GOAL-001", "Máy tự chấm Đúng/Sai — kể cả câu gõ máy", "QĐ-010"],
@@ -66,13 +66,13 @@
       ["NON-GOAL-003", "Truyền video — chỉ gửi dữ liệu cho phần mềm phát sóng", "product-discovery §3"],
       ["NON-GOAL-004", "Giải đấu nhiều trận, bảng xếp hạng theo mùa", "product-discovery §3"],
       ["NON-GOAL-005", "Đa ngôn ngữ — chỉ tiếng Việt", "product-discovery §3"],
-      ["NON-GOAL-006", "Nhiều tổ chức trên một bản cài", "product-discovery §3"],
+      ["NON-GOAL-006", "Nhiều tổ chức dùng chung một hệ thống", "product-discovery §3"],
       ["NON-GOAL-007", "Chặn sao chép đề", "product-discovery §3"],
       ["NON-GOAL-008", "Tự chuyển định dạng media", "product-discovery §3"],
       ["NON-GOAL-010", "Tự xử lý ghế mất kết nối — hệ thống chỉ báo, quản trị quyết", "QĐ-045"],
-      ["NON-GOAL-014", "Bỏ qua tín hiệu của thí sinh — mọi tín hiệu tới hệ thống đều được xử lý", "QĐ-020"],
+      ["NON-GOAL-014", "Bỏ qua cú bấm của thí sinh — mọi cú bấm tới hệ thống đều được xử lý", "QĐ-020"],
       ["NON-GOAL-015", "Đóng băng đồng hồ", "QĐ-030"],
-      ["NON-GOAL-016", "Sửa trận đã đóng sổ", "QĐ-037"],
+      ["NON-GOAL-016", "Sửa trận đã kết thúc", "QĐ-037"],
       ["NON-GOAL-018", "Tuỳ chọn hiển thị biệt danh", "QĐ-090"],
       ["NON-GOAL-019", "Trình hướng dẫn cài đặt lần đầu trên trình duyệt — dùng dòng lệnh", "QĐ-087"],
       ["NON-GOAL-020", "Lời nhắc bản quyền khi tải âm thanh lên", "QĐ-144"]
@@ -87,25 +87,23 @@
   };
 
   var TAB_IDS = ["v15", "v2", "later", "no", "ready"];
-  var PILL_COLOR = { v15: "purple", v2: "blue", later: "gold", no: "red", ready: "green" };
   var PAGE_SIZE = 10;
 
   /* Renderer dùng chung: assets/admin-ui.js (KD_UI) */
   var esc = KD.esc, D = window.KD_ADMIN;
   var U = window.KD_UI;
-  var $ = U.$, tag = U.tag, status = U.status, table = U.table, pager = U.pager, tabs = U.tabs, setUrl = U.setUrl;
+  var $ = U.$, status = U.status, table = U.table, pager = U.pager, tabs = U.tabs, setUrl = U.setUrl;
 
   var st = { tab: TAB_IDS.indexOf(KD.param("tab")) >= 0 ? KD.param("tab") : "v15", page: 1 };
 
-  KD.renderShell({ active: null, breadcrumb: [{ label: S.crumbHub, href: "index.html" }, { label: S.crumb }], backHref: "index.html" });
+  KD.renderShell({ active: null, breadcrumb: [{ label: VI.nav.hub, href: "index.html" }, { label: S.crumb }], backHref: "index.html" });
   var main = $("#kd-main");
 
   function hrefOf(id) { return "out-of-v1.html?tab=" + id; }
-  function pill(id) { return tag(S.pill[id], PILL_COLOR[id]); }
 
   function card(id, it) {
-    return '<article class="kd-card ov-card" aria-label="' + esc(S.pill[id] + " — " + it.t) + '">' +
-      '<div class="ov-card__head">' + pill(id) + "<h3>" + esc(it.t) + "</h3></div>" +
+    return '<article class="kd-card ov-card" aria-label="' + esc(S.tabs[id] + " — " + it.t) + '">' +
+      '<div class="ov-card__head"><h3>' + esc(it.t) + "</h3></div>" +
       "<p>" + esc(it.d) + "</p>" +
       (it.now || it.open ? '<dl class="ov-facts">' +
         (it.now ? "<dt>" + esc(S.now) + "</dt><dd>" + esc(it.now) + "</dd>" : "") +
@@ -126,7 +124,7 @@
     var id = st.tab;
     var body = id === "no" ? nonGoals() : '<div class="ov-grid">' + ITEMS[id].map(function (it) { return card(id, it); }).join("") + "</div>";
     main.innerHTML =
-      '<div class="kd-row kd-row--between ov-top"><h1 class="ov-title">' + esc(S.title) + "</h1>" + tag(S.crumb, "red") + "</div>" +
+      '<div class="ov-top"><h1 class="ov-title">' + esc(S.title) + "</h1></div>" +
       tabs(TAB_IDS.map(function (t) { return { id: t, label: S.tabs[t] }; }), id, hrefOf, S.tabsLabel) +
       '<section class="ov-panel" aria-label="' + esc(S.tabs[id]) + '"><p class="kd-subtle ov-lead">' + esc(S.lead2[id]) + "</p>" + body + "</section>";
   }

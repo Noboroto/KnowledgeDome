@@ -23,35 +23,34 @@
   var S = {
     crumb: "Kết quả và biên bản",
     tabs: { result: "Kết quả", report: "Biên bản", export: "Xuất" },
-    states: { normal: "Bình thường", m02Done: "Lần chạy 2 đã chốt", m02Abandoned: "Lần chạy 2 bỏ dở", tie: "Đồng hạng", fail: "Xuất thất bại", noPerm: "Thiếu quyền xuất", error: "Lỗi đọc" },
-    runsTitle: "Trận theo lần chạy", runNo: "Lần chạy {n}",
-    readOnly: "Trận đã đóng sổ — chỉ xem",
-    closedLabel: "Kết thúc", closedBy: "Người đóng sổ", closedAt: "Thời điểm đóng sổ", reason: "Lý do", purpose: "Mục đích trận", mode: "Chế độ trả lời", started: "Bắt đầu",
-    cRank: "Hạng", cSeat: "Ghế", cName: "Thí sinh", cSchool: "Trường", cScore: "Điểm", cScoreAtClose: "Điểm tại mốc đóng",
+    states: { normal: "Bình thường", m02Done: "Trận 2 đã chốt", m02Abandoned: "Trận 2 bỏ dở", tie: "Đồng hạng", fail: "Xuất thất bại", noPerm: "Thiếu quyền xuất", error: "Lỗi đọc" },
+    runsTitle: "Chọn trận", runPick: "Trận", runNo: "Trận {n}",
+    closedLabel: "Tình trạng", closedBy: "Người kết thúc trận", time: "Thời gian", reason: "Lý do", purpose: "Loại trận", mode: "Chế độ trả lời",
+    cRank: "Hạng", cSeat: "Ghế", cName: "Thí sinh", cSchool: "Trường", cScore: "Điểm", cScoreAtClose: "Điểm lúc dừng",
     seatN: "Ghế {n}", winner: "Thắng", tieRank: "Đồng hạng {n}", tieBreak: "Phân định bằng Câu hỏi phụ", noRank: "Ghế bỏ thi — không xếp hạng",
     abandonedNote: "Trận bỏ dở: không xếp hạng, không có người thắng.",
     tieDemo: "Dữ liệu minh hoạ đồng hạng: ghế 2 và ghế 3 cùng điểm, hạng kế nhảy qua.",
-    notClosed: "Trận chưa đóng sổ — chưa có kết quả cuối",
+    notClosed: "Trận chưa kết thúc — chưa có kết quả cuối",
     openConsole: "Mở bàn điều khiển", openLobby: "Mở phòng chờ",
     /* biên bản */
     reportTitle: "Biên bản trận", print: "In biên bản", exportReport: "Xuất biên bản",
     excerpt: "Mockup: mỗi khối chỉ trích vài thao tác.", noExcerpt: "Mockup không trích thao tác của khối này.",
-    leaveOpen: "Vòng đang chạy lúc trận đóng sổ",
-    leaveVia: "Cách rời", runOf: "Lần chạy thứ", time: "Thời gian",
-    leave: { "hoan-thanh": "Hoàn thành", "da-bo": "Đã bỏ", "da-chay-lai": "Đã chạy lại", "ket-thuc-som": "Kết thúc sớm" },
-    eTime: "Thời điểm", eWhat: "Thao tác", eQuestion: "Câu (bản đã lên sóng)", eSeat: "Ghế", eDelta: "Điểm", eActor: "Người bấm",
+    leaveOpen: "Vòng đang chơi dở lúc dừng trận",
+    leaveVia: "Kết thúc vòng", runOf: "Lần chơi thứ",
+    leave: { "hoan-thanh": "Hoàn thành", "da-bo": "Đã bỏ", "da-chay-lai": "Đã chơi lại", "ket-thuc-som": "Kết thúc sớm" },
+    eTime: "Giờ", eWhat: "Thao tác", eQuestion: "Câu hỏi", eSeat: "Ghế", eDelta: "Điểm", eActor: "Người bấm",
+    version: "(bản {n})", rowN: "Hàng ngang {n}", center: "Ô trung tâm", localTime: "(giờ Việt Nam)",
     revert: "Hoàn nguyên", adjustTitle: "Điều chỉnh điểm tay",
     aReason: "Lý do", finalTitle: "Bảng điểm cuối", abandonedLabel: "Trận bỏ dở",
     /* xuất */
-    xReportTitle: "Biên bản trận", xReportBody: "Đủ mọi vòng đã chạy.",
-    xFullTitle: "Gói kết quả đầy đủ — cấp contest",
+    xReportTitle: "Biên bản trận", xFullTitle: "Gói kết quả đầy đủ — cả contest",
     xFullBody: "Mọi trận của contest: toàn bộ thao tác, điểm, thứ hạng.",
     xFullContent: "Có kèm nội dung câu và đáp án.",
-    xFullOpen: "trận chưa đóng sổ", xFullBtn: "Xuất gói đầy đủ",
+    xFullOpen: "chưa kết thúc", xFullBtn: "Xuất gói đầy đủ",
     xShortTitle: "Gói kết quả rút gọn — trận này",
     xShortBody: "Bảng điểm cuối, thứ hạng, người thắng — không có đáp án.",
     xShortAbandoned: "Thứ hạng và người thắng để trống.",
-    xShortRejectTitle: "Không xuất được gói rút gọn", xShortReject: "Trận chưa đóng sổ nên chưa có thứ hạng.",
+    xShortRejectTitle: "Không xuất được gói rút gọn", xShortReject: "Trận chưa kết thúc nên chưa có thứ hạng.",
     xShortBtn: "Xuất gói rút gọn",
     exporting: "Đang xuất…", exported: "Đã xuất {what}",
     exportFail: "Xuất {what} không thành công. Thử lại.",
@@ -73,7 +72,7 @@
         { round: "vcnv", run: 1, leave: "da-chay-lai", from: "08:55:00", to: "09:02:15", events: [
           ["08:57:30", "Chấp nhận hàng ngang 1", "vc-01#1", "2", null, "admin.tuan3"],
           ["08:58:12", "Phán quyết Đúng", "vc-01#1", "2", "+10", "admin.tuan3"],
-          ["09:02:15", "Hoàn nguyên — chạy lại vòng", "vc-01#1", "2", "−10", "admin.tuan3", "Ảnh chướng ngại vật hiển thị sai thứ tự miếng", true]] },
+          ["09:02:15", "Hoàn nguyên — chơi lại vòng", "vc-01#1", "2", "−10", "admin.tuan3", "Ảnh chướng ngại vật hiển thị sai thứ tự miếng", true]] },
         { round: "vcnv", run: 2, leave: "hoan-thanh", from: "09:04:00", to: "09:22:30", events: [
           ["09:06:40", "Chấp nhận hàng ngang 2", "vc-01#2", "1", null, "admin.tuan3"],
           ["09:07:20", "Phán quyết Đúng", "vc-01#2", "1", "+10", "admin.tuan3"]] },
@@ -86,8 +85,8 @@
           ["09:50:51", "Phán quyết Đúng — cướp quyền, chuyển điểm", "VD-0007", "2 · 1", "+20 · −20", "admin.tuan3"]] }
       ],
       adjust: [
-        ["09:28:05", "Điều chỉnh điểm tay", null, "3", "−5", "admin.tuan3", "Phạm quy: nói đáp án khi chưa có quyền — giữ nguyên dù Tăng tốc lần chạy 1 bị bỏ"],
-        ["10:04:10", "Điều chỉnh điểm tay", null, "1", "0", "admin.tuan3", "Ghi nhận khiếu nại câu VD-0007 — giữ nguyên kết quả"]
+        ["09:28:05", "Điều chỉnh điểm tay", null, "3", "−5", "admin.tuan3", "Phạm quy: nói đáp án khi chưa có quyền — giữ nguyên dù Tăng tốc lần 1 bị bỏ"],
+        ["10:04:10", "Điều chỉnh điểm tay", null, "1", "0", "admin.tuan3", "Ghi nhận khiếu nại ở Về đích — giữ nguyên kết quả"]
       ]
     },
     "m-04": {
@@ -160,9 +159,9 @@
     var done = m.closedReason === "hoan-thanh";
     var rows = finalRows(m);
     if (done) rows.sort(function (a, b) { return (a.rank == null ? 99 : a.rank) - (b.rank == null ? 99 : b.rank) || a.no - b.no; });
-    var cols = (done ? [{ label: S.cRank, w: "120px" }] : []).concat([{ label: S.cSeat, w: "96px" }, { label: S.cName }, { label: S.cSchool, cls: "kd-col-optional" }, { label: done ? S.cScore : S.cScoreAtClose, w: "150px" }]);
+    var cols = (done ? [{ label: S.cRank, w: "96px" }] : []).concat([{ label: S.cSeat, w: "72px" }, { label: S.cName }, { label: S.cSchool, cls: "kd-col-optional" }, { label: done ? S.cScore : S.cScoreAtClose, w: "110px" }]);
     return table(cols, rows.map(function (r) {
-      var nameHtml = esc(r.name) + (r.forfeit ? ' <span class="kd-pill">' + KD.icon("stop") + esc(VI.seat.forfeit) + "</span>" : "") +
+      var nameHtml = '<span class="rs-name">' + esc(r.name) + "</span>" + (r.forfeit ? ' <span class="kd-pill">' + KD.icon("stop") + esc(VI.seat.forfeit) + "</span>" : "") +
         (done && r.rank === 1 ? ' <span class="kd-pill" data-tone="ok">' + KD.icon("trophy") + esc(S.winner) + "</span>" : "") +
         (done && r.tieBreak ? ' <span class="kd-pill" data-tone="info">' + KD.icon("star") + esc(S.tieBreak) + "</span>" : "");
       var cells = [esc(VI.fmt(S.seatN, { n: r.no })), nameHtml, esc(r.school), '<strong class="kd-num">' + esc(KD.fmtScore(r.score)) + "</strong>"];
@@ -179,14 +178,19 @@
     }
     return status("warn", "stop", VI.matchClosedReason["bo-do"]);
   }
+  /* Khoảng giờ của trận: cùng ngày thì giờ kết thúc chỉ ghi giờ; qua nửa đêm thì ghi cả ngày (như contests.js) */
+  function span(m, endFmt) {
+    var same = KD.fmtTime(m.startedAt, "dd/MM/yyyy") === KD.fmtTime(m.closedAt, "dd/MM/yyyy");
+    return KD.fmtTime(m.startedAt, "dd/MM/yyyy HH:mm") + " – " + KD.fmtTime(m.closedAt, same ? endFmt : "dd/MM/yyyy " + endFmt);
+  }
   function facts(m) {
     var c = contestOf(m), u = userById(CLOSED_BY[m.id]);
-    var by = m.closedByUser ? m.closedByUser.name + " (" + m.closedByUser.username + ")" : u ? u.displayName + " (" + u.username + ")" : "—";
-    var items = [[S.closedLabel, closedStatus(m)], [S.closedBy, esc(by)],
-      [S.closedAt, '<span class="kd-num">' + esc(KD.fmtTime(m.closedAt, "dd/MM/yyyy HH:mm:ss")) + "</span>"]];
+    var by = m.closedByUser ? m.closedByUser.name : u ? u.displayName : "—";
+    var items = [[S.closedLabel, closedStatus(m)]];
     if (m.closedReason === "bo-do") items.push([S.reason, esc(m.reason)]);
-    items.push([S.started, '<span class="kd-num">' + esc(KD.fmtTime(m.startedAt, "dd/MM/yyyy HH:mm")) + "</span>"], [S.mode, esc(VI.answerMode[c.mode])], [S.purpose, esc(VI.matchPurpose[c.matchPurpose])]);
-    return '<dl class="rs-facts">' + items.map(function (i) { return "<dt>" + esc(i[0]) + "</dt><dd>" + i[1] + "</dd>"; }).join("") + "</dl>";
+    items.push([S.time, '<span class="kd-num">' + esc(span(m, "HH:mm:ss")) + "</span>"],
+      [S.closedBy, esc(by)], [S.mode, esc(VI.answerMode[c.mode])], [S.purpose, esc(VI.matchPurpose[c.matchPurpose])]);
+    return '<dl class="rs-facts">' + items.map(function (i) { return "<div" + (i[0] === S.reason ? ' class="rs-facts__wide"' : "") + "><dt>" + esc(i[0]) + "</dt><dd>" + i[1] + "</dd></div>"; }).join("") + "</dl>";
   }
   function notClosed(m) {
     var lobby = m.status === "LOBBY";
@@ -197,9 +201,9 @@
   /* ======== Tab Kết quả (S-28) ======== */
   function renderResult(m) {
     if (m.status !== "FINISHED") return notClosed(m);
-    return '<div class="kd-stack">' + alertBox("info", S.readOnly) +
+    return '<div class="kd-stack">' +
       (st.demo === "dong-hang" && m.id === "m-01" ? alertBox("warning", S.tieDemo) : "") +
-      '<div class="rs-result"><section class="kd-card">' + facts(m) + "</section>" +
+      '<div class="rs-result"><section class="kd-card rs-facts-card">' + facts(m) + "</section>" +
       '<section class="kd-card" aria-label="' + esc(S.finalTitle) + '"><h2 class="kd-section-title">' + esc(S.finalTitle) + "</h2>" + scoreTable(m) +
       (m.closedReason === "bo-do" ? '<p class="kd-muted rs-note">' + KD.icon("info-circle") + " " + esc(S.abandonedNote) + "</p>" : "") + "</section></div></div>";
   }
@@ -209,11 +213,12 @@
   function qCell(ref) {
     if (!ref) return "—";
     if (ref.indexOf("#") > 0) {
-      var part = D.obstaclePartById(ref);
-      return '<span class="kd-mono">' + esc(ref) + "</span><br><span>" + esc(part ? part.prompt : "") + "</span>";
+      var part = D.obstaclePartById(ref), k = ref.split("#")[1];
+      return '<span class="kd-subtle">' + esc(k === "cnv" ? S.center : VI.fmt(S.rowN, { n: k })) + "</span><br><span>" + KD.md(part ? part.prompt : "", true) + "</span>";
     }
+    /* Bản câu chỉ ghi khi câu đã sửa sau lần đầu — bản 1 là mặc định, không cần nói */
     var q = D.questionById(ref);
-    return '<span class="kd-mono">' + esc(ref) + '</span> <span class="kd-subtle">(bản ' + esc(q ? q.version : 1) + ")</span><br><span>" + esc(q ? q.prompt : "") + "</span>";
+    return "<span>" + KD.md(q ? q.prompt : "", true) + "</span>" + (q && q.version > 1 ? ' <span class="kd-subtle">' + esc(VI.fmt(S.version, { n: q.version })) + "</span>" : "");
   }
   function deltaText(d) { return Object.keys(d).map(function (k) { return fmtDelta(d[k]); }).join(" · "); }
   /* Chuẩn hoá một dòng biên bản: { at, what, ref, seats, delta, by, reason, revert } */
@@ -247,10 +252,11 @@
     return table(cols, list.map(function (e) {
       return { cls: e.revert ? "rs-revert" : "", cells: [
         '<span class="kd-num">' + esc(KD.fmtTime(e.at, "HH:mm:ss")) + "</span>",
-        (e.revert ? '<span class="kd-pill" data-tone="warn">' + KD.icon("history") + esc(S.revert) + "</span><br>" : "") + esc(e.what) +
+        /* nội dung dòng hoàn nguyên đã mở đầu bằng «Hoàn nguyên» ⇒ chỉ thêm icon có nhãn để dò bằng mắt */
+        (e.revert ? '<span class="kd-status" data-tone="warn">' + KD.icon("history", { label: S.revert }) + "</span> " : "") + esc(e.what) +
           (e.reason ? '<br><span class="kd-subtle">' + esc(S.aReason) + ": " + esc(e.reason) + "</span>" : ""),
         qCell(e.ref), esc(e.seats == null ? "—" : e.seats),
-        '<strong class="kd-num">' + esc(e.delta == null ? "—" : e.delta) + "</strong>", '<span class="kd-mono">' + esc(e.by) + "</span>"] };
+        '<strong class="kd-num">' + esc(e.delta == null ? "—" : e.delta) + "</strong>", esc(e.by)] };
     }));
   }
   function renderReport(m) {
@@ -278,8 +284,8 @@
       eventTable(R.adjust) + "</section>" : "";
     return '<article class="kd-card rs-report" aria-labelledby="rs-report-h">' +
       '<div class="kd-row kd-row--between rs-report__head"><div class="kd-stack kd-stack--tight" style="gap:2px"><h2 class="kd-section-title" style="margin:0" id="rs-report-h">' + esc(S.reportTitle) + " — " + esc(c.name) + " · " + esc(VI.fmt(S.runNo, { n: m.runNo })) + "</h2>" +
-        '<span class="kd-row">' + closedStatus(m) + '<span class="kd-subtle kd-num">' + esc(KD.fmtTime(m.startedAt, "dd/MM/yyyy HH:mm")) + " – " + esc(KD.fmtTime(m.closedAt, "HH:mm")) + " (UTC+7)</span></span></div>" +
-        '<div class="kd-row kd-noprint">' + btn(S.print, { icon: "profile", attrs: ' data-act="print"' }) + btn(S.exportReport, { kind: "primary", icon: "export", attrs: ' data-act="x-report"' }) + "</div></div>" +
+        '<span class="kd-row">' + closedStatus(m) + '<span class="kd-subtle kd-num">' + esc(span(m, "HH:mm")) + " " + esc(S.localTime) + "</span></span></div>" +
+        '<div class="kd-row kd-noprint">' + btn(S.print, { icon: "profile", attrs: ' data-act="print"' }) + (canExport() ? btn(S.exportReport, { kind: "primary", icon: "export", attrs: ' data-act="x-report"' }) : "") + "</div></div>" +
       (m.closedReason === "bo-do" ? alertBox("warning", S.abandonedLabel, esc(S.reason + ": " + m.reason)) : "") +
       (R.full ? "" : '<p class="kd-subtle kd-noprint">' + esc(S.excerpt) + "</p>") + blocks + adjust +
       '<section class="rs-block"><header class="rs-block__head"><h3>' + esc(S.finalTitle) + "</h3></header>" + scoreTable(m) + "</section></article>";
@@ -289,32 +295,36 @@
   function renderExport(m) {
     var c = contestOf(m), closed = m.status === "FINISHED";
     var runs = D.matches.filter(function (x) { return x.contestId === c.id; }).map(function (x) { return matchById(x.id); });
-    var perm = st.demo !== "khong-quyen";
+    if (!canExport()) return '<div class="kd-card">' + emptyBox("lock", S.noPerm, "") + "</div>";
     var full = '<ul class="rs-runs-inline">' + runs.map(function (x) {
       return "<li>" + esc(VI.fmt(S.runNo, { n: x.runNo })) + " · " + (x.status === "FINISHED" ? closedStatus(x, true) : '<span class="kd-pill" data-tone="warn">' + KD.icon("warning") + esc(S.xFullOpen) + "</span>") + "</li>";
     }).join("") + "</ul>";
-    return '<div class="kd-stack">' + (perm ? "" : alertBox("warning", S.noPerm)) +
+    return '<div class="kd-stack">' +
       '<div class="rs-export">' +
-      '<section class="kd-card kd-stack"><h2 class="kd-section-title" style="margin:0">' + esc(S.xReportTitle) + '</h2><p class="kd-muted">' + esc(S.xReportBody) + "</p>" +
-        '<div class="kd-row">' + btn(S.print, { icon: "profile", attrs: ' data-act="print"' }) + btn(S.exportReport, { kind: "primary", icon: "export", attrs: ' data-act="x-report"' }) + "</div></section>" +
+      '<section class="kd-card kd-stack"><h2 class="kd-section-title" style="margin:0">' + esc(S.xReportTitle) + "</h2>" +   /* «In biên bản» nằm ở tab Biên bản — một việc một chỗ */
+        '<div class="kd-row">' + btn(S.exportReport, { kind: "primary", icon: "export", attrs: ' data-act="x-report"' }) + "</div></section>" +
       '<section class="kd-card kd-stack"><h2 class="kd-section-title" style="margin:0">' + esc(S.xFullTitle) + '</h2><p class="kd-muted">' + esc(S.xFullBody) + "</p>" +
         "<strong>" + esc(c.name) + "</strong>" + full +
         '<p class="kd-subtle">' + KD.icon("warning") + " " + esc(S.xFullContent) + "</p>" +
         '<div class="kd-row">' + btn(S.xFullBtn, { kind: "primary", icon: "export", attrs: ' data-act="x-full"' }) + "</div></section>" +
       '<section class="kd-card kd-stack"><h2 class="kd-section-title" style="margin:0">' + esc(S.xShortTitle) + '</h2><p class="kd-muted">' + esc(S.xShortBody) + "</p>" +
-        (perm && !closed ? alertBox("error", S.xShortRejectTitle, esc(S.xShortReject)) : "") +
-        (perm && closed && m.closedReason === "bo-do" ? alertBox("warning", S.abandonedLabel, esc(S.xShortAbandoned)) : "") +
+        (!closed ? alertBox("error", S.xShortRejectTitle, esc(S.xShortReject)) : "") +
+        (closed && m.closedReason === "bo-do" ? alertBox("warning", S.abandonedLabel, esc(S.xShortAbandoned)) : "") +
         '<div class="kd-row">' + btn(S.xShortBtn, { kind: "primary", icon: "export", attrs: ' data-act="x-short"' }) + "</div></section>" +
       "</div></div>";
   }
+  /* Thiếu quyền xuất ⇒ ẩn tab Xuất và nút xuất thay vì hiện nút bấm rồi báo lỗi */
+  function canExport() { return st.demo !== "khong-quyen"; }
   function doExport(b, what, reject) {
-    if (st.demo === "khong-quyen") { KD.mockAsync({ btn: b, loading: S.exporting, fail: true, error: S.noPerm }); return; }
+    if (!canExport()) { KD.mockAsync({ btn: b, loading: S.exporting, fail: true, error: S.noPerm }); return; }
     if (reject) { KD.mockAsync({ btn: b, loading: S.exporting, fail: true, error: S.xShortRejectTitle + ": " + S.xShortReject }); return; }
     KD.mockAsync({ btn: b, loading: S.exporting, fail: st.demo === "xuat-that-bai", error: VI.fmt(S.exportFail, { what: what }), success: VI.fmt(S.exported, { what: what }) });
   }
 
   /* ======== Khung trang ======== */
   function render() {
+    /* Thiếu quyền xuất thì tab Xuất không có ⇒ ?tab=xuat rơi về tab mặc định, không hiện nội dung của tab ẩn */
+    if (st.tab === "xuat" && !canExport()) { st.tab = "ket-qua"; syncUrl(); }
     var m = matchById(st.match);
     var c = contestOf(m);
     var crumb = document.querySelector(".kd-header__crumb [aria-current]");
@@ -327,15 +337,27 @@
           return '<li><a href="results.html?match=' + x.id + "&amp;tab=" + st.tab + '" data-match="' + x.id + '" class="rs-run' + (on ? " is-on" : "") + '"' + (on ? ' aria-current="true"' : "") + "><strong>" + esc(VI.fmt(S.runNo, { n: x.runNo })) + "</strong>" + stHtml + "</a></li>";
         }).join("") + "</ul></div>";
       }).join("") + "</nav>";
+    var picker = '<label class="rs-pick kd-noprint"><span>' + esc(S.runPick) + '</span><select id="rs-pick" class="ant-input ant-input-outlined ant-input-css-var">' +
+      D.contests.map(function (ct) {
+        return '<optgroup label="' + esc(ct.name) + '">' + D.matches.filter(function (x) { return x.contestId === ct.id; }).map(function (y) {
+          var x = matchById(y.id);
+          var stText = x.status === "FINISHED" ? VI.matchClosedReason[x.closedReason] : VI.matchStatus[x.status];
+          return '<option value="' + x.id + '"' + (x.id === m.id ? " selected" : "") + ">" + esc(VI.fmt(S.runNo, { n: x.runNo }) + " — " + stText) + "</option>";
+        }).join("") + "</optgroup>";
+      }).join("") + "</select></label>";
+    var tabItems = [{ id: "ket-qua", label: S.tabs.result }, { id: "bien-ban", label: S.tabs.report }].concat(canExport() ? [{ id: "xuat", label: S.tabs.export }] : []);
     var body;
     if (st.demo === "loi") body = '<div class="kd-card">' + emptyBox("close-circle", VI.empty.loadError, btn(VI.actions.retry, { kind: "primary", icon: "history", attrs: ' data-act="retry"' }), "err") + "</div>";
     else body = st.tab === "bien-ban" ? renderReport(m) : st.tab === "xuat" ? renderExport(m) : renderResult(m);
-    main.innerHTML = '<div class="rs-layout">' + runs + '<div class="rs-main">' +
-      tabs([{ id: "ket-qua", label: S.tabs.result }, { id: "bien-ban", label: S.tabs.report }, { id: "xuat", label: S.tabs.export }], st.tab,
+    main.innerHTML = '<div class="rs-layout">' + runs + '<div class="rs-main">' + picker +
+      tabs(tabItems, st.tab,
         function (id) { return "results.html?match=" + st.match + "&tab=" + id; }, S.crumb, { cls: "kd-noprint" }) +
       '<div role="tabpanel">' + body + "</div></div></div>";
   }
 
+  main.addEventListener("change", function (e) {
+    if (e.target.id === "rs-pick") { st.match = e.target.value; syncUrl(); render(); }
+  });
   main.addEventListener("click", function (e) {
     var t = e.target.closest("a[data-tab]");
     if (t) { e.preventDefault(); st.tab = t.dataset.tab; syncUrl(); render(); return; }
