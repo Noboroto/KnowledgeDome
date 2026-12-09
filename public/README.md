@@ -1,145 +1,73 @@
-# Olympia Contest System — Demo tĩnh
+# KnowledgeDome — mockup tĩnh v1
 
-Bộ demo TĨNH (vanilla HTML/CSS/JS, không build step, không CDN) mô phỏng gameshow
-"Đường lên đỉnh Olympia" theo **spec v2 (RuleConfig tổng quát hoá)** với mock data —
-dùng để duyệt/sửa design & animation trước khi code hệ thống thật.
+Mockup HTML/CSS/JS thuần cho mọi màn v1, dữ liệu giả, không kết nối máy chủ. Dùng để duyệt bố cục, luồng và ngôn ngữ thị giác trước khi làm app thật.
 
-Spec tham chiếu:
-- `docs/game-rules.md` · `docs/game-state-machine.md` (luật và vận hành)
-- `docs/source/fandom-olympia-26-luat-choi.md` (luật gốc O26)
+> **Mockup đã đóng băng.** Khi implement app, thay đổi thiết kế **không** cập nhật về đây. Lệch giữa app và mockup là bình thường — `docs/` và `specs/` thắng.
 
-> Demo này làm **trước** tài liệu nên có chỗ lệch. Lệch thì **demo sai** — `docs/` thắng.
+## Chạy
 
-## Chạy local
+Mở `index.html` trực tiếp (`file://`) là chạy: không ES module, không `fetch`, không bước build. Hoặc phục vụ qua HTTP:
 
 ```bash
-npx serve public        # http://localhost:3000
-# hoặc
-python -m http.server 8000 --directory public
+python3 -m http.server 8000 --directory public   # http://localhost:8000
 ```
 
-Mở file trực tiếp (`file://`) cũng chạy được vì không dùng ES modules/fetch.
+Vercel tự deploy mỗi lần push: Root Directory = `public`, framework preset *Other*, không build command.
 
-## Deploy Vercel
+## Bản đồ
 
-```bash
-cd public
-npx vercel --prod       # framework preset: Other (static)
-```
-
-Hoặc trên dashboard: import repo → Root Directory = `public` → không cần build command,
-Output Directory = `.` (toàn bộ là static asset).
-
-## Bản đồ file
-
-| File | Vai trò |
+| Đường dẫn | Vai trò |
 |---|---|
-| `index.html` | Hub 2 chiều: theo **ROLE** (6 màn) và theo **VÒNG THI** (deep-link `?round=…` mở đúng trạng thái) |
-| `contestant.html` | Màn thí sinh — tối giản, phản hồi tức thì; có state clue-buzz, VCNV 4/8 hàng, câu phụ |
-| `viewer.html` | Màn sân khấu — kịch bản 22 bước + switcher **4/8/12 thí sinh · chế độ đội**, tăng tốc 2 format, VCNV 4/8 hàng + gợi ý ký tự |
-| `overlay.html` | OBS Browser Source 1920×1080 nền trong suốt (`?bg=checker` xem ngoài OBS, `?round=…` đổi banner) |
-| `admin.html` | Bàn điều khiển: stepper render từ **playlist** (mock-data), chấm điểm chống double-submit, **soundboard** mock, bảng điểm adaptive |
-| `mc.html` | **MỚI** — màn MC read-only: câu hỏi chữ RẤT to + khung đáp án "chỉ MC/admin thấy" + tóm tắt điểm |
-| `questions.html` | Kho đề: 2 tab **Câu hỏi** (pagination 10 dòng; **KHÔNG chia theo vòng thi — 3 pool KV/TT/CN, mức điểm + thời gian là metadata riêng từng câu — D24**) và **Bộ đề** (PRIVATE/PUBLIC, share-link, cảnh báo everPublic) |
-| `assets/tokens.css` | **Design tokens** — màu, font, spacing, radius, shadow, duration/easing, z-index, toast, pagination |
-| `assets/base.css` | Reset + component chung (button, card, badge, modal, table, **toast, spinner, nav-back, pager**) |
-| `assets/ui.js` | **MỚI** — `window.UI`: toast (loading → success/error), `mockAsync` (delay 300-600ms + khoá nút), hotkey Esc/H, query param |
-| `assets/mock-data.js` | `window.MOCK`: 12 thí sinh, **teams**, **playlist**, soundboard tracks, clues tăng tốc, VCNV 4/8 hàng + hintMap, fields, sets bộ đề |
-| `assets/engine.js` | `window.Engine`: state machine, timer, tính điểm đúng luật, **clue-buzz**, **teamScores** (reduce điểm về đội), pub/sub |
+| `index.html` | Hub: chọn màn **theo vai** hoặc **theo vòng thi** (ô bảng mở đúng trạng thái bằng `?state=`), kèm khu *Ngoài v1* tách riêng |
+| `kit.html` | Bộ thành phần của bốn họ giao diện — mẫu chuẩn cho mọi trang |
+| `<màn>.html` | Một màn hoặc một cụm màn trong bản kê `S-xx`; mã màn ghi trên hub |
+| `assets/tokens.css` | Tokens một nguồn: màu, chữ, khoảng cách, bo góc, chiều cao control, sáng/tối |
+| `assets/base.css` | Shell quản trị, lưới bàn điều khiển, nguyên tố sân khấu (chuông, đồng hồ, khung câu, bảng điểm, bàn cờ VCNV), tiện ích |
+| `assets/app.js` | `window.KD`: theme, chế độ cảm ứng, toast, `mockAsync`, dialog xác nhận, phím tắt, nạp kịch bản, shell, thanh demo, đồng hồ, chuông |
+| `assets/vi.js` | Chuỗi giao diện dùng chung |
+| `assets/pages/<màn>.js` | Script riêng từng màn; chuỗi riêng gom ở khối `S` đầu file |
+| `mock/admin-data.js` | `KD_ADMIN` — kho đề, bộ đề, contest, trận, tài khoản, nhật ký. **Có đáp án** |
+| `mock/ops-data.js` | `KD_OPS` — dữ liệu chỉ phía admin/MC theo từng trạng thái trận: hàng đợi tín hiệu, bài gửi, khuyến nghị |
+| `mock/scenario/<id>.js` | Ảnh chụp dữ liệu màn public/thí sinh nhận ở một mốc trận; quy ước trong `mock/scenario/_schema.js` |
+| `lib/antd/antd-6.7.3.css` | CSS antd tĩnh cho họ Quản trị và Vận hành trận |
 
-## 4 UX rules áp toàn demo
+## Bốn họ giao diện
 
-1. **Visibility of System Status** — mọi thao tác async-mock (gửi đáp án, chấm điểm, lưu câu hỏi,
-   kick viewer, share-link, public bộ đề…) giả lập delay 300-600ms và hiện spinner/toast loading.
-2. **Immediate Feedback** — UI phản hồi ≤100ms (`--dur-instant`); toast success/error sau MỖI action
-   (pattern loading → success/error trong `assets/ui.js`).
-3. **Không chặn gửi lại (rule chống double-submit ĐÃ BỎ theo yêu cầu chủ dự án)** — nút chỉ hiện
-   spinner báo trạng thái, không disable; tăng tốc gửi lại thoải mái, hệ thống tính **BẢN CUỐI CÙNG**
-   trước server-timeout. **Server time là source of truth duy nhất.** Nút chuông CHỈ nhận click chuột.
-4. **Viewport-Conscious Layout** — reference laptop **1440×900** (~844px usable): nội dung chính
-   mỗi màn gọn 1 viewport; bảng kho đề **phân trang 10 dòng**; hub gập bảng hotkey vào `<details>`.
+Theo `AGENTS.md` §5 và `docs/tech-stack.md` §2.1 (`QĐ-165`). Body mang class họ:
 
-## Điều hướng
+| Class | Họ | Màn |
+|---|---|---|
+| `kd-fam-admin` | Quản trị — class antd, sidebar + breadcrumb | Kho đề, bộ đề, builder, contest, kết quả, tài khoản, nhật ký, lưu trữ |
+| `kd-fam-ops` | Vận hành trận — bàn điều khiển phát sóng, có chế độ cảm ứng | Phòng chờ, bàn điều khiển, MC |
+| `kd-fam-play` | Thi đấu — mọi transition tắt, chuông/đồng hồ/khung câu tự dựng | Thí sinh |
+| `kd-fam-stage` | Trình chiếu — không antd, motion sân khấu | Khán giả, overlay (`html.kd-overlay`, nền trong suốt; `?bg=checker` để xem ngoài OBS) |
 
-- Mọi trang có nút **← Hub** ở top-left (overlay: chỉ hiện với `?bg=checker`).
-- **Esc** = quay lại trang trước/hub. Nếu đang mở modal → Esc đóng modal trước. Trong ô nhập → Esc xoá ô nhập (thí sinh).
-- **H** = về hub (bỏ qua khi đang gõ trong input).
+Theme theo hệ điều hành, có nút chuyển; lựa chọn của người dùng thắng hệ điều hành.
 
-### Deep-link theo vòng (`?round=`)
+## Hàng rào đáp án
 
-Giá trị: `khoidong` · `vcnv` · `tangtoc` · `vedich` · `cauphu`
+Mockup giữ đúng ranh giới của app thật (`AGENTS.md` §4):
 
-| Trang | Hành vi khi có `?round=` |
-|---|---|
-| `contestant.html` | Nhảy thẳng state vòng đó (`&format=clue` cho tăng tốc clue-buzz) |
-| `viewer.html` | Nhảy tới bước setup vòng đó trong kịch bản (câu phụ dựng view riêng) |
-| `mc.html` / `admin.html` | Chọn đúng vòng trong playlist |
-| `overlay.html` | Đổi banner vòng thi |
-| `questions.html` | Map sang preset filter **pool** (kho đề không chia theo vòng — `vedich` → KV + "có mức điểm"; `?tab=sets` mở tab Bộ đề) |
+- Trang **thí sinh, khán giả, overlay** chỉ nạp `mock/scenario/*.js`. File của trạng thái **trước mốc câu khép** không chứa đáp án dưới bất kỳ dạng nào — kiểm bằng `grep -il answer`.
+- Trang **quản trị, bàn điều khiển, MC** tra đáp án qua `KD_ADMIN.questionById(id)`; không trang public nào nạp `admin-data.js` hay `ops-data.js`.
+- Không có đáp án nào được đẩy xuống rồi ẩn bằng class.
 
-## Demo tính năng spec v2
+## Thanh demo
 
-- **Adaptive 4/8/12 + đội** — viewer (panel demo) & admin (trên bảng điểm): nút `4 / 8 / 12 / 👥 Đội`.
-  ≤4 giữ layout sân khấu; 5-12 grid gọn 2 cột; chế độ đội = 12 người → 4 đội × 3, điểm đội TO + thành viên nhỏ.
-- **Tăng tốc clue-buzz** — viewer panel demo: `⇄ Ranked-speed ↔ Clue-buzz`, `＋ Mở dữ kiện tiếp`,
-  mock chuông đúng/sai (điểm mốc 40/30/20/10, sai khoá chuông). Contestant: state "Tăng tốc clue-buzz"
-  tự mở dữ kiện mỗi 4s, chuông MỞ suốt.
-- **VCNV 4/8 hàng** — viewer panel demo: `⇄ 4 hàng ↔ 8 hàng` (miếng ghép sinh động theo số hàng,
-  không cứng 5 miếng) + `💡 Gợi ý ký tự CNV` (ô ký tự thuộc CNV lật ra màu tím).
-- **Soundboard** (admin, cột trái): play/pause, next, mute, volume slider — mock, có progress bar.
-- **Playlist stepper** (admin): render từ `MOCK.playlist`, thêm/bớt/lặp vòng chỉ cần sửa mock-data.
-- **Bộ đề** (questions → tab Bộ đề): badge PRIVATE/PUBLIC/`⚠ everPublic`/`🔗 link`;
-  share-link modal (link + password + cảnh báo "không kèm đáp án");
-  nút Public hiện cảnh báo đỏ "public = công khai đáp án vĩnh viễn".
-- **MC view** (`mc.html`): route read-only theo spec §11 — đáp án chỉ tới admin + MC.
-- **matchPurpose + Rematch** (admin, cột trái — spec §13): toggle `CHÍNH THỨC / LUYỆN TẬP`;
-  practice hiện badge cảnh báo + nút `🔄 Rematch` (giữ ghế + mã phòng, về lobby), emit `purpose:change`.
-- **ConnectionMonitor** (admin, cột phải): trạng thái 4 ghế `🟢 online · ping` (mock 15-80ms, refresh 3s),
-  nút `Mock: ghế 3 rớt mạng` → 🔴 offline + cảnh báo đỏ; viewer/MC chỉ hiện SỐ LƯỢNG online.
-- **Reveal đáp án practice** (contestant & viewer, spec §13 `revealAnswerAfterJudge`): nút demo panel
-  `Luyện tập: OFF/ON` (default OFF); khi ON, sau mỗi lần chấm hiện 1 dòng đáp án gold dưới câu hỏi hiện tại.
+Màn trận có thanh demo ở mép dưới (viền gạch) để chuyển trạng thái kịch bản; thanh này **không** có trong app thật. Deep-link một trạng thái bằng `?state=<id>`.
 
-## Sửa design qua tokens.css
+## CSS antd tĩnh
 
-Mọi style đều tham chiếu CSS variables trong `assets/tokens.css` — sửa một chỗ, đổi toàn demo:
+Mockup không chạy React, nên lấy **CSS thật của antd** thay vì dựng lại giao diện bằng thư viện khác — để màn quản trị trông đúng như app sẽ dùng (`QĐ-165`).
 
-- **Màu sân khấu**: `--navy-900` (nền), `--grad-stage`, accent `--gold`, sai/trừ điểm `--red`.
-- **Tốc độ animation**: `--dur-instant/fast/med/slow/epic` + easing `--ease-out/spring/in-out`.
-- **Chữ**: scale `--fs-*`; font mặc định system-ui stack (hỗ trợ tiếng Việt sẵn, không tải font ngoài).
-- **Toast/pagination**: `--toast-w`, `--toast-bg`, `--z-toast`, `--page-btn`.
+- Đã xét: nạp React + antd qua CDN (cần mạng, nặng, lệch hướng chạy `file://`); Bootstrap/Pico (khác thư viện của app, mockup sẽ dẫn sai kỳ vọng). Chọn xuất CSS tĩnh.
+- Cách sinh: `antd@6.7.3` + `@ant-design/static-style-extract@2` (`extractStyle`), hai `ConfigProvider` với `cssVar.key` `kd-light` / `kd-dark` (`theme.darkAlgorithm`), `hashed: false`, token `colorPrimary #2457d6`, `borderRadius 8`, font Be Vietnam Pro. Biến token toàn cục sinh thêm bằng `theme.getDesignToken` + `token2CSSVar` (SSR không tự đăng ký). Selector được phạm vi hoá dạng hậu duệ `.kd-light .ant-*`, nên đổi class trên `<html>` là đổi theme.
+- Trang dùng **markup HTML của component antd** (class `ant-*`) như mẫu trong `kit.html`; hành vi do `assets/app.js` đảm nhiệm.
 
-`prefers-reduced-motion: reduce` tự tắt animation trang trí (khai báo trong `base.css`).
-Overlay chỉ animate `transform`/`opacity` để mượt trong OBS Browser Source.
+## Mã tự viết thay vì thư viện
 
-## Luật tính điểm trong engine (✅ sync 12/07 theo D8 — Fandom "Luật chơi/Olympia 26")
+- **Tô ký tự khác ở màn chấm** (`assets/pages/console.js`, `diffHtml`): Levenshtein + dò ngược, khoảng 30 dòng. Đã xét `diff` (jsdiff) và `diff-match-patch`. Cả hai làm được, nhưng mockup chạy `file://` không bước build, nên vendor một thư viện chỉ để so hai chuỗi ngắn là thừa. Mã này chỉ để hiển thị, không chấm điểm. App thật chọn thư viện theo `docs/tech-stack.md`.
 
-| Vòng | Điểm |
-|---|---|
-| Khởi động riêng (6 câu, **3s**) | đúng +10, sai 0 |
-| Khởi động chung (12 câu, chuông, **3s**) | đúng +10, sai **−5**, câu đó không mở lại chuông |
-| VCNV hàng ngang (15s) | +10/người đúng, mỗi hàng đúng mở 1 miếng ghép |
-| VCNV giải CNV | đúng: **60/50/40/30** theo bấm trong hàng 1/2/3/4, sau gợi ý cuối (trung tâm +10) = **20**; sai: **bị loại** (theo đơn vị điểm) |
-| Tăng tốc ranked-speed (**20/20/30/30s**) | 40/30/20/10 theo tốc độ trong số người đúng; đồng thời gian → cùng mức |
-| Tăng tốc clue-buzz | 40/30/20/10 theo **mốc dữ kiện** đang mở khi bấm chuông; sai khoá chuông |
-| Về đích (gói 20/30) | đúng +giá trị; NSHV đúng ×2, sai −giá trị; cướp đúng **+giá trị LẤY TỪ người trả lời sai (transfer)**, sai −½ |
-| Câu hỏi phụ | không cộng điểm trận, tối đa 3 câu, 15s |
-| Chế độ đội | buzz/nhập đáp án cá nhân → `Engine.teamScores()` reduce về đội |
+## Font
 
-Các giá trị nằm trong `Engine.RULES` (`assets/engine.js`) — hệ thống thật cho admin config per-contest (Zod bounds).
-
-## Hotkey nhanh
-
-- **Mọi trang**: `Esc` quay lại (đóng modal trước) · `H` về hub
-- **Thí sinh**: chuông = **click chuột (không hotkey)** · `Enter` gửi · `1–8` hàng ngang VCNV · `Esc` (trong ô nhập) xoá
-- **Viewer**: `P` auto-play kịch bản · `→` từng bước
-- **Overlay**: `1–9` bật/tắt phần tử
-- **Admin**: `C` đúng · `X` sai · `S` start/pause timer · `←/→` chuyển câu
-- **MC**: `←/→` chuyển câu
-- **Kho đề**: `/` tìm kiếm · `N` câu hỏi mới
-
-## Lưu ý
-
-- Demo mock: không network, không lưu trữ; mọi thao tác reset khi reload.
-  Delay 300-600ms là GIẢ LẬP để thấy loading state — bản thật là network thật.
-- Các điểm spec đánh dấu 🟡 trong ruleconfig-v2-spec.md (teamLockout, teamSubmission…)
-  đang dùng giá trị default — chờ chủ dự án chốt (D17.x trong DEFERED.md).
+Be Vietnam Pro qua Google Fonts — được phép ở demo tĩnh. App thật self-host woff2 (`AGENTS.md` §6).

@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <title>Bộ thành phần — KnowledgeDome</title>
+  <link rel="stylesheet" href="lib/antd/antd-6.7.3.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <script src="assets/vi.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="mock/admin-data.js"></script>
+  <style>
+    /* Riêng trang kit: đây là trang catalog nên CUỘN DỌC là có chủ đích —
+       không áp luật "vừa một màn" cho trang này. */
+    .kit-nav { position: sticky; top: var(--kd-header-h); z-index: 5; padding-block: var(--kd-sp-2); background: var(--kd-bg); }
+    .kit-nav .ant-segmented { max-inline-size: 100%; overflow-x: auto; }
+    .kit-sec { display: grid; gap: var(--kd-sp-4); padding-block: var(--kd-sp-5); border-block-end: 1px solid var(--kd-border-2); scroll-margin-top: calc(var(--kd-header-h) + 56px); }
+    .kit-sec > header { display: grid; gap: 4px; }
+    .kit-sec > header h2 { font-size: var(--kd-fs-xl); }
+    .kit-note { color: var(--kd-text-2); font-size: var(--kd-fs-sm); max-inline-size: 90ch; }
+    .kit-label { font-size: var(--kd-fs-xs); font-weight: 600; color: var(--kd-text-3); text-transform: uppercase; letter-spacing: 0.03em; }
+    .kit-swatch { display: grid; gap: 4px; justify-items: start; }
+    .kit-swatch i { display: block; inline-size: 100%; block-size: 40px; border-radius: var(--kd-r-md); border: 1px solid var(--kd-border-2); }
+    .kit-demo { border: 1px solid var(--kd-border-2); border-radius: var(--kd-r-lg); padding: var(--kd-sp-4); background: var(--kd-surface); display: grid; gap: var(--kd-sp-3); }
+    .kit-demo--stage { background: var(--kd-stage-bg); color: var(--kd-stage-text); border-color: var(--kd-stage-line); container-type: inline-size; }
+    /* Mẫu bàn điều khiển nằm trong khung hẹp của kit: xếp một cột để không tràn ngang */
+    .kit-console { block-size: auto !important; padding: 0 !important; grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: none !important; grid-template-areas: none !important; }
+    .kit-console > * { grid-area: auto !important; min-inline-size: 0; }
+    .kit-overlay-host { position: relative; inline-size: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--kd-r-lg); }
+    .kit-lower { position: absolute; left: 80px; right: 80px; bottom: 60px; display: grid; gap: 16px; }
+    .kit-scn { display: grid; gap: var(--kd-sp-4); grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+    @media (width < 1024px) { .kit-scn { grid-template-columns: minmax(0, 1fr); } }
+    .kit-pre { font-family: var(--font-mono); font-size: var(--kd-fs-xs); background: var(--kd-surface-2); border: 1px solid var(--kd-border-2); border-radius: var(--kd-r-md); padding: var(--kd-sp-3); overflow: auto; max-block-size: 320px; white-space: pre-wrap; word-break: break-word; }
+    .kit-rowpick { display: flex; flex-wrap: wrap; gap: var(--kd-sp-2); }
+    .kit-rowpick .ant-btn { min-inline-size: 120px; }
+    .kit-play-grid { display: grid; gap: var(--kd-sp-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; }
+    @media (width < 768px) { .kit-play-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; } .kit-play-grid > * { inline-size: 100%; } }
+    @media (width >= 600px) { .kit-table-wrap .ant-table-cell-ellipsis { max-inline-size: 0; } }
+  </style>
+</head>
+<body class="kd-fam-admin">
+  <main id="kd-main" class="kd-content">
+
+    <nav class="kit-nav" aria-label="Mục trong trang">
+      <div class="ant-segmented" role="list" id="kit-anchors"></div>
+    </nav>
+
+    <!-- ===================================================== 1. TOKEN -->
+    <section class="kit-sec" id="token" aria-labelledby="h-token">
+      <header>
+        <h2 id="h-token">Token</h2>
+        <p class="kit-note">Một nguồn ở <code>assets/tokens.css</code>. Đổi theme bằng nút mặt trời/mặt trăng trên header — lựa chọn lưu lại và thắng hệ điều hành. Màu trạng thái và màu đánh dấu luôn đi kèm chữ hoặc hình.</p>
+      </header>
+      <div class="kd-grid-auto" style="--kd-grid-min: 150px" id="swatches"></div>
+      <div class="kd-row kd-row--gap-lg">
+        <span class="kd-pill" data-tone="ok"><span id="i-ok"></span>Đúng</span>
+        <span class="kd-pill" data-tone="err"><span id="i-err"></span>Sai</span>
+        <span class="kd-pill" data-tone="warn"><span id="i-warn"></span>Cảnh báo</span>
+        <span class="kd-pill" data-tone="info"><span id="i-info"></span>Thông tin</span>
+        <span class="kd-pill"><span id="i-muted"></span>Ghế bỏ thi</span>
+        <span class="kd-pill" data-tone="accent">Hạng 1</span>
+      </div>
+      <div class="kd-row kd-row--gap-lg" aria-label="Bốn dấu nhận diện màu kèm hình">
+        <span><span class="kd-mark" data-mark="1"></span> Ghế 1</span>
+        <span><span class="kd-mark" data-mark="2"></span> Ghế 2</span>
+        <span><span class="kd-mark" data-mark="3"></span> Ghế 3</span>
+        <span><span class="kd-mark" data-mark="4"></span> Ghế 4</span>
+      </div>
+      <div class="kd-row">
+        <span class="kit-label">Chiều cao control (một token)</span>
+        <button type="button" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined" data-kd-touch-toggle aria-pressed="false"><span>Chế độ cảm ứng — control 44px</span></button>
+      </div>
+    </section>
+
+    <!-- ===================================================== 2. QUẢN TRỊ -->
+    <section class="kit-sec" id="admin" aria-labelledby="h-admin">
+      <header>
+        <h2 id="h-admin">Họ Quản trị</h2>
+        <p class="kit-note">Shell của chính trang này là mẫu: sider 232px dựng từ <code>KD.NAV</code>, header 56px có Back, breadcrumb, theme, vai. Dưới 1024px sider thành drawer. Bảng dài phân trang ~10 dòng; dưới 600px bảng thành thẻ (<code>.kd-table-cards</code> + <code>data-label</code>).</p>
+      </header>
+
+      <div class="kd-metric-strip" aria-label="Dải chỉ số">
+        <span class="kd-metric"><span class="kd-metric__label">Tổng câu</span><span class="kd-metric__value" id="m-total"></span></span>
+        <span class="kd-metric"><span class="kd-metric__label">Đã duyệt</span><span class="kd-metric__value" id="m-active"></span></span>
+        <span class="kd-metric"><span class="kd-metric__label">Chờ duyệt</span><span class="kd-metric__value" id="m-draft"></span></span>
+        <span class="kd-metric"><span class="kd-metric__label">Đã dùng</span><span class="kd-metric__value" id="m-used"></span></span>
+      </div>
+
+      <div class="kd-toolbar" role="toolbar" aria-label="Lọc kho đề">
+        <div class="ant-space-compact ant-input-search">
+          <input id="q-search" placeholder="Tìm toàn văn đề, đáp án, mã" type="search" aria-label="Tìm toàn văn" class="ant-input ant-input-outlined ant-input-css-var ant-input-compact-item ant-input-compact-first-item">
+          <button type="button" aria-label="Tìm" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined ant-btn-icon-only ant-btn-compact-item ant-btn-compact-last-item ant-input-search-btn"><span class="ant-btn-icon" id="i-search"></span></button>
+        </div>
+        <div role="radiogroup" aria-label="Lọc theo trạng thái" class="ant-segmented" id="q-status"></div>
+        <div class="kd-toolbar__actions">
+          <button type="button" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined" id="btn-export"><span>Xuất</span></button>
+          <button type="button" class="ant-btn ant-btn-primary ant-btn-color-primary ant-btn-variant-solid" id="btn-add"><span class="ant-btn-icon" id="i-plus"></span><span>Thêm câu</span></button>
+        </div>
+      </div>
+
+      <div class="ant-table-css-var ant-table-wrapper kd-table-cards kit-table-wrap">
+        <div class="ant-spin-container">
+          <div class="ant-table ant-table-small ant-table-css-var">
+            <div class="ant-table-container"><div class="ant-table-content">
+              <table style="table-layout:fixed">
+                <colgroup><col style="width:96px"><col><col class="kd-col-optional-md" style="width:120px"><col style="width:96px"><col class="kd-col-optional-md" style="width:96px"><col class="kd-col-optional" style="width:140px"></colgroup>
+                <thead class="ant-table-thead"><tr>
+                  <th class="ant-table-cell" scope="col">Mã</th>
+                  <th class="ant-table-cell" scope="col">Đề</th>
+                  <th class="ant-table-cell kd-col-optional-md" scope="col">Lĩnh vực</th>
+                  <th class="ant-table-cell" scope="col">Trạng thái</th>
+                  <th class="ant-table-cell kd-col-optional-md" scope="col">Đã dùng</th>
+                  <th class="ant-table-cell kd-col-optional" scope="col">Cập nhật</th>
+                </tr></thead>
+                <tbody class="ant-table-tbody" id="q-rows"></tbody>
+              </table>
+            </div></div>
+          </div>
+          <div class="kd-row kd-row--between" style="margin-top:12px">
+            <span class="kd-subtle" id="q-range" aria-live="polite"></span>
+            <ul class="ant-pagination ant-pagination-small" id="q-pager" aria-label="Phân trang"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="kd-grid-2">
+        <div class="kit-demo">
+          <span class="kit-label">Form 2 cột compact</span>
+          <form class="ant-form ant-form-vertical ant-form-css-var kd-grid-2" id="kit-form" novalidate>
+            <div class="ant-form-item ant-form-css-var ant-form-item-vertical kd-span-2" style="margin:0"><div class="ant-row ant-form-item-row">
+              <div class="ant-col ant-form-item-label"><label for="f-prompt" class="ant-form-item-required">Đề</label></div>
+              <div class="ant-col ant-form-item-control"><textarea id="f-prompt" rows="2" class="ant-input ant-input-outlined ant-input-css-var">Thủ đô của Úc là thành phố nào?</textarea></div>
+            </div></div>
+            <div class="ant-form-item ant-form-css-var ant-form-item-vertical" style="margin:0"><div class="ant-row ant-form-item-row">
+              <div class="ant-col ant-form-item-label"><label for="f-ans" class="ant-form-item-required">Đáp án</label></div>
+              <div class="ant-col ant-form-item-control"><input id="f-ans" class="ant-input ant-input-outlined ant-input-css-var" value="Canberra"></div>
+            </div></div>
+            <div class="ant-form-item ant-form-css-var ant-form-item-vertical" style="margin:0"><div class="ant-row ant-form-item-row">
+              <div class="ant-col ant-form-item-label"><label for="f-time">Thời lượng</label></div>
+              <div class="ant-col ant-form-item-control"><div class="ant-space-compact" style="width:100%">
+                <div class="ant-input-number ant-input-number-mode-input ant-input-number-css-var ant-input-number-compact-item ant-input-number-compact-first-item ant-input-number-outlined" style="flex:1"><input id="f-time" class="ant-input-number-input" inputmode="numeric" value="3"></div>
+                <div class="ant-space-addon ant-space-addon-compact-item ant-space-addon-compact-last-item ant-space-addon-variant-outlined ant-input-number-addon">giây</div>
+              </div><div class="ant-form-item-extra">Theo từng câu</div></div>
+            </div></div>
+            <div class="ant-form-item ant-form-css-var ant-form-item-vertical" style="margin:0"><div class="ant-row ant-form-item-row">
+              <div class="ant-col ant-form-item-label"><label id="l-mode">Chế độ trả lời</label></div>
+              <div class="ant-col ant-form-item-control"><div role="radiogroup" aria-labelledby="l-mode" class="ant-radio-group ant-radio-group-outline ant-radio-css-var">
+                <label class="ant-radio-wrapper ant-radio-wrapper-checked ant-radio-css-var"><span class="ant-radio ant-radio-checked"><input class="ant-radio-input" type="radio" name="mode" value="stage" checked></span><span class="ant-radio-label">Sân khấu</span></label>
+                <label class="ant-radio-wrapper ant-radio-css-var"><span class="ant-radio"><input class="ant-radio-input" type="radio" name="mode" value="input"></span><span class="ant-radio-label">Nhập liệu</span></label>
+              </div></div>
+            </div></div>
+            <div class="ant-form-item ant-form-css-var ant-form-item-vertical" style="margin:0"><div class="ant-row ant-form-item-row">
+              <div class="ant-col ant-form-item-label"><label for="f-reveal">Công bố đáp án sau câu khép</label></div>
+              <div class="ant-col ant-form-item-control"><button type="button" id="f-reveal" role="switch" aria-checked="true" class="ant-switch ant-switch-checked"><div class="ant-switch-handle"></div><span class="ant-switch-inner"><span class="ant-switch-inner-checked">Bật</span><span class="ant-switch-inner-unchecked">Tắt</span></span></button></div>
+            </div></div>
+            <div class="kd-row kd-row--end kd-span-2">
+              <button type="button" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined" id="f-fail"><span>Lưu (giả lập lỗi)</span></button>
+              <button type="button" class="ant-btn ant-btn-primary ant-btn-color-primary ant-btn-variant-solid" id="f-save"><span>Lưu</span></button>
+            </div>
+          </form>
+        </div>
+
+        <div class="kd-stack">
+          <div class="kit-demo">
+            <span class="kit-label">Tab theo việc + thanh gạch bù bằng CSS</span>
+            <div class="ant-tabs ant-tabs-top ant-tabs-css-var">
+              <div role="tablist" class="ant-tabs-nav" id="kit-tabs"><div class="ant-tabs-nav-wrap"><div class="ant-tabs-nav-list"></div></div></div>
+              <div class="ant-tabs-body-holder"><div class="ant-tabs-body"><div role="tabpanel" class="ant-tabs-content" id="kit-tabpanel" tabindex="0" style="padding-top:8px"></div></div></div>
+            </div>
+          </div>
+          <div data-show="true" class="ant-alert ant-alert-warning ant-alert-outlined ant-alert-with-description" role="alert">
+            <span class="ant-alert-icon" id="i-alert"></span>
+            <div class="ant-alert-section"><div class="ant-alert-title">Thiếu 3 câu cho Về đích</div><div class="ant-alert-description">Chưa bắt đầu trận được. <a href="#admin">Chọn thêm câu</a></div></div>
+          </div>
+          <div class="kit-demo kd-empty" data-tone="err" role="status">
+            <span class="kd-empty__icon" id="i-loaderr"></span>
+            <span>Không tải được dữ liệu. Kiểm tra kết nối rồi thử lại.</span>
+            <button type="button" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined" id="btn-retry"><span>Thử lại</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== 3. PHẢN HỒI -->
+    <section class="kit-sec" id="feedback" aria-labelledby="h-feedback">
+      <header>
+        <h2 id="h-feedback">Phản hồi: toast, mockAsync, dialog xác nhận</h2>
+        <p class="kit-note">Nút đang xử lý chỉ hiện spinner, <strong>không disable</strong> — bấm thêm lần nữa vẫn được. Dialog phía admin ghi đúng hành động trên nút xác nhận, nêu hậu quả, focus mặc định vào nút Quay lại.</p>
+      </header>
+      <div class="kd-row">
+        <button type="button" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined" data-toast="success"><span>Toast thành công</span></button>
+        <button type="button" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined" data-toast="error"><span>Toast lỗi</span></button>
+        <button type="button" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined" data-toast="warning"><span>Toast cảnh báo</span></button>
+        <button type="button" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined" data-toast="info"><span>Toast thông tin</span></button>
+      </div>
+      <div class="kd-row">
+        <button type="button" class="ant-btn ant-btn-primary ant-btn-color-primary ant-btn-variant-solid" id="btn-async-ok"><span>Lưu → thành công</span></button>
+        <button type="button" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined" id="btn-async-fail"><span>Gửi → lỗi</span></button>
+        <button type="button" class="ant-btn ant-btn-primary ant-btn-color-primary ant-btn-variant-solid" id="btn-confirm"><span>Mở đáp án…</span></button>
+        <button type="button" class="ant-btn ant-btn-default ant-btn-dangerous ant-btn-color-dangerous ant-btn-variant-outlined" id="btn-danger"><span>Huỷ trận…</span></button>
+        <button type="button" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined" id="btn-adjust"><span>Điều chỉnh điểm…</span></button>
+      </div>
+    </section>
+
+    <!-- ===================================================== 4. VẬN HÀNH -->
+    <section class="kit-sec kd-fam-ops" id="ops" aria-labelledby="h-ops">
+      <header>
+        <h2 id="h-ops">Họ Vận hành trận (bàn điều khiển, MC)</h2>
+        <p class="kit-note">Lưới <code>.kd-console</code>: đồng hồ, phán quyết, điều khiển, câu hỏi, hàng đợi, bảng điểm. Màn thật cao đúng một viewport; ở đây co lại để trình bày. Dưới 1024px xếp lại nhưng không ẩn đồng hồ, phán quyết, hàng đợi. Đáp án ở đây đọc từ <code>admin-data.js</code> (vai có quyền xem đáp án).</p>
+      </header>
+      <div class="kd-console kit-console">
+        <div class="kd-panel kd-area-clock">
+          <div class="kd-panel__head">Đồng hồ</div>
+          <div class="kd-panel__body"><div class="kd-clock" id="ops-clock"><div class="kd-clock__bar"><span class="kd-clock__fill"></span></div><span class="kd-clock__num" data-clock-text></span><span class="kd-clock__label">3 giây · đang tính giờ</span></div></div>
+        </div>
+        <div class="kd-panel kd-area-verdict">
+          <div class="kd-panel__head">Phán quyết — ghế 2</div>
+          <div class="kd-panel__body kd-verdict">
+            <button type="button" class="ant-btn ant-btn-default ant-btn-variant-solid kd-verdict__ok" data-verdict="Đúng"><span class="ant-btn-icon" data-icon="check"></span><span>Đúng</span></button>
+            <button type="button" class="ant-btn ant-btn-default ant-btn-variant-solid kd-verdict__err" data-verdict="Sai"><span class="ant-btn-icon" data-icon="close"></span><span>Sai</span></button>
+            <button type="button" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined" data-verdict="Huỷ kết quả"><span class="ant-btn-icon" data-icon="stop"></span><span>Huỷ kết quả</span></button>
+          </div>
+        </div>
+        <div class="kd-panel kd-area-ctrl">
+          <div class="kd-panel__head">Điều khiển câu</div>
+          <div class="kd-panel__body kd-stack kd-stack--tight">
+            <button type="button" class="ant-btn ant-btn-primary ant-btn-color-primary ant-btn-variant-solid" id="ops-start"><span class="ant-btn-icon" data-icon="play-circle"></span><span>Bắt đầu tính giờ</span></button>
+            <button type="button" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined" id="ops-reveal"><span>Mở đáp án…</span></button>
+            <button type="button" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined" data-kd-touch-toggle aria-pressed="false"><span>Chế độ cảm ứng</span></button>
+          </div>
+        </div>
+        <div class="kd-panel kd-area-stage">
+          <div class="kd-panel__head">Khởi động — lượt riêng · ghế 2</div>
+          <div class="kd-panel__body"><section class="kd-qframe" id="ops-q"></section></div>
+        </div>
+        <div class="kd-panel kd-area-queue" data-attention>
+          <div class="kd-panel__head"><span>Hàng đợi tín hiệu</span><span class="kd-spacer"></span><span class="ant-tag ant-tag-filled ant-tag-warning">1 chờ duyệt</span></div>
+          <div class="kd-panel__body"><ul class="kd-queue" id="ops-queue"></ul></div>
+        </div>
+        <div class="kd-panel kd-area-score">
+          <div class="kd-panel__head">Bảng điểm (1-12 ghế; v1 chạy tối đa 4)</div>
+          <div class="kd-panel__body kd-stack"><ol id="ops-score"></ol><ol id="ops-score-12"></ol></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== 5. THI ĐẤU -->
+    <section class="kit-sec" id="play" aria-labelledby="h-play">
+      <header>
+        <h2 id="h-play">Họ Thi đấu (thí sinh) — không chuyển động</h2>
+        <p class="kit-note">Khối dưới mang class <code>.kd-fam-play</code>: mọi transition/animation bị tắt, kể cả của antd. Chuông và nút Mở chướng ngại vật nhận <strong>cú nhấn chuột trái</strong>, không phím nào, và báo kết quả ngay trên nút. Enter gửi đáp án; nút gửi không khoá sau lần gửi đầu. Chọn hàng ngang ở chế độ nhập liệu có dialog không đóng bằng Esc.</p>
+      </header>
+      <div class="kit-demo kd-fam-play">
+        <div class="kit-play-grid">
+          <div class="kd-stack" style="justify-items:center">
+            <button type="button" class="kd-buzzer" id="play-buzzer" data-state="open"><span class="kd-buzzer__icon" data-icon="bell"></span><span class="kd-buzzer__text">Bấm chuông</span></button>
+            <div class="kd-row" role="group" aria-label="Trạng thái chuông (minh hoạ)" id="buzzer-states"></div>
+          </div>
+          <div class="kd-stack">
+            <div class="kd-clock" id="play-clock"><div class="kd-clock__bar"><span class="kd-clock__fill"></span></div><span class="kd-clock__num" data-clock-text></span></div>
+            <section class="kd-qframe" id="play-q"></section>
+            <form class="kd-row kd-row--nowrap" id="play-form">
+              <span class="ant-input-affix-wrapper ant-input-outlined ant-input-css-var" style="flex:1">
+                <input id="play-input" class="ant-input" placeholder="Gõ đáp án, Enter để gửi" aria-label="Đáp án" autocomplete="off" data-esc-clear>
+              </span>
+              <button type="submit" class="ant-btn ant-btn-primary ant-btn-color-primary ant-btn-variant-solid" id="play-send"><span>Gửi</span></button>
+            </form>
+            <div class="kd-row">
+              <button type="button" class="ant-btn ant-btn-default ant-btn-dangerous ant-btn-color-dangerous ant-btn-variant-outlined" id="play-obstacle" data-state="ready"><span class="ant-btn-icon" data-obs-icon></span><span data-obs-text></span></button>
+              <button type="button" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined" id="play-enter"><span>Vào trận</span></button>
+            </div>
+            <div>
+              <span class="kit-label">Chọn hàng ngang — chế độ nhập liệu, ba trạng thái (phím 1-4)</span>
+              <div class="kit-rowpick" id="play-rows"></div>
+            </div>
+            <ol id="play-score"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== 6. TRÌNH CHIẾU -->
+    <section class="kit-sec" id="stage" aria-labelledby="h-stage">
+      <header>
+        <h2 id="h-stage">Họ Trình chiếu (khán giả, overlay)</h2>
+        <p class="kit-note">Trang thật KHÔNG nạp antd. Chuyển động bằng Web Animations API qua <code>KD.animate</code>: tôn trọng <code>prefers-reduced-motion</code>, trần 400ms, animation mới huỷ animation cũ và DOM luôn mang giá trị mới trước khi chạy hiệu ứng.</p>
+      </header>
+      <div class="kit-demo kit-demo--stage kd-fam-stage">
+        <div class="kd-row">
+          <button type="button" class="kd-btn" id="st-score">Mô phỏng +10 cho ghế 2</button>
+          <button type="button" class="kd-btn" id="st-reveal">Công bố đáp án (câu khép)</button>
+          <button type="button" class="kd-btn" id="st-row">Mở hàng ngang kế tiếp</button>
+        </div>
+        <section class="kd-qframe kd-stage-panel" id="st-q"></section>
+        <ol id="st-score-list"></ol>
+        <div class="kd-stage-panel" id="st-vcnv"></div>
+        <div>
+          <span class="kit-label" style="color:inherit">Overlay 1920×1080 scale theo khung (nền carô = trong suốt)</span>
+          <div class="kit-overlay-host kd-checker">
+            <div class="kd-stage-frame" id="st-frame">
+              <div class="kit-lower"><ol id="st-frame-score"></ol></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== 7. KỊCH BẢN -->
+    <section class="kit-sec" id="scenario" aria-labelledby="h-scn">
+      <header>
+        <h2 id="h-scn">Trạng thái kịch bản và thanh demo</h2>
+        <p class="kit-note">Thanh ở mép dưới gọi <code>KD.loadScenario(id)</code>: chèn <code>mock/scenario/&lt;id&gt;.js</code>, phát sự kiện <code>kd:scenario</code>. Ảnh chụp trước mốc câu khép không có trường đáp án — khung dưới tự kiểm.</p>
+      </header>
+      <div class="kit-scn">
+        <div class="kit-demo kit-demo--stage kd-fam-stage kd-stack">
+          <div class="kd-row"><span class="kd-pill" data-tone="info" id="scn-status"></span><span class="kd-pill" id="scn-leak"></span></div>
+          <section class="kd-qframe" id="scn-q"></section>
+          <ol id="scn-score"></ol>
+        </div>
+        <pre class="kit-pre" id="scn-json" aria-label="Nội dung ảnh chụp"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    "use strict";
+    var $ = function (s) { return document.querySelector(s); };
+    var A = window.KD_ADMIN;
+
+    KD.renderShell({ active: null, role: "admin", breadcrumb: [{ label: "Hub mockup", href: "index.html" }, { label: "Bộ thành phần" }], backHref: "index.html" });
+    document.querySelectorAll("[data-icon]").forEach(function (el) { el.innerHTML = KD.icon(el.dataset.icon); });
+    [["i-ok", "check-circle"], ["i-err", "close-circle"], ["i-warn", "warning"], ["i-info", "info-circle"], ["i-muted", "stop"],
+     ["i-search", "search"], ["i-plus", "plus"], ["i-alert", "exclamation-circle"], ["i-loaderr", "warning"]].forEach(function (p) { $("#" + p[0]).innerHTML = KD.icon(p[1]); });
+
+    /* ---- mục lục ---- */
+    var ANCHORS = [["token", "Token"], ["admin", "Quản trị"], ["feedback", "Phản hồi"], ["ops", "Vận hành"], ["play", "Thi đấu"], ["stage", "Trình chiếu"], ["scenario", "Kịch bản"]];
+    $("#kit-anchors").innerHTML = '<div class="ant-segmented-group">' + ANCHORS.map(function (a, i) {
+      return '<a role="listitem" class="ant-segmented-item' + (i === 0 ? " ant-segmented-item-selected" : "") + '" href="#' + a[0] + '" style="text-decoration:none"><div class="ant-segmented-item-label">' + a[1] + "</div></a>";
+    }).join("") + "</div>";
+    $("#kit-anchors").addEventListener("click", function (e) {
+      var a = e.target.closest("a"); if (!a) return;
+      this.querySelectorAll(".ant-segmented-item").forEach(function (x) { x.classList.toggle("ant-segmented-item-selected", x === a); });
+    });
+
+    /* ---- 1. swatch ---- */
+    var SW = [["--kd-primary", "Primary"], ["--kd-accent", "Vàng sân khấu"], ["--kd-bg", "Nền"], ["--kd-surface", "Bề mặt"], ["--kd-text", "Chữ"], ["--kd-text-2", "Chữ phụ"],
+      ["--kd-ok-solid", "Đúng"], ["--kd-err-solid", "Sai"], ["--kd-warn-solid", "Cảnh báo"], ["--kd-info-solid", "Thông tin"], ["--kd-ans-1", "Dấu 1 ●"], ["--kd-ans-2", "Dấu 2 ▲"], ["--kd-ans-3", "Dấu 3 ■"], ["--kd-ans-4", "Dấu 4 ◆"]];
+    $("#swatches").innerHTML = SW.map(function (s) {
+      return '<div class="kit-swatch"><i style="background:var(' + s[0] + ')"></i><span>' + s[1] + '</span><code class="kd-subtle">' + s[0] + "</code></div>";
+    }).join("");
+
+    /* ---- 2. bảng phân trang ---- */
+    var qs = A.questions.filter(function (q) { return !q.softDeleted; });
+    $("#m-total").textContent = qs.length;
+    $("#m-active").textContent = qs.filter(function (q) { return q.status === "ACTIVE"; }).length;
+    $("#m-draft").textContent = qs.filter(function (q) { return q.status === "DRAFT" && q.submitted; }).length;
+    $("#m-used").textContent = qs.filter(function (q) { return q.used; }).length;
+    var state = { page: 1, size: 10, status: "all", text: "" };
+    var STATUS = [["all", "Tất cả"], ["ACTIVE", VI.questionStatus.ACTIVE], ["DRAFT", VI.questionStatus.DRAFT]];
+    $("#q-status").innerHTML = '<div class="ant-segmented-group">' + STATUS.map(function (s, i) {
+      return '<label class="ant-segmented-item' + (i === 0 ? " ant-segmented-item-selected" : "") + '"><input class="ant-segmented-item-input" type="radio" name="q-st" value="' + s[0] + '"' + (i === 0 ? " checked" : "") + '><div class="ant-segmented-item-label">' + s[1] + "</div></label>";
+    }).join("") + "</div>";
+    $("#q-status").addEventListener("change", function (e) {
+      state.status = e.target.value; state.page = 1;
+      this.querySelectorAll(".ant-segmented-item").forEach(function (l) { l.classList.toggle("ant-segmented-item-selected", l.querySelector("input").checked); });
+      renderTable();
+    });
+    $("#q-search").addEventListener("input", function () { state.text = this.value.trim().toLowerCase(); state.page = 1; renderTable(); });
+    /* Trạng thái bình thường (Đã duyệt) chỉ icon, nhãn ở title/aria-label; Chờ duyệt icon + chữ */
+    function tag(q) {
+      var ok = VI.questionStatus.ACTIVE;
+      return q.status === "ACTIVE" ? '<span class="kd-status" data-tone="ok" title="' + KD.esc(ok) + '">' + KD.icon("check-circle", { label: ok }) + "</span>"
+        : '<span class="ant-tag ant-tag-filled ant-tag-default">' + KD.icon("edit") + "<span>" + KD.esc(VI.questionStatus.DRAFT) + "</span></span>";
+    }
+    function renderTable() {
+      var list = qs.filter(function (q) {
+        return (state.status === "all" || q.status === state.status) &&
+          (!state.text || (q.id + " " + q.prompt + " " + q.answer).toLowerCase().indexOf(state.text) >= 0);
+      });
+      var pages = Math.max(1, Math.ceil(list.length / state.size));
+      state.page = Math.min(state.page, pages);
+      var from = (state.page - 1) * state.size;
+      var rows = list.slice(from, from + state.size);
+      $("#q-rows").innerHTML = rows.length ? rows.map(function (q) {
+        return '<tr class="ant-table-row">' +
+          '<td class="ant-table-cell kd-mono" data-label="Mã">' + q.id + "</td>" +
+          '<td class="ant-table-cell ant-table-cell-ellipsis" data-label="Đề" title="' + KD.esc(q.prompt) + '"><span class="kd-ellipsis" style="display:block">' + KD.esc(q.prompt) + "</span></td>" +
+          '<td class="ant-table-cell kd-col-optional-md" data-label="Lĩnh vực">' + KD.esc(q.field) + "</td>" +
+          '<td class="ant-table-cell" data-label="Trạng thái">' + tag(q) + "</td>" +
+          '<td class="ant-table-cell kd-col-optional-md" data-label="Đã dùng">' + (q.used ? '<span class="kd-status" data-tone="warn">' + KD.icon("history") + "Đã dùng</span>" : '<span class="kd-muted">Chưa dùng</span>') + "</td>" +
+          '<td class="ant-table-cell kd-col-optional kd-num" data-label="Cập nhật">' + KD.fmtTime(q.updatedAt, "dd/MM/yyyy HH:mm") + "</td></tr>";
+      }).join("") : '<tr><td colspan="6" class="ant-table-cell"><div class="kd-empty"><span class="kd-empty__icon">' + KD.icon("inbox") + '</span><span>Không có kết quả khớp bộ lọc</span><button type="button" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined" id="q-clear"><span>Xoá bộ lọc</span></button></div></td></tr>';
+      $("#q-range").textContent = list.length ? VI.fmt(VI.pager.total, { from: from + 1, to: from + rows.length, total: list.length }) : "";
+      var p = '<li class="ant-pagination-prev' + (state.page === 1 ? " ant-pagination-disabled" : "") + '"><button class="ant-pagination-item-link" type="button" data-page="' + (state.page - 1) + '" aria-label="' + VI.pager.prev + '"' + (state.page === 1 ? " disabled" : "") + ">" + KD.icon("left") + "</button></li>";
+      for (var i = 1; i <= pages; i++) {
+        p += '<li class="ant-pagination-item' + (i === state.page ? " ant-pagination-item-active" : "") + '"><a role="button" tabindex="0" data-page="' + i + '" aria-label="' + VI.fmt(VI.pager.page, { n: i }) + '"' + (i === state.page ? ' aria-current="page"' : "") + ">" + i + "</a></li>";
+      }
+      p += '<li class="ant-pagination-next' + (state.page === pages ? " ant-pagination-disabled" : "") + '"><button class="ant-pagination-item-link" type="button" data-page="' + (state.page + 1) + '" aria-label="' + VI.pager.next + '"' + (state.page === pages ? " disabled" : "") + ">" + KD.icon("right") + "</button></li>";
+      $("#q-pager").innerHTML = p;
+    }
+    $("#q-pager").addEventListener("click", function (e) { var t = e.target.closest("[data-page]"); if (t && !t.disabled) { state.page = +t.dataset.page; renderTable(); } });
+    $("#q-pager").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.dataset.page) { state.page = +e.target.dataset.page; renderTable(); } });
+    document.addEventListener("click", function (e) { if (e.target.closest("#q-clear")) { $("#q-search").value = ""; state.text = ""; state.status = "all"; $("#q-status input").click(); } });
+    renderTable();
+    $("#btn-add").addEventListener("click", function () { KD.toast("Soạn câu ở màn Soạn câu hỏi", "info"); });
+    $("#btn-export").addEventListener("click", function () { KD.mockAsync({ btn: this, loading: "Đang chuẩn bị tệp xuất…", success: "Đã xuất 40 câu" }); });
+
+    /* ---- form ---- */
+    $("#f-save").addEventListener("click", function () { KD.mockAsync({ btn: this, loading: VI.toast.saving, success: "Đã lưu — phiên bản 3" }); });
+    $("#f-fail").addEventListener("click", function () { KD.mockAsync({ btn: this, loading: VI.toast.saving, error: VI.toast.saveFailed, fail: true }); });
+    $("#f-reveal").addEventListener("click", function () {
+      var on = this.getAttribute("aria-checked") !== "true";
+      this.setAttribute("aria-checked", on); this.classList.toggle("ant-switch-checked", on);
+    });
+    $("#kit-form").addEventListener("change", function (e) {
+      if (e.target.name !== "mode") return;
+      this.querySelectorAll(".ant-radio-wrapper").forEach(function (w) {
+        var c = w.querySelector("input").checked;
+        w.classList.toggle("ant-radio-wrapper-checked", c); w.querySelector(".ant-radio").classList.toggle("ant-radio-checked", c);
+      });
+    });
+    $("#btn-retry").addEventListener("click", function () { KD.mockAsync({ btn: this, loading: VI.toast.loading, success: "Đã tải lại" }); });
+
+    /* ---- tab ---- */
+    var TABS = [["tong-quan", "Tổng quan", "Tab đặt theo việc, tối đa 6-7 tab, không lồng tab; tab nằm trên URL (#tab=…)."], ["vong", "Vòng", "View con dùng segmented control, không dùng tab lồng."], ["cau-hoi", "Câu hỏi", "Tab mặc định theo vai và trạng thái."]];
+    function renderTabs(active) {
+      $("#kit-tabs .ant-tabs-nav-list").innerHTML = TABS.map(function (t) {
+        var on = t[0] === active;
+        return '<div class="ant-tabs-tab' + (on ? " ant-tabs-tab-active" : "") + '"><a role="tab" class="ant-tabs-tab-btn" href="#tab=' + t[0] + '" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '" data-tab="' + t[0] + '">' + t[1] + "</a></div>";
+      }).join("");
+      $("#kit-tabpanel").textContent = TABS.filter(function (t) { return t[0] === active; })[0][2];
+    }
+    $("#kit-tabs").addEventListener("click", function (e) { var a = e.target.closest("[data-tab]"); if (a) { e.preventDefault(); renderTabs(a.dataset.tab); } });
+    renderTabs("tong-quan");
+
+    /* ---- 3. phản hồi ---- */
+    document.querySelectorAll("[data-toast]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var m = { success: VI.toast.saved, error: VI.toast.sendFailed, warning: "Ghế 3 mất kết nối 45 giây", info: "Có 1 tín hiệu chờ duyệt" };
+        KD.toast(m[b.dataset.toast], b.dataset.toast);
+      });
+    });
+    $("#btn-async-ok").addEventListener("click", function () { KD.mockAsync({ btn: this, loading: VI.toast.saving, success: VI.toast.saved }); });
+    $("#btn-async-fail").addEventListener("click", function () { KD.mockAsync({ btn: this, loading: VI.toast.sending, error: VI.toast.sendFailed, fail: true }); });
+    $("#btn-confirm").addEventListener("click", function () {
+      KD.confirm({ title: "Mở đáp án câu KD-0009?", body: "Đáp án sẽ hiện trên màn khán giả, overlay và máy thí sinh ngay lập tức.\n\nThao tác này không hoàn tác được.", okText: VI.actions.openAnswerAction })
+        .then(function (ok) { if (ok) KD.mockAsync({ loading: VI.toast.processing, success: "Đã mở đáp án" }); else KD.toast("Đã quay lại, chưa mở đáp án", "info"); });
+    });
+    $("#btn-danger").addEventListener("click", function () {
+      KD.prompt({ title: "Huỷ trận lần chạy 2?", body: "Trận đóng sổ với nhãn \"trận bỏ dở\". Điểm giữ nguyên, không phân định thứ hạng, không công bố người thắng.\n\nThao tác này không hoàn tác được.", label: "Lý do huỷ trận", okText: VI.actions.abandonMatchAction, danger: true, multiline: true })
+        .then(function (reason) { if (reason) KD.mockAsync({ loading: VI.toast.processing, success: "Đã đóng sổ trận — bỏ dở" }); });
+    });
+    $("#btn-adjust").addEventListener("click", function () {
+      KD.prompt({ title: "Điều chỉnh điểm ghế 3: −5 → 0", body: "Ghi thêm một lần điều chỉnh; lịch sử cũ giữ nguyên.", label: "Lý do điều chỉnh", okText: VI.actions.adjustScoreAction })
+        .then(function (reason) { if (reason) KD.toast("Đã ghi điều chỉnh: " + reason, "success"); });
+    });
+
+    /* ---- 4. vận hành ---- */
+    var opsQ = A.questionById("KD-0009");
+    $("#ops-q").innerHTML =
+      '<div class="kd-qframe__meta"><span>Câu 3/6</span><span>' + VI.fmt(VI.question.points, { n: 10 }) + "</span><span>" + VI.fmt(VI.question.time, { n: opsQ.timeSeconds }) + '</span><span class="kd-mono">' + opsQ.id + "</span></div>" +
+      '<p class="kd-qframe__prompt">' + KD.esc(opsQ.prompt) + "</p>" +
+      '<div class="kd-qframe__answer" data-private><span class="kd-qframe__answer-label">' + KD.icon("eye") + " Đáp án — chỉ vai có quyền đọc đáp án</span><span class=\"kd-qframe__answer-text\">" + KD.esc(opsQ.answer) + "</span></div>";
+    var opsClock = KD.clock($("#ops-clock"), { durationMs: 3000, remainingMs: 2100, running: true });
+    $("#ops-start").addEventListener("click", function () { opsClock.set({ durationMs: 3000, remainingMs: 3000, running: true }); KD.toast("Đã bắt đầu tính giờ — 09:24:10", "success"); });
+    $("#ops-reveal").addEventListener("click", function () { $("#btn-confirm").click(); });
+    document.querySelectorAll("[data-verdict]").forEach(function (b) {
+      b.addEventListener("click", function () { KD.mockAsync({ btn: b, loading: VI.toast.sending, success: "Đã ghi phán quyết: " + b.dataset.verdict }); });
+    });
+    var QUEUE = [
+      { at: "2026-12-08T09:31:02.314+07:00", seat: 3, text: "Mở chướng ngại vật", pending: true },
+      { at: "2026-12-08T09:30:40.120+07:00", seat: 1, text: "Chọn hàng 2", outcome: ["ok", "Đã chấp nhận", "check-circle"] },
+      { at: "2026-12-08T09:30:39.987+07:00", seat: 2, text: "Chọn hàng 3", outcome: ["muted", "Trơ — hàng đã có người chọn", "stop"] },
+      { at: "2026-12-08T09:29:12.004+07:00", seat: 2, text: "Chọn hàng 1", outcome: ["err", "Đã từ chối", "close-circle"] }
+    ];
+    $("#ops-queue").innerHTML = QUEUE.map(function (q, i) {
+      return "<li" + (q.pending ? " data-pending" : "") + '><span class="kd-mark" data-mark="' + q.seat + '" aria-hidden="true"></span><span><strong>Ghế ' + q.seat + "</strong> · " + q.text +
+        '<br><span class="kd-queue__time">' + KD.fmtTime(q.at, "HH:mm:ss.SSS") + "</span></span>" +
+        (q.pending ? '<span class="kd-pill" data-tone="warn">' + KD.icon("clock-circle") + "Chờ duyệt</span>" +
+          '<span class="kd-queue__actions"><button type="button" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined" data-q="no"><span>Từ chối</span></button><button type="button" class="ant-btn ant-btn-primary ant-btn-color-primary ant-btn-variant-solid" data-q="yes"><span>Xác nhận…</span></button></span>'
+          /* Kết cục bình thường (đã chấp nhận) chỉ icon kèm title/aria-label; bất thường icon + chữ */
+          : q.outcome[0] === "ok" ? '<span class="kd-status" data-tone="ok" title="' + q.outcome[1] + '">' + KD.icon(q.outcome[2], { label: q.outcome[1] }) + "</span>"
+          : '<span class="kd-pill" data-tone="' + q.outcome[0] + '">' + (q.outcome[2] ? KD.icon(q.outcome[2]) : "") + q.outcome[1] + "</span>") + "</li>";
+    }).join("");
+    $("#ops-queue").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-q]"); if (!b) return;
+      if (b.dataset.q === "no") { KD.mockAsync({ btn: b, loading: VI.toast.processing, success: "Đã từ chối tín hiệu" }); return; }
+      KD.confirm({ title: "Xác nhận tín hiệu của ghế 3?", body: "Ghế 3 vào lượt trả lời chướng ngại vật. Trả lời sai sẽ bị loại khỏi vòng.", okText: VI.actions.approveObstacleAction })
+        .then(function (ok) { if (ok) KD.mockAsync({ loading: VI.toast.processing, success: "Ghế 3 đang giữ quyền" }); });
+    });
+    var seats4 = [
+      { no: 1, name: "Vũ Bình An", score: 40, status: "active" },
+      { no: 2, name: "Hoàng Mai Chi", score: 20, status: "active", turn: true },
+      { no: 3, name: "Ngô Minh Đức", score: -5, status: "disconnected" },
+      { no: 4, name: "Bùi Hương Giang", score: 0, status: "forfeit" }
+    ];
+    KD.renderScoreboard($("#ops-score"), seats4);
+    var seats12 = []; for (var s = 1; s <= 12; s++) seats12.push({ no: s, name: "Thí sinh " + s, score: (s * 7) % 40 - 5, status: s === 12 ? "disabled" : "active" });
+    KD.renderScoreboard($("#ops-score-12"), seats12, { variant: "compact", label: "Bảng điểm 12 ghế (bố cục dựng sẵn cho v1.5)" });
+
+    /* ---- 5. thi đấu ---- */
+    var BZ = [["closed", "clock-circle", VI.buzzer.closed], ["open", "bell", VI.buzzer.open], ["pressed", "clock-circle", VI.buzzer.pressed], ["won", "check-circle", VI.buzzer.won], ["lost", "stop", VI.buzzer.lost], ["locked", "lock", VI.buzzer.lockedWrong]];
+    var buzzer = $("#play-buzzer");
+    function setBuzzer(st) {
+      var d = BZ.filter(function (b) { return b[0] === st; })[0];
+      buzzer.dataset.state = st;
+      buzzer.disabled = st === "locked"; /* khoá theo LUẬT CHƠI mới disable */
+      buzzer.querySelector(".kd-buzzer__icon").innerHTML = KD.icon(d[1]);
+      buzzer.querySelector(".kd-buzzer__text").textContent = d[2];
+      $("#buzzer-states").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.st === st); });
+    }
+    $("#buzzer-states").innerHTML = BZ.map(function (b) { return '<button type="button" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined ant-btn-sm" data-st="' + b[0] + '"><span>' + KD.esc(b[2]) + "</span></button>"; }).join("");
+    $("#buzzer-states").addEventListener("click", function (e) { var b = e.target.closest("[data-st]"); if (b) setBuzzer(b.dataset.st); });
+    setBuzzer("open");
+    KD.bindBuzzer(buzzer, function () {
+      if (buzzer.dataset.state !== "open") return;
+      setBuzzer("pressed");                                  /* lạc quan CHỈ cho "đã gửi" */
+      setTimeout(function () { setBuzzer("won"); }, 400);    /* "giành quyền" là phán quyết của server */
+    });
+    /* "Mở chướng ngại vật" xếp là chuông: kết quả báo NGAY TRÊN NÚT (QĐ-114), không toast —
+       cùng ba trạng thái với assets/pages/contestant.js. Đổi trạng thái đồng bộ trong
+       handler; aria-disabled (không disabled) để giữ màu, KD.bindBuzzer bỏ qua cú bấm lặp. */
+    var OBS = { ready: ["unlock", VI.buzzer.obstacle], sending: ["loading", "Đã bấm — đang gửi"], pending: ["clock-circle", "Mở chướng ngại vật — đang chờ admin duyệt"] };
+    var obsBtn = $("#play-obstacle");
+    function paintObs(k) {
+      obsBtn.dataset.state = k;
+      if (k === "ready") obsBtn.removeAttribute("aria-disabled"); else obsBtn.setAttribute("aria-disabled", "true");
+      obsBtn.querySelector("[data-obs-icon]").innerHTML = KD.icon(OBS[k][0], { spin: OBS[k][0] === "loading" });
+      obsBtn.querySelector("[data-obs-text]").textContent = OBS[k][1];
+    }
+    paintObs("ready");
+    KD.bindBuzzer(obsBtn, function () {
+      if (obsBtn.dataset.state !== "ready") return;
+      paintObs("sending");
+      setTimeout(function () { paintObs("pending"); }, 160);
+    });
+    $("#play-enter").addEventListener("click", function () {
+      KD.enterMatch().then(function (r) {
+        KD.toast("Vào trận: khoá phím " + (r.keyboardLock ? "có" : "không") + " · toàn màn hình " + (r.fullscreen ? "có" : "không") + " · giữ màn sáng " + (r.wakeLock ? "có" : "không"), "info");
+      });
+    });
+    KD.clock($("#play-clock"), { durationMs: 20000, remainingMs: 14200, running: true });
+    $("#play-q").innerHTML = '<div class="kd-qframe__meta"><span>Tăng tốc</span><span>Câu 2/4</span><span>20 giây</span></div><p class="kd-qframe__prompt">Hình ảnh: chuỗi số 2, 6, 12, 20, … Số tiếp theo là bao nhiêu?</p>';
+    $("#play-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = $("#play-input").value.trim();
+      if (!v) return;
+      KD.mockAsync({ btn: $("#play-send"), loading: VI.toast.sending, success: "Đã gửi: " + v + " — tính bản cuối", delay: 150 });
+    });
+    var rowState = { 1: "live", 2: "live", 3: "live", 4: "live" };
+    var ROWSTATE = { live: ["Hàng {n}", ""], wait: ["Hàng {n} — chờ duyệt", "clock-circle"], reopen: ["Hàng {n} — mở lại", "unlock"] };
+    function renderRows() {
+      $("#play-rows").innerHTML = [1, 2, 3, 4].map(function (n) {
+        var st = rowState[n];
+        return '<button type="button" class="ant-btn ' + (st === "wait" ? "ant-btn-default ant-btn-color-default ant-btn-variant-dashed" : "ant-btn-default ant-btn-color-default ant-btn-variant-outlined") + '" data-row="' + n + '"' + (st === "wait" ? " disabled" : "") + ">" +
+          (ROWSTATE[st][1] ? '<span class="ant-btn-icon">' + KD.icon(ROWSTATE[st][1]) + "</span>" : "") + "<span>" + VI.fmt(ROWSTATE[st][0], { n: n }) + "</span></button>";
+      }).join("");
+    }
+    function pickRow(n) {
+      if (rowState[n] === "wait") return;
+      KD.confirm({ title: "Chọn hàng ngang số " + n + "?", body: "Sau khi xác nhận, nút chọn khoá lại tới khi admin duyệt. Admin từ chối thì nút mở lại.", okText: "Chọn hàng " + n, escClose: false })
+        .then(function (ok) {
+          if (!ok) return;
+          rowState[n] = "wait"; renderRows();
+          setTimeout(function () { rowState[n] = "reopen"; renderRows(); KD.toast("Admin từ chối hàng " + n + " — chọn lại được", "warning"); }, 1600);
+        });
+    }
+    renderRows();
+    $("#play-rows").addEventListener("click", function (e) { var b = e.target.closest("[data-row]"); if (b) pickRow(+b.dataset.row); });
+    [1, 2, 3, 4].forEach(function (n) { KD.hotkeys.on(String(n), function () { if (!document.getElementById("play").matches(":hover") && !document.getElementById("play").contains(document.activeElement)) return false; pickRow(n); }); });
+    KD.renderScoreboard($("#play-score"), seats4, { variant: "compact" });
+
+    /* ---- 6. trình chiếu ---- */
+    var stSeats = JSON.parse(JSON.stringify(seats4)); stSeats.forEach(function (s, i) { s.school = ["THPT Chu Văn An", "THPT chuyên Lê Hồng Phong", "THPT chuyên Lam Sơn", "THPT Phan Châu Trinh"][i]; });
+    function renderStageQ(withAns) {
+      $("#st-q").innerHTML = '<div class="kd-qframe__meta"><span>Khởi động — lượt riêng</span><span>Câu 3/6</span><span>10 điểm</span></div><p class="kd-qframe__prompt">Loài động vật nào được mệnh danh là "chúa sơn lâm"?</p>' +
+        (withAns ? '<div class="kd-qframe__answer" id="st-ans"><span class="kd-qframe__answer-label">' + VI.question.answer + '</span><span class="kd-qframe__answer-text">Hổ</span></div>' : "");
+    }
+    renderStageQ(false);
+    function renderStageScore() {
+      KD.renderScoreboard($("#st-score-list"), stSeats, { variant: "stage" });
+      KD.renderScoreboard($("#st-frame-score"), stSeats, { variant: "stage" });
+    }
+    renderStageScore();
+    $("#st-score").addEventListener("click", function () {
+      stSeats[1].score += 10; renderStageScore();               /* DOM mang giá trị mới TRƯỚC */
+      var el = $('#st-score-list [data-seat="2"] .kd-seat__score');
+      KD.animate(el, [{ transform: "scale(1.35)", opacity: 0.6 }, { transform: "scale(1)", opacity: 1 }], { duration: 320 });
+    });
+    $("#st-reveal").addEventListener("click", function () {
+      renderStageQ(true);
+      KD.animate($("#st-ans"), [{ transform: "translateY(12px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 280 });
+    });
+    var board = { rows: [{ no: 1, letters: 8, state: "mo", text: "ĐỘNG NĂNG" }, { no: 2, letters: 3, state: "da-hoi" }, { no: 3, letters: 8, state: "cho" }, { no: 4, letters: 7, state: "cho" }], center: { state: "cho" } };
+    KD.renderVcnv($("#st-vcnv"), board);
+    var nextTexts = { 3: "QUANG HỢP", 4: "CẬN TINH" };
+    $("#st-row").addEventListener("click", function () {
+      var r = board.rows.filter(function (x) { return x.state === "cho"; })[0];
+      if (!r) { KD.toast("Không còn hàng chờ", "info"); return; }
+      r.state = "mo"; r.text = nextTexts[r.no];
+      KD.renderVcnv($("#st-vcnv"), board);
+      KD.animate($('#st-vcnv .kd-vcnv__row[data-state="mo"]:nth-child(' + r.no + ") .kd-vcnv__cells"), [{ transform: "rotateX(90deg)" }, { transform: "none" }], { duration: 300 });
+    });
+    KD.fitStage($("#st-frame"));
+
+    /* ---- 7. kịch bản ---- */
+    document.addEventListener("kd:scenario", function (e) {
+      var s = e.detail;
+      $("#scn-status").textContent = (VI.matchStatus[s.match.status] || s.match.status) + (s.round ? " · " + s.round.label : "");
+      var hasAns = !!(s.question && "answer" in s.question);
+      $("#scn-leak").dataset.tone = hasAns ? "ok" : "info";
+      $("#scn-leak").innerHTML = hasAns ? KD.icon("check-circle") + "Câu đã khép — có đáp án" : KD.icon("safety") + "Không có trường đáp án trong ảnh chụp";
+      var q = s.question;
+      $("#scn-q").innerHTML = q
+        ? '<div class="kd-qframe__meta"><span>' + VI.fmt(VI.question.no, { n: q.no, total: q.total }) + "</span><span>" + VI.fmt(VI.question.points, { n: q.points }) + '</span></div><p class="kd-qframe__prompt">' + KD.esc(q.prompt) + "</p>" +
+          (hasAns ? '<div class="kd-qframe__answer"><span class="kd-qframe__answer-label">' + VI.question.answer + '</span><span class="kd-qframe__answer-text">' + KD.esc(q.answer) + "</span></div>" : "")
+        : '<p class="kd-qframe__empty">' + (s.match.status === "FINISHED" ? "Trận đã đóng sổ — " + VI.matchClosedReason[s.match.closedReason] : VI.question.waiting) + "</p>";
+      KD.renderScoreboard($("#scn-score"), s.seats, { variant: "stage", sort: s.ranking ? "rank" : "seat" });
+      $("#scn-json").textContent = JSON.stringify(s, null, 2);
+    });
+    KD.renderDemoBar({ states: [
+      { id: "lobby", label: "Phòng chờ" }, { id: "kd-rieng-mo", label: "KĐ riêng · câu mở" },
+      { id: "kd-rieng-khep", label: "KĐ riêng · câu khép" }, { id: "ket-qua", label: "Kết quả" }
+    ] });
+  })();
+  </script>
+</body>
+</html>

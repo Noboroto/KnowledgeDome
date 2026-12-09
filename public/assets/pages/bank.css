@@ -1,0 +1,21 @@
+/* bank.css — riêng màn Kho đề (S-07) */
+.bank-filters { gap: var(--kd-sp-2) var(--kd-sp-4); }
+.bank-filter { display: inline-flex; align-items: center; gap: var(--kd-sp-2); white-space: nowrap; }
+.bank-filter > select { inline-size: auto; min-inline-size: 7.5rem; }
+.bank-table .bank-prompt { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bank-table td { vertical-align: top; }
+.bank-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.bank-answer {
+  display: inline-flex; gap: var(--kd-sp-2); align-items: baseline; margin-block-start: 4px;
+  padding: 2px var(--kd-sp-2); border-radius: var(--kd-r-sm);
+  background: var(--kd-info-bg); color: var(--kd-info-fg); white-space: normal;
+}
+.bank-answer strong { color: var(--kd-text); }
+.bank-actions { display: flex; gap: 4px; justify-content: flex-end; align-items: center; }
+.bank-pager { margin-block-start: var(--kd-sp-3); }
+@media (width < 600px) {
+  .bank-filter { flex: 1 1 100%; }
+  .bank-filter > select { flex: 1 1 auto; }
+  .bank-actions { justify-content: flex-start; }
+  .bank-table .bank-prompt { white-space: normal; }
+}

@@ -1,0 +1,10 @@
+/* Bản in dùng chung cho màn họ Quản trị: bỏ khung ứng dụng, nền trắng.
+   Phần tử chỉ dùng trên màn hình mang class .kd-noprint. Trang tự thêm luật
+   chọn nội dung in riêng của mình (biên bản, phiếu tài khoản) ở CSS trang. */
+@media print {
+  .kd-sider, .kd-header, .kd-demobar, .kd-skip, .kd-toast-host, .kd-drawer-mask, .kd-noprint { display: none !important; }
+  .kd-shell { display: block !important; }
+  .kd-content { padding: 0 !important; max-inline-size: none !important; }
+  .kd-table-cards .ant-table-thead { display: table-header-group !important; }
+  body { background: #fff; color: #000; padding-bottom: 0 !important; }
+}

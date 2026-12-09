@@ -1,0 +1,36 @@
+/* S-33 / S-34 Nhập/xuất gói, đánh dấu đã dùng, bản kê */
+.pk-grid {
+  display: grid; gap: var(--kd-sp-4); align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (width < 1024px) { grid-template-columns: minmax(0, 1fr); }
+}
+.pk-narrow { max-inline-size: 760px; }
+.pk-actions { margin-block-start: var(--kd-sp-4); }
+.pk-facts {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--kd-sp-2) var(--kd-sp-4); margin: 0;
+  & dt { color: var(--kd-text-2); font-size: var(--kd-fs-sm); }
+  & dd { margin: 0; font-weight: 600; }
+}
+.pk-people, .pk-missing { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--kd-sp-1); }
+.pk-people li, .pk-missing li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kd-sp-2); padding-block: 2px; }
+.pk-people .kd-mono { min-inline-size: 9em; }
+.pk-fieldset {
+  margin: 0; padding: var(--kd-sp-2) var(--kd-sp-3);
+  border: 1px solid var(--kd-border-2); border-radius: var(--kd-r-md);
+  & > legend { padding-inline: var(--kd-sp-1); font-weight: 600; }
+}
+.pk-radios { display: flex; flex-wrap: wrap; gap: var(--kd-sp-2) var(--kd-sp-4); }
+
+/* Phiếu tài khoản: ẩn trên màn hình, chỉ in khi bấm "In phiếu tài khoản" */
+.pk-slips { display: none; }
+@media print {
+  /* Khung ứng dụng đã bỏ ở assets/print.css; ở đây chỉ giữ lại đúng phiếu tài khoản */
+  body.pk-printing-slips #kd-main > *, body.pk-printing-slips [role="tabpanel"] > * > *:not(.pk-slips) { display: none !important; }
+  body.pk-printing-slips #kd-main > [role="tabpanel"], body.pk-printing-slips [role="tabpanel"] > .kd-card { display: block !important; border: 0; padding: 0; }
+  body.pk-printing-slips .pk-slips { display: grid !important; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .pk-slip {
+    break-inside: avoid; border: 1px dashed #000; padding: 12px; color: #000; background: #fff;
+    & dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 8px 0; }
+    & dd { margin: 0; font-weight: 700; }
+  }
+}

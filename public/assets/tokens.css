@@ -1,91 +1,178 @@
-/* ============================================================
-   tokens.css — Design tokens Olympia Contest System (demo)
-   MỌI style trong demo tham chiếu biến ở đây → sửa design 1 chỗ.
-   ============================================================ */
-/* ✅ D25: Be Vietnam Pro (Vietnamese subset). Demo dùng Google Fonts CDN;
-   app thật self-host woff2 trong bundle (portable LAN offline — phase-01). */
-@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap");
+/* ============================================================================
+   tokens.css — MỘT nguồn token cho cả bốn họ giao diện (AGENTS §5)
+   ----------------------------------------------------------------------------
+   - Mọi biến mang tiền tố --kd-*. Trang và base.css chỉ đọc biến ở đây; muốn
+     đổi diện mạo thì sửa token, không sửa từng màn.
+   - Theme: <html class="kd-light"> hoặc <html class="kd-dark"> (KD.theme đặt
+     lúc tải trang, lựa chọn lưu localStorage thắng hệ điều hành). Màu viết bằng
+     light-dark() nên chỉ cần đổi color-scheme là đổi cả bộ.
+   - Ant Design v6 (public/lib/antd/antd-6.7.3.css) sinh với colorPrimary
+     #2457d6, borderRadius 8, cùng font stack — khớp các token dưới đây.
+   - Trang trình chiếu (khán giả, overlay) KHÔNG nạp antd nên không được dựa
+     vào biến --ant-*; chỉ dùng --kd-*.
+   - Font: demo tĩnh dùng Google Fonts; app thật self-host woff2 (AGENTS §6).
+   ========================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap");
 
 :root {
-  /* ---------- Màu nền sân khấu ---------- */
-  --navy-950: #060b1d;
-  --navy-900: #0a1128;   /* nền chính */
-  --navy-800: #101a3c;
-  --navy-700: #182550;
-  --navy-600: #223268;
-  --navy-500: #2e4180;
-
-  /* Gradient sân khấu: xanh dương → tím than */
-  --grad-stage: linear-gradient(160deg, #0a1128 0%, #101a3c 45%, #1a1440 100%);
-  --grad-panel: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
-  --grad-gold:  linear-gradient(135deg, #ffd166 0%, #f5b301 55%, #c98a00 100%);
-  --grad-blue:  linear-gradient(135deg, #3a7bd5 0%, #2b4fb8 100%);
-
-  /* ---------- Màu chức năng ---------- */
-  --gold:       #ffc93c;  /* accent điểm số / highlight */
-  --gold-dim:   #b8912a;
-  --gold-glow:  rgba(255, 201, 60, .45);
-  --red:        #ff4757;  /* sai / trừ điểm */
-  --red-dim:    #b8323e;
-  --green:      #2ed573;  /* đúng / kết nối OK */
-  --green-dim:  #1fa457;
-  --blue:       #4d8dff;  /* thao tác chính */
-  --purple:     #8c6cff;  /* VCNV / đặc biệt */
-  --orange:     #ff9f43;  /* tăng tốc / cảnh báo */
+  color-scheme: light dark;
 
   /* ---------- Chữ ---------- */
-  --text-1: #f2f5ff;             /* chính */
-  --text-2: #aab4d4;             /* phụ */
-  --text-3: #6b7699;             /* mờ */
-  --text-on-gold: #241a00;
-  /* ✅ D25 12/07: Be Vietnam Pro + fallback font hệ thống hỗ trợ tiếng Việt (Windows: Segoe UI/Arial/Tahoma; macOS: SF Pro/Helvetica Neue) */
   --font-sans: "Be Vietnam Pro", "Segoe UI Variable", "Segoe UI",
                -apple-system, BlinkMacSystemFont, "Helvetica Neue",
                Roboto, Arial, Tahoma, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  --kd-font: var(--font-sans);
 
-  /* Cỡ chữ */
-  --fs-xs: .75rem;  --fs-sm: .875rem; --fs-md: 1rem;
-  --fs-lg: 1.25rem; --fs-xl: 1.6rem;  --fs-2xl: 2.2rem;
-  --fs-3xl: 3rem;   --fs-4xl: 4.2rem; --fs-huge: 6.5rem;
+  /* Thang chữ giao diện (quản trị, vận hành): khớp fontSize 14 của antd */
+  --kd-fs-xs: 0.75rem;   /* 12 */
+  --kd-fs-sm: 0.8125rem; /* 13 */
+  --kd-fs-md: 0.875rem;  /* 14 — cỡ thân chữ */
+  --kd-fs-lg: 1rem;      /* 16 — tiêu đề khối */
+  --kd-fs-xl: 1.25rem;   /* 20 */
+  --kd-fs-2xl: 1.5rem;   /* 24 */
+  --kd-lh-body: 1.55;
+  --kd-lh-tight: 1.2;
 
-  /* ---------- Khoảng cách ---------- */
-  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
-  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+  /* Chữ sân khấu: co theo KHUNG CHỨA (container query, cqi), có sàn và trần.
+     Phần tử chứa phải đặt container-type: inline-size (.kd-cq trong base.css).
+     Biến chưa đăng ký nên cqi được tính tại nơi dùng, không phải tại :root. */
+  --kd-fs-stage-meta:  clamp(0.875rem, 1.5cqi, 1.75rem);
+  --kd-fs-stage-q:     clamp(1.125rem, 3.4cqi, 4rem);
+  --kd-fs-stage-ans:   clamp(1.25rem, 4.2cqi, 5rem);
+  --kd-fs-stage-score: clamp(1.25rem, 3.2cqi, 4.5rem);
+  --kd-fs-stage-clock: clamp(1.5rem, 5cqi, 6rem);
+  --kd-fs-stage-name:  clamp(0.875rem, 1.6cqi, 2rem);
+
+  /* ---------- Khoảng cách (lưới 4px) ---------- */
+  --kd-sp-1: 4px;  --kd-sp-2: 8px;   --kd-sp-3: 12px;  --kd-sp-4: 16px;
+  --kd-sp-5: 20px; --kd-sp-6: 24px;  --kd-sp-7: 32px;  --kd-sp-8: 48px;
 
   /* ---------- Bo góc ---------- */
-  --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-xl: 24px; --r-full: 999px;
+  --kd-r-sm: 6px; --kd-r-md: 8px; --kd-r-lg: 12px; --kd-r-xl: 16px; --kd-r-full: 999px;
 
-  /* ---------- Bóng / viền ---------- */
-  --shadow-1: 0 2px 8px rgba(0,0,0,.35);
-  --shadow-2: 0 8px 28px rgba(0,0,0,.45);
-  --shadow-gold: 0 0 18px var(--gold-glow), 0 0 46px rgba(255,201,60,.18);
-  --border-1: 1px solid rgba(255,255,255,.10);
-  --border-2: 1px solid rgba(255,255,255,.18);
+  /* ---------- Chiều cao control: MỘT token cho mọi control cùng hàng ----------
+     Không hardcode height trong trang. base.css ánh xạ token này vào
+     --ant-control-height để nút và ô nhập antd cùng cao. Chế độ cảm ứng
+     (html.kd-touch hoặc pointer: coarse) nâng lên 44px — vùng chạm tối thiểu. */
+  --kd-control-h: 32px;
+  --kd-touch-min: 44px;
 
-  /* ---------- Animation: duration & easing (chỉnh 1 chỗ) ---------- */
-  --dur-instant: 90ms;    /* phản hồi bấm nút thí sinh */
-  --dur-fast:    180ms;
-  --dur-med:     350ms;
-  --dur-slow:    700ms;
-  --dur-epic:    1200ms;  /* hiệu ứng sân khấu */
-  --ease-out:    cubic-bezier(.22, 1, .36, 1);
-  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
-  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  /* ---------- Khung ứng dụng ---------- */
+  --kd-header-h: 56px;      /* top-bar; khung tham chiếu 1440×900 ⇒ ~844px nội dung */
+  --kd-sider-w: 232px;
+  --kd-sider-rail-w: 68px;                            /* sider thu gọn: chỉ icon */
+  --kd-content-pad: var(--kd-sp-6);
+  --kd-content-max: 1680px; /* màn lớn: thêm chỗ cho thông tin, không kéo dòng chữ quá rộng */
+  --kd-text-max: 72ch;
+  --kd-demobar-h: 0px;      /* app.js đặt khi có thanh demo */
 
-  /* ---------- Kích thước tối thiểu ---------- */
-  --touch-min: 44px;      /* WCAG touch target */
-  --timer-h: 14px;        /* timer bar thí sinh */
+  /* ---------- Lớp chồng (z-index) ---------- */
+  --kd-z-header: 90;
+  --kd-z-sider: 100;
+  --kd-z-drawer: 1000;
+  --kd-z-demobar: 1100;
+  --kd-z-toast: 1200;       /* <dialog> nằm ở top layer, không cần z-index */
 
-  /* ---------- Z-index layers ---------- */
-  --z-nav: 95;            /* nút back / điều hướng */
-  --z-modal: 100;
-  --z-toast: 120;         /* toast luôn trên cùng */
+  /* ---------- Chuyển động (chỉ họ Quản trị, Vận hành, Trình chiếu) ----------
+     Họ Thi đấu KHÔNG dùng: base.css tắt mọi transition/animation ở .kd-fam-play. */
+  --kd-dur-fast: 120ms;     /* đổi trạng thái nhẹ, MC ≤ 150ms */
+  --kd-dur-mid: 200ms;
+  --kd-dur-stage: 320ms;    /* hiệu ứng sân khấu, trần 400ms */
+  --kd-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --kd-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* ---------- Toast ---------- */
-  --toast-w: 320px;
-  --toast-bg: rgba(6, 11, 29, .95);
+  /* ---------- Thương hiệu ---------- */
+  --kd-primary: light-dark(#2457d6, #224db9);        /* nền nút chính — khớp antd */
+  --kd-primary-hover: light-dark(#1d48b8, #2f5fd6);
+  --kd-primary-text: light-dark(#2457d6, #7aa2ff);   /* chữ/link trên nền thường */
+  --kd-primary-soft: light-dark(#eef3ff, #121c33);
+  --kd-on-primary: #ffffff;
+  --kd-accent: light-dark(#9a6b00, #ffc93c);         /* vàng sân khấu: điểm, nổi bật */
+  --kd-brand-mark: light-dark(#2457d6, #7aa2ff);     /* logo: vòm, vạch nền, chữ "Dome" (docs/brand/logo.md) */
+  --kd-brand-dot: #ffc93c;                            /* logo: chấm chuông — vàng ở cả hai theme */
+  --kd-accent-soft: light-dark(#fff6dc, #2b2410);
 
-  /* ---------- Pagination ---------- */
-  --page-btn: 36px;       /* nút số trang */
+  /* ---------- Nền, bề mặt, chữ, viền (họ Quản trị và Vận hành) ---------- */
+  --kd-bg: light-dark(#f4f5f8, #0b0d12);
+  --kd-surface: light-dark(#ffffff, #141414);        /* = antd colorBgContainer */
+  --kd-surface-2: light-dark(#f8f9fb, #1b1c20);      /* hàng xen kẽ, khối phụ */
+  --kd-surface-3: light-dark(#eef0f4, #26282e);      /* hover, ô trống */
+  --kd-elevated: light-dark(#ffffff, #1f1f1f);       /* dialog, popover */
+  --kd-text: light-dark(#1d2129, #e7e9ee);
+  --kd-text-2: light-dark(#4e5562, #a9afbb);         /* ≥ 4.5:1 trên --kd-surface */
+  --kd-text-3: light-dark(#6b7280, #8a909c);         /* chú thích, ≥ 4.5:1 trên --kd-surface */
+  --kd-border: light-dark(#d9dce3, #3a3d45);
+  --kd-border-2: light-dark(#eceef2, #2a2c32);
+  --kd-mask: light-dark(rgb(15 18 28 / 0.45), rgb(0 0 0 / 0.6));
+  --kd-focus: light-dark(#2457d6, #7aa2ff);
+  --kd-shadow-1: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 6px rgb(0 0 0 / 0.06);
+  --kd-shadow-2: 0 6px 16px rgb(0 0 0 / 0.12), 0 3px 6px -4px rgb(0 0 0 / 0.16);
+
+  /* ---------- Màu trạng thái: LUÔN đi kèm chữ hoặc icon, không bao giờ chỉ màu ----------
+     -fg dùng cho chữ/icon (≥ 4.5:1 trên -bg và --kd-surface), -bg cho nền nhạt,
+     -solid cho nền đặc có chữ trắng. */
+  --kd-ok-fg: light-dark(#1b7a2a, #73d38a);
+  --kd-ok-bg: light-dark(#eaf7ec, #10241a);
+  --kd-ok-solid: light-dark(#1f8a33, #238b3a);
+  --kd-err-fg: light-dark(#c0262d, #ff8a8f);
+  --kd-err-bg: light-dark(#fdeced, #2b1316);
+  --kd-err-solid: light-dark(#c9302c, #c23a3a);
+  --kd-warn-fg: light-dark(#9a5a00, #ffc861);
+  --kd-warn-bg: light-dark(#fff5e0, #2a200e);
+  --kd-warn-solid: light-dark(#b86e00, #a86500);
+  --kd-info-fg: light-dark(#2457d6, #8fb3ff);
+  --kd-info-bg: light-dark(#eef3ff, #121c33);
+  --kd-info-solid: light-dark(#2457d6, #2f5fd6);
+  --kd-muted-fg: light-dark(#5d6470, #9aa0ab);       /* trung tính: ghế bỏ thi, câu đã bỏ */
+  --kd-muted-bg: light-dark(#f0f1f4, #202228);
+
+  /* ---------- 4 màu đánh dấu kèm HÌNH ----------
+     Dùng cho nhận diện ghế/lựa chọn trên sân khấu. Màu không bao giờ đứng một
+     mình: mỗi mã có hình riêng (● ▲ ■ ◆) và số thứ tự. Ghế 5-12 lặp lại vòng
+     1-4 và luôn hiện số ghế. */
+  --kd-ans-1: light-dark(#2563d9, #6f9bff);  --kd-ans-1-shape: "●";
+  --kd-ans-2: light-dark(#c2410c, #ff9a5c);  --kd-ans-2-shape: "▲";
+  --kd-ans-3: light-dark(#15803d, #5fd38a);  --kd-ans-3-shape: "■";
+  --kd-ans-4: light-dark(#8e3fd1, #c39bff);  --kd-ans-4-shape: "◆";
+
+  /* ---------- Họ Trình chiếu (khán giả, overlay) và khung sân khấu ---------- */
+  /* light-dark() chỉ nhận màu, nên gradient và bóng đổi theo theme ở khối dưới */
+  --kd-stage-bg-light: linear-gradient(160deg, #f3f6fd 0%, #e8eefc 55%, #efeafc 100%);
+  --kd-stage-bg-dark: linear-gradient(160deg, #0a1128 0%, #101a3c 45%, #1a1440 100%);
+  --kd-stage-bg: var(--kd-stage-bg-light);
+  --kd-stage-bg-solid: light-dark(#eef2fb, #0a1128);
+  --kd-stage-panel: light-dark(rgb(255 255 255 / 0.86), rgb(255 255 255 / 0.06));
+  --kd-stage-panel-2: light-dark(rgb(255 255 255 / 0.96), rgb(255 255 255 / 0.1));
+  --kd-stage-line: light-dark(rgb(10 17 40 / 0.14), rgb(255 255 255 / 0.16));
+  --kd-stage-text: light-dark(#0a1128, #f2f5ff);
+  --kd-stage-text-2: light-dark(#3a4466, #b4bddb);
+  --kd-stage-glow: 0 0 0 3px rgb(154 107 0 / 0.35);
+
+  /* Khung overlay cố định (PRD-REQ-073); KD.fitStage đặt --stage-scale */
+  --kd-stage-w: 1920px;
+  --kd-stage-h: 1080px;
+  --stage-scale: 1;
 }
+
+/* Theme do người dùng chọn (KD.theme) thắng hệ điều hành */
+html.kd-light { color-scheme: light; }
+html.kd-dark  { color-scheme: dark; }
+
+/* Token không phải màu (gradient, bóng) đổi theo theme tại đây */
+html.kd-dark {
+  --kd-stage-bg: var(--kd-stage-bg-dark);
+  --kd-stage-glow: 0 0 22px rgb(255 201 60 / 0.45);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.kd-light) {
+    --kd-stage-bg: var(--kd-stage-bg-dark);
+    --kd-stage-glow: 0 0 22px rgb(255 201 60 / 0.45);
+  }
+}
+
+/* Chế độ cảm ứng: tự bật trên màn cảm ứng, hoặc bật tay ở bàn điều khiển */
+@media (pointer: coarse) {
+  :root { --kd-control-h: 44px; }
+}
+html.kd-touch { --kd-control-h: 44px; }

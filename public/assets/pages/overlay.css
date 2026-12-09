@@ -1,0 +1,112 @@
+/* ============================================================================
+   overlay.css — S-03 Lớp phủ dựng stream. Khung 1920×1080 cố định nên kích
+   thước tính bằng px của khung (KD.fitStage scale cả khung). Vùng không có
+   đồ hoạ trong suốt hoàn toàn; khối đồ hoạ có nền đặc để đọc được trên mọi
+   nguồn video.
+   ========================================================================== */
+.kd-stage-host { block-size: calc(100dvh - var(--kd-demobar-h)); }
+
+/* Khung là một lưới: tiêu đề + đồng hồ trên cùng; vùng giữa trong suốt cho video;
+   câu hỏi (trái) và khối vòng (phải) đứng trên dải điểm. Khối vòng chiếm phần còn
+   lại theo chiều dọc và được cấp ngân sách chiều cao cố định bằng cỡ chữ px. */
+.ov-frame {
+  --ov-bg: color-mix(in srgb, var(--kd-stage-bg-solid) 92%, transparent);
+  font-size: 20px;
+  display: grid; gap: 24px; padding: 36px 48px;
+  grid-template-columns: minmax(0, 1fr) 720px;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "top top" ". side" "q side" "score score";
+}
+.ov-panel {
+  background: var(--ov-bg); color: var(--kd-stage-text);
+  border: 1px solid var(--kd-stage-line); border-radius: 20px;
+  box-shadow: 0 10px 36px rgb(0 0 0 / 0.28);
+  padding: 20px 28px;
+}
+.ov-frame .kd-pill { font-size: 20px; padding: 4px 14px; }
+
+/* Trên cùng: tên giải + vòng; đồng hồ bên phải */
+.ov-top { grid-area: top; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.ov-title {
+  display: grid; gap: 4px; max-inline-size: 1100px;
+  & .ov-title__contest { font-size: 22px; font-weight: 600; color: var(--kd-stage-text-2); }
+  & .ov-title__round { font-size: 34px; font-weight: 800; line-height: 1.15; }
+}
+.ov-clock {
+  inline-size: 440px; padding-block: 16px;
+  & .kd-clock__num { font-size: 56px; }
+  & .kd-clock__bar { block-size: 14px; }
+  & .kd-clock__label { font-size: 18px; }
+}
+
+/* Khối theo vòng (bàn cờ VCNV, gói Về đích, bài làm, Câu hỏi phụ). min-block-size: 0
+   để khối không bao giờ đẩy lưới vượt 1080px; cỡ chữ px đã tính để vừa ô của nó. */
+.ov-side {
+  grid-area: side; align-self: end; min-block-size: 0; max-block-size: 100%; overflow: hidden;
+  display: grid; gap: 16px; align-content: start;
+  & .st-h { font-size: 18px; }
+  & .st-obstacle { font-size: 20px; }
+  & .st-sub { padding: 6px 14px; }
+  & .st-sub__text { font-size: 26px; }
+  & .st-sub__seat { font-size: 17px; }
+  & .st-step__pts { font-size: 40px; }
+  & .st-step__no, & .st-step__tag, & .st-step__star { font-size: 16px; }
+  & .kd-vcnv { font-size: 18px; gap: 16px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  & .kd-vcnv__cell { inline-size: 26px; font-size: 17px; }
+  & .kd-vcnv__state { font-size: 15px; }
+  & .kd-qframe__answer-label { font-size: 18px; }
+  & .kd-qframe__answer-text { font-size: 36px; }
+}
+
+/* Câu hỏi: góc dưới trái, sát dải điểm; không có khối vòng thì trải hết chiều ngang */
+.ov-q, .ov-statusbar { grid-area: q; align-self: end; min-block-size: 0; }
+.ov-frame:not(:has(> .ov-side)) > :is(.ov-q, .ov-statusbar) { grid-column: 1 / -1; }
+.ov-q.kd-qframe {
+  gap: 12px;
+  & .kd-qframe__meta { font-size: 22px; }
+  & .kd-qframe__prompt { font-size: 40px; }
+  & .kd-qframe__answer-label { font-size: 20px; }
+  & .kd-qframe__answer-text { font-size: 48px; }
+  & .st-media { block-size: 96px; font-size: 22px; }
+}
+.ov-statusbar { padding: 14px 24px; }
+
+.ov-score {
+  grid-area: score;
+  --kd-seat-min: 240px;
+  & .kd-seat__no, & .kd-seat__school { font-size: 18px; }
+  & .kd-seat__name { font-size: 28px; }
+  & .kd-seat__score { font-size: 52px; }
+  & .kd-seat__flag { font-size: 16px; }
+}
+/* Thẻ ghế trên video cần nền đặc, kể cả ghế bỏ thi (base để trong suốt) */
+.ov-frame .kd-seat, .ov-frame .kd-seat[data-status] {
+  background: var(--ov-bg); box-shadow: 0 10px 36px rgb(0 0 0 / 0.28);
+}
+
+/* Giữa khung: kết quả chung cuộc / thông báo đường dẫn sai */
+.ov-center {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  inline-size: 1120px; max-block-size: 940px; overflow: hidden; padding: 36px 44px;
+  & .st-result__title { font-size: 52px; }
+  & .st-result__name { font-size: 32px; }
+  & .st-result__school, & .st-result__rank { font-size: 22px; }
+  & .st-result__score { font-size: 56px; }
+}
+.ov-message {
+  display: grid; justify-items: center; gap: 12px; text-align: center; inline-size: 900px;
+  & .ov-message__icon { font-size: 56px; color: var(--kd-warn-fg); }
+  & .ov-message__title { font-size: 44px; }
+  & .ov-message__body { font-size: 26px; color: var(--kd-stage-text-2); }
+}
+
+/* Tạm dừng: chỉ một biểu tượng giữa khung, không phủ tối video */
+.ov-frame .st-pause { position: absolute; inset: 0; background: none; z-index: 5; }
+.ov-frame .st-pause__icon { font-size: 220px; background: var(--ov-bg); }
+
+/* Chỉ ở chế độ xem thử ?bg=checker — nằm ngoài khung phát sóng */
+.ov-preview-back {
+  position: fixed; top: 8px; left: 8px; z-index: var(--kd-z-header);
+  & .ov-preview-note { font-weight: 400; font-size: var(--kd-fs-sm); }
+  @media (width < 600px) { & .ov-preview-note { display: none; } }
+}

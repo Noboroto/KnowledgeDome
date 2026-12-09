@@ -1,0 +1,22 @@
+/* Ngoài v1 — kho hạng mục hoãn và non-goal */
+.ov-top { margin-block-end: var(--kd-sp-3); }
+.ov-title { margin: 0; font-size: var(--kd-fs-xl); }
+.ov-panel { display: grid; gap: var(--kd-sp-3); }
+.ov-lead { margin: 0; }
+.ov-grid {
+  display: grid; gap: var(--kd-sp-3); align-items: stretch;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+.ov-card {
+  display: grid; gap: var(--kd-sp-2); align-content: start;
+  & p { margin: 0; }
+}
+.ov-card__head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--kd-sp-2);
+  & h3 { margin: 0; font-size: var(--kd-fs-lg); font-weight: 600; }
+}
+.ov-facts {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--kd-sp-1) var(--kd-sp-3); margin: 0;
+  & dt { color: var(--kd-text-2); font-size: var(--kd-fs-sm); }
+  & dd { margin: 0; font-size: var(--kd-fs-sm); }
+}

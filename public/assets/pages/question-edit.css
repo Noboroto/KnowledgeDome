@@ -1,0 +1,43 @@
+/* question-edit.css — riêng màn Soạn câu (S-08) */
+.qe-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kd-sp-2) var(--kd-sp-3); margin-block-end: var(--kd-sp-3); }
+.qe-head h1 { font-size: var(--kd-fs-xl); }
+.qe-tags { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.qe-actions { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: var(--kd-sp-2); align-items: center; }
+#qe-banner:not(:empty) { margin-block-end: var(--kd-sp-3); display: grid; gap: var(--kd-sp-2); }
+
+.qe-fieldset {
+  border: 0; padding: 0; margin: 0; min-inline-size: 0;
+  display: grid; gap: var(--kd-sp-4); align-items: start;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+}
+.qe-main {
+  display: grid; gap: var(--kd-sp-3) var(--kd-sp-4);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.qe-main > .qe-s2 { grid-column: span 2; }
+.qe-main > .qe-s3 { grid-column: span 3; }
+.qe-main > .qe-s1 { grid-column: span 1; }
+.qe-main > .qe-s6 { grid-column: 1 / -1; }
+.qe-item.ant-form-item { margin: 0; }
+.qe-item .ant-form-item-label { padding-block-end: 4px; }
+.qe-item .ant-form-item-extra { font-size: var(--kd-fs-xs); }
+.qe-side { display: grid; gap: var(--kd-sp-3); }
+.qe-card-title { display: flex; align-items: center; gap: var(--kd-sp-2); font-weight: 600; margin-block-end: var(--kd-sp-2); }
+.qe-card-title .kd-spacer + * { font-weight: 400; }
+.qe-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--kd-sp-2); }
+.qe-list > li { display: flex; gap: var(--kd-sp-2); align-items: center; }
+.qe-list > li > .ant-input { flex: 1 1 auto; }
+.qe-media { display: grid; gap: var(--kd-sp-2); }
+.qe-media__file { display: flex; gap: var(--kd-sp-2); align-items: center; padding: var(--kd-sp-2) var(--kd-sp-3); border-radius: var(--kd-r-md); background: var(--kd-surface-2); border: 1px solid var(--kd-border-2); }
+.qe-media__file[data-tone="warn"] { background: var(--kd-warn-bg); color: var(--kd-warn-fg); border-color: currentColor; }
+.qe-versions > li { justify-content: space-between; }
+.qe-version-body { display: grid; gap: var(--kd-sp-2); }
+.qe-version-body dt { color: var(--kd-text-2); font-size: var(--kd-fs-sm); }
+.qe-version-body dd { margin: 0 0 var(--kd-sp-2); white-space: pre-wrap; }
+
+@media (width < 1024px) { .qe-fieldset { grid-template-columns: minmax(0, 1fr); } }
+@media (width < 600px) {
+  .qe-main { grid-template-columns: minmax(0, 1fr); }
+  .qe-main > * { grid-column: 1 / -1 !important; }
+  .qe-actions { margin-inline-start: 0; inline-size: 100%; }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <title>Kho đề — KnowledgeDome</title>
+  <link rel="stylesheet" href="lib/antd/antd-6.7.3.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/pages/bank.css">
+  <script src="assets/vi.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="mock/admin-data.js"></script>
+  <script src="assets/admin-ui.js"></script>
+</head>
+<body class="kd-fam-admin">
+  <main id="kd-main" class="kd-content kd-content--fit">
+    <h1 class="kd-sr-only">Kho đề</h1>
+
+    <div class="kd-metric-strip" id="bank-metrics" aria-label="Chỉ số kho đề"></div>
+
+    <div class="kd-toolbar" role="toolbar" aria-label="Tìm trong kho đề">
+      <div class="ant-space-compact ant-input-search">
+        <input id="f-text" type="search" class="ant-input ant-input-outlined ant-input-css-var ant-input-compact-item ant-input-compact-first-item" aria-label="Tìm toàn văn">
+        <button type="button" id="f-text-btn" class="ant-btn ant-btn-default ant-btn-color-default ant-btn-variant-outlined ant-btn-icon-only ant-btn-compact-item ant-btn-compact-last-item ant-input-search-btn"><span class="ant-btn-icon" data-icon="search"></span></button>
+      </div>
+      <div id="f-status"></div>
+      <div id="f-owner" hidden></div>
+      <div class="kd-toolbar__actions">
+        <a class="ant-btn ant-btn-primary ant-btn-color-primary ant-btn-variant-solid" id="btn-new"><span class="ant-btn-icon" data-icon="plus"></span><span data-s="newQuestion"></span></a>
+      </div>
+    </div>
+
+    <div class="kd-toolbar bank-filters" role="toolbar" aria-label="Lọc và sắp xếp" id="bank-filters"></div>
+
+    <div class="kd-fill" id="bank-body" aria-live="polite"></div>
+  </main>
+
+  <script src="assets/pages/bank.js"></script>
+</body>
+</html>

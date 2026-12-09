@@ -1,0 +1,118 @@
+/* ============================================================================
+   mc.css — S-04 Màn MC (họ Vận hành trận, chỉ đọc). Câu hỏi và đáp án chữ rất
+   to để đọc ở khoảng cách sân khấu. Nội dung chính vừa một khung nhìn 1440×900:
+   hàng đợi chỉ giữ vài tín hiệu mới nhất, phần còn lại ở ngăn kéo. Màu hệ thống —
+   không theo chủ đề contest.
+   ========================================================================== */
+.mc-bar {
+  & .mc-bar__ctx { min-width: 0; flex: 0 1 auto; color: var(--kd-text-2); font-weight: 600; }
+  & .mc-bar__user { display: inline-flex; align-items: center; gap: var(--kd-sp-2); min-width: 0; }
+  & .ant-tag { display: inline-flex; align-items: center; gap: 4px; margin-inline-end: 0; }
+  @media (width < 600px) { & .mc-bar__ctx, & .mc-bar__user .kd-ellipsis { display: none; } }
+}
+
+.mc-main {
+  padding: var(--kd-sp-3);
+  block-size: calc(100dvh - var(--kd-header-h) - var(--kd-demobar-h));
+  @media (width < 1024px) { block-size: auto; }
+}
+.mc-grid {
+  block-size: 100%; min-block-size: 0;
+  display: grid; gap: var(--kd-sp-3);
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  grid-template-rows: minmax(0, 1fr);
+  @media (width < 1024px) { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+}
+
+/* Cột trái: prompt giành quyền (nếu có) rồi khối câu hỏi; khối câu hỏi co phần còn lại */
+.mc-left { display: flex; flex-direction: column; gap: var(--kd-sp-3); min-block-size: 0; }
+.mc-q {
+  flex: 1 1 auto; min-block-size: 0;
+  & > .kd-panel__head { font-size: var(--kd-fs-md); color: var(--kd-text); }
+  & > .kd-panel__body { display: grid; gap: var(--kd-sp-3); align-content: start; overflow: auto; flex: 1 1 auto; }
+}
+.mc-audit {
+  display: inline-flex; align-items: center; gap: 6px; min-width: 0;
+  font-weight: 400; font-size: var(--kd-fs-xs); color: var(--kd-text-3);
+}
+.mc-qframe {
+  & .kd-qframe__meta { font-size: clamp(0.9375rem, min(1.4cqi, 2.4vh), 1.375rem); }
+  & .kd-qframe__prompt { font-size: clamp(1.5rem, min(3.6cqi, 5.6vh), 3.5rem); }
+  & .kd-qframe__answer-label { font-size: var(--kd-fs-lg); }
+  & .kd-qframe__answer-text { font-size: clamp(2rem, min(5.6cqi, 8.5vh), 5.5rem); }
+  & .kd-qframe__empty { font-size: clamp(1.25rem, 2.4cqi, 2rem); }
+  & .st-media { block-size: clamp(48px, 9vh, 120px); }
+}
+/* Đáp án câu và ô chữ Chướng ngại vật cạnh nhau khi đủ ngang */
+.mc-answers { display: grid; gap: var(--kd-sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.mc-qstatus {
+  display: grid; gap: var(--kd-sp-3); align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 40%);
+  & .st-status:empty { display: block; }
+  @media (width < 600px) { grid-template-columns: minmax(0, 1fr); }
+}
+.mc-q .kd-clock .kd-clock__num { font-size: clamp(1.75rem, min(3.2cqi, 6vh), 3.5rem); }
+.mc-round:empty { display: none; }
+.mc-round {
+  display: grid; gap: var(--kd-sp-3); align-items: start;
+  & .kd-vcnv { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  & .kd-vcnv__cell { inline-size: clamp(16px, 3.6cqi, 36px); }
+  @media (width >= 1024px) { &:has(> .st-vcnv-wrap + .st-subs-wrap) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
+}
+
+/* Cột phải: điều phối, bảng điểm cố định; hàng đợi chiếm phần còn lại */
+.mc-side {
+  display: grid; gap: var(--kd-sp-3); min-block-size: 0; align-content: start;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  @media (width < 1024px) { grid-template-rows: none; }
+}
+.mc-coord { display: grid; gap: var(--kd-sp-3); }
+.mc-queue {
+  min-block-size: 0;
+  & > .kd-panel__head { flex-wrap: wrap; row-gap: 2px; }
+  & > .kd-panel__head .ant-btn { padding-inline: 4px; }
+  & > .kd-panel__body { overflow: auto; display: grid; gap: var(--kd-sp-2); align-content: start; }
+  /* Khung nhìn thấp: chỉ giữ 2 tín hiệu mới nhất (dòng "x/n" bỏ theo cho khỏi sai số) */
+  @media (height < 860px) and (width >= 1024px) {
+    & .kd-queue > li:nth-child(n + 3), & > .kd-panel__body > .kd-subtle { display: none; }
+  }
+}
+.mc-subhead { font-size: var(--kd-fs-sm); font-weight: 700; color: var(--kd-text-2); margin-block-end: var(--kd-sp-1); }
+.mc-strong { font-weight: 700; }
+.mc-rec__text { font-weight: 600; }
+.kd-panel__head .anticon { color: var(--kd-text-3); }
+
+/* Prompt duyệt giành quyền: ngang gọn — chữ trái, hai nút phải; không nút đóng,
+   không phủ câu hỏi bên dưới */
+.mc-takeover {
+  flex: none;
+  & .mc-takeover__body {
+    display: grid; gap: var(--kd-sp-3); align-items: center;
+    grid-template-columns: minmax(0, 1fr) auto;
+    @media (width < 1280px) { grid-template-columns: minmax(0, 1fr); }
+  }
+  & .mc-takeover__main { display: grid; gap: var(--kd-sp-2); min-width: 0; }
+  & .mc-takeover__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kd-sp-2); }
+  & .mc-takeover__title { font-size: var(--kd-fs-2xl); }
+  & .mc-takeover__text { display: grid; gap: 2px; }
+  & .mc-takeover__actions { display: grid; gap: var(--kd-sp-2); justify-items: stretch; }
+  & .mc-takeover__actions .ant-btn { min-block-size: var(--kd-touch-min); white-space: normal; text-align: start; justify-content: flex-start; }
+  @media (width < 1280px) { & .mc-takeover__actions { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); } }
+}
+
+/* Ngăn kéo hàng đợi đầy đủ: <dialog> trượt từ cạnh phải, cuộn bên trong ngăn */
+.mc-drawer {
+  margin: 0 0 0 auto; padding: 0; border: none;
+  inline-size: min(480px, 100vw); max-inline-size: 100vw;
+  block-size: 100dvh; max-block-size: 100dvh;
+  background: var(--kd-surface); color: var(--kd-text);
+  box-shadow: var(--kd-shadow-2);
+  &[open] { display: flex; flex-direction: column; }
+  &::backdrop { background: rgb(0 0 0 / 0.4); }
+  & .mc-drawer__head {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--kd-sp-2);
+    padding: var(--kd-sp-3) var(--kd-sp-4); border-block-end: 1px solid var(--kd-border-2);
+  }
+  & .mc-drawer__title { font-size: var(--kd-fs-lg); }
+  & .mc-drawer__body { flex: 1 1 auto; overflow: auto; display: grid; gap: var(--kd-sp-2); align-content: start; padding: var(--kd-sp-3) var(--kd-sp-4); }
+}

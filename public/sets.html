@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <title>Bộ đề — KnowledgeDome</title>
+  <link rel="stylesheet" href="lib/antd/antd-6.7.3.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/pages/sets.css">
+  <script src="assets/vi.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="mock/admin-data.js"></script>
+  <script src="assets/admin-ui.js"></script>
+</head>
+<body class="kd-fam-admin">
+  <main id="kd-main" class="kd-content kd-content--fit">
+    <h1 class="kd-sr-only">Bộ đề</h1>
+    <div class="kd-toolbar" role="toolbar" aria-label="Tìm bộ đề">
+      <input id="f-text" type="search" class="ant-input ant-input-outlined ant-input-css-var sets-search" aria-label="Tìm theo tên bộ đề">
+      <div id="f-vis"></div>
+      <div class="kd-toolbar__actions">
+        <button type="button" class="ant-btn ant-btn-primary ant-btn-color-primary ant-btn-variant-solid" id="btn-create"><span class="ant-btn-icon" data-icon="plus"></span><span data-s="create"></span></button>
+      </div>
+    </div>
+    <div class="kd-fill sets-split" id="sets-body" aria-live="polite"></div>
+  </main>
+  <script src="assets/pages/sets.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+/* S-01 Đăng nhập — bố cục riêng vì trang không có shell quản trị */
+.lg-top {
+  display: flex; align-items: center; gap: var(--kd-sp-2);
+  block-size: var(--kd-header-h); padding-inline: var(--kd-sp-4);
+  background: var(--kd-surface); border-block-end: 1px solid var(--kd-border-2);
+}
+.lg-top .lg-brand { display: flex; align-items: center; gap: var(--kd-sp-2); font-weight: 800; font-size: var(--kd-fs-lg); }
+.lg-main {
+  min-block-size: calc(100dvh - var(--kd-header-h) - var(--kd-demobar-h));
+  display: grid; place-items: center; align-content: center; gap: var(--kd-sp-4);
+  padding: var(--kd-sp-5) var(--kd-sp-4);
+}
+.lg-card {
+  inline-size: min(400px, 100%);
+  display: grid; gap: var(--kd-sp-4);
+  padding: var(--kd-sp-6) var(--kd-sp-6) var(--kd-sp-5);
+  box-shadow: var(--kd-shadow-1);
+}
+.lg-card h1 { font-size: var(--kd-fs-2xl); }
+.lg-card .ant-form-item { margin-block-end: var(--kd-sp-3); }
+.lg-card .lg-submit { inline-size: 100%; }
+.lg-status { min-block-size: 1.5em; font-size: var(--kd-fs-sm); color: var(--kd-text-2); text-align: center; }
+/* Gợi ý tài khoản demo — chỉ có trong mockup, nhãn rõ để không lẫn với UI thật */
+.lg-demo {
+  inline-size: min(400px, 100%);
+  display: grid; gap: var(--kd-sp-2);
+  padding: var(--kd-sp-3) var(--kd-sp-4);
+  border: 1px dashed var(--kd-border); border-radius: var(--kd-r-lg);
+  background: var(--kd-surface-2); font-size: var(--kd-fs-sm); color: var(--kd-text-2);
+}
+.lg-demo ul { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 2px; }
+@media (width < 600px) {
+  .lg-card { padding: var(--kd-sp-5) var(--kd-sp-4) var(--kd-sp-4); }
+}

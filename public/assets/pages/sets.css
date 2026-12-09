@@ -1,0 +1,36 @@
+/* sets.css — riêng màn Bộ đề (S-09): danh sách bộ bên trái, chi tiết bên phải */
+.sets-search { inline-size: min(280px, 100%); }
+.sets-split {
+  display: grid; gap: var(--kd-sp-4); align-items: start;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+}
+.sets-split > .kd-empty { grid-column: 1 / -1; }
+.sets-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--kd-sp-2); max-block-size: 100%; overflow: auto; }
+.sets-item {
+  inline-size: 100%; text-align: start; display: grid; gap: 4px; cursor: pointer;
+  padding: var(--kd-sp-2) var(--kd-sp-3); border-radius: var(--kd-r-md);
+  background: var(--kd-surface); border: 1px solid var(--kd-border-2); color: inherit; font: inherit;
+}
+.sets-item:hover { border-color: var(--kd-accent); }
+.sets-item[aria-current="true"] { border-color: var(--kd-accent); box-shadow: 0 0 0 1px var(--kd-accent) inset; background: var(--kd-accent-soft); }
+.sets-item__name { font-weight: 600; }
+.sets-item__meta { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; color: var(--kd-text-2); font-size: var(--kd-fs-sm); }
+.sets-detail { display: grid; gap: var(--kd-sp-3); min-inline-size: 0; }
+.sets-head { display: flex; flex-wrap: wrap; gap: var(--kd-sp-2) var(--kd-sp-3); align-items: center; }
+.sets-head h2 { font-size: var(--kd-fs-lg); margin: 0; }
+.sets-head__actions { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: var(--kd-sp-2); align-items: center; }
+.sets-public { display: inline-flex; gap: var(--kd-sp-2); align-items: center; }
+.sets-table td { vertical-align: top; }
+.sets-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.sets-pager { margin-block-start: var(--kd-sp-2); }
+.sets-picker__bar { display: flex; flex-wrap: wrap; gap: var(--kd-sp-2); margin-block-end: var(--kd-sp-2); }
+.sets-picker__bar > input { flex: 1 1 200px; }
+.sets-picker__bar > select { inline-size: auto; }
+.sets-picker__list { list-style: none; margin: 0; padding: 0; max-block-size: 46vh; overflow: auto; display: grid; gap: 2px; }
+.sets-picker__list li { display: flex; gap: var(--kd-sp-2); align-items: flex-start; padding: 4px 0; border-block-end: 1px solid var(--kd-border-2); }
+.sets-picker__list .ant-checkbox-wrapper { align-items: flex-start; flex: 1 1 auto; min-inline-size: 0; }
+@media (width < 1024px) {
+  .sets-split { grid-template-columns: minmax(0, 1fr); }
+  .sets-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+}
+@media (width < 600px) { .sets-head__actions { margin-inline-start: 0; } }

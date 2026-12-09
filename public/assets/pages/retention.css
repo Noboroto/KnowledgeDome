@@ -1,0 +1,14 @@
+/* S-36 Hạn lưu trữ + dọn thủ công */
+.rt-grid {
+  display: grid; gap: var(--kd-sp-4); align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  @media (width < 1024px) { grid-template-columns: minmax(0, 1fr); }
+}
+.rt-axis {
+  margin: 0; padding: var(--kd-sp-3) var(--kd-sp-4);
+  border: 1px solid var(--kd-border-2); border-radius: var(--kd-r-md);
+  & > legend { padding-inline: var(--kd-sp-1); font-weight: 600; }
+}
+.rt-months input { inline-size: 7em; }
+.rt-scope-title { margin: 0; font-size: var(--kd-fs-md); }
+.rt-dlg-list { margin: var(--kd-sp-2) 0; padding-inline-start: 1.2em; display: grid; gap: 2px; }

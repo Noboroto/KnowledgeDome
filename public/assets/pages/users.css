@@ -1,0 +1,43 @@
+/* S-31 Tài khoản và quyền — cả hai tab vừa một màn 1440×900 */
+.us-search { inline-size: min(300px, 100%); }
+.us-create { margin-block-end: var(--kd-sp-4); }
+.us-scopes { display: flex; flex-wrap: wrap; gap: var(--kd-sp-1); }
+.us-scopes { min-inline-size: 0; }
+/* tag phạm vi dài cắt bằng "…" (tên đầy đủ ở title), không tràn sang cột trạng thái */
+.us-scope { display: inline-flex; align-items: center; gap: 0; max-inline-size: 100%; min-inline-size: 0; }
+.us-scope .ant-tag { margin-inline-end: 0; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.us-scope .ant-btn { flex: none; }
+.us-status { display: inline-flex; align-items: center; gap: var(--kd-sp-1); flex-wrap: wrap; }
+.us-actions { display: flex; gap: var(--kd-sp-1); flex-wrap: nowrap; }
+@media (width < 1024px) { .us-actions { flex-wrap: wrap; } }
+.us-lock { display: inline-flex; align-items: center; gap: 4px; }
+
+/* Tab Vai: dải chọn vai nằm ngang phía trên, chi tiết chiếm trọn bề ngang */
+.us-roles-bar { margin-block-end: var(--kd-sp-3); align-items: flex-start; }
+.us-roles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--kd-sp-1); flex: 1 1 0; min-inline-size: 0; }
+.us-role {
+  display: inline-flex; align-items: center; gap: var(--kd-sp-2); min-block-size: var(--kd-control-h);
+  padding: 2px var(--kd-sp-3); border-radius: var(--kd-r-md); border: 1px solid var(--kd-border-2);
+  color: inherit; text-decoration: none; font-size: var(--kd-fs-sm);
+  &:hover { background: var(--kd-surface-2); }
+  &.is-on { border-color: var(--kd-primary); background: var(--kd-primary-soft); }
+  & .ant-tag { margin-inline-end: 0; }
+}
+.us-note { margin: 0; }
+/* fieldset mặc định có min-inline-size: min-content ⇒ tràn ngang ở 360px */
+.us-group {
+  margin: 0; min-inline-size: 0; padding: var(--kd-sp-2) var(--kd-sp-4) var(--kd-sp-3);
+  border: 1px solid var(--kd-border-2); border-radius: var(--kd-r-md);
+  display: grid; gap: var(--kd-sp-2);
+  & > legend { padding-inline: var(--kd-sp-1); font-weight: 600; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  &.us-group--danger { border-color: var(--kd-err-fg); }
+}
+.us-perms {
+  list-style: none; margin: 0; padding: 0; display: grid; gap: 2px var(--kd-sp-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+.us-perm { font-size: var(--kd-fs-sm); min-inline-size: 0; }
+.us-when { white-space: nowrap; font-size: var(--kd-fs-sm); }
+/* hai dòng tên đăng nhập + họ tên gọn lại để 10 tài khoản vừa một màn 1440×900 */
+.us-acct { line-height: 1.3; }
+.us-acct .kd-muted { font-size: var(--kd-fs-sm); }

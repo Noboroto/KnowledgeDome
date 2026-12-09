@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <title>Bộ VCNV — KnowledgeDome</title>
+  <link rel="stylesheet" href="lib/antd/antd-6.7.3.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/pages/vcnv-sets.css">
+  <script src="assets/vi.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="mock/admin-data.js"></script>
+  <script src="assets/admin-ui.js"></script>
+</head>
+<body class="kd-fam-admin">
+  <main id="kd-main" class="kd-content">
+    <h1 class="kd-sr-only">Bộ VCNV</h1>
+    <div class="kd-metric-strip" id="vc-metrics" aria-label="Chỉ số bộ VCNV"></div>
+    <div class="kd-toolbar" role="toolbar" aria-label="Tìm bộ VCNV">
+      <input id="f-text" type="search" class="ant-input ant-input-outlined ant-input-css-var vc-search" aria-label="Tìm theo tên bộ hoặc từ khoá">
+      <div id="f-state"></div>
+      <div class="kd-toolbar__actions">
+        <button type="button" class="ant-btn ant-btn-primary ant-btn-color-primary ant-btn-variant-solid" id="btn-create"><span class="ant-btn-icon" data-icon="plus"></span><span data-s="create"></span></button>
+      </div>
+    </div>
+    <div class="vc-split" id="vc-body" aria-live="polite"></div>
+  </main>
+  <script src="assets/pages/vcnv-sets.js"></script>
+</body>
+</html>

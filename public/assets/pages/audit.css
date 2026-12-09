@@ -1,0 +1,18 @@
+/* S-35 Nhật ký thao tác */
+.au-head { margin-block-end: var(--kd-sp-3); display: grid; gap: var(--kd-sp-2); padding-block: var(--kd-sp-3); }
+.au-door { align-items: center; }
+.au-contest { inline-size: min(280px, 100%); }
+/* Năm ô lọc + hàng nút trên một hàng ở khung tham chiếu; co dần khi hẹp */
+.au-filters {
+  display: grid; gap: var(--kd-sp-3); align-items: end;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) repeat(2, minmax(0, 1.1fr)) auto;
+  @media (width < 1280px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (width < 600px) { grid-template-columns: minmax(0, 1fr); }
+}
+.au-filters__actions { display: flex; gap: var(--kd-sp-2); align-items: center; }
+.au-nowrap { white-space: nowrap; font-size: var(--kd-fs-sm); }
+.au-expired { white-space: nowrap; }
+/* một dòng nhật ký một hàng ở ≥1024px: chữ dài cắt "…", tên đầy đủ ở title */
+@media (width >= 1024px) {
+  .au-obj > span, .au-act { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}

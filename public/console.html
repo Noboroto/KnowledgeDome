@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <title>Bàn điều khiển trận — KnowledgeDome</title>
+  <link rel="stylesheet" href="lib/antd/antd-6.7.3.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/pages/console.css">
+  <script src="assets/vi.js"></script>
+  <script src="assets/app.js"></script>
+  <!-- Vai giữ PERM-045: bàn điều khiển được nạp dữ liệu có đáp án và dữ liệu vận hành -->
+  <script src="mock/admin-data.js"></script>
+  <script src="mock/ops-data.js"></script>
+</head>
+<body class="kd-fam-ops" data-back-href="match-lobby.html">
+  <div class="cs-page">
+    <header class="kd-opsbar cs-bar" id="cs-bar">
+      <div class="cs-bar__dyn" id="cs-bar-dyn"></div>
+      <div class="cs-bar__tail" id="cs-bar-tail"></div>
+    </header>
+    <div class="cs-alerts" id="cs-alerts" role="status" aria-live="polite"></div>
+    <main id="kd-main" class="kd-console cs-console" tabindex="-1">
+      <section class="kd-panel kd-area-clock" id="cs-clock-panel">
+        <div class="kd-panel__head" id="cs-clock-head"></div>
+        <div class="kd-panel__body">
+          <div class="kd-clock" id="cs-clock" role="timer" aria-labelledby="cs-clock-head">
+            <div class="kd-clock__bar"><span class="kd-clock__fill"></span></div>
+            <span class="kd-clock__num" data-clock-text>—</span>
+            <span class="kd-clock__label" id="cs-clock-label"></span>
+          </div>
+        </div>
+      </section>
+      <section class="kd-panel kd-area-verdict" id="cs-verdict"></section>
+      <section class="kd-panel kd-area-ctrl" id="cs-ctrl"></section>
+      <section class="kd-panel kd-area-stage" id="cs-stage"></section>
+      <section class="kd-panel kd-area-queue" id="cs-queue"></section>
+      <section class="kd-panel kd-area-score" id="cs-score"></section>
+    </main>
+  </div>
+  <aside class="cs-drawer" id="cs-drawer" role="dialog" aria-modal="false" aria-labelledby="cs-drawer-title" hidden></aside>
+  <script src="assets/pages/console.js"></script>
+</body>
+</html>

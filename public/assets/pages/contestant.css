@@ -1,0 +1,182 @@
+/* ============================================================================
+   S-05 Màn thi đấu của thí sinh — họ Thi đấu.
+   base.css đã tắt MỌI transition/animation dưới .kd-fam-play; trang này không
+   thêm chuyển động nào. Khung tham chiếu 1440×900: ba vùng vừa một màn, mỗi
+   vùng tự cuộn nội bộ khi tràn. Dưới 1024px trang cuộn dọc bình thường.
+   ========================================================================== */
+
+.ct-body { display: flex; flex-direction: column; }
+@media (width >= 1024px) and (height >= 600px) {
+  .ct-body { block-size: calc(100dvh - var(--kd-demobar-h)); overflow: hidden; }
+  .ct-main { flex: 1 1 auto; min-block-size: 0; }
+}
+
+/* ------------------------------------------------------------ thanh trên -- */
+.ct-top {
+  position: sticky; top: 0; z-index: var(--kd-z-header); flex: none;
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--kd-sp-2) var(--kd-sp-4);
+  min-block-size: var(--kd-header-h); padding: var(--kd-sp-2) var(--kd-sp-4);
+  background: var(--kd-surface); border-block-end: 1px solid var(--kd-border-2);
+  & .ct-top__brand { display: inline-flex; align-items: center; gap: var(--kd-sp-2); font-weight: 800; }
+  & .ct-top__logo {
+    display: grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: 8px;
+    background: var(--kd-primary); color: var(--kd-on-primary); font-size: 14px;
+  }
+  & .ct-top__match { display: grid; min-width: 0; line-height: 1.25; }
+  & .ct-top__name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-inline-size: 32ch; }
+  & .ct-top__me { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+  & .ct-top__score { font-weight: 800; font-size: var(--kd-fs-xl); font-variant-numeric: tabular-nums; }
+  & .ct-top__score[data-sign="neg"] { color: var(--kd-err-fg); }
+  & .ct-top__enter { min-block-size: 40px; }
+  /* laptop: bỏ chữ thương hiệu để thanh trên giữ một dòng — chiều cao dành cho khung câu hỏi */
+  @media (width < 1280px) {
+    column-gap: var(--kd-sp-3);
+    & .ct-top__brand-text, & .ct-top__mode { display: none; }
+    /* nhãn điểm vẫn cho trình đọc màn hình đọc, chỉ ẩn khỏi mắt */
+    & .ct-top__score-label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+  @media (width < 600px) {
+    & .ct-top__brand-text, & .ct-top__mode { display: none; }
+  }
+}
+
+/* --------------------------------------------------------------- bố cục -- */
+.ct-main {
+  display: grid; gap: var(--kd-sp-3); padding: var(--kd-sp-3);
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 26vw, 380px);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "stage action" "stage score";
+  &[inert] { visibility: hidden; } /* che ≠ đổi: dữ liệu vẫn dựng bên dưới, chỉ không lộ */
+}
+.ct-area-stage { grid-area: stage; min-block-size: 0; overflow: auto; display: flex; flex-direction: column; gap: var(--kd-sp-3); }
+.ct-area-action { grid-area: action; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--kd-sp-3); align-content: start; min-inline-size: 0; }
+.ct-area-score { grid-area: score; min-block-size: 0; overflow: auto; }
+@media (width < 768px) {
+  .ct-main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "action" "stage" "score";
+  }
+}
+
+.ct-card {
+  display: grid; gap: var(--kd-sp-3); min-width: 0;
+  padding: var(--kd-sp-4); border-radius: var(--kd-r-lg);
+  background: var(--kd-surface); border: 1px solid var(--kd-border-2);
+}
+.ct-card__title { font-size: var(--kd-fs-lg); font-weight: 700; }
+.ct-note { color: var(--kd-text-2); font-size: var(--kd-fs-sm); }
+.ct-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kd-sp-2); }
+.ct-event { color: var(--kd-text-2); font-size: var(--kd-fs-sm); margin-block-start: auto; }
+.ct-event time { font-family: var(--font-mono); margin-inline-end: var(--kd-sp-2); }
+
+/* Thông điệp trạng thái của ghế (vùng thao tác khi không có nút) */
+.ct-msg {
+  display: grid; gap: var(--kd-sp-2); justify-items: center; text-align: center;
+  padding: var(--kd-sp-5) var(--kd-sp-4); border-radius: var(--kd-r-lg);
+  background: var(--kd-surface); border: 1px dashed var(--kd-border);
+  color: var(--kd-text-2); font-weight: 600;
+  & .ct-msg__icon { font-size: 28px; color: var(--kd-text-3); }
+  &[data-tone="ok"] { border-style: solid; border-color: var(--kd-ok-fg); color: var(--kd-ok-fg); & .ct-msg__icon { color: inherit; } }
+  &[data-tone="err"] { border-style: solid; border-color: var(--kd-err-fg); color: var(--kd-err-fg); & .ct-msg__icon { color: inherit; } }
+  &[data-tone="info"] { border-style: solid; border-color: var(--kd-info-fg); color: var(--kd-info-fg); & .ct-msg__icon { color: inherit; } }
+}
+
+/* ------------------------------------------------------- câu hỏi + đồng hồ -- */
+.ct-media {
+  aspect-ratio: auto !important; block-size: clamp(96px, 22vh, 240px);
+  display: grid; place-items: center; align-content: center; gap: var(--kd-sp-2);
+  font-weight: 600;
+  & .anticon { font-size: 32px; }
+}
+.ct-area-stage .kd-vcnv { grid-template-columns: minmax(0, 3fr) minmax(140px, 1.3fr); }
+@media (width < 768px) { .ct-area-stage .kd-vcnv { grid-template-columns: minmax(0, 1fr); } }
+.ct-obstacle { font-weight: 800; letter-spacing: 0.04em; }
+
+/* ----------------------------------------------------------------- chuông -- */
+.ct-area-action .kd-buzzer.ct-buzzer { inline-size: min(100%, clamp(160px, 22vw, 260px)); margin-inline: auto; }
+.kd-buzzer[aria-disabled="true"] { cursor: default; }
+.kd-buzzer[aria-disabled="true"]:active { filter: none; }
+.ct-buzzer-wrap { display: grid; min-inline-size: 0; gap: var(--kd-sp-2); justify-items: center; text-align: center; }
+.ct-buzzer-sub { font-size: var(--kd-fs-sm); color: var(--kd-text-2); }
+/* "Mở chướng ngại vật" là CHUÔNG (QĐ-023) — cùng trạng thái màu, khung chữ nhật */
+.kd-buzzer.ct-cnv {
+  inline-size: 100%; aspect-ratio: auto; border-radius: var(--kd-r-lg);
+  min-block-size: 72px; grid-auto-flow: column; justify-content: center; gap: var(--kd-sp-2);
+  font-size: var(--kd-fs-lg);
+  & .kd-buzzer__icon { font-size: 1.4em; }
+  &[data-state="open"] { background: var(--kd-err-solid); border-color: var(--kd-err-fg); color: #fff; }
+}
+
+/* ------------------------------------------------------- ô nhập đáp án -- */
+.ct-answer {
+  display: flex; gap: var(--kd-sp-2); align-items: stretch;
+  & .ct-answer__field { flex: 1 1 auto; min-width: 0; min-block-size: var(--kd-touch-min); display: inline-flex; align-items: center; }
+  & .ct-answer__field .ant-input { font-size: var(--kd-fs-lg); }
+  & .ct-answer__send { min-block-size: var(--kd-touch-min); min-inline-size: 96px; }
+}
+.ct-receipt { font-size: var(--kd-fs-sm); color: var(--kd-text-2); min-block-size: 1.5em; }
+.ct-receipt strong { color: var(--kd-text); }
+
+/* --------------------------------------- chọn hàng ngang / gói / NSHV -- */
+.ct-picks { display: flex; flex-wrap: wrap; gap: var(--kd-sp-2); }
+.ct-picks .ant-btn { min-block-size: var(--kd-touch-min); min-inline-size: 132px; }
+.ct-picks .ant-btn[aria-pressed="true"] { font-weight: 700; }
+.ct-lock { font-size: var(--kd-fs-sm); }
+.ct-star.ant-btn { inline-size: 100%; min-block-size: var(--kd-touch-min); white-space: normal; block-size: auto; padding-block: var(--kd-sp-2); }
+
+.ct-steps { display: flex; flex-wrap: wrap; gap: var(--kd-sp-2); list-style: none; margin: 0; padding: 0; }
+.ct-step {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: var(--kd-sp-2) var(--kd-sp-3); border-radius: var(--kd-r-md);
+  border: 1px solid var(--kd-border); background: var(--kd-surface-2);
+  font-weight: 700; font-variant-numeric: tabular-nums;
+  &[data-st="current"] { border-color: var(--kd-primary-text); box-shadow: 0 0 0 1px var(--kd-primary-text) inset; }
+  &[data-st="done"] { color: var(--kd-text-3); }
+  & .ct-step__star { color: var(--kd-warn-fg); }
+  & .ct-step__tag { font-weight: 600; font-size: var(--kd-fs-xs); color: var(--kd-text-2); }
+}
+
+/* Bài làm công khai (chỉ khi admin đã bấm hiển thị) */
+.ct-subs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--kd-sp-2); }
+.ct-subs > li {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--kd-sp-2); align-items: center;
+  padding: var(--kd-sp-2) var(--kd-sp-3); border-radius: var(--kd-r-md);
+  background: var(--kd-surface-2); border: 1px solid var(--kd-border-2);
+}
+.ct-subs__text { font-weight: 700; overflow-wrap: anywhere; }
+
+/* ------------------------------------------------------------- bảng điểm -- */
+.ct-score-head { display: grid; gap: 2px; margin-block-end: var(--kd-sp-2); }
+.ct-score-head h2 { font-size: var(--kd-fs-lg); }
+.kd-seat.ct-seat--me { outline: 2px solid var(--kd-primary-text); outline-offset: -1px; }
+
+/* --------------------------------------------- phòng chờ / vào trận -- */
+.ct-lobby { justify-items: start; }
+.ct-lobby .ct-enter.ant-btn { min-block-size: 48px; padding-inline: var(--kd-sp-6); font-size: var(--kd-fs-lg); }
+
+/* -------------------------------------------- banner tạm dừng (QĐ-115) -- */
+/* Che TOÀN BỘ màn thí sinh, KHÔNG CHỮ (STATE-040): chỉ một biểu tượng. */
+.ct-pause {
+  position: fixed; inset: 0 0 var(--kd-demobar-h) 0; z-index: calc(var(--kd-z-demobar) - 1);
+  display: grid; place-items: center;
+  background: var(--kd-bg); color: var(--kd-text-3);
+  font-size: clamp(72px, 14vw, 180px);
+}
+
+/* Banner kết nối (STATE-034): thuần thông tin, không chặn thao tác */
+#ct-conn { flex: none; }
+
+/* -------------------------------------- công cụ demo trong thanh demo -- */
+.ct-demox {
+  flex: none; display: flex; align-items: center; gap: 6px;
+  & label { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  & select {
+    min-block-size: 32px; max-inline-size: 150px; padding: 0 4px; border-radius: var(--kd-r-sm);
+    border: 1px solid rgb(255 255 255 / 0.25); background: #2a2440; color: inherit; font-size: var(--kd-fs-sm);
+  }
+  & .kd-demobar__btn { text-decoration: none; display: inline-flex; align-items: center; }
+  & .ct-demox__act { border-color: #c9a227; }
+  @media (width < 1280px) { & .ct-demox__lbl { display: none; } }
+  @media (width < 768px) { & label { display: none; } }
+}

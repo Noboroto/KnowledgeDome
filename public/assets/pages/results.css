@@ -1,0 +1,52 @@
+/* S-28 / S-29 Kết quả, biên bản, xuất */
+.rs-layout {
+  display: grid; gap: var(--kd-sp-4); align-items: start;
+  grid-template-columns: minmax(200px, 240px) minmax(0, 1fr);
+  @media (width < 1024px) { grid-template-columns: minmax(0, 1fr); }
+}
+.rs-main { min-width: 0; }
+.rs-runs__group { display: grid; gap: var(--kd-sp-1); margin-block-end: var(--kd-sp-3); }
+.rs-runs__group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.rs-run {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--kd-sp-1) var(--kd-sp-2);
+  padding: var(--kd-sp-2); border-radius: var(--kd-r-md); border: 1px solid transparent; color: inherit; text-decoration: none;
+  &:hover { background: var(--kd-surface-2); }
+  &.is-on { border-color: var(--kd-primary); background: var(--kd-primary-soft); }
+}
+@media (width < 1024px) {
+  .rs-runs { display: flex; flex-wrap: wrap; gap: var(--kd-sp-3); }
+  .rs-runs > h2 { flex: 1 1 100%; margin: 0; }
+}
+.rs-result {
+  display: grid; gap: var(--kd-sp-4); align-items: start;
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+  @media (width < 1024px) { grid-template-columns: minmax(0, 1fr); }
+}
+.rs-facts {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--kd-sp-2) var(--kd-sp-4); margin: 0;
+  & dt { color: var(--kd-text-2); font-size: var(--kd-fs-sm); }
+  & dd { margin: 0; font-weight: 600; }
+}
+.rs-note { display: flex; gap: var(--kd-sp-2); align-items: flex-start; margin-block-start: var(--kd-sp-3); }
+.rs-report { display: grid; gap: var(--kd-sp-4); }
+.rs-block { display: grid; gap: var(--kd-sp-2); }
+.rs-block__head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--kd-sp-2) var(--kd-sp-4);
+  padding-block-end: var(--kd-sp-1); border-block-end: 2px solid var(--kd-border);
+  & h3 { margin: 0; font-size: var(--kd-fs-lg); }
+}
+.rs-field { display: inline-flex; align-items: center; gap: 6px; }
+.rs-revert > td { background: var(--kd-warn-bg); }
+.rs-export {
+  display: grid; gap: var(--kd-sp-4); align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+.rs-runs-inline { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--kd-sp-1); }
+.rs-runs-inline li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kd-sp-2); }
+
+/* Bản in biên bản: khung ứng dụng đã bỏ ở assets/print.css; ở đây chỉ dàn lại nội dung */
+@media print {
+  .rs-layout { display: block; }
+  .rs-report { border: 0; padding: 0; }
+  .rs-block { break-inside: avoid-page; }
+}
