@@ -19,7 +19,7 @@
 
 ## Phạm vi
 
-EPIC-008 phủ **toàn bộ bề mặt mà một thí sinh chạm vào trong một trận đang chạy**: nút chuông chỉ nhận click chuột và tự khoá trong lần bấm đầu, nút gửi đáp án sống tới hạn chót với ngữ nghĩa bản-cuối-thắng, ô nhập Tăng tốc không khoá sau lần trả lời đầu, bảng điểm realtime của **tất cả** các ghế gồm cả điểm âm, ba trạng thái của nút chọn hàng ngang ở mode nhập liệu, một-đường-vào-cho-mỗi-mode của chọn hàng ngang · Ngôi sao hy vọng · chọn gói câu Về đích, ranh giới đáp án không bao giờ tới máy thí sinh trước mốc câu khép, khôi phục sau mất kết nối giữa câu, và hai quy ước giao diện xuyên suốt — không render control ở trạng thái không hợp lệ, và không chặn gửi lại trừ khoá theo luật chơi.
+EPIC-008 phủ **toàn bộ bề mặt mà một thí sinh chạm vào trong một trận đang chạy**: nút chuông chỉ nhận cú nhấn chuột và tự khoá trong lần bấm đầu, nút gửi đáp án sống tới hạn chót với ngữ nghĩa bản-cuối-thắng, ô nhập Tăng tốc không khoá sau lần trả lời đầu, bảng điểm realtime của **tất cả** các ghế gồm cả điểm âm, ba trạng thái của nút chọn hàng ngang ở mode nhập liệu, một-đường-vào-cho-mỗi-mode của chọn hàng ngang · Ngôi sao hy vọng · chọn gói câu Về đích, ranh giới đáp án không bao giờ tới máy thí sinh trước mốc câu khép, khôi phục sau mất kết nối giữa câu, và hai quy ước giao diện xuyên suốt — không render control ở trạng thái không hợp lệ, và không chặn gửi lại trừ khoá theo luật chơi.
 
 Actor chính: **ACTOR-003 thí sinh**. Journey: **JOURNEY-004 — Vào phòng**, **JOURNEY-005 — Thi đấu**, **JOURNEY-006 — Xử lý sự cố** *(nhánh mất kết nối)*.
 
@@ -29,15 +29,15 @@ Actor chính: **ACTOR-003 thí sinh**. Journey: **JOURNEY-004 — Vào phòng**,
 
 ## User Scenarios & Testing *(mandatory)*
 
-### US-001 — Chuông chỉ nhận click chuột và tự khoá trong lần bấm đầu (Priority: P1)
+### US-001 — Chuông chỉ nhận cú nhấn chuột và tự khoá trong lần bấm đầu (Priority: P1)
 
 - **Title**: Không tồn tại phím nào phát được tín hiệu chuông
 - **Actor**: ACTOR-003 thí sinh
-- **Intent**: Giành quyền trả lời bằng đúng một cú click chuột, và không bao giờ phát nhầm tín hiệu vì một phím lỡ tay trong lúc đang gõ đáp án.
+- **Intent**: Giành quyền trả lời bằng đúng một cú nhấn chuột, và không bao giờ phát nhầm tín hiệu vì một phím lỡ tay trong lúc đang gõ đáp án.
 - **User value**: Thí sinh gõ đáp án bằng cả hai tay mà không phải sợ chạm nhầm; và một cú click run tay không biến thành hai tín hiệu.
 - **Priority**: P1
 - **Priority rationale**: Chuông là **đường giành quyền duy nhất** ở ba vòng và là đường **duy nhất** mở Chướng ngại vật. Gán một phím tắt cho nó — kể cả rồi bỏ qua — biến mọi ô nhập đáp án thành một cái bẫy; và khoá muộn *(sau khi gửi thay vì trước khi gửi)* cho phép một ghế phát hai tín hiệu cho cùng một câu.
-- **Independent test**: Ở một câu Khởi động lượt chung đang mở cửa sổ chuông, thử lần lượt mọi phím và tổ hợp phím thông dụng và xác nhận **không tín hiệu nào** được tạo; rồi click chuột một lần và xác nhận nút chuyển sang khoá **trước** khi yêu cầu rời máy; click lần thứ hai và xác nhận không có tín hiệu thứ hai. Sang câu kế và xác nhận nút đã mở lại.
+- **Independent test**: Ở một câu Khởi động lượt chung đang mở cửa sổ chuông, thử lần lượt mọi phím và tổ hợp phím thông dụng và xác nhận **không tín hiệu nào** được tạo; rồi nhấn chuột một lần và xác nhận nút chuyển sang khoá **trước** khi yêu cầu rời máy; click lần thứ hai và xác nhận không có tín hiệu thứ hai. Sang câu kế và xác nhận nút đã mở lại.
 - **Related PRD requirements**: PRD-REQ-064
 - **Related game rules**: `GR-034` *(toàn bộ bảng)*, `GR-003` C5, C6, `GR-009` §Điều kiện, C9, C10, `GR-032` §Bấm trùng · `INV-005`, `INV-006`
 - **Related journey**: JOURNEY-005
@@ -287,10 +287,10 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 
 ### Functional Requirements
 
-#### Nhóm A — Chuông chỉ nhận click chuột và tự khoá (US-001)
+#### Nhóm A — Chuông chỉ nhận cú nhấn chuột và tự khoá (US-001)
 
-- **FR-001**: Nút chuông MUST chỉ nhận **click chuột**. Hệ thống MUST NOT gán **bất kỳ** phím hay tổ hợp phím nào cho chuông — yêu cầu là *"không tồn tại phím nào được gán"*, MUST NOT hiện thực bằng cách gán rồi bỏ qua sự kiện. *(US-001 · PRD-REQ-064 · GR-034 §Điều kiện, C1, C3 · AC-001, AC-002)*
-- **FR-002**: Nút *"Mở chướng ngại vật"* MUST được xếp là **chuông**, nên MUST chỉ nhận click chuột, MUST tự khoá khi bấm, và MUST NOT có dialog phía thí sinh. *(US-001, US-005 · PRD-REQ-064, PRD-REQ-068 · GR-034 §Điều kiện, C2, GR-009 §Điều kiện · AC-009)*
+- **FR-001**: Nút chuông MUST chỉ nhận **cú nhấn chuột** và MUST phát tín hiệu tại **cú nhấn xuống** nút chính, không chờ cú nhả (`QĐ-164`). Hệ thống MUST NOT gán **bất kỳ** phím hay tổ hợp phím nào cho chuông — yêu cầu là *"không tồn tại phím nào được gán"*, MUST NOT hiện thực bằng cách gán rồi bỏ qua sự kiện. *(US-001 · PRD-REQ-064 · GR-034 §Điều kiện, C1, C3 · AC-001, AC-002)*
+- **FR-002**: Nút *"Mở chướng ngại vật"* MUST được xếp là **chuông**, nên MUST chỉ nhận cú nhấn chuột, MUST tự khoá khi bấm, và MUST NOT có dialog phía thí sinh. *(US-001, US-005 · PRD-REQ-064, PRD-REQ-068 · GR-034 §Điều kiện, C2, GR-009 §Điều kiện · AC-009)*
 - **FR-003**: Nút chuông MUST tự khoá **ngay trong lần bấm đầu, ở giao diện, TRƯỚC khi tín hiệu rời máy**, để một ghế MUST NOT phát được quá một tín hiệu chuông đang **chờ xử lý** tại một thời điểm. Khoá này MUST chỉ phục vụ việc chống một cú bấm thành hai tín hiệu, MUST NOT bị dùng làm cơ chế đánh dấu *"ghế đã tiêu lượt"* — hai mục đích khác nhau. *(US-001 · PRD-REQ-064 · GR-034 §Bấm trùng, STATE-028 · AC-004)*
 - **FR-004**: Điều kiện **gỡ khoá** MUST theo loại nút. Với **nút chuông thường** *(Khởi động lượt chung · cướp quyền Về đích · Câu hỏi phụ)*: khoá gắn với **một câu**, và khi câu kết thúc hệ thống MUST gỡ khoá cho mọi ghế. Với **nút *"Mở chướng ngại vật"***: khoá MUST chỉ trở thành **vĩnh viễn trong lần chạy vòng** khi tín hiệu của ghế đó đã đi qua một phán quyết **Đúng** hoặc **Sai**; khi tín hiệu bị admin **từ chối** hoặc bị chấm **Huỷ kết quả**, hệ thống MUST **mở lại** nút cho ghế đó và ghế MUST bấm lại được trong cùng vòng. *(US-001 · PRD-REQ-064 · GR-034 §Bấm trùng, GR-009 C6b, C8, GR-032 §Kích hoạt tay, STATE-028 §Ra · QĐ-061 · AC-010, AC-009a, AC-009b)*
 - **FR-004a**: Số lần một ghế được **chấm** cho tín hiệu *"Mở chướng ngại vật"* trong một lần chạy vòng MUST là **tối đa một** phán quyết Đúng/Sai — cơ chế *"một lần đoán, sai thì loại"* của luật gốc MUST đếm theo **phán quyết**, MUST NOT đếm theo **cú bấm**. Hệ thống MUST NOT cần một khoá riêng để cưỡng chế điều này: chấm **Đúng** kết thúc vòng và chấm **Sai** đặt cờ *bị loại*, và cả hai đều đã làm nút biến mất. *(US-001 · PRD-REQ-064 · GR-009 C6, C9, C10, GR-010, STATE-022 · AC-009a, AC-011, AC-012)*
@@ -438,7 +438,7 @@ Liệt kê theo tám nhóm mà lệnh gọi yêu cầu. Mỗi mục ghi **hành 
 
 ### Key Entities
 
-- **Chuông**: Tín hiệu thí sinh phát để **giành quyền trả lời**. Chỉ nhận click chuột, không phím tắt, tự khoá ngay khi bấm ở giao diện trước khi gửi. Nút *"Mở chướng ngại vật"* thuộc loại này. *(TERM-025, `GR-034`, `STATE-028`)*
+- **Chuông**: Tín hiệu thí sinh phát để **giành quyền trả lời**. Chỉ nhận cú nhấn chuột, phát tại cú nhấn xuống, không phím tắt, tự khoá ngay khi bấm ở giao diện trước khi gửi. Nút *"Mở chướng ngại vật"* thuộc loại này. *(TERM-025, `GR-034`, `STATE-028`)*
 - **Nguyên tắc hai trục**: Quy tắc phái sinh dùng cho **mọi** cơ chế có nhiều tín hiệu từ cùng một ghế. Trục **giành quyền** *(ai được làm)* lấy tín hiệu **đầu tiên**; trục **nội dung** *(làm ra cái gì)* lấy bản **cuối cùng**. Gặp một cơ chế mới thì hỏi nó thuộc trục nào rồi suy ra. *(`GR-003`, `GR-006`, `GR-007`, `GR-015`, `GR-017`, `GR-018`, `GR-020`)*
 - **Bản được ghi nhận**: Bản gửi hợp lệ **cuối cùng trước mốc đóng** của một ghế cho một câu, ở **mọi vai** kể cả người cướp quyền. Mốc đóng là `hạn chót` ở mọi ca, **trừ người cướp quyền Về đích** — ca này không có `hạn chót` riêng nên mốc đóng là **cú bấm chấm của admin**. Khác hẳn **lịch sử các bản đã gửi** — thứ không bao giờ bị xoá và chỉ dùng để admin xem lại. *(`GR-006`, `GR-015`, `GR-018`, `GR-020`, `INV-001`)*
 - **Mốc xếp hạng**: Server-received timestamp của **bản cuối hợp lệ**, dùng riêng ở Tăng tốc. Nó **không** dời khi bản mới trùng nội dung bản trước sau khi trim. *(TERM-037, `GR-015`)*
@@ -560,11 +560,11 @@ Không có.
 
 > Mọi kịch bản đều giả định **một** phiên admin đang giữ quyền điều khiển (`GR-026` §Đồng thời) và mọi mốc thời gian đều là **server time** (`INV-004`). Phần *concurrency outcome* chỉ nói về tín hiệu của **thí sinh**.
 
-#### Nhóm A — Chuông chỉ nhận click chuột và tự khoá (US-001)
+#### Nhóm A — Chuông chỉ nhận cú nhấn chuột và tự khoá (US-001)
 
 **AC-001** — *US*: US-001 · *FR*: FR-001, FR-003, FR-033 · *GR*: `GR-034` C1, `GR-003` C1, C2
 **Given** một trận official mode sân khấu đang ở Khởi động lượt chung, admin đã bấm hiển thị câu nên **cửa sổ chuông đang mở**, chưa ghế nào bấm, nút chuông của ghế 3 đang ở trạng thái sống, điểm của bốn ghế lần lượt là `10 · 0 · 20 · −5`,
-**When** thí sinh ghế 3 **click chuột** vào nút chuông,
+**When** thí sinh ghế 3 **nhấn chuột xuống** nút chuông,
 **Then** một tín hiệu chuông rời máy kèm server timestamp; nút chuông của ghế 3 chuyển sang **khoá ngay tại cú bấm, trước khi tín hiệu rời máy**; tín hiệu vào hàng đợi **không chặn** và được tính ngay; điểm của cả bốn ghế **không đổi** — giành quyền chưa phải phán quyết; và lịch sử tín hiệu ghi thêm đúng một dòng.
 
 **AC-002** — *US*: US-001 · *FR*: FR-001 · *GR*: `GR-034` C3
@@ -1130,7 +1130,7 @@ Không có.
 
 Những giả định dưới đây là **giá trị mặc định hợp lý cho chi tiết KHÔNG quan trọng** theo Nguyên tắc III của constitution. Chi tiết quan trọng mà nguồn im lặng đã được đánh dấu ở §Open Questions thay vì đặt vào đây.
 
-- **Máy thí sinh là một trình duyệt hiện đại có chuột hoặc thiết bị trỏ tương đương.** Yêu cầu *"chuông chỉ nhận click chuột"* giả định tồn tại một thiết bị trỏ; nguồn không nói tới cảm ứng, và spec này không mở rộng sang đó.
+- **Máy thí sinh là một trình duyệt hiện đại có chuột hoặc thiết bị trỏ tương đương.** Yêu cầu *"chuông chỉ nhận cú nhấn chuột"* giả định tồn tại một thiết bị trỏ; nguồn không nói tới cảm ứng, và spec này không mở rộng sang đó.
 - **Máy thí sinh chạy ở chế độ toàn màn hình trong trận.** Đây là tiền đề của lập luận `QĐ-072` về `Esc`, tuy nguồn không phát biểu nó thành một requirement riêng.
 - **Một thí sinh ngồi đúng một ghế trong một trận, và một phiên đăng nhập tương ứng đúng một ghế.** Nguồn mô tả *"ghế"* như đơn vị của mọi cờ và mọi tín hiệu; ca một người điều khiển hai ghế không được nguồn nhắc tới và nằm ngoài spec này.
 - **Cấu hình mode trả lời và cờ *hiện đáp án sau khi chấm* đã được chốt trước cú bấm bắt đầu trận** và **không đổi giữa trận** — mode ở cấp contest, cờ được chụp vào trận lúc start. Spec này không đặc tả hành vi khi hai giá trị đó đổi giữa chừng.

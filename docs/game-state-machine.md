@@ -1203,7 +1203,7 @@ sau khi đã đưa ra gợi ý cuối ⇒ băng = 20 (sàn)
 ### EVENT-037 — Bấm chuông
 
 - **Actor**: Thí sinh
-- **Mô tả**: tín hiệu giành quyền trả lời. **Chỉ nhận click chuột — không gán hotkey.** **Không dialog, không rút lại được.** Nút **tự khoá** ngay khi bấm.
+- **Mô tả**: tín hiệu giành quyền trả lời. **Chỉ nhận cú nhấn chuột, phát tại cú nhấn xuống — không gán hotkey.** **Không dialog, không rút lại được.** Nút **tự khoá** ngay khi bấm.
 - **Hợp lệ ở**: `STATE-018`, `STATE-019` (Khởi động lượt chung) · `STATE-013` (cướp quyền Về đích) · `STATE-019` ở Câu hỏi phụ, tức **từ mốc start timer trở đi**.
 - **Không hợp lệ ở**: ngoài cửa sổ · ghế đã bị loại · ghế bị vô hiệu hoá · ghế đã bấm ở câu này · **`STATE-018` ở Câu hỏi phụ** — chuông chưa sống ⇒ nút **không hiển thị**, bấm **không phản hồi**, **không tín hiệu nào được tạo**, và **server cũng từ chối**.
 - **Nguồn**: `QĐ-023`, `QĐ-054` · `GR-003`, `GR-020`, `GR-023`, `GR-034`
@@ -1211,7 +1211,7 @@ sau khi đã đưa ra gợi ý cuối ⇒ băng = 20 (sàn)
 ### EVENT-038 — Bấm "Mở chướng ngại vật"
 
 - **Actor**: Thí sinh
-- **Mô tả**: **được xếp là CHUÔNG** ⇒ chỉ nhận click chuột, tự khoá khi bấm, không dialog. Bấm được **bất cứ lúc nào** trong vòng VCNV — kể cả khi chưa hàng ngang nào được hỏi (băng **60**), kể cả giữa lúc đồng hồ đang chạy. **Không** đụng đồng hồ.
+- **Mô tả**: **được xếp là CHUÔNG** ⇒ chỉ nhận cú nhấn chuột, tự khoá khi bấm, không dialog. Bấm được **bất cứ lúc nào** trong vòng VCNV — kể cả khi chưa hàng ngang nào được hỏi (băng **60**), kể cả giữa lúc đồng hồ đang chạy. **Không** đụng đồng hồ.
 - **Hợp lệ ở**: `STATE-004`, mọi giai đoạn, khi ghế chưa bị loại và chưa ai giải đúng.
 - **Không hợp lệ ở**: ghế đã bị loại · đã có người giải đúng · vòng đã kết thúc.
 - **Nguồn**: `QĐ-023`, `QĐ-031` · `GR-009`, `GR-032`, `GR-034`

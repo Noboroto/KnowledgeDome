@@ -99,7 +99,7 @@ Bảy rule dưới đây **không** đến từ luật gốc. Chúng tồn tại
 | `GR-031` rút đề và không lặp câu | Kho đề là khái niệm của hệ thống, không của luật. **Ngoại lệ**: ràng buộc **bộ VCNV** thì CÓ gốc ở luật gốc — xem dòng dưới | `QĐ-041` `QĐ-042` `QĐ-043` `QĐ-044` `QĐ-082` |
 | `GR-032` hàng đợi tín hiệu | Luật gốc có chuông vật lý; phần mềm phải định nghĩa thứ tự và quyền duyệt. §Kích hoạt tay là **bổ sung ngoài O26** — luật gốc chỉ có một người giành quyền mỗi câu | `QĐ-020` `QĐ-021` `QĐ-022` `QĐ-104` |
 | `GR-033` mốc thời gian do admin bấm | Máy không quan sát được sân khấu ⇒ **admin là cảm biến** | `QĐ-006` `QĐ-027` `QĐ-028` |
-| `GR-034` chuông chỉ nhận click chuột | Chống bấm nhầm khi đang gõ | `QĐ-023` |
+| `GR-034` chuông chỉ nhận cú nhấn chuột | Chống bấm nhầm khi đang gõ · thứ tự đo phản xạ, không đo thời gian giữ nút | `QĐ-023`, `QĐ-164` |
 | `GR-035` server time | Công bằng và dựng lại được | `QĐ-006` `QĐ-029` |
 | `GR-036` mất kết nối và giữ ghế | Rủi ro của mạng, không có ở trường quay | `QĐ-045` `QĐ-046` `QĐ-047` |
 | `GR-037` phạm vi hiển thị đáp án | Bảo mật đề — luật gốc không cần vì đáp án nằm trên giấy của MC. **Mốc công bố** thì có gốc ở luật: cửa sổ cướp quyền Về đích buộc mốc phải là *câu khép*, không phải *đã chấm*. Mốc còn **lùi thêm** khi có kích hoạt tay. **Bước (6) ghi audit** không có gốc ở luật chút nào — nó là yêu cầu **kiểm toán** của sản phẩm (`QĐ-133`), và vì thế nó không đổi kết cục của một ca nào. **§Kéo và đẩy** cũng thuần kiểm toán, không có gốc ở luật: nó chỉ nói dấu vết của C5 và C7 nằm bảng nào (`QĐ-145`) | `QĐ-048` `QĐ-051` `QĐ-062` `QĐ-080` `QĐ-104` `QĐ-133` `QĐ-145` |

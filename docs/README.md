@@ -20,6 +20,8 @@ Thư mục này là **nguồn sự thật của dự án**. Mọi thứ ngoài n
 | Truy nguyên *"điều này từ đâu ra?"* | [`traceability.md`](traceability.md) |
 | Đọc **luật gốc nguyên văn** | [`source/`](source/) |
 | Biết **giao diện phải làm gì** để đúng các quyết định | [`product-discovery.md`](product-discovery.md) §6 |
+| Biết **dùng công nghệ gì** — cái đã chốt và cái chưa | [`tech-stack.md`](tech-stack.md) |
+| Dùng **logo** đúng cách — ý nghĩa, biến thể, kích thước, màu | [`brand/logo.md`](brand/logo.md) |
 | Lục lại **quá trình thảo luận** | [`reviews/`](reviews/) — **kho lưu, không phải nguồn** |
 
 ---
@@ -34,9 +36,9 @@ Bản lưu nguyên văn [Luật chơi/Olympia 26](https://duong-len-dinh-olympia
 
 ### [`decisions.md`](decisions.md) — vì sao
 
-**162 quyết định `QĐ-001` → `QĐ-163`.** Mỗi mục trả lời ba câu: quyết định là gì · vì sao chọn nó và bác cái gì · hệ quả kéo theo.
+**166 quyết định `QĐ-001` → `QĐ-167`.** Mỗi mục trả lời ba câu: quyết định là gì · vì sao chọn nó và bác cái gì · hệ quả kéo theo.
 
-Chia theo chủ đề: nguyên tắc nền · phạm vi phiên bản · điểm và event log · hai mode trả lời · tín hiệu và hàng đợi · đồng hồ · điều khiển trận · kho đề · ghế và kết nối · hiển thị và bảo mật · theo vòng · mô hình dữ liệu và quyền.
+Chia theo chủ đề: nguyên tắc nền · phạm vi phiên bản · điểm và event log · hai mode trả lời · tín hiệu và hàng đợi · đồng hồ · điều khiển trận · kho đề · ghế và kết nối · hiển thị và bảo mật · theo vòng · mô hình dữ liệu và quyền · nền tảng kỹ thuật.
 
 §M ghi một mục **đã hoãn có chủ đích** — không còn mục treo nào.
 
@@ -92,6 +94,14 @@ Mục tiêu sản phẩm, actor, hành trình, epic, **107 yêu cầu `PRD-REQ-*
 
 **Không phải requirement đang thi hành.** Không mục nào ở đây vào `/speckit.specify` cho tới khi chủ dự án mở phạm vi phiên bản tương ứng — khi đó mục chuyển ngược về `PRD.md`.
 
+### [`tech-stack.md`](tech-stack.md) — nền tảng kỹ thuật
+
+**Nguồn duy nhất về stack.** Mỗi mảng mang một trong ba nhãn: **ĐÃ CHỐT** *(có `QĐ-*` ở §O của `decisions.md`)* · **ĐỀ XUẤT** *(có bằng chứng, chưa chốt)* · **NEEDS CLARIFICATION**. Không đặt ra requirement nghiệp vụ — chỉ chọn công nghệ thoả các ràng buộc của `PRD.md`.
+
+### [`brand/`](brand/) — nhận diện
+
+[`logo.md`](brand/logo.md): ý nghĩa logo *"Vòm tín hiệu"*, biến thể, kích thước tối thiểu, màu và những cách dùng sai. File logo nằm ở `public/assets/brand/`; script sinh lại hình ở `brand/nguon/`. Không đặt ra requirement nghiệp vụ.
+
 ### [`reviews/`](reviews/) — kho lưu
 
 Biên bản rà soát và đề xuất `GRR-*` của giai đoạn 2026-07. **Không trích như requirement.** Xem [`reviews/README.md`](reviews/README.md).
@@ -112,7 +122,7 @@ Biên bản rà soát và đề xuất `GRR-*` của giai đoạn 2026-07. **Kh�
 
 | Mã | Ở đâu | Là gì |
 |---|---|---|
-| `QĐ-001` → `QĐ-163` | `decisions.md` | Quyết định |
+| `QĐ-001` → `QĐ-167` | `decisions.md` | Quyết định |
 | `GR-001` → `GR-037` | `game-rules.md` | Rule luật chơi |
 | `TERM-001` → `TERM-063` | `glossary.md` | Thuật ngữ |
 | `PERM-001` → `PERM-062` | `permissions.md` | Permission |

@@ -17,3 +17,8 @@ obj
 .code-review-graph/
 .claude/
 /.playwright-mcp
+
+# Plan nội bộ (ClaudeKit) — không commit
+/plans/
+/public/plans/
+/docs/brand/nguon/fonts/

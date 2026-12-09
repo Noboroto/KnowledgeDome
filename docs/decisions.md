@@ -526,11 +526,23 @@ Luật được viết theo **mode sân khấu**; mode nhập liệu là **biế
 
 *Nguồn*: `[CHỦ DỰ ÁN]`
 
-### QĐ-023 — Chuông chỉ nhận click chuột và tự khoá ngay khi bấm
+### QĐ-023 — Chuông chỉ nhận cú nhấn chuột và tự khoá ngay khi bấm
 
-**Quyết định.** **Không gán hotkey** cho chuông — tránh bấm nhầm khi đang gõ đáp án. Nút tự khoá **ở frontend, trước khi gửi**. Nút *"Mở chướng ngại vật"* của VCNV **được xếp là chuông** ⇒ cũng chỉ nhận click, cũng tự khoá. Điều kiện **gỡ** khoá theo `QĐ-111`: chuông thường gỡ khi câu kết thúc; nút *"Mở chướng ngại vật"* có hạn mức **một PHÁN QUYẾT Đúng/Sai cho cả vòng** — tín hiệu bị **từ chối** hoặc bị chấm **Huỷ kết quả** không tiêu hạn mức, và nút **mở lại**.
+**Quyết định.** **Không gán hotkey** cho chuông — tránh bấm nhầm khi đang gõ đáp án. Chuông chỉ nhận **chuột**, và tín hiệu phát tại **cú nhấn xuống**, không chờ cú nhả (`QĐ-164`). Nút tự khoá **ở frontend, trước khi gửi**. Nút *"Mở chướng ngại vật"* của VCNV **được xếp là chuông** ⇒ cũng chỉ nhận cú nhấn chuột, cũng tự khoá. Điều kiện **gỡ** khoá theo `QĐ-111`: chuông thường gỡ khi câu kết thúc; nút *"Mở chướng ngại vật"* có hạn mức **một PHÁN QUYẾT Đúng/Sai cho cả vòng** — tín hiệu bị **từ chối** hoặc bị chấm **Huỷ kết quả** không tiêu hạn mức, và nút **mở lại**.
 
 *Nguồn*: `[CHỦ DỰ ÁN]`
+
+### QĐ-164 — Chuông phát tín hiệu tại cú NHẤN XUỐNG, không chờ cú nhả
+
+**Quyết định.** Chuông — và nút *"Mở chướng ngại vật"*, vốn được xếp là chuông (`QĐ-023`) — phát tín hiệu **ngay tại cú nhấn xuống** nút chính của chuột. Hệ thống **không** chờ cú nhả nút như một cú *click* thông thường. Vẫn **không** có phím nào kích hoạt chuông.
+
+**Vì sao.** Một cú *click* chỉ hoàn tất khi người chơi **nhả** nút. Khoảng thời gian giữ nút — vài chục tới hơn trăm mili-giây, khác nhau theo từng người — vì thế bị cộng vào trước khi tín hiệu rời máy, trong khi chênh lệch quyết định thắng thua giữa hai thí sinh đua chuông thường chỉ vài chục mili-giây. Thứ tự chuông phải đo **phản xạ**, không đo thói quen giữ chuột. Phát tại cú nhấn xuống loại bỏ biến số đó.
+
+**Phương án bị loại.** *Giữ cú click*: mất đi khả năng *"nhấn nhầm rồi kéo chuột ra ngoài để huỷ"* là cái giá chấp nhận được, vì phía thí sinh vốn **không có đường rút lại** một thao tác đua tốc độ — *"thí sinh tự chịu trách nhiệm sai lầm của mình"*.
+
+**Hệ quả.** Đặc tả phát biểu chuông là *"chỉ nhận cú nhấn chuột"* (`GR-034`, `PRD-REQ-064`) · cú nhấn phải là nút chính của chuột; cú nhấn chuột phải, chuột giữa hay thao tác bàn phím **không** phát chuông · quyết định này **không** mở chuông cho màn cảm ứng.
+
+*Nguồn*: `[CHỦ DỰ ÁN]` · nền: `QĐ-023` · `NFR-01`
 
 ### QĐ-024 — Tín hiệu đến sau khi đã có người giành quyền: ghi nhận nhưng TRƠ
 
@@ -2754,3 +2766,59 @@ Hai mục dưới đây không nói về luật chơi hay về sản phẩm. Ch�
 **Hai ràng buộc áp ở CẢ HAI cửa.** *Không gỡ được câu đã hiển thị* (`GR-031` C6) và *gỡ được câu đã rút chưa hiển thị* (`GR-031` C7) là tính chất của **cờ đã dùng**, không phải của một bề mặt. Chúng xuất hiện ở cả hai spec là **lặp có kiểm soát**, không phải trùng lặp cần gộp — vì một contest chạy nhiều trận, nên cửa builder cũng gặp câu đã lộ ở trận trước.
 
 *Nguồn*: `[CHỦ DỰ ÁN]` · nền: `GR-031` C5 → C8 và §Thứ tự đánh giá bước (1) · `QĐ-042`
+
+
+# O. Nền tảng kỹ thuật
+
+Các mục dưới đây chốt **lựa chọn kỹ thuật** đã được chủ dự án quyết. Bức tranh đầy đủ — gồm cả phần **chưa chốt** — nằm ở `tech-stack.md`.
+
+### QĐ-165 — Thư viện giao diện chọn theo HỌ MÀN, không một thư viện cho mọi màn
+
+**Quyết định.** Màn hình chia bốn họ, chung **một bộ design tokens**:
+
+| Họ | Màn | Thư viện component |
+|---|---|---|
+| Quản trị | Kho đề, bộ đề, contest builder, tài khoản, nhật ký, kết quả, dashboard | **Ant Design v6** |
+| Vận hành trận | Bàn điều khiển của admin, màn MC | **Ant Design v6** |
+| Thi đấu | Màn thí sinh | **Ant Design v6 có điều kiện**: chỉ cho ô nhập, dialog, thông báo, nhãn trạng thái; tắt toàn bộ chuyển động và hiệu ứng gợn sóng; không sinh style lúc chạy. Chuông, đồng hồ và khung câu hỏi tự dựng, chuông không đi qua component của thư viện |
+| Trình chiếu | Màn khán giả, overlay | **Không** dùng thư viện component — CSS tự dựng trên tokens; chuyển động bằng **Motion for React** |
+
+**Vì sao Ant Design v6 thay cho Material UI.** Màn quản trị dày dữ liệu: kho đề và nhật ký cần bảng sắp xếp, lọc nhiều cột, ghim cột và chọn khoảng ngày. Ant Design có đủ các thành phần đó **miễn phí**, còn Material UI để chúng ở bản trả phí và vẫn dựa trên Material Design 2. Chủ dự án đã quen Ant Design ở dự án khác. Khi quyết, repo chưa có dòng code giao diện nào, nên đổi không tốn chi phí chuyển đổi.
+
+**Vì sao màn thí sinh dùng có điều kiện.** Dùng chung thư viện giữ một bộ component cho cả app. Cái giá đo được là khoảng **125 KB** JavaScript nén gzip tải thêm một lần qua LAN trước trận. Rủi ro còn lại là **độ trễ từ cú bấm tới lúc màn hình đổi** — chưa đo, nên nó là **tiêu chí nghiệm thu** của màn thí sinh. Đo ra chậm thì gỡ thư viện khỏi màn này, không nới ngưỡng.
+
+**Vì sao màn thí sinh gần như không có chuyển động.** Chênh lệch giữa hai thí sinh khi đua chuông chỉ vài chục mili-giây; một hiệu ứng chuyển tiếp 200 ms còn dài hơn chính khoảng cách quyết định thắng thua. Phản hồi cho thí sinh phải tức thì.
+
+**Vì sao màn khán giả và overlay không dùng thư viện component.** Màn khán giả chạy chủ yếu trên điện thoại cấu hình thấp; overlay chạy trong trình duyệt nhúng của phần mềm phát sóng. Cả hai cần phong cách gameshow mà thư viện quản trị phải ghi đè gần hết mới đạt.
+
+**Phương án bị loại.** *Material UI*: lý do ở trên. *shadcn/ui*: phải tự lắp bảng dữ liệu và bộ chọn ngày. *Một thư viện chuyển động thứ hai (GSAP)*: giấy phép độc quyền, bên sở hữu giữ quyền sửa điều khoản.
+
+**Hệ quả.** Đổi diện mạo qua tokens, không qua sửa từng màn · màn khán giả và overlay đóng gói tách khỏi phần dùng Ant Design.
+
+*Nguồn*: `[CHỦ DỰ ÁN]`
+
+### QĐ-166 — Bản portable phục vụ HTTP trong LAN; máy thí sinh được cấu hình coi địa chỉ máy chủ là an toàn
+
+**Quyết định.** Hồ sơ portable phục vụ ứng dụng bằng **HTTP** trong mạng LAN, **không** cấp chứng chỉ TLS. Trên **máy thí sinh** — do ban tổ chức chuẩn bị — trình duyệt Chrome được cấu hình **coi địa chỉ LAN của máy chủ là nguồn an toàn** (cờ dòng lệnh `--unsafely-treat-insecure-origin-as-secure`, hoặc chính sách doanh nghiệp `OverrideSecurityRestrictionsOnInsecureOrigin`). Thiết bị của khán giả **không** cần cấu hình gì.
+
+Màn thí sinh, ngay trong cú bấm vào trận, lần lượt: **khoá bàn phím** → **vào toàn màn hình** → **giữ màn hình sáng**.
+
+**Vì sao cần nguồn an toàn ở máy thí sinh.** Trình duyệt chỉ cấp Service Worker, mã hoá phía trình duyệt, khoá bàn phím và giữ màn hình sáng cho **nguồn an toàn** — HTTPS hoặc `localhost`. Một địa chỉ `http://192.168.x.x` **không** phải nguồn an toàn, và lỗi này **không lộ ra lúc phát triển** vì `localhost` được coi là an toàn. Thiếu các API đó thì preload media mã hoá luôn rơi về nhánh lui *chỉ hiện lúc reveal*, và không chặn được `Esc` thoát toàn màn hình.
+
+**Vì sao khoá bàn phím.** Trang web **không** chặn được `Esc` thoát toàn màn hình nếu không có khoá bàn phím. Khi có khoá, một lần nhấn `Esc` đi vào trang — nên luật *"`Esc` ở màn thi đấu chỉ xoá ô nhập"* thực hiện được — và chỉ **giữ `Esc` khoảng 2 giây** mới thoát. Thoát toàn màn hình vì bất kỳ lý do gì thì màn thí sinh hiện lời mời **vào lại toàn màn hình**: trình duyệt bắt buộc một cú bấm của người dùng để vào lại.
+
+**Phương án bị loại.** *HTTPS với CA nội bộ*: phải cài chứng chỉ lên **mọi** thiết bị, kể cả điện thoại của khán giả — quá nặng cho người vận hành không chuyên. *HTTP thuần, chấp nhận mất các API*: mất khả năng giữ `Esc` và preload media mã hoá ở đúng chỗ cần nhất là máy thí sinh.
+
+**Hệ quả.** Tài liệu vận hành hồ sơ portable hướng dẫn cấu hình Chrome trên máy thí sinh · điện thoại khán giả chạy HTTP thường nên có thể tự tắt màn hình khi để lâu — chấp nhận · hồ sơ container đặt sau reverse proxy có TLS thì không cần cấu hình này.
+
+*Nguồn*: `[CHỦ DỰ ÁN]` · nền: `QĐ-072` · `PRD-REQ-071`
+
+### QĐ-167 — Hồ sơ máy chủ chạy bằng Docker Compose
+
+**Quyết định.** *"Hồ sơ máy chủ dựng bằng container"* (`PRD-REQ-085`) được hiện thực bằng **Docker Compose**: một file Compose dựng mọi dịch vụ của một bản cài. Hồ sơ portable Windows **không** đổi — vẫn chạy không cần Docker.
+
+**Vì sao.** Đây là phát biểu trực tiếp của chủ dự án về cách host máy chủ. Compose cho một lệnh dựng lại được toàn bộ bản cài, giữ cấu hình dịch vụ trong repo, và khớp quy mô định cỡ của `NFR-11` *(một máy chủ, tới 6 trận song song)* mà không cần một bộ điều phối container.
+
+**Hệ quả.** Mọi dịch vụ phụ trợ của hồ sơ máy chủ khai báo trong file Compose · dữ liệu bền nằm trên volume có tên, sao lưu theo volume · thêm một dịch vụ vào Compose là quyết định của mảng tương ứng trong `tech-stack.md`, không phải mặc định vì Compose làm việc đó dễ.
+
+*Nguồn*: `[CHỦ DỰ ÁN]` · nền: `PRD-REQ-085`, `NFR-11`, `QĐ-089`

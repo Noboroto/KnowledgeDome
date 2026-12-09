@@ -2,7 +2,7 @@
 
 > **Vai trò tài liệu.** Đây là **catalog tra cứu** — danh sách permission, phạm vi của chúng, và các vai seed. Cùng loại với `glossary.md`: nó **không đặt ra luật**. Mô hình và các điều cấm nằm ở `QĐ-094`; yêu cầu cấp sản phẩm ở `PRD.md` `PRD-REQ-109`→`111`.
 >
-> **Mã**: `PERM-001` → `PERM-062`.
+> **Mã**: `PERM-001` → `PERM-063`.
 
 ---
 
@@ -142,7 +142,7 @@
 
 | Mã | Permission | Cho phép | Nguồn |
 |---|---|---|---|
-| `PERM-055` | `seat.buzz` | Bấm chuông. **Chỉ nhận click chuột** | `GR-034`, `EVENT-037` |
+| `PERM-055` | `seat.buzz` | Bấm chuông. **Chỉ nhận cú nhấn chuột** | `GR-034`, `EVENT-037` |
 | `PERM-056` | `seat.openObstacle` | Bấm *"Mở chướng ngại vật"*. Xếp hạng **chuông** | `GR-034`, `EVENT-038` |
 | `PERM-057` | `seat.submitAnswer` | Gửi đáp án | `GR-015`, `EVENT-040` |
 | `PERM-058` | `seat.pickRow` | Chọn hàng ngang — **chỉ ở mode nhập liệu** | `QĐ-019`, `EVENT-039` |

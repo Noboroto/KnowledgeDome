@@ -489,7 +489,7 @@ Ca duy nhất còn phải dùng dòng lệnh tại chỗ: **bản cài trống v
 - **Goal**: Thí sinh thi được nhanh, công bằng, và luôn biết mình đang ở đâu.
 - **Primary actor**: ACTOR-003 thí sinh
 - **User value**: Phản hồi tức thì và đủ bối cảnh — bảng điểm của **tất cả** các ghế, không chỉ điểm của mình.
-- **Scope**: Bấm chuông chỉ nhận click chuột và tự khoá · nút gửi đáp án sống tới hết giờ · hai bố cục VCNV theo mode · ba trạng thái của nút chọn hàng ngang · chọn gói câu và Ngôi sao hy vọng ở mode nhập liệu · bảng điểm realtime gồm điểm âm · khôi phục sau mất kết nối giữa câu.
+- **Scope**: Bấm chuông chỉ nhận cú nhấn chuột và tự khoá · nút gửi đáp án sống tới hết giờ · hai bố cục VCNV theo mode · ba trạng thái của nút chọn hàng ngang · chọn gói câu và Ngôi sao hy vọng ở mode nhập liệu · bảng điểm realtime gồm điểm âm · khôi phục sau mất kết nối giữa câu.
 - **Out of scope**: Dialog xác nhận cho thao tác đua tốc độ (`QĐ-005`); nút "huỷ" phía thí sinh.
 - **Related journeys**: JOURNEY-004, JOURNEY-005
 - **Related game rules**: `GR-034`, `GR-036`, `GR-006`, `GR-015`
@@ -1162,8 +1162,8 @@ Ca duy nhất còn phải dùng dòng lệnh tại chỗ: **bản cài trống v
 
 ### EPIC-008 — Trải nghiệm thí sinh
 
-**PRD-REQ-064 — Chuông chỉ nhận click chuột và tự khoá ngay khi bấm**
-- **Description**: Nút chuông MUST chỉ nhận click chuột; hệ thống MUST NOT gán phím tắt nào cho chuông. Nút *"Mở chướng ngại vật"* MUST được xếp là chuông ⇒ cũng chỉ nhận click chuột. Nút MUST tự khoá **ngay trong lần bấm đầu, ở giao diện, trước khi gửi**. Điều kiện **gỡ khoá** MUST gắn với **PHÁN QUYẾT**, không gắn với câu hay vòng (`QĐ-111`): với **chuông thường** *(Khởi động lượt chung · cướp quyền Về đích · Câu hỏi phụ)*, khoá gắn với **một câu** — câu kết thúc thì mở lại; với nút ***"Mở chướng ngại vật"***, khoá MUST chỉ thành **vĩnh viễn trong lần chạy vòng** sau một phán quyết **Đúng** hoặc **Sai**, còn phán quyết **Huỷ kết quả** hoặc cú **bấm No** của admin MUST **mở lại** nút và ghế MUST bấm lại được trong cùng vòng. Hạn mức *"một lần đoán, sai thì loại"* MUST đếm theo **phán quyết**, MUST NOT đếm theo cú bấm. Các phím tắt khác MUST giữ nguyên: gửi đáp án, chọn hàng ngang, xoá ô nhập.
+**PRD-REQ-064 — Chuông chỉ nhận cú nhấn chuột và tự khoá ngay khi bấm**
+- **Description**: Nút chuông MUST chỉ nhận cú nhấn chuột và MUST phát tín hiệu tại **cú nhấn xuống**, không chờ cú nhả; hệ thống MUST NOT gán phím tắt nào cho chuông. Nút *"Mở chướng ngại vật"* MUST được xếp là chuông ⇒ cũng chỉ nhận cú nhấn chuột. Nút MUST tự khoá **ngay trong lần bấm đầu, ở giao diện, trước khi gửi**. Điều kiện **gỡ khoá** MUST gắn với **PHÁN QUYẾT**, không gắn với câu hay vòng (`QĐ-111`): với **chuông thường** *(Khởi động lượt chung · cướp quyền Về đích · Câu hỏi phụ)*, khoá gắn với **một câu** — câu kết thúc thì mở lại; với nút ***"Mở chướng ngại vật"***, khoá MUST chỉ thành **vĩnh viễn trong lần chạy vòng** sau một phán quyết **Đúng** hoặc **Sai**, còn phán quyết **Huỷ kết quả** hoặc cú **bấm No** của admin MUST **mở lại** nút và ghế MUST bấm lại được trong cùng vòng. Hạn mức *"một lần đoán, sai thì loại"* MUST đếm theo **phán quyết**, MUST NOT đếm theo cú bấm. Các phím tắt khác MUST giữ nguyên: gửi đáp án, chọn hàng ngang, xoá ô nhập.
 - **Actor**: ACTOR-003 · **Related epic**: EPIC-008 · **Related journey**: JOURNEY-005 · **Related game rules**: `GR-034`, `GR-003`, `GR-009`
 - **Priority**: P1 · **Rationale**: Tránh bấm nhầm khi đang gõ đáp án. *"Không tồn tại phím nào được gán"* — khác hẳn với *"gán rồi bỏ qua"*.
 - **Acceptance intent**: Không tổ hợp phím nào phát được tín hiệu chuông; bấm chuông hai lần trong một câu chỉ sinh một tín hiệu ở phía client.
@@ -1448,7 +1448,7 @@ Mười hai rule không đến từ luật gốc — chúng tồn tại vì đâ
 | `GR-031` | **Rút đề và không lặp câu** — ranh giới *đã dùng* = **đã hiển thị**; kiểm kho tại cửa vào từng vòng |
 | `GR-032` | **Hàng đợi tín hiệu** — FIFO thuần theo server timestamp, chỉ chặn ở VCNV, lịch sử không xoá; **§Kích hoạt tay** là can thiệp ngoại lệ của admin sau một cú *Huỷ kết quả* (`PRD-REQ-113`) |
 | `GR-033` | **Mốc thời gian do admin bấm** — hai thao tác, thứ tự cố định, không gộp |
-| `GR-034` | **Chuông chỉ nhận click chuột** — không phím tắt, tự khoá ngay |
+| `GR-034` | **Chuông chỉ nhận cú nhấn chuột** — phát tại cú nhấn xuống, không phím tắt, tự khoá ngay |
 | `GR-035` | **Server time là nguồn sự thật duy nhất** — mili-giây, biên đóng, đồng hồ đơn điệu |
 | `GR-036` | **Mất kết nối và giữ ghế** — ngưỡng 120 giây, không chính sách tự động, v1 không có kick |
 | `GR-037` | **Phạm vi hiển thị đáp án** — ai giữ `PERM-045` luôn thấy; ai không giữ thì thấy từ mốc câu khép theo cờ reveal, **gồm cả lớp phủ**; ba loại thông tin ba chế độ |
@@ -1962,7 +1962,7 @@ Mục còn thiếu nguồn nằm ở §Open Questions của từng feature spec 
 | `GR-031` *(rút đề, không lặp câu)* | 007, 011, 012, 013, 014, 016, 017, 027, 028, 035, 047, 048, 060, 081, 104 · *(099, 100 ở `roadmap-post-v1.md`)* |
 | `GR-032` *(hàng đợi tín hiệu, §Kích hoạt tay)* | 044, 045, 046, 059, 113 |
 | `GR-033` *(mốc admin bấm)* | 043 |
-| `GR-034` *(chuông chỉ click chuột)* | 064, 065, 068, 071, 072 |
+| `GR-034` *(chuông chỉ nhận cú nhấn chuột)* | 064, 065, 068, 071, 072 |
 | `GR-035` *(server time)* | 042, 052, 076 |
 | `GR-036` *(mất kết nối, giữ ghế)* | 050, 061, 114 |
 | `GR-037` *(phạm vi hiển thị đáp án)* | 001, 002, 003, 028, 049, 057, 073, 074, 082, 107, 113 |

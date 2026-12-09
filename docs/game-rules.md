@@ -136,7 +136,7 @@ Bốn bảng dưới đây nhiều rule cùng đọc, nên đặt ở đây thay
 | **Về đích** | `GR-016` thứ tự lượt thi · `GR-017` chọn gói câu · `GR-018` trả lời câu của mình · `GR-019` câu hỏi thực hành · `GR-020` cướp quyền · `GR-021` Ngôi sao hy vọng |
 | **Câu hỏi phụ** | `GR-022` điều kiện kích hoạt · `GR-023` thể thức ba câu · `GR-024` chuông không sống trước hiệu lệnh · `GR-025` hết câu chưa phân định |
 | **Chấm điểm và mô hình điểm** | `GR-026` phán quyết của admin · `GR-027` chuẩn hoá và tô nổi bật · `GR-028` điểm là hàm của event log · `GR-029` điều chỉnh điểm thủ công · `GR-030` bỏ vòng, chạy lại, kết thúc sớm · `GR-031` rút đề và không lặp câu |
-| **Điều khiển và hạ tầng** | `GR-032` hàng đợi tín hiệu · `GR-033` mốc thời gian do admin bấm · `GR-034` chuông chỉ nhận click chuột · `GR-035` server time · `GR-036` mất kết nối và giữ ghế · `GR-037` phạm vi hiển thị đáp án |
+| **Điều khiển và hạ tầng** | `GR-032` hàng đợi tín hiệu · `GR-033` mốc thời gian do admin bấm · `GR-034` chuông chỉ nhận cú nhấn chuột · `GR-035` server time · `GR-036` mất kết nối và giữ ghế · `GR-037` phạm vi hiển thị đáp án |
 
 ---
 
@@ -476,7 +476,7 @@ Bốn bảng dưới đây nhiều rule cùng đọc, nên đặt ở đây thay
 
 - **Biến quyết định băng điểm là *số hàng ngang KHÔNG còn ở trạng thái chờ***, không phải số miếng ghép đã mở.
 - Băng: **1 hàng → 60** · **2 → 50** · **3 → 40** · **4 → 30**. Sau khi **gợi ý cuối đã đưa ra**: **20**, không phụ thuộc câu ô trung tâm đúng hay sai. **20 là sàn** — băng không bao giờ xuống dưới giá trị này ở bất kỳ cấu hình `rowCount` nào (`QĐ-163`).
-- Nút này được xếp là **chuông** ⇒ chỉ nhận click chuột, **tự khoá khi bấm**, phía thí sinh không có dialog. Mỗi ghế đi qua tối đa **một PHÁN QUYẾT Đúng/Sai** cho cả vòng — cơ chế *"một lần đoán, sai thì loại"* của luật gốc được giữ nguyên, nhưng nó đếm theo **phán quyết**, không theo cú bấm (`QĐ-111`). Tín hiệu bị **từ chối** hoặc bị chấm **Huỷ kết quả** **không** tiêu hạn mức đó: nút **mở lại** và ghế bấm lại được trong cùng vòng.
+- Nút này được xếp là **chuông** ⇒ chỉ nhận cú nhấn chuột, **tự khoá khi bấm**, phía thí sinh không có dialog. Mỗi ghế đi qua tối đa **một PHÁN QUYẾT Đúng/Sai** cho cả vòng — cơ chế *"một lần đoán, sai thì loại"* của luật gốc được giữ nguyên, nhưng nó đếm theo **phán quyết**, không theo cú bấm (`QĐ-111`). Tín hiệu bị **từ chối** hoặc bị chấm **Huỷ kết quả** **không** tiêu hạn mức đó: nút **mở lại** và ghế bấm lại được trong cùng vòng.
 - Hàng đợi **CHẶN**: admin xác nhận rồi tín hiệu mới có hiệu lực.
 - Phán quyết ở đây có **BA** lựa chọn — **Đúng / Sai / Huỷ kết quả** — xem bảng §*Phán quyết có hai hay ba lựa chọn*. *Huỷ kết quả* khép một tín hiệu **đã xác nhận** mà **không** loại thí sinh và **không** sinh điểm cho ai (`QĐ-104`).
 
@@ -1170,7 +1170,7 @@ Thiếu ⇒ **không mở được vòng Về đích**.
 **Điều kiện.**
 
 - **Ba câu**, mỗi câu **15 giây** suy nghĩ — cả hai con số **cố định**, không cấu hình.
-- Bấm chuông giành quyền; chuông **chỉ nhận click chuột**. Hàng đợi **không chặn** — tính ngay theo server timestamp.
+- Bấm chuông giành quyền; chuông **chỉ nhận cú nhấn chuột**. Hàng đợi **không chặn** — tính ngay theo server timestamp.
 - **Không cộng, không trừ điểm.** Kết quả chỉ đổi **thứ hạng**, và được ghi bằng event **`TIE_BREAK_RESOLVED`** — event **thứ hạng**, không tham gia phép tính điểm (`QĐ-083`). Nó chỉ sắp thứ tự **bên trong nhóm bằng điểm**, không bao giờ đảo được thứ tự hai người khác điểm.
 - **Có người giành được quyền ⇒ đồng hồ 15 giây DỪNG NGAY**, không chạy tiếp. Cửa sổ 15 giây là cửa sổ **suy nghĩ + giành quyền**; trả lời sai thì **cả nhóm sang câu kế**, không còn ai để đếm giờ cho.
 - **Không có đồng hồ trả lời riêng sau khi giành quyền.** Nguồn im lặng **có chủ ý**: nó nói rõ *"tính từ lúc giành được quyền"* ở Khởi động lượt chung và *"suy nghĩ **và trả lời**"* ở Về đích, nhưng ở Câu hỏi phụ **chỉ ghi** *"Thời gian suy nghĩ cho mỗi câu hỏi là 15 giây"*, và **không** có chế tài cho việc bấm chuông rồi im lặng — khác hẳn −5 của Khởi động. Bấm rồi im ⇒ admin chấm **Sai** ⇒ sang câu kế. **Không phát minh cửa sổ trả lời cho vòng này.**
@@ -1700,7 +1700,7 @@ Thiếu ⇒ **không mở được vòng Về đích**.
 
 ---
 
-## GR-034 — Chuông chỉ nhận click chuột
+## GR-034 — Chuông chỉ nhận cú nhấn chuột
 
 **Mục đích.** Tránh bấm nhầm chuông khi thí sinh đang gõ đáp án.
 
@@ -1708,8 +1708,8 @@ Thiếu ⇒ **không mở được vòng Về đích**.
 
 **Điều kiện.**
 
-- Chuông **chỉ nhận click chuột**. **Không** gán phím nào cho chuông — không phải "gán rồi bỏ qua", mà là **không tồn tại** phím nào.
-- Nút **"Mở chướng ngại vật"** của VCNV **được xếp là CHUÔNG** ⇒ cũng chỉ nhận click chuột.
+- Chuông **chỉ nhận cú nhấn chuột**, và tín hiệu phát tại **cú nhấn xuống** nút chính — **không** chờ cú nhả (`QĐ-164`). **Không** gán phím nào cho chuông — không phải "gán rồi bỏ qua", mà là **không tồn tại** phím nào.
+- Nút **"Mở chướng ngại vật"** của VCNV **được xếp là CHUÔNG** ⇒ cũng chỉ nhận cú nhấn chuột.
 - **Các hotkey khác giữ nguyên**: `Enter` gửi đáp án, `1`–`8` chọn hàng ngang, `Esc` xoá ô nhập.
 - Khoá **theo LUẬT CHƠI** vẫn disable nút bình thường — đó là trạng thái game, không phải chống bấm trùng.
 
@@ -1717,7 +1717,7 @@ Thiếu ⇒ **không mở được vòng Về đích**.
 
 | Ca | Điều kiện | Kết quả |
 |---|---|---|
-| C1 | Click chuột trong cửa sổ hợp lệ | Tín hiệu gửi đi, vào hàng đợi |
+| C1 | Nhấn chuột xuống trong cửa sổ hợp lệ | Tín hiệu gửi đi, vào hàng đợi |
 | C2 | Click *Mở chướng ngại vật* ở VCNV | Tín hiệu gửi, hàng đợi **chặn**, chờ admin duyệt |
 | C3 | Gõ phím bất kỳ | **Không có tín hiệu chuông** — không phím nào được gán |
 | C4 | Gõ `Enter` khi đang nhập đáp án | **Gửi đáp án**, không phải bấm chuông |

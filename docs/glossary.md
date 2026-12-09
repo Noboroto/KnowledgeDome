@@ -308,11 +308,11 @@ Trong một **contest thật**, trận `practice` **chỉ được gán câu đ�
 
 ### TERM-025 — Chuông
 
-**Định nghĩa.** Tín hiệu thí sinh phát để **giành quyền trả lời**. **Chỉ nhận click chuột — không gán hotkey**, tránh bấm nhầm khi đang gõ đáp án. Nút **tự khoá ngay khi bấm**, ở frontend, trước khi gửi.
+**Định nghĩa.** Tín hiệu thí sinh phát để **giành quyền trả lời**. **Chỉ nhận cú nhấn chuột — không gán hotkey**, tránh bấm nhầm khi đang gõ đáp án; tín hiệu phát tại **cú nhấn xuống**, không chờ cú nhả. Nút **tự khoá ngay khi bấm**, ở frontend, trước khi gửi.
 
 - **Tên khác**: buzz · buzzer
 - **Giá trị**: bốn vòng có chuông, **bốn mốc mở cửa sổ khác nhau** — Khởi động lượt chung (từ mốc hiển thị câu) · Câu hỏi phụ (từ mốc start timer) · VCNV (bất cứ lúc nào trong vòng) · Về đích (5 giây từ mốc chấm Sai)
-- **Đừng nhầm với**: **nút *"Mở chướng ngại vật"* ĐƯỢC XẾP LÀ CHUÔNG** ⇒ cũng chỉ nhận click, cũng tự khoá · **nút gửi đáp án** không phải chuông, có hotkey Enter và **không** khoá sau khi gửi
+- **Đừng nhầm với**: **nút *"Mở chướng ngại vật"* ĐƯỢC XẾP LÀ CHUÔNG** ⇒ cũng chỉ nhận cú nhấn chuột, cũng tự khoá · **nút gửi đáp án** không phải chuông, có hotkey Enter và **không** khoá sau khi gửi
 - **Nguồn**: `QĐ-023`, `QĐ-054`
 
 ### TERM-026 — Hàng đợi tín hiệu
